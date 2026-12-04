@@ -203,14 +203,14 @@ export default function SidebarDock() {
       : isToggle
       ? "gap-2 px-3 py-2"
       : "gap-2.5 px-3 py-2";
-    const baseClass = `sidebar-link group flex min-h-11 w-full items-center rounded-[2px] text-[0.9375rem] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gilt ${spacingClass}`;
+    const baseClass = `sidebar-link group flex min-h-11 w-full items-center rounded-[2px] text-start text-[0.9375rem] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gilt ${spacingClass}`;
     const labelClass = `min-w-0 flex-1 overflow-hidden transition-[max-width,opacity,transform] duration-200 ease-out ${
       isCompact ? "max-w-0 opacity-0 -translate-x-2 rtl:translate-x-2" : "max-w-[168px] opacity-100 translate-x-0"
     }`;
     const badgeClass = `overflow-hidden transition-[max-width,opacity,transform] duration-200 ease-out ${
       isCompact ? "max-w-0 opacity-0 translate-x-1 rtl:-translate-x-1" : "max-w-[64px] opacity-100 translate-x-0"
     }`;
-    const subLabelClass = isActiveState ? "text-gilt-soft/70" : "text-gilt-soft/45";
+    const subLabelClass = isActiveState ? "text-gilt-soft/80" : "text-gilt-soft/65";
 
     if (isComingSoon) {
       return (
@@ -223,7 +223,7 @@ export default function SidebarDock() {
           <Icon className="h-4.5 w-4.5 shrink-0" />
           <div className={labelClass}>
             <span className="block truncate">{label}</span>
-            {subLabel && <span className="block text-[11px] text-gilt-soft/30 truncate leading-tight">{subLabel}</span>}
+            {subLabel && <span className="block text-xs text-gilt-soft/40 truncate leading-tight">{subLabel}</span>}
           </div>
           <span className={`shrink-0 font-[family-name:var(--font-rubric)] text-xs text-gilt/50 ${badgeClass}`}>
             {tCommon("comingSoonTag")}
@@ -253,7 +253,7 @@ export default function SidebarDock() {
           <Icon className="h-4.5 w-4.5 shrink-0" />
           <div className={labelClass}>
             <span className="block truncate">{label}</span>
-            {subLabel && <span className={`block text-[11px] ${subLabelClass} truncate leading-tight`}>{subLabel}</span>}
+            {subLabel && <span className={`block text-xs ${subLabelClass} truncate leading-tight`}>{subLabel}</span>}
           </div>
         </HashLink>
       );

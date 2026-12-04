@@ -139,7 +139,7 @@ export default function PrayerRequestForm() {
           placeholder={t("intenzionePlaceholder")}
           className="input-field"
         />
-        <p className="text-foreground/45 mt-1 text-end text-xs">
+        <p className="text-foreground/60 mt-1 text-end text-xs">
           {t("caratteri", { count: form.intenzione.length, max: MAX_INTENTION })}
         </p>
       </div>
@@ -158,7 +158,7 @@ export default function PrayerRequestForm() {
             autoComplete="name"
             className="input-field"
           />
-          <p className="text-foreground/50 mt-1 text-xs">{t("nomeHint")}</p>
+          <p className="text-foreground/60 mt-1 text-xs">{t("nomeHint")}</p>
         </div>
         <div>
           <label htmlFor="pr-email" className={labelClass}>
@@ -174,7 +174,7 @@ export default function PrayerRequestForm() {
             dir="ltr"
             className="input-field"
           />
-          <p className="text-foreground/50 mt-1 text-xs">{t("emailHint")}</p>
+          <p className="text-foreground/60 mt-1 text-xs">{t("emailHint")}</p>
         </div>
       </div>
 

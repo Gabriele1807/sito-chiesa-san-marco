@@ -74,7 +74,7 @@ export default function CookieBanner() {
           type="button"
           onClick={() => decide(false)}
           aria-label={t("close")}
-          className="-m-1 rounded-[2px] p-2 text-foreground/55 hover:bg-surface-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
+          className="-m-1 rounded-[2px] p-2 text-foreground/60 hover:bg-surface-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
         >
           <X className="h-4 w-4" aria-hidden />
         </button>

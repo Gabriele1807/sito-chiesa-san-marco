@@ -16,7 +16,7 @@ export default async function RichiestePreghieraPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <header>
         <SectionHeading as="h1" title={t("titolo")} rubric={t("eyebrow")} description={t("sottotitolo")} />
-        <p className="text-foreground/55 mt-3 inline-flex items-start gap-2 text-xs">
+        <p className="text-foreground/60 mt-3 inline-flex items-start gap-2 text-xs">
           <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
           {t("privacyNota")}
         </p>

@@ -162,7 +162,7 @@ export default async function ContattiPage() {
             <p className="font-display text-lg text-foreground">Facebook</p>
             <p className="text-sm text-foreground/70">{t("facebookDesc")}</p>
           </div>
-          <ExternalLink className="h-4 w-4 shrink-0 text-foreground/40 transition-colors group-hover:text-accent" aria-hidden />
+          <ExternalLink className="h-4 w-4 shrink-0 text-foreground/60 transition-colors group-hover:text-accent" aria-hidden />
         </a>
       </section>
     </div>

@@ -541,7 +541,7 @@ export default function RegisterModal() {
                   </button>
                   <div className="flex items-center gap-3 py-1">
                     <div className="h-px flex-1 bg-border" />
-                    <span className="text-xs text-foreground/50">{t("oauthDivider")}</span>
+                    <span className="text-xs text-foreground/60">{t("oauthDivider")}</span>
                     <div className="h-px flex-1 bg-border" />
                   </div>
                 </div>
@@ -740,7 +740,7 @@ export default function RegisterModal() {
                     required
                     className="input-field"
                   />
-                  <p className="text-xs text-foreground/50 mt-1">{t("registerOauthEmailMissing")}</p>
+                  <p className="text-xs text-foreground/60 mt-1">{t("registerOauthEmailMissing")}</p>
                 </div>
               )}
               {/* Ruolo */}

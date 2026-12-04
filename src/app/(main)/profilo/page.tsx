@@ -535,7 +535,7 @@ export default function ProfiloPage() {
             type="button"
             onClick={dismissOauthNudge}
             aria-label={t("oauthNudgeDismiss")}
-            className="-me-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground/50 transition-colors hover:bg-foreground/5 hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="-me-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground/60 transition-colors hover:bg-foreground/5 hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <X className="w-4 h-4" />
           </button>
@@ -709,7 +709,7 @@ export default function ProfiloPage() {
                       className="input-field ps-8"
                     />
                   </div>
-                  <p id="admin-username-hint" className="mt-1.5 text-xs text-foreground/50">{t("usernameHint")}</p>
+                  <p id="admin-username-hint" className="mt-1.5 text-xs text-foreground/60">{t("usernameHint")}</p>
                 </div>
 
                 {adminEditMessage && (
@@ -831,7 +831,7 @@ export default function ProfiloPage() {
                       className="input-field ps-8"
                     />
                   </div>
-                  <p id="user-username-hint" className="mt-1.5 text-xs text-foreground/50">{t("usernameHint")}</p>
+                  <p id="user-username-hint" className="mt-1.5 text-xs text-foreground/60">{t("usernameHint")}</p>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>

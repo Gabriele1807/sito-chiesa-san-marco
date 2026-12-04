@@ -49,7 +49,7 @@ export default function LanguageSwitcher({ currentLocale }: Props) {
       <span aria-hidden className="hidden sm:inline">
         {current.label}
       </span>
-      <ChevronDown className="hidden h-3.5 w-3.5 shrink-0 text-foreground/50 sm:block" aria-hidden />
+      <ChevronDown className="hidden h-3.5 w-3.5 shrink-0 text-foreground/60 sm:block" aria-hidden />
       <select
         value={currentLocale}
         onChange={(e) => handleSwitch(e.target.value)}

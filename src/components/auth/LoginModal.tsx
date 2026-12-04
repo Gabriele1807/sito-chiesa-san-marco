@@ -224,7 +224,7 @@ export default function LoginModal() {
             </button>
             <div className="flex items-center gap-3 py-1">
               <div className="h-px flex-1 bg-border" />
-              <span className="text-xs text-foreground/50">{t("oauthDivider")}</span>
+              <span className="text-xs text-foreground/60">{t("oauthDivider")}</span>
               <div className="h-px flex-1 bg-border" />
             </div>
           </div>

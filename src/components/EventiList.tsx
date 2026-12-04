@@ -344,7 +344,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
       <div className="flex items-center justify-center py-16 animate-fade-in">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          <p className="text-sm text-foreground/50">{t("caricamentoAccesso")}</p>
+          <p className="text-sm text-foreground/60">{t("caricamentoAccesso")}</p>
         </div>
       </div>
     );

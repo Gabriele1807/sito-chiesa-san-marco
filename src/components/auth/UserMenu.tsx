@@ -82,7 +82,7 @@ export default function UserMenu() {
         >
           {initials}
         </div>
-        <ChevronDown className={`w-3.5 h-3.5 text-foreground/40 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-foreground/60 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
