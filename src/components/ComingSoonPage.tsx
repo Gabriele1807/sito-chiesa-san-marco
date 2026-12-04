@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthContext";
-import { Rocket, Lock } from "lucide-react";
+import { Hourglass, Lock } from "lucide-react";
 
 interface ComingSoonPageProps {
   title: string;
@@ -26,7 +26,7 @@ export default function ComingSoonPage({ title, description, children }: ComingS
     <div className="min-h-[60vh] flex items-center justify-center">
       <div className="text-center space-y-6 px-4">
         <div className="icon-box mx-auto h-16 w-16">
-          <Rocket className="w-8 h-8 text-accent" />
+          <Hourglass className="w-8 h-8 text-accent" aria-hidden />
         </div>
 
         <div className="space-y-2">
@@ -38,7 +38,7 @@ export default function ComingSoonPage({ title, description, children }: ComingS
           </p>
         </div>
 
-        <div className="flex items-center justify-center gap-2 text-sm text-foreground/50 pt-4">
+        <div className="flex items-center justify-center gap-2 text-sm text-foreground/60 pt-4">
           <Lock className="w-4 h-4" />
           <span>{t("adminOnly")}</span>
         </div>

@@ -35,7 +35,7 @@ export default function OAuthNoticeBanner() {
   return (
     <div
       role="status"
-      className="border-primary/20 bg-primary/[0.05] mb-5 flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm"
+      className="border-primary/20 bg-primary/[0.05] mb-5 flex items-start gap-3 rounded-[2px] border px-4 py-3 text-sm"
     >
       <Info className="text-primary mt-0.5 h-4 w-4 shrink-0" aria-hidden />
       <p className="text-foreground/85 min-w-0 flex-1">{t(notice)}</p>

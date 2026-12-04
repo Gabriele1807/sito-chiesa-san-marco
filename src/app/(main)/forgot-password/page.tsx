@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("auth");
@@ -39,21 +40,20 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-16">
-      <p className="eyebrow text-accent mb-2">{t("passwordResetEyebrow")}</p>
-      <h1 className="font-display text-foreground mb-4 text-2xl">{t("loginForgotPassword")}</h1>
+      <SectionHeading as="h1" title={t("loginForgotPassword")} rubric={t("passwordResetEyebrow")} className="mb-6" />
 
       {submitted ? (
         <div
           role="status"
-          className="border-border bg-surface text-foreground/80 rounded-lg border p-4 text-sm"
+          className="border-border bg-surface text-foreground/80 rounded-[2px] border p-4 text-sm"
         >
           {t("forgotPasswordSent")}
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <p className="text-foreground/60 text-sm">{t("forgotPasswordIntro")}</p>
+          <p className="text-foreground/70 text-[0.9375rem] leading-relaxed">{t("forgotPasswordIntro")}</p>
           <div>
-            <label htmlFor="email" className="text-foreground/80 mb-1 block text-sm">
+            <label htmlFor="email" className="text-foreground/75 mb-1.5 block text-sm font-medium">
               {t("forgotPasswordEmailLabel")}
             </label>
             <input
@@ -80,7 +80,7 @@ export default function ForgotPasswordPage() {
 
       <Link
         href="/?login=1"
-        className="text-foreground/60 hover:text-accent mt-6 text-center text-sm"
+        className="text-accent decoration-accent/30 hover:decoration-accent mt-6 text-center text-[0.9375rem] underline underline-offset-4"
       >
         {t("passwordResetBackToLogin")}
       </Link>

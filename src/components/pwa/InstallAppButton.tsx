@@ -37,21 +37,21 @@ export default function InstallAppButton({ className }: { className?: string }) 
           role="dialog"
           aria-modal="true"
           aria-labelledby="ios-install-title"
-          className="fixed inset-0 z-[90] flex items-end justify-center bg-black/40 p-3 sm:items-center"
+          className="fixed inset-0 z-[90] flex items-end justify-center bg-[#1A1512]/55 p-3 sm:items-center"
           onClick={() => setShowIos(false)}
         >
           <div
-            className="border-border bg-surface w-full max-w-md rounded-2xl border p-5 text-start shadow-xl"
+            className="border-border bg-surface w-full max-w-md rounded-[2px] border p-5 text-start shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-start justify-between gap-3">
-              <p id="ios-install-title" className="text-foreground font-bold">
+              <p id="ios-install-title" className="font-display text-foreground text-lg leading-snug">
                 {t("iosTitle")}
               </p>
               <button
                 type="button"
                 onClick={() => setShowIos(false)}
-                className="text-foreground/50 hover:text-foreground rounded-full p-1"
+                className="text-foreground/60 hover:text-foreground rounded-full p-1"
                 aria-label={t("installClose")}
               >
                 <X className="h-4 w-4" />

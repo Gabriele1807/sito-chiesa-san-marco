@@ -50,7 +50,7 @@ export default function VerifyEmailPanel({ token }: { token: string }) {
     status === "done" ? "text-success" : status === "error" ? "text-danger" : "text-accent";
 
   return (
-    <div className="border-border bg-surface rounded-2xl border p-6 text-center shadow-sm sm:p-8">
+    <div className="border-border bg-surface rounded-[2px] border p-6 text-center sm:p-8">
       <Icon className={`mx-auto mb-4 h-12 w-12 ${iconClass}`} aria-hidden />
       <h1 className="font-display text-foreground text-3xl">
         {status === "done" ? t("successoTitolo") : t("titolo")}

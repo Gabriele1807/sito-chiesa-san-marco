@@ -430,16 +430,16 @@ export default function RegisterModal() {
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm animate-fade-in"
+        className="absolute inset-0 bg-[#1A1512]/55 animate-fade-in"
         onClick={() => setShowRegisterModal(false)}
       />
 
       {/* Modal */}
-      <div ref={modalScrollRef} className="relative w-full max-w-md bg-surface rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-scale-in border border-border">
+      <div ref={modalScrollRef} className="relative w-full max-w-md bg-surface rounded-[2px] shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-scale-in border border-border">
         {/* Close */}
         <button
           onClick={() => setShowRegisterModal(false)}
-          className="absolute top-4 end-4 text-foreground/40 hover:text-foreground/70 transition-colors z-10"
+          className="absolute top-4 end-4 text-foreground/60 hover:text-foreground/70 transition-colors z-10"
           aria-label={tc("close")}
         >
           <X className="w-5 h-5" />
@@ -454,10 +454,10 @@ export default function RegisterModal() {
                 alt={tc("logoAlt")}
                 width={96}
                 height={96}
-                className="rounded-2xl"
+                className="rounded-[2px]"
               />
             </div>
-            <h2 className="text-xl font-bold text-foreground">
+            <h2 className="font-display text-[1.75rem] font-medium leading-tight text-foreground">
               {success ? t("registerTitleSuccess") : step === "credentials" ? t("registerTitle") : t("registerTitleComplete")}
             </h2>
             {!success && (
@@ -467,7 +467,7 @@ export default function RegisterModal() {
             )}
           </div>
 
-          <div className="mb-4 rounded-xl border border-accent/20 bg-accent/10 px-4 py-3">
+          <div className="mb-4 rounded-[2px] border border-accent/20 bg-accent/10 px-4 py-3">
             <p className="text-sm text-foreground/75 leading-relaxed">
               {t("registerReminder")}
             </p>
@@ -481,7 +481,7 @@ export default function RegisterModal() {
               </div>
               <p className="text-success text-sm">{t("registerSuccess")}</p>
               {verifyEmail && (
-                <div className="mt-5 rounded-xl border border-accent/25 bg-accent/[0.06] p-4 text-start">
+                <div className="mt-5 rounded-[2px] border border-accent/25 bg-accent/[0.06] p-4 text-start">
                   <p className="font-semibold text-foreground">{t("registerVerifyTitle")}</p>
                   <p className="mt-1 text-sm leading-relaxed text-foreground/75">
                     {t("registerVerifyBody", { email: verifyEmail })}
@@ -496,7 +496,7 @@ export default function RegisterModal() {
 
           {/* Error */}
           {error && !success && (
-            <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-xl px-4 py-3 mb-4">
+            <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-[2px] px-4 py-3 mb-4">
               <AlertTriangle className="w-4 h-4 text-danger shrink-0" />
               <p className="text-danger text-sm">{error}</p>
             </div>
@@ -514,7 +514,7 @@ export default function RegisterModal() {
                       window.location.href = "/api/auth/oauth/google/start?intent=register";
                     }}
                     disabled={oauthLoading !== null}
-                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-foreground hover:bg-surface-2 transition-colors disabled:opacity-60"
+                    className="btn-secondary w-full gap-2 disabled:opacity-60"
                   >
                     {oauthLoading === "google" ? (
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-foreground/30 border-t-foreground" />
@@ -530,7 +530,7 @@ export default function RegisterModal() {
                       window.location.href = "/api/auth/oauth/facebook/start?intent=register";
                     }}
                     disabled={oauthLoading !== null}
-                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-foreground hover:bg-surface-2 transition-colors disabled:opacity-60"
+                    className="btn-secondary w-full gap-2 disabled:opacity-60"
                   >
                     {oauthLoading === "facebook" ? (
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-foreground/30 border-t-foreground" />
@@ -548,7 +548,7 @@ export default function RegisterModal() {
               )}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-1">{t("registerFieldNome")}</label>
+                  <label className="block text-sm font-medium text-foreground/70 mb-1">{t("registerFieldNome")}</label>
                   <input
                     name="nome"
                     type="text"
@@ -558,11 +558,11 @@ export default function RegisterModal() {
                       clearFieldError("nome");
                     }}
                     required
-                    className="w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                    className="input-field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-1">{t("registerFieldCognome")}</label>
+                  <label className="block text-sm font-medium text-foreground/70 mb-1">{t("registerFieldCognome")}</label>
                   <input
                     name="cognome"
                     type="text"
@@ -572,13 +572,13 @@ export default function RegisterModal() {
                       clearFieldError("cognome");
                     }}
                     required
-                    className="w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                    className="input-field"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-1">{t("registerFieldEmail")}</label>
+                <label className="block text-sm font-medium text-foreground/70 mb-1">{t("registerFieldEmail")}</label>
                 <input
                   name="email"
                   type="email"
@@ -590,12 +590,12 @@ export default function RegisterModal() {
                   placeholder={t("registerPlaceholderEmail")}
                   required
                   autoComplete="email"
-                  className="w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                  className="input-field"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-1">{t("registerFieldUsername")}</label>
+                <label className="block text-sm font-medium text-foreground/70 mb-1">{t("registerFieldUsername")}</label>
                 <input
                   name="username"
                   type="text"
@@ -607,9 +607,9 @@ export default function RegisterModal() {
                   placeholder={t("registerPlaceholderUsername")}
                   required
                   autoComplete="username"
-                  className="w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                  className="input-field"
                 />
-                <div className="mt-2 rounded-2xl border border-warning/30 bg-warning/10 p-3 shadow-sm">
+                <div className="mt-2 rounded-[2px] border border-warning/30 bg-warning/10 p-3 ">
                   <div className="flex items-center gap-2 text-warning mb-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <p className="text-sm font-semibold">{t("registerUsernameHintTitle")}</p>
@@ -633,9 +633,9 @@ export default function RegisterModal() {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-border bg-surface p-4 shadow-sm">
+              <div className="rounded-[2px] border border-border bg-surface p-4 ">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider">
+                  <label className="block text-sm font-medium text-foreground/70">
                     {t("registerFieldPassword")}
                   </label>
                   <span className="text-[11px] text-foreground/60">{t("registerPasswordRequirementsTitle")}</span>
@@ -653,12 +653,12 @@ export default function RegisterModal() {
                     placeholder={t("registerPlaceholderPassword")}
                     required
                     autoComplete="new-password"
-                    className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
+                    className="input-field pe-10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                    className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground/60 transition-colors"
                     tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -685,7 +685,7 @@ export default function RegisterModal() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-1">{t("registerFieldPasswordConfirm")}</label>
+                <label className="block text-sm font-medium text-foreground/70 mb-1">{t("registerFieldPasswordConfirm")}</label>
                 <input
                   name="confirmPassword"
                   type={showPassword ? "text" : "password"}
@@ -697,7 +697,7 @@ export default function RegisterModal() {
                   placeholder={t("registerPlaceholderPasswordConfirm")}
                   required
                   autoComplete="new-password"
-                  className="w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                  className="input-field"
                 />
                 <PasswordMatchIndicator password={password} confirm={confirmPassword} />
               </div>
@@ -718,7 +718,7 @@ export default function RegisterModal() {
           {step === "quiz" && !success && (
             <div className="space-y-4">
               {oauthPending && (
-                <div className="rounded-xl border border-accent/20 bg-accent/10 px-4 py-3 mb-2">
+                <div className="rounded-[2px] border border-accent/20 bg-accent/10 px-4 py-3 mb-2">
                   <p className="text-sm text-foreground/80">
                     {t("registerOauthBanner", {
                       nome: oauthPending.nome || "",
@@ -729,7 +729,7 @@ export default function RegisterModal() {
               )}
               {oauthPending && !oauthPending.providerEmail && (
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-foreground/70 mb-1">
                     {t("registerFieldEmail")}
                   </label>
                   <input
@@ -738,14 +738,14 @@ export default function RegisterModal() {
                     onChange={(e) => setOauthManualEmail(e.target.value)}
                     placeholder={t("registerPlaceholderEmail")}
                     required
-                    className="w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                    className="input-field"
                   />
                   <p className="text-xs text-foreground/50 mt-1">{t("registerOauthEmailMissing")}</p>
                 </div>
               )}
               {/* Ruolo */}
               <div className="flex items-center justify-between gap-3">
-                <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-2">{t("registerRoleTitle")}</label>
+                <label className="block text-sm font-medium text-foreground/70 mb-2">{t("registerRoleTitle")}</label>
                 {!oauthPending && (
                   <button
                     type="button"
@@ -766,7 +766,7 @@ export default function RegisterModal() {
                         if (r.value !== "ospite_chiesa") setChiesa("");
                         clearFieldError("role");
                       }}
-                      className={`p-3 rounded-lg border text-start transition-all ${
+                      className={`p-3 rounded-[2px] border text-start transition-all ${
                         role === r.value
                           ? "border-accent bg-accent/20 text-foreground"
                           : "border-border bg-background/50 text-foreground/60 hover:bg-background/80 hover:text-foreground"
@@ -780,7 +780,7 @@ export default function RegisterModal() {
               {/* Chiesa (solo per ospiti) */}
               {role === "ospite_chiesa" && (
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-1.5">{t("registerChurchLabel")}</label>
+                  <label className="block text-sm font-medium text-foreground/70 mb-1.5">{t("registerChurchLabel")}</label>
                   <select
                     name="chiesa"
                     value={chiesa}
@@ -788,7 +788,7 @@ export default function RegisterModal() {
                       setChiesa(e.target.value);
                       clearFieldError("chiesa");
                     }}
-                    className="w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-foreground text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                    className="input-field"
                   >
                     <option value="" className="bg-surface">{t("registerChurchPlaceholder")}</option>
                     {CHIESE_LIST.map((c) => (
@@ -800,7 +800,7 @@ export default function RegisterModal() {
 
               {/* Fascia d'età */}
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-2">{t("registerAgeTitle")}</label>
+                <label className="block text-sm font-medium text-foreground/70 mb-2">{t("registerAgeTitle")}</label>
                 <div className="grid grid-cols-3 gap-2">
                   {ageGroups.map((ag) => (
                     <button
@@ -810,7 +810,7 @@ export default function RegisterModal() {
                         setAgeGroup(ag.value);
                         clearFieldError("ageGroup");
                       }}
-                      className={`py-2 px-3 rounded-lg border text-sm font-medium transition-all ${
+                      className={`py-2 px-3 rounded-[2px] border text-sm font-medium transition-all ${
                         ageGroup === ag.value
                           ? "border-accent bg-accent/20 text-foreground"
                           : "border-border bg-background/50 text-foreground/60 hover:bg-background/80 hover:text-foreground"
@@ -823,7 +823,7 @@ export default function RegisterModal() {
               </div>
 
               {/* Richiesta admin */}
-              <div className="border border-border rounded-lg p-3 bg-background/30">
+              <div className="border border-border rounded-[2px] p-3 bg-background/30">
                 <div className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -836,7 +836,7 @@ export default function RegisterModal() {
                     {t("registerRequestAdmin")}
                   </label>
                 </div>
-                <p className="text-[10px] text-foreground/40 mt-1 ms-6">
+                <p className="text-[10px] text-foreground/60 mt-1 ms-6">
                   {t("registerRequestAdminHelp")}
                 </p>
               </div>

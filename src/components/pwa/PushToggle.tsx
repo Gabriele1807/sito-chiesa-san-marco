@@ -131,8 +131,8 @@ export default function PushToggle() {
                 disabled={busy}
                 className={
                   status === "on"
-                    ? "border-border text-foreground/80 hover:bg-background inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold disabled:opacity-50"
-                    : "bg-accent hover:bg-accent-light inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                    ? "btn-secondary min-h-10 gap-2 px-4 disabled:opacity-50"
+                    : "btn-primary min-h-10 px-4 inline-flex items-center gap-2  disabled:opacity-50"
                 }
               >
                 {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}

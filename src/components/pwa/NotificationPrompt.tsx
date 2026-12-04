@@ -89,10 +89,10 @@ export default function NotificationPrompt() {
   return (
     <aside
       aria-labelledby="pwa-notify-title"
-      className="animate-fade-in-up border-border bg-surface fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-md rounded-2xl border p-4 shadow-xl lg:inset-x-auto lg:end-6 lg:bottom-6 lg:mx-0 lg:w-[380px]"
+      className="animate-fade-in-up border-border bg-surface fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-md rounded-[2px] border p-4 shadow-xl lg:inset-x-auto lg:end-6 lg:bottom-6 lg:mx-0 lg:w-[380px]"
     >
       <div className="flex items-start gap-3">
-        <div className="bg-accent/10 text-accent rounded-full p-2">
+        <div className="text-accent p-0.5">
           <BellRing className="h-5 w-5" aria-hidden />
         </div>
         <div className="min-w-0 flex-1 space-y-2">
@@ -102,7 +102,7 @@ export default function NotificationPrompt() {
             </p>
           ) : (
             <>
-              <p id="pwa-notify-title" className="text-foreground font-bold">
+              <p id="pwa-notify-title" className="font-display text-foreground text-lg leading-snug">
                 {t("notifyTitle")}
               </p>
               <p className="text-foreground/70 text-sm leading-relaxed">{t("notifyBody")}</p>
@@ -116,7 +116,7 @@ export default function NotificationPrompt() {
                   type="button"
                   onClick={enable}
                   disabled={busy}
-                  className="bg-accent hover:bg-accent-light inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                  className="btn-primary min-h-10 px-4 inline-flex items-center gap-2  disabled:opacity-50"
                 >
                   {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
                   {t("notifyEnable")}
@@ -124,7 +124,7 @@ export default function NotificationPrompt() {
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="text-foreground/60 hover:text-foreground rounded-full px-3 py-2 text-sm"
+                  className="text-foreground/70 hover:text-foreground min-h-10 px-3 py-2 text-sm underline decoration-foreground/25 underline-offset-4"
                 >
                   {t("notifyLater")}
                 </button>
@@ -136,7 +136,7 @@ export default function NotificationPrompt() {
           <button
             type="button"
             onClick={dismiss}
-            className="text-foreground/50 hover:bg-foreground/5 hover:text-foreground -me-1 -mt-1 rounded-full p-1.5"
+            className="text-foreground/60 hover:bg-foreground/5 hover:text-foreground -me-1 -mt-1 rounded-full p-1.5"
             aria-label={t("installClose")}
           >
             <X className="h-4 w-4" />

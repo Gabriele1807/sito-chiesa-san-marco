@@ -51,7 +51,7 @@ export default function CookieBanner() {
       aria-modal="false"
       aria-labelledby="cookie-banner-title"
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-2xl border border-border bg-surface p-4 text-foreground shadow-2xl sm:bottom-5 sm:p-5"
+      className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-[2px] border border-border bg-surface p-4 text-foreground shadow-2xl sm:bottom-5 sm:p-5"
     >
       <div className="flex items-start gap-3">
         <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
@@ -74,7 +74,7 @@ export default function CookieBanner() {
           type="button"
           onClick={() => decide(false)}
           aria-label={t("close")}
-          className="-m-1 rounded-lg p-2 text-foreground/55 hover:bg-surface-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
+          className="-m-1 rounded-[2px] p-2 text-foreground/55 hover:bg-surface-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
         >
           <X className="h-4 w-4" aria-hidden />
         </button>

@@ -71,7 +71,7 @@ export default function EmailVerifyBanner() {
 
   return (
     <div
-      className="border-warning/30 bg-warning/[0.08] mb-5 flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm"
+      className="border-warning/30 bg-warning/[0.08] mb-5 flex items-start gap-3 rounded-[2px] border px-4 py-3 text-sm"
       role="status"
     >
       <MailWarning className="text-warning mt-0.5 h-4 w-4 shrink-0" aria-hidden />
@@ -87,7 +87,7 @@ export default function EmailVerifyBanner() {
           {t("verifyBannerAction")}
         </button>
         {message && (
-          <p className={`mt-1 text-xs ${message.ok ? "text-success" : "text-danger"}`}>
+          <p className={`mt-1 text-sm ${message.ok ? "text-success" : "text-danger"}`}>
             {message.text}
           </p>
         )}
@@ -95,7 +95,7 @@ export default function EmailVerifyBanner() {
       <button
         type="button"
         onClick={hide}
-        className="text-foreground/50 hover:bg-warning/10 hover:text-foreground rounded-full p-1"
+        className="text-foreground/60 hover:bg-warning/10 hover:text-foreground rounded-full p-1"
         aria-label={t("verifyBannerClose")}
       >
         <X className="h-4 w-4" />

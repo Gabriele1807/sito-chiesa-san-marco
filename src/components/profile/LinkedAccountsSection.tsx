@@ -140,7 +140,7 @@ export default function LinkedAccountsSection({
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-3 h-3 text-foreground/40" />
+                        <XCircle className="w-3 h-3 text-foreground/60" />
                         {t("linkedAccountsNotConnected")}
                       </>
                     )}

@@ -624,7 +624,7 @@ export default function ProfiloPage() {
                 <p className="text-sm font-medium text-foreground">{t("pannelloAdmin")}</p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-foreground/40 group-hover:text-foreground transition-colors" />
+            <ArrowRight className="w-4 h-4 text-foreground/60 group-hover:text-foreground transition-colors" />
           </Link>
         )}
       </div>
@@ -653,7 +653,7 @@ export default function ProfiloPage() {
               </div>
             </div>
             <ChevronDown
-              className={`w-4 h-4 text-foreground/40 transition-transform duration-200 ${showAdminEditSection ? "rotate-180" : ""}`}
+              className={`w-4 h-4 text-foreground/60 transition-transform duration-200 ${showAdminEditSection ? "rotate-180" : ""}`}
             />
           </button>
 
@@ -668,7 +668,7 @@ export default function ProfiloPage() {
                       value={adminEditForm.nome}
                       onChange={(e) => setAdminEditForm({ ...adminEditForm, nome: e.target.value })}
                       required
-                      className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field"
                     />
                   </div>
                   <div>
@@ -678,7 +678,7 @@ export default function ProfiloPage() {
                       value={adminEditForm.cognome}
                       onChange={(e) => setAdminEditForm({ ...adminEditForm, cognome: e.target.value })}
                       required
-                      className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field"
                     />
                   </div>
                 </div>
@@ -690,13 +690,13 @@ export default function ProfiloPage() {
                     onChange={(e) => setAdminEditForm({ ...adminEditForm, email: e.target.value })}
                     autoComplete="email"
                     placeholder={t("emailPlaceholderAdmin")}
-                    className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                    className="input-field"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground/60 mb-1.5">{t("username")}</label>
                   <div className="relative">
-                    <span className="absolute start-4 top-1/2 -translate-y-1/2 text-foreground/40 text-sm">@</span>
+                    <span className="absolute start-4 top-1/2 -translate-y-1/2 text-foreground/60 text-sm">@</span>
                     <input
                       type="text"
                       value={adminEditForm.username}
@@ -706,7 +706,7 @@ export default function ProfiloPage() {
                       maxLength={30}
                       pattern="[a-zA-Z0-9_.\-]+"
                       aria-describedby="admin-username-hint"
-                      className="w-full ps-8 pe-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field ps-8"
                     />
                   </div>
                   <p id="admin-username-hint" className="mt-1.5 text-xs text-foreground/50">{t("usernameHint")}</p>
@@ -733,7 +733,7 @@ export default function ProfiloPage() {
                   <button
                     type="submit"
                     disabled={adminEditLoading}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-gold text-white text-sm font-semibold rounded-[2px] hover:bg-gold-light transition-colors disabled:opacity-50"
+                    className="btn-secondary w-full sm:w-auto disabled:opacity-50"
                   >
                     {adminEditLoading ? t("salvataggioInCorso") : t("salvaModifiche")}
                   </button>
@@ -775,7 +775,7 @@ export default function ProfiloPage() {
               </div>
             </div>
             <ChevronDown
-              className={`w-4 h-4 text-foreground/40 transition-transform duration-200 ${showEditSection ? "rotate-180" : ""}`}
+              className={`w-4 h-4 text-foreground/60 transition-transform duration-200 ${showEditSection ? "rotate-180" : ""}`}
             />
           </button>
 
@@ -790,7 +790,7 @@ export default function ProfiloPage() {
                       value={editForm.nome}
                       onChange={(e) => setEditForm({ ...editForm, nome: e.target.value })}
                       required
-                      className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field"
                     />
                   </div>
                   <div>
@@ -800,7 +800,7 @@ export default function ProfiloPage() {
                       value={editForm.cognome}
                       onChange={(e) => setEditForm({ ...editForm, cognome: e.target.value })}
                       required
-                      className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field"
                     />
                   </div>
                 </div>
@@ -812,13 +812,13 @@ export default function ProfiloPage() {
                     onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
                     required
                     autoComplete="email"
-                    className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                    className="input-field"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground/60 mb-1.5">{t("username")}</label>
                   <div className="relative">
-                    <span className="absolute start-4 top-1/2 -translate-y-1/2 text-foreground/40 text-sm">@</span>
+                    <span className="absolute start-4 top-1/2 -translate-y-1/2 text-foreground/60 text-sm">@</span>
                     <input
                       type="text"
                       value={editForm.username}
@@ -828,7 +828,7 @@ export default function ProfiloPage() {
                       maxLength={30}
                       pattern="[a-zA-Z0-9_.\-]+"
                       aria-describedby="user-username-hint"
-                      className="w-full ps-8 pe-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field ps-8"
                     />
                   </div>
                   <p id="user-username-hint" className="mt-1.5 text-xs text-foreground/50">{t("usernameHint")}</p>
@@ -843,7 +843,7 @@ export default function ProfiloPage() {
                         role: e.target.value,
                         chiesa: e.target.value === "ospite_chiesa" ? editForm.chiesa : "",
                       })}
-                      className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field"
                     >
                       <option value="credente">{t("ruoloCredente")}</option>
                       <option value="madre">{t("ruoloMadre")}</option>
@@ -856,7 +856,7 @@ export default function ProfiloPage() {
                     <select
                       value={editForm.ageGroup}
                       onChange={(e) => setEditForm({ ...editForm, ageGroup: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field"
                     >
                       <option value="0-11">0–11</option>
                       <option value="12-18">12–18</option>
@@ -874,7 +874,7 @@ export default function ProfiloPage() {
                     <select
                       value={editForm.chiesa}
                       onChange={(e) => setEditForm({ ...editForm, chiesa: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-border rounded-[2px] text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="input-field"
                     >
                       <option value="">Seleziona una chiesa...</option>
                       {CHIESE_LIST.map((chiesa) => (
@@ -907,7 +907,7 @@ export default function ProfiloPage() {
                   <button
                     type="submit"
                     disabled={editLoading}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-[2px] hover:bg-primary-light transition-colors disabled:opacity-50"
+                    className="btn-primary w-full sm:w-auto disabled:opacity-50"
                   >
                     {editLoading ? t("salvataggioInCorso") : t("salvaModifiche")}
                   </button>
@@ -996,10 +996,10 @@ export default function ProfiloPage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden sm:block text-sm text-foreground/40 tracking-[0.25em]">••••••••</span>
-            <Key className={`w-4 h-4 transition-colors ${showPasswordSection ? "text-primary" : "text-foreground/40"}`} />
+            <span className="hidden sm:block text-sm text-foreground/60 tracking-[0.25em]">••••••••</span>
+            <Key className={`w-4 h-4 transition-colors ${showPasswordSection ? "text-primary" : "text-foreground/60"}`} />
             <ChevronDown
-              className={`w-4 h-4 text-foreground/40 transition-transform duration-200 ${showPasswordSection ? "rotate-180" : ""}`}
+              className={`w-4 h-4 text-foreground/60 transition-transform duration-200 ${showPasswordSection ? "rotate-180" : ""}`}
             />
           </div>
         </button>
@@ -1018,12 +1018,12 @@ export default function ProfiloPage() {
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     required
                     autoComplete="current-password"
-                    className="w-full px-3 py-2 rounded-[2px] border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
+                    className="input-field pe-10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                    className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground/60 transition-colors"
                     tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1050,12 +1050,12 @@ export default function ProfiloPage() {
                       required
                       minLength={8}
                       autoComplete="new-password"
-                      className="w-full px-3 py-2 rounded-[2px] border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
+                      className="input-field pe-10"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                      className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground/60 transition-colors"
                       tabIndex={-1}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1089,12 +1089,12 @@ export default function ProfiloPage() {
                       required
                       minLength={8}
                       autoComplete="new-password"
-                      className="w-full px-3 py-2 rounded-[2px] border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
+                      className="input-field pe-10"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                      className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground/60 transition-colors"
                       tabIndex={-1}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1139,7 +1139,7 @@ export default function ProfiloPage() {
                 <button
                   type="submit"
                   disabled={passwordLoading}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-[2px] hover:bg-primary-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {passwordLoading ? t("salvataggioInCorso") : t("salvaPassword")}
                 </button>
@@ -1208,7 +1208,7 @@ export default function ProfiloPage() {
                                 <span className="w-4 h-4 rounded-full bg-accent/15 text-accent flex items-center justify-center text-xs font-semibold">
                                   {member.role === "madre" ? "👩" : member.role === "padre" ? "👨" : "👧"}
                                 </span>
-                                <span>{member.fullName} <span className="text-foreground/40">({member.role})</span></span>
+                                <span>{member.fullName} <span className="text-foreground/60">({member.role})</span></span>
                               </div>
                             ))}
                           </div>
@@ -1256,7 +1256,7 @@ export default function ProfiloPage() {
                         </div>
                         <span className="text-sm font-medium text-foreground">{action.label}</span>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-foreground/40 transition-colors group-hover:text-foreground" />
+                      <ArrowRight className="h-4 w-4 text-foreground/60 transition-colors group-hover:text-foreground" />
                     </Link>
                   );
                 })}

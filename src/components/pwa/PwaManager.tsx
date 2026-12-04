@@ -97,7 +97,7 @@ export default function PwaManager() {
       {waitingWorker && (
         <div
           role="status"
-          className="border-border bg-surface fixed inset-x-3 top-[4.25rem] z-[80] mx-auto flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-lg"
+          className="border-border bg-surface fixed inset-x-3 top-[4.25rem] z-[80] mx-auto flex max-w-md items-center gap-3 rounded-[2px] border px-4 py-3 text-sm shadow-lg"
         >
           <RefreshCw className="text-accent h-4 w-4 shrink-0" aria-hidden />
           <span className="text-foreground/80 flex-1">{t("updateAvailable")}</span>
@@ -107,7 +107,7 @@ export default function PwaManager() {
               updateRequested.current = true;
               waitingWorker.postMessage({ type: "SKIP_WAITING" });
             }}
-            className="bg-accent hover:bg-accent-light rounded-full px-3 py-1.5 text-xs font-semibold text-white"
+            className="btn-primary min-h-10 px-4 "
           >
             {t("updateNow")}
           </button>

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { validatePasswordRules } from "@/lib/auth/password-rules";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 function ResetPasswordForm() {
   const t = useTranslations("auth");
@@ -65,7 +66,7 @@ function ResetPasswordForm() {
 
   if (!token) {
     return (
-      <div className="border-border bg-surface text-foreground/80 rounded-lg border p-4 text-sm">
+      <div className="border-border bg-surface text-foreground/80 rounded-[2px] border p-4 text-sm">
         {t("resetPasswordInvalidLink")}{" "}
         <Link href="/forgot-password" className="text-accent hover:underline">
           {t("resetPasswordRequestNewLink")}
@@ -78,7 +79,7 @@ function ResetPasswordForm() {
     return (
       <div
         role="status"
-        className="border-border bg-surface text-foreground/80 space-y-4 rounded-lg border p-4 text-sm"
+        className="border-border bg-surface text-foreground/80 space-y-4 rounded-[2px] border p-4 text-sm"
       >
         <p>{t("resetPasswordSuccess")}</p>
         <Link href="/?login=1" className="btn-primary w-full justify-center">
@@ -99,7 +100,7 @@ function ResetPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="password" className="text-foreground/80 mb-1 block text-sm">
+        <label htmlFor="password" className="text-foreground/75 mb-1.5 block text-sm font-medium">
           {t("resetPasswordNewLabel")}
         </label>
         <input
@@ -113,7 +114,7 @@ function ResetPasswordForm() {
         />
       </div>
       <div>
-        <label htmlFor="confirm" className="text-foreground/80 mb-1 block text-sm">
+        <label htmlFor="confirm" className="text-foreground/75 mb-1.5 block text-sm font-medium">
           {t("resetPasswordConfirmLabel")}
         </label>
         <input
@@ -154,8 +155,7 @@ export default function ResetPasswordPage() {
   const t = useTranslations("auth");
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-16">
-      <p className="eyebrow text-accent mb-2">{t("passwordResetEyebrow")}</p>
-      <h1 className="font-display text-foreground mb-4 text-2xl">{t("resetPasswordTitle")}</h1>
+      <SectionHeading as="h1" title={t("resetPasswordTitle")} rubric={t("passwordResetEyebrow")} className="mb-6" />
       <Suspense fallback={<ResetPasswordFallback />}>
         <ResetPasswordForm />
       </Suspense>
