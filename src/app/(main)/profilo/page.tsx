@@ -647,7 +647,7 @@ export default function ProfiloPage() {
               <div className="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center flex-shrink-0">
                 <Pencil className="w-4 h-4 text-gold" />
               </div>
-              <div className="text-left">
+              <div className="text-start">
                 <p className="text-[11px] text-foreground/40 font-semibold uppercase tracking-wide mb-0.5">{t("account")}</p>
                 <p className="text-sm font-medium text-foreground">{t("modificaProfilo")}</p>
               </div>
@@ -696,7 +696,7 @@ export default function ProfiloPage() {
                 <div>
                   <label className="block text-xs font-semibold text-foreground/60 uppercase tracking-wide mb-1.5">{t("username")}</label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/40 text-sm">@</span>
+                    <span className="absolute start-4 top-1/2 -translate-y-1/2 text-foreground/40 text-sm">@</span>
                     <input
                       type="text"
                       value={adminEditForm.username}
@@ -706,7 +706,7 @@ export default function ProfiloPage() {
                       maxLength={30}
                       pattern="[a-zA-Z0-9_.\-]+"
                       aria-describedby="admin-username-hint"
-                      className="w-full pl-8 pr-4 py-2.5 border border-border rounded-xl text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="w-full ps-8 pe-4 py-2.5 border border-border rounded-xl text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
                     />
                   </div>
                   <p id="admin-username-hint" className="mt-1.5 text-xs text-foreground/50">{t("usernameHint")}</p>
@@ -769,7 +769,7 @@ export default function ProfiloPage() {
               <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
                 <Pencil className="w-4 h-4 text-accent" />
               </div>
-              <div className="text-left">
+              <div className="text-start">
                 <p className="text-[11px] text-foreground/40 font-semibold uppercase tracking-wide mb-0.5">{t("account")}</p>
                 <p className="text-sm font-medium text-foreground">{t("modificaProfilo")}</p>
               </div>
@@ -818,7 +818,7 @@ export default function ProfiloPage() {
                 <div>
                   <label className="block text-xs font-semibold text-foreground/60 uppercase tracking-wide mb-1.5">{t("username")}</label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/40 text-sm">@</span>
+                    <span className="absolute start-4 top-1/2 -translate-y-1/2 text-foreground/40 text-sm">@</span>
                     <input
                       type="text"
                       value={editForm.username}
@@ -828,7 +828,7 @@ export default function ProfiloPage() {
                       maxLength={30}
                       pattern="[a-zA-Z0-9_.\-]+"
                       aria-describedby="user-username-hint"
-                      className="w-full pl-8 pr-4 py-2.5 border border-border rounded-xl text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
+                      className="w-full ps-8 pe-4 py-2.5 border border-border rounded-xl text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none transition-all"
                     />
                   </div>
                   <p id="user-username-hint" className="mt-1.5 text-xs text-foreground/50">{t("usernameHint")}</p>
@@ -990,7 +990,7 @@ export default function ProfiloPage() {
             <div className="w-9 h-9 rounded-lg bg-surface-2 flex items-center justify-center flex-shrink-0">
               <Lock className="w-4 h-4 text-foreground/60" />
             </div>
-            <div className="text-left">
+            <div className="text-start">
               <p className="text-[11px] text-foreground/40 font-semibold uppercase tracking-wide mb-0.5">{t("sicurezza")}</p>
               <p className="text-sm font-medium text-foreground">{t("cambiaPassword")}</p>
             </div>
@@ -1018,12 +1018,12 @@ export default function ProfiloPage() {
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     required
                     autoComplete="current-password"
-                    className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pr-10"
+                    className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                    className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
                     tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1050,12 +1050,12 @@ export default function ProfiloPage() {
                       required
                       minLength={8}
                       autoComplete="new-password"
-                      className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pr-10"
+                      className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                      className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
                       tabIndex={-1}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1089,12 +1089,12 @@ export default function ProfiloPage() {
                       required
                       minLength={8}
                       autoComplete="new-password"
-                      className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pr-10"
+                      className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                      className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
                       tabIndex={-1}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1167,7 +1167,7 @@ export default function ProfiloPage() {
           <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
             <CalendarDays className="w-4 h-4 text-accent" />
             </div>
-            <div className="text-left">
+            <div className="text-start">
               <p className="text-[11px] text-foreground/40 font-semibold uppercase tracking-wide mb-0.5">{t("azioniSitoTitle")}</p>
               <p className="text-sm font-medium text-foreground">{t("leTueIscrizioni")}</p>
             </div>
@@ -1248,7 +1248,7 @@ export default function ProfiloPage() {
                     <Link
                       key={action.href}
                       href={action.href}
-                      className="group flex w-full items-center justify-between rounded-xl border border-border px-3.5 py-3 text-left transition-colors hover:bg-surface-2"
+                      className="group flex w-full items-center justify-between rounded-xl border border-border px-3.5 py-3 text-start transition-colors hover:bg-surface-2"
                     >
                       <div className="flex items-center gap-3">
                         <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${action.tone}`}>
@@ -1271,7 +1271,7 @@ export default function ProfiloPage() {
                   <div className="mt-2 space-y-2">
                     <Link
                       href="/admin"
-                      className="group flex w-full items-center justify-between rounded-xl border border-gold/20 bg-gold/5 px-3.5 py-3 text-left transition-colors hover:bg-gold/10"
+                      className="group flex w-full items-center justify-between rounded-xl border border-gold/20 bg-gold/5 px-3.5 py-3 text-start transition-colors hover:bg-gold/10"
                     >
                       <div className="flex items-center gap-3">
                         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface">
@@ -1289,7 +1289,7 @@ export default function ProfiloPage() {
                         <Link
                           key={action.href}
                           href={action.href}
-                          className={`group flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-colors ${
+                          className={`group flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-start transition-colors ${
                             highlighted
                               ? "border-primary/20 bg-primary/5 hover:bg-primary/10"
                               : "border-gold/20 bg-gold/5 hover:bg-gold/10"

@@ -158,7 +158,7 @@ export default function LoginModal() {
         {/* Close button */}
         <button
           onClick={() => setShowLoginModal(false)}
-          className="absolute top-4 right-4 text-foreground/40 hover:text-foreground/70 transition-colors z-10"
+          className="absolute top-4 end-4 text-foreground/40 hover:text-foreground/70 transition-colors z-10"
           aria-label={tc("close")}
         >
           <X className="w-5 h-5" />
@@ -258,12 +258,12 @@ export default function LoginModal() {
                   placeholder="••••••••"
                   required
                   autoComplete="current-password"
-                  className="w-full px-4 py-2.5 rounded-lg bg-background/50 border border-border text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pr-10"
+                  className="w-full px-4 py-2.5 rounded-lg bg-background/50 border border-border text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                  className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
                   tabIndex={-1}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -285,7 +285,7 @@ export default function LoginModal() {
               </label>
             </div>
 
-            <div className="text-right">
+            <div className="text-end">
               <Link
                 href="/forgot-password"
                 onClick={() => setShowLoginModal(false)}

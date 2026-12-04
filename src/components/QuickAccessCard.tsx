@@ -37,7 +37,7 @@ export default function QuickAccessCard({ href, icon: Icon, title, description, 
         </div>
       ) : (
         badge && (
-          <div className="absolute top-3 right-3">
+          <div className="absolute top-3 end-3">
             <span className="inline-block bg-accent text-white text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 rounded-full">
               {badge}
             </span>

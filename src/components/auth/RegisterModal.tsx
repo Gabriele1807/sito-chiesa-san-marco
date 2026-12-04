@@ -439,7 +439,7 @@ export default function RegisterModal() {
         {/* Close */}
         <button
           onClick={() => setShowRegisterModal(false)}
-          className="absolute top-4 right-4 text-foreground/40 hover:text-foreground/70 transition-colors z-10"
+          className="absolute top-4 end-4 text-foreground/40 hover:text-foreground/70 transition-colors z-10"
           aria-label={tc("close")}
         >
           <X className="w-5 h-5" />
@@ -653,12 +653,12 @@ export default function RegisterModal() {
                     placeholder={t("registerPlaceholderPassword")}
                     required
                     autoComplete="new-password"
-                    className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pr-10"
+                    className="w-full px-3 py-2 rounded-2xl border border-border bg-background/50 text-foreground placeholder-foreground/40 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors pe-10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
+                    className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60 transition-colors"
                     tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -766,7 +766,7 @@ export default function RegisterModal() {
                         if (r.value !== "ospite_chiesa") setChiesa("");
                         clearFieldError("role");
                       }}
-                      className={`p-3 rounded-lg border text-left transition-all ${
+                      className={`p-3 rounded-lg border text-start transition-all ${
                         role === r.value
                           ? "border-accent bg-accent/20 text-foreground"
                           : "border-border bg-background/50 text-foreground/60 hover:bg-background/80 hover:text-foreground"
@@ -836,7 +836,7 @@ export default function RegisterModal() {
                     {t("registerRequestAdmin")}
                   </label>
                 </div>
-                <p className="text-[10px] text-foreground/40 mt-1 ml-6">
+                <p className="text-[10px] text-foreground/40 mt-1 ms-6">
                   {t("registerRequestAdminHelp")}
                 </p>
               </div>

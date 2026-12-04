@@ -78,7 +78,7 @@ export default function IconeGrid({ icone }: Props) {
                 ) : (
                   <span className="text-5xl opacity-30">🖼️</span>
                 )}
-                <div className="badge-tag absolute top-3 right-3">
+                <div className="badge-tag absolute top-3 end-3">
                   {icona.categoria}
                 </div>
               </div>

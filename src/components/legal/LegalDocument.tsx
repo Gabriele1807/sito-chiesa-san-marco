@@ -28,7 +28,7 @@ export default function LegalDocument({
   updatedAt: string;
   locale: string;
 }) {
-  // Il layout radice usa dir="ltr" per tutte le lingue: per testi lunghi in
+  // Il layout radice imposta già dir in base alla lingua; il dir esplicito resta per i testi lunghi in
   // arabo serve la direzione nativa, altrimenti numerazione e punteggiatura
   // finiscono sul lato sbagliato della riga.
   return (

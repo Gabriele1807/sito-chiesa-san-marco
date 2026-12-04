@@ -2,7 +2,9 @@
 // so /admin/login renders without sidebar
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-surface-alt">
+    // L'admin resta sempre da sinistra a destra, anche con la lingua araba
+    // (il sito pubblico è RTL in arabo): il suo layout usa posizioni fisse a sinistra.
+    <div dir="ltr" className="min-h-screen bg-surface-alt">
       {children}
     </div>
   );

@@ -186,7 +186,7 @@ export default function IscrizioniPage() {
               >
                 {/* Header card evento */}
                 <div className="bg-primary px-5 py-3 flex items-center justify-between flex-wrap gap-3">
-                  <h3 className="text-white font-bold text-base truncate pr-4">
+                  <h3 className="text-white font-bold text-base truncate pe-4">
                     {isc.eventoTitolo}
                   </h3>
                   <div className="flex items-center gap-2">

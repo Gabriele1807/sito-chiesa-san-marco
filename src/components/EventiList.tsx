@@ -509,7 +509,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   <button
                     type="button"
                     onClick={() => selectEnrollmentType("me")}
-                    className="btn-option-card px-4 py-4 text-left"
+                    className="btn-option-card px-4 py-4 text-start"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-sm font-semibold text-foreground">
@@ -526,7 +526,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   <button
                     type="button"
                     onClick={() => selectEnrollmentType("other")}
-                    className="btn-option-card px-4 py-4 text-left"
+                    className="btn-option-card px-4 py-4 text-start"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-sm font-semibold text-foreground">
@@ -542,7 +542,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   <button
                     type="button"
                     onClick={() => selectEnrollmentType("family")}
-                    className="btn-option-card px-4 py-4 text-left sm:col-span-2"
+                    className="btn-option-card px-4 py-4 text-start sm:col-span-2"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-sm font-semibold text-foreground">{t("perFamiglia")}</span>
@@ -631,7 +631,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("nome")} <span className="text-danger ml-0.5">*</span></label>
+                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("nome")} <span className="text-danger ms-0.5">*</span></label>
                       {enrollmentFor === "me" ? (
                         <div className="w-full px-3 py-2 border border-primary/20 bg-primary/5 rounded-lg text-sm text-foreground font-medium">
                           {formData.nome}
@@ -650,7 +650,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                       )}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("cognome")} <span className="text-danger ml-0.5">*</span></label>
+                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("cognome")} <span className="text-danger ms-0.5">*</span></label>
                       {enrollmentFor === "me" ? (
                         <div className="w-full px-3 py-2 border border-primary/20 bg-primary/5 rounded-lg text-sm text-foreground font-medium">
                           {formData.cognome}
@@ -678,7 +678,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   <h4 className="text-xs font-semibold text-foreground/60 uppercase tracking-wide mb-2">{t("sezionePadre")}</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreNome")} <span className="text-danger ml-0.5">*</span></label>
+                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreNome")} <span className="text-danger ms-0.5">*</span></label>
                       <input
                         type="text"
                         value={formData.padreNome}
@@ -689,7 +689,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                       {errors.padreNome && <p className="text-xs text-danger mt-1">{errors.padreNome}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreCognome")} <span className="text-danger ml-0.5">*</span></label>
+                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreCognome")} <span className="text-danger ms-0.5">*</span></label>
                       <input
                         type="text"
                         value={formData.padreCognome}
@@ -803,7 +803,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                       <div className="mt-4 space-y-2">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreNome")} <span className="text-danger ml-0.5">*</span></label>
+                            <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreNome")} <span className="text-danger ms-0.5">*</span></label>
                             <input
                               type="text"
                               value={formData.padreNome}
@@ -814,7 +814,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                             {errors.padreNome && <p className="text-xs text-danger mt-1">{errors.padreNome}</p>}
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreCognome")} <span className="text-danger ml-0.5">*</span></label>
+                            <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreCognome")} <span className="text-danger ms-0.5">*</span></label>
                             <input
                               type="text"
                               value={formData.padreCognome}
@@ -836,7 +836,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   <h4 className="text-xs font-semibold text-foreground/60 uppercase tracking-wide mb-2">{t("sezioneContatti")}</h4>
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("telefono")} <span className="text-danger ml-0.5">*</span></label>
+                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("telefono")} <span className="text-danger ms-0.5">*</span></label>
                       <input
                         type="tel"
                         value={formData.telefono}
