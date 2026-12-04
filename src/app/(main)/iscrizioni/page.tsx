@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthContext";
-import { CalendarDays, MapPin, ClipboardList, LogIn } from "lucide-react";
+import { CalendarDays, MapPin, ClipboardList, LogIn, User, UserRound, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import SectionHeading from "@/components/ornament/SectionHeading";
 
@@ -35,14 +35,14 @@ export default function IscrizioniPage() {
 
   function getRegistrationTypeInfo(
     type?: "self" | "other" | "family"
-  ): { label: string; icon: string; classes: string } {
+  ): { label: string; icon: LucideIcon; classes: string } {
     switch (type) {
       case "other":
-        return { label: t("iscrizionePerAltro"), icon: "👤", classes: "bg-primary/10 text-primary" };
+        return { label: t("iscrizionePerAltro"), icon: UserRound, classes: "badge-tipo-altro" };
       case "family":
-        return { label: t("iscrizionePerFamiglia"), icon: "👨‍👩‍👧", classes: "bg-surface-2 text-foreground/70" };
+        return { label: t("iscrizionePerFamiglia"), icon: Users, classes: "badge-neutral" };
       default:
-        return { label: t("iscrizionePerMe"), icon: "🙋", classes: "bg-accent/15 text-accent" };
+        return { label: t("iscrizionePerMe"), icon: User, classes: "badge-tipo-self" };
     }
   }
   const { type, loading: authLoading } = useAuth();
@@ -104,10 +104,8 @@ export default function IscrizioniPage() {
           <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
         </div>
         <div className="flex flex-col items-center justify-center py-20 text-center animate-fade-in-up [animation-delay:200ms]">
-          <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6">
-            <LogIn className="w-9 h-9 text-primary" />
-          </div>
-          <h2 className="text-xl font-bold text-foreground mb-2">{t("accessoNecessario")}</h2>
+          <LogIn className="mb-4 h-8 w-8 text-accent" aria-hidden />
+          <h2 className="font-display text-[1.75rem] font-medium text-foreground mb-2">{t("accessoNecessario")}</h2>
           <p className="text-foreground/60 max-w-sm leading-relaxed mb-6">
             {t("messaggioAccesso")}
           </p>
@@ -134,7 +132,7 @@ export default function IscrizioniPage() {
         <div className="flex items-center justify-center py-16 animate-fade-in">
           <div className="flex flex-col items-center gap-3">
             <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-foreground/50">{t("caricamento")}</p>
+            <p className="text-sm text-foreground/60">{t("caricamento")}</p>
           </div>
         </div>
       )}
@@ -149,11 +147,9 @@ export default function IscrizioniPage() {
       {/* Nessuna iscrizione */}
       {!loading && !error && iscrizioni.length === 0 && (
         <div className="flex flex-col items-center justify-center py-16 text-center animate-fade-in-up [animation-delay:200ms]">
-          <div className="w-20 h-20 bg-surface-alt rounded-full flex items-center justify-center mb-6">
-            <ClipboardList className="w-9 h-9 text-foreground/30" />
-          </div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">{t("nessunaIscrizione")}</h2>
-          <p className="text-foreground/50 text-sm max-w-sm leading-relaxed mb-6">
+          <ClipboardList className="mb-4 h-8 w-8 text-accent/70" aria-hidden />
+          <h2 className="font-display text-[1.5rem] text-foreground mb-2">{t("nessunaIscrizione")}</h2>
+          <p className="text-foreground/65 text-[0.9375rem] max-w-sm leading-relaxed mb-6">
             {t("nessunaIscrizioneDesc")}
           </p>
           <Link href="/eventi" className="btn-primary text-sm">
@@ -164,26 +160,26 @@ export default function IscrizioniPage() {
 
       {/* Lista iscrizioni */}
       {!loading && !error && iscrizioni.length > 0 && (
-        <div className="grid gap-4 animate-fade-in-up [animation-delay:150ms]">
+        <div className="grid gap-5">
           {iscrizioni.map((isc, index) => {
             const registrationTypeInfo = getRegistrationTypeInfo(isc.registrationType as "self" | "other" | "family");
 
             return (
               <div
                 key={isc._id ?? index}
-                className="bg-surface rounded-[2px] border border-border overflow-hidden transition-shadow duration-200"
+                className="page-panel overflow-hidden"
               >
                 {/* Header card evento */}
-                <div className="bg-primary px-5 py-3 flex items-center justify-between flex-wrap gap-3">
-                  <h3 className="text-white font-bold text-base truncate pe-4">
+                <div className="mx-5 border-b border-foreground/12 pt-4 pb-3 flex items-baseline justify-between flex-wrap gap-3">
+                  <h3 className="font-display text-xl text-foreground truncate pe-4">
                     {isc.eventoTitolo}
                   </h3>
                   <div className="flex items-center gap-2">
-                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] ${registrationTypeInfo.classes} text-xs font-semibold flex-shrink-0`}>
-                      {registrationTypeInfo.icon} {registrationTypeInfo.label}
+                    <span className={`${registrationTypeInfo.classes} flex-shrink-0`}>
+                      <registrationTypeInfo.icon className="h-3.5 w-3.5" aria-hidden /> {registrationTypeInfo.label}
                     </span>
                     {isc.createdAt && (
-                      <span className="text-white/80 text-xs shrink-0">
+                      <span className="text-foreground/60 text-sm shrink-0">
                         {t("iscrittoIl")} {formatCreatedAt(isc.createdAt)}
                       </span>
                     )}
@@ -214,7 +210,7 @@ export default function IscrizioniPage() {
                       <p className="text-sm font-medium text-foreground/60">
                         {t("partecipante")}
                       </p>
-                      <p className="text-sm font-semibold text-foreground">
+                      <p className="font-display text-lg text-foreground">
                         {isc.nome} {isc.cognome}
                       </p>
                     </div>
@@ -236,7 +232,7 @@ export default function IscrizioniPage() {
                       <p className="mt-1 text-sm font-semibold text-foreground">
                         {isc.eventoReferente}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-foreground/80">
+                      <p className="mt-1 text-sm leading-relaxed text-foreground/80">
                         {t("referentePagamentoInfo", { referente: isc.eventoReferente })}
                       </p>
                     </div>
@@ -264,8 +260,8 @@ export default function IscrizioniPage() {
                   )}
 
                   {isc.note && (
-                    <div className="bg-surface-alt rounded-[2px] px-3 py-2">
-                      <p className="text-xs text-foreground/60 italic">{isc.note}</p>
+                    <div className="border-t border-foreground/10 pt-3">
+                      <p className="text-sm text-foreground/70 italic">{isc.note}</p>
                     </div>
                   )}
                 </div>
