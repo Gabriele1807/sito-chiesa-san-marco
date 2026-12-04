@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "check:contrast": "node scripts/contrast-check.mjs",
     "generate-hash": "npx tsx src/scripts/generate-hash.ts",
     "backfill-has-password": "npx tsx src/scripts/backfill-has-password.ts",
     "seed-calendario": "npx tsx src/scripts/seed-calendario.ts",
