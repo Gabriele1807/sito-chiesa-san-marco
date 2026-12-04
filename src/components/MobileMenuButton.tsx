@@ -11,7 +11,7 @@ export default function MobileMenuButton() {
   return (
     <button
       onClick={toggleMobile}
-      className="flex h-11 w-11 items-center justify-center rounded-xl text-foreground/70 hover:text-foreground hover:bg-surface-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="flex h-11 w-11 items-center justify-center rounded-[2px] text-foreground/75 hover:text-foreground hover:bg-surface-alt transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       aria-label={t("openMenu")}
       aria-expanded={isMobileOpen}
       aria-controls="mobile-sidebar"

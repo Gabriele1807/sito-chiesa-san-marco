@@ -203,36 +203,38 @@ export default function SidebarDock() {
       : isToggle
       ? "gap-2 px-3 py-2"
       : "gap-2.5 px-3 py-2";
-    const baseClass = `sidebar-link group flex min-h-11 w-full items-center rounded-xl text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar ${spacingClass}`;
+    const baseClass = `sidebar-link group flex min-h-11 w-full items-center rounded-[2px] text-[0.9375rem] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gilt ${spacingClass}`;
     const labelClass = `min-w-0 flex-1 overflow-hidden transition-[max-width,opacity,transform] duration-200 ease-out ${
-      isCompact ? "max-w-0 opacity-0 -translate-x-2" : "max-w-[160px] opacity-100 translate-x-0"
+      isCompact ? "max-w-0 opacity-0 -translate-x-2 rtl:translate-x-2" : "max-w-[168px] opacity-100 translate-x-0"
     }`;
     const badgeClass = `overflow-hidden transition-[max-width,opacity,transform] duration-200 ease-out ${
-      isCompact ? "max-w-0 opacity-0 translate-x-1" : "max-w-[56px] opacity-100 translate-x-0"
+      isCompact ? "max-w-0 opacity-0 translate-x-1 rtl:-translate-x-1" : "max-w-[64px] opacity-100 translate-x-0"
     }`;
-    const subLabelClass = isActiveState ? "text-sidebar/60" : "text-white/40";
+    const subLabelClass = isActiveState ? "text-gilt-soft/70" : "text-gilt-soft/45";
 
     if (isComingSoon) {
       return (
         <div
           key={item.id}
-          className={`${baseClass} cursor-not-allowed text-white/40 opacity-60`}
+          className={`${baseClass} cursor-not-allowed text-gilt-soft/40`}
           aria-disabled="true"
           title={label}
         >
           <Icon className="h-4.5 w-4.5 shrink-0" />
           <div className={labelClass}>
             <span className="block truncate">{label}</span>
-            {subLabel && <span className="block text-[10px] text-white/40 truncate leading-tight">{subLabel}</span>}
+            {subLabel && <span className="block text-[11px] text-gilt-soft/30 truncate leading-tight">{subLabel}</span>}
           </div>
-          <span className={`text-[10px] font-bold text-white/30 shrink-0 uppercase tracking-wider ${badgeClass}`}>
+          <span className={`shrink-0 font-[family-name:var(--font-rubric)] text-xs text-gilt/50 ${badgeClass}`}>
             {tCommon("comingSoonTag")}
           </span>
         </div>
       );
     }
 
-    const activeClass = isActiveState ? "bg-white text-sidebar shadow-sm" : "text-white/70 hover:text-white hover:bg-white/5";
+    const activeClass = isActiveState
+      ? "bg-binding-deep text-gilt shadow-[inset_0_0_0_1px_rgba(201,169,97,0.35)]"
+      : "text-gilt-soft/80 hover:text-background hover:bg-white/[0.05]";
     // Contorno discreto sulla voce "Profilo" finché l'utente non ha collegato
     // nessun provider esterno — sparisce da solo appena ne collega uno.
     const needsOAuthNudge = item.id === "profilo" && hasLinkedProvider === false;
@@ -251,7 +253,7 @@ export default function SidebarDock() {
           <Icon className="h-4.5 w-4.5 shrink-0" />
           <div className={labelClass}>
             <span className="block truncate">{label}</span>
-            {subLabel && <span className={`block text-[10px] ${subLabelClass} truncate leading-tight`}>{subLabel}</span>}
+            {subLabel && <span className={`block text-[11px] ${subLabelClass} truncate leading-tight`}>{subLabel}</span>}
           </div>
         </HashLink>
       );
@@ -275,7 +277,7 @@ export default function SidebarDock() {
     <>
       <div
         id="sidebar-overlay"
-        className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300 ease-out lg:hidden ${isMobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-40 bg-binding-deep/50 transition-opacity duration-300 ease-out lg:hidden ${isMobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={closeMobile}
         aria-hidden="true"
       />
@@ -287,14 +289,14 @@ export default function SidebarDock() {
           top: "var(--topbar-offset)",
           height: "calc(100vh - var(--topbar-offset))",
         }}
-        className={`sidebar-panel fixed left-0 z-40 flex flex-col min-h-0 border-r border-white/10 bg-sidebar text-white shadow-2xl transition-all duration-300 ease-out lg:translate-x-0 lg:opacity-100 lg:pointer-events-auto ${isMobileOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0 pointer-events-none"}`}
+        className={`sidebar-panel binding fixed start-0 z-40 flex flex-col min-h-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-all duration-300 ease-out ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
         data-compact={isCompact ? "true" : "false"}
         aria-label={tSidebar("navigazione")}
         aria-hidden="true"
       >
-        <div className="shrink-0 border-b border-white/10 px-2 py-2.5 lg:hidden">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-1.5 shadow-sm">
-            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.28em] text-white/40">
+        <div className="shrink-0 border-b border-gilt/20 px-2 py-2.5 lg:hidden">
+          <div className="p-0.5">
+            <p className="rubric px-3 pb-1.5 text-gilt/80">
               {tSidebar("utility")}
             </p>
             <div className="space-y-1">
@@ -307,11 +309,11 @@ export default function SidebarDock() {
           {sections.map((section) => {
             const sectionLabel = tSidebar(section.labelKey as Parameters<typeof tSidebar>[0]);
             return (
-              <nav key={section.id} aria-label={sectionLabel} className="mb-4">
-                <p className={`text-[10px] font-bold uppercase tracking-[0.28em] text-white/40 px-3 mb-2 ${isCompact ? "sr-only" : ""}`}>
+              <nav key={section.id} aria-label={sectionLabel} className="mb-5">
+                <p className={`rubric px-3 mb-1.5 text-gilt/80 ${isCompact ? "sr-only" : ""}`}>
                   {sectionLabel}
                 </p>
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   {section.items.map((item) => renderItem(item))}
                 </div>
               </nav>
@@ -319,9 +321,9 @@ export default function SidebarDock() {
           })}
         </div>
 
-        <div className="border-t border-white/10 px-2 py-3 space-y-2">
+        <div className="border-t border-gilt/20 px-2 py-3 space-y-2">
           <nav aria-label={tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}>
-            <p className={`hidden text-[10px] font-bold uppercase tracking-[0.28em] text-white/40 px-3 mb-2 lg:block ${isCompact ? "sr-only" : ""}`}>
+            <p className={`rubric hidden px-3 mb-1.5 text-gilt/80 lg:flex ${isCompact ? "sr-only" : ""}`}>
               {tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}
             </p>
             <div className="hidden space-y-1 lg:block">

@@ -57,13 +57,9 @@ export default function TopbarTitle({ className }: TopbarTitleProps) {
     Object.entries(titlesConfig).find(([key]) => key !== "/" && pathname.startsWith(key))?.[1] ||
     titlesConfig["/"];
 
-  const Icon = match.icon;
-
   return (
-    <div className={`flex min-w-0 items-center gap-2 ${className ?? ""}`}>
-      <Icon className="text-accent h-5 w-5 shrink-0" />
-      {/* Su telefono niente maiuscolo spaziato: in ~120px restava solo "H…". */}
-      <span className="font-display text-foreground min-w-0 truncate text-center text-sm font-semibold sm:text-xs sm:tracking-[0.3em] sm:uppercase">
+    <div className={`flex min-w-0 items-center ${className ?? ""}`}>
+      <span className="rubric min-w-0 truncate text-center">
         {t(match.key as Parameters<typeof t>[0])}
       </span>
     </div>

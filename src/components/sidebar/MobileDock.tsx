@@ -62,7 +62,7 @@ export default function MobileDock() {
   return (
     <nav
       aria-label="Mobile dock"
-      className="bg-sidebar fixed right-0 bottom-0 left-0 z-40 border-t border-white/10 pb-[env(safe-area-inset-bottom)] text-white lg:hidden"
+      className="binding fixed right-0 bottom-0 left-0 z-40 border-t border-gilt/25 pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <div
         className="grid gap-0.5 px-1.5 py-1.5"
@@ -73,8 +73,10 @@ export default function MobileDock() {
           const label = getLabel(item);
           const active = isActive(item);
           const shortLabel = getShortLabel(item);
-          const baseClass = `flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0 py-1.5 text-[10px] font-semibold leading-tight tracking-tight transition min-[375px]:text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar ${
-            active ? "bg-white text-sidebar" : "text-white/70 hover:text-white hover:bg-white/10"
+          const baseClass = `relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[2px] px-0 py-1.5 text-[11px] font-medium leading-tight transition min-[375px]:text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gilt ${
+            active
+              ? "text-gilt after:absolute after:inset-x-[30%] after:top-0 after:h-px after:bg-gilt"
+              : "text-gilt-soft/70 hover:text-background"
           }`;
 
           if (item.actionId === "openMobileMenu") {

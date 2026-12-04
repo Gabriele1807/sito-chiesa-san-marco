@@ -57,7 +57,7 @@
 }
 
 :root {
-  --dock-width: 248px;
+  --dock-width: 240px;
   --dock-width-compact: 72px;
   --dock-bottom-height: 72px;
   --topbar-height: 56px;

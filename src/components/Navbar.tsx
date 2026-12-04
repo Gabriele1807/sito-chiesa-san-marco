@@ -60,9 +60,9 @@ export default function Navbar({ locale }: Props) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-accent/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85 transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-foreground/12 bg-background transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3 pointer-events-none"
-      } ${isAtTop ? "shadow-sm" : "shadow-md"}`}
+      } ${isAtTop ? "" : "shadow-[0_6px_18px_-14px_rgba(26,21,18,0.45)]"}`}
     >
       <div className="grid h-14 grid-cols-[auto_1fr_auto] items-center gap-1.5 px-2 sm:gap-2 sm:px-4 lg:px-6">
         {/* Left: hamburger (mobile) + logo */}
@@ -70,15 +70,15 @@ export default function Navbar({ locale }: Props) {
           <div className="lg:hidden">
             <MobileMenuButton />
           </div>
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
+          <Link href="/" className="group flex items-center gap-2.5 shrink-0 rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
             <Image
               src="/logo-san-marco.png"
               alt={t("logoAlt")}
               width={40}
               height={40}
-              className="h-9 w-9 rounded-full sm:h-10 sm:w-10"
+              className="h-9 w-9 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-8deg] sm:h-10 sm:w-10"
             />
-            <span className="hidden sm:inline text-sm font-display font-semibold text-foreground">
+            <span className="hidden sm:inline font-display text-[1.0625rem] font-medium text-foreground">
               {t("sanMarco")}
             </span>
           </Link>

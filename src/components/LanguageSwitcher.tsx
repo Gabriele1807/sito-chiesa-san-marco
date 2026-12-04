@@ -38,11 +38,11 @@ export default function LanguageSwitcher({ currentLocale }: Props) {
   // nativo, trasparente, copre tutta la pillola e apre il selettore di sistema.
   return (
     <label
-      className={`relative flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-border bg-surface px-2.5 text-xs font-semibold text-foreground shadow-sm transition-colors hover:bg-surface-2 focus-within:ring-2 focus-within:ring-gold focus-within:ring-offset-2 focus-within:ring-offset-background sm:px-3 ${
+      className={`relative flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-[2px] border border-foreground/20 px-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/45 hover:bg-surface-alt focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold sm:px-3 ${
         isPending ? "opacity-60" : ""
       }`}
     >
-      <Globe className="h-4 w-4 shrink-0" aria-hidden />
+      <Globe className="h-4 w-4 shrink-0 text-foreground/60" aria-hidden />
       <span aria-hidden className="sm:hidden">
         {current.value === "ar" ? "ع" : "IT"}
       </span>
@@ -54,7 +54,7 @@ export default function LanguageSwitcher({ currentLocale }: Props) {
         value={currentLocale}
         onChange={(e) => handleSwitch(e.target.value)}
         disabled={isPending}
-        className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full opacity-0 disabled:cursor-wait"
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0 disabled:cursor-wait"
         aria-label={switchLabel}
       >
         {options.map((option) => (

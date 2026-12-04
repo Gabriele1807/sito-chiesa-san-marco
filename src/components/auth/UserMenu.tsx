@@ -37,7 +37,7 @@ export default function UserMenu() {
       <button
         type="button"
         onClick={() => setShowLoginModal(true)}
-        className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-accent/30 bg-surface px-2.5 text-xs font-semibold text-accent shadow-sm transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-[2px] px-2.5 text-sm font-medium text-accent transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         aria-label={t("userMenuLogin")}
       >
         <LogIn className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden />
@@ -71,7 +71,7 @@ export default function UserMenu() {
     <div ref={menuRef} className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex h-11 items-center gap-1 rounded-lg transition-colors hover:bg-surface-2 active:bg-surface-2 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+        className="flex h-11 items-center gap-1 rounded-[2px] transition-colors hover:bg-surface-alt active:bg-surface-2 px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         aria-expanded={open}
         aria-label={displayName}
       >
@@ -86,7 +86,7 @@ export default function UserMenu() {
       </button>
 
       {open && (
-        <div className="absolute end-0 top-full mt-2 w-56 bg-surface rounded-xl shadow-xl border border-border py-2 z-50 animate-scaleIn origin-top-right">
+        <div className="absolute end-0 top-full mt-2 w-60 bg-surface rounded-[2px] shadow-[0_12px_32px_-12px_rgba(26,21,18,0.28)] border border-foreground/15 py-1.5 z-50 animate-scaleIn origin-top-right rtl:origin-top-left">
           <div className="px-4 py-2 border-b border-border animate-fadeInUp stagger-1">
             <p className="text-sm font-semibold text-foreground truncate">{displayName}</p>
             <p className="text-xs text-foreground/60">
