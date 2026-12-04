@@ -73,7 +73,7 @@ export default function IconeGrid({ icone }: Props) {
                   <img
                     src={toGDriveImageUrl(icona.immagini[0])}
                     alt={icona.nomeSanto}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <span className="text-5xl opacity-30">🖼️</span>

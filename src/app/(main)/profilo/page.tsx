@@ -1067,7 +1067,7 @@ export default function ProfiloPage() {
                       const Icon = rule.ok ? CheckCircle : XCircle;
                       return (
                         <div key={rule.key} className="flex items-center gap-2" style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
-                          <Icon className={`w-4 h-4 shrink-0 transition-all duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`} />
+                          <Icon className={`w-4 h-4 shrink-0 transition-[color,opacity,scale] duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`} />
                           <span className={`text-xs ${rule.ok ? "text-success" : "text-danger"}`} style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
                             {rule.label}
                           </span>

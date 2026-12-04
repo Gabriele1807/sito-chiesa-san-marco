@@ -32,7 +32,7 @@ export default async function LibreriaPage() {
                   <img
                     src={toGDriveImageUrl(testo.copertina)}
                     alt={testo.titolo}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <BookOpen className="w-12 h-12 text-primary/30" />

@@ -289,7 +289,7 @@ export default function SidebarDock() {
           top: "var(--topbar-offset)",
           height: "calc(100vh - var(--topbar-offset))",
         }}
-        className={`sidebar-panel binding fixed start-0 z-40 flex flex-col min-h-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-all duration-300 ease-out ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
+        className={`sidebar-panel binding fixed start-0 z-40 flex flex-col min-h-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-[width,translate,opacity] duration-300 ease-out ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
         data-compact={isCompact ? "true" : "false"}
         aria-label={tSidebar("navigazione")}
         aria-hidden="true"

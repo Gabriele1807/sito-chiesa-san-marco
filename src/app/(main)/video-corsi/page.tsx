@@ -52,7 +52,7 @@ export default async function VideoCorsiPage() {
                   ) : null}
                   <div className="absolute inset-0 bg-black/35" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-accent shadow-lg transition-transform group-hover:scale-105">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-accent shadow-lg transition-colors group-hover:bg-white">
                       <PlayCircle className="h-7 w-7" fill="currentColor" />
                     </div>
                   </div>

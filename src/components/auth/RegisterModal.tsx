@@ -621,7 +621,7 @@ export default function RegisterModal() {
                       return (
                         <div key={rule.key} className="flex items-center gap-2" style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
                           <Icon
-                            className={`w-4 h-4 shrink-0 transition-all duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`}
+                            className={`w-4 h-4 shrink-0 transition-[color,opacity,scale] duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`}
                           />
                           <span className={`text-xs ${rule.ok ? "text-success" : "text-danger"}`} style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
                             {rule.label}
@@ -673,7 +673,7 @@ export default function RegisterModal() {
                     return (
                       <div key={rule.key} className="flex items-center gap-2" style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
                         <Icon
-                          className={`w-4 h-4 shrink-0 transition-all duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`}
+                          className={`w-4 h-4 shrink-0 transition-[color,opacity,scale] duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`}
                         />
                         <span className={`text-xs ${rule.ok ? "text-success" : "text-danger"}`} style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
                           {rule.label}
@@ -766,7 +766,7 @@ export default function RegisterModal() {
                         if (r.value !== "ospite_chiesa") setChiesa("");
                         clearFieldError("role");
                       }}
-                      className={`p-3 rounded-[2px] border text-start transition-all ${
+                      className={`p-3 rounded-[2px] border text-start transition-colors ${
                         role === r.value
                           ? "border-accent bg-accent/20 text-foreground"
                           : "border-border bg-background/50 text-foreground/60 hover:bg-background/80 hover:text-foreground"
@@ -810,7 +810,7 @@ export default function RegisterModal() {
                         setAgeGroup(ag.value);
                         clearFieldError("ageGroup");
                       }}
-                      className={`py-2 px-3 rounded-[2px] border text-sm font-medium transition-all ${
+                      className={`py-2 px-3 rounded-[2px] border text-sm font-medium transition-colors ${
                         ageGroup === ag.value
                           ? "border-accent bg-accent/20 text-foreground"
                           : "border-border bg-background/50 text-foreground/60 hover:bg-background/80 hover:text-foreground"
