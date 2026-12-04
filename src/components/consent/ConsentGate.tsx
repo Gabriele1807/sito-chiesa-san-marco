@@ -28,7 +28,7 @@ export default function ConsentGate({ service, href, children, className }: Cons
 
   return (
     <div
-      className={`flex h-full w-full flex-col items-center justify-center gap-3 bg-surface-2/70 p-4 text-center ${className ?? ""}`}
+      className={`flex h-full w-full flex-col items-center justify-center gap-3 bg-surface-alt p-4 text-center ${className ?? ""}`}
     >
       <ShieldCheck className="h-7 w-7 text-accent" aria-hidden />
       <p className="max-w-sm text-sm leading-relaxed text-foreground/75">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { CopticCross } from "@/components/ornament/Ornament";
 import { useLocale } from "next-intl";
 import type { OrarioSettimanale } from "@/types";
 import { GIORNI_IT, getNextCelebration, localizeGiorno, shortGiorno } from "@/lib/next-celebration";
@@ -70,7 +71,7 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
   }
 
   const rows = (giorno: OrarioSettimanale) => (
-    <ul className="-mx-3 max-w-2xl space-y-1">
+    <ul className="-mx-3 max-w-2xl divide-y divide-foreground/8">
       {giorno.celebrazioni.map((cel, ci) => (
         <CelebrationRow
           key={`${ci}-${cel.orario}`}
@@ -91,7 +92,7 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
         <div
           role="tablist"
           aria-orientation="horizontal"
-          className="border-border/70 bg-surface-alt/60 flex gap-1 overflow-x-auto border-b p-2 [scrollbar-width:none]"
+          className="flex gap-0.5 overflow-x-auto border-b border-foreground/12 px-2 [scrollbar-width:none]"
         >
           {giorni.map((giorno, index) => {
             const isSelected = giorno.giorno === selected.giorno;
@@ -111,12 +112,12 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setPicked(giorno.giorno)}
                 onKeyDown={(event) => onTabKeyDown(event, index)}
-                className={`focus-visible:ring-gold relative flex min-h-12 min-w-11 flex-1 flex-col items-center justify-center rounded-xl px-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none @lg:text-sm ${
+                className={`relative flex min-h-12 min-w-11 flex-1 flex-col items-center justify-center rounded-[2px] px-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold @lg:text-[0.9375rem] ${
                   isSelected
-                    ? "bg-accent text-white shadow-sm"
+                    ? "text-accent after:absolute after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-accent"
                     : giorno.giorno === today
-                      ? "text-primary ring-primary/25 bg-surface ring-1 ring-inset"
-                      : "text-foreground/70 hover:bg-surface hover:text-foreground"
+                      ? "text-foreground font-semibold hover:bg-surface-alt"
+                      : "text-foreground/60 hover:bg-surface-alt hover:text-foreground"
                 }`}
               >
                 <span aria-hidden className="@lg:hidden">
@@ -127,9 +128,7 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
                 </span>
                 <span
                   aria-hidden
-                  className={`mt-1 h-1.5 w-1.5 rounded-full ${
-                    hasNext ? (isSelected ? "bg-white" : "bg-accent") : "bg-transparent"
-                  }`}
+                  className={`mt-1 h-1.5 w-1.5 rotate-45 ${hasNext ? "bg-accent" : "bg-transparent"}`}
                 />
               </button>
             );
@@ -142,8 +141,8 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
           aria-labelledby={`orari-tab-${giorni.indexOf(selected)}`}
           className="px-5 pt-4 pb-5 sm:px-6 sm:pt-5 sm:pb-6"
         >
-          <div className="mb-2 flex items-center gap-2">
-            <h3 className="font-display text-foreground text-lg font-semibold">
+          <div className="mb-2 flex items-baseline gap-3">
+            <h3 className="font-display text-foreground text-xl font-medium">
               {localizeGiorno(selected.giorno, locale)}
             </h3>
             {selected.giorno === today && <TodayBadge label={labels.oggi} />}
@@ -164,37 +163,33 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
             <section
               key={giorno.giorno}
               aria-label={localizeGiorno(giorno.giorno, locale)}
-              className="border-border/70 flex min-w-0 flex-col [&:not(:first-child)]:border-s"
+              className={`flex min-w-0 flex-col border-foreground/10 [&:not(:first-child)]:border-s ${isToday ? "bg-surface-alt/70" : ""}`}
             >
-              <div className="border-border/70 bg-surface-alt/60 border-b p-2">
-                <div
-                  className={`flex min-h-12 flex-col items-center justify-center rounded-xl px-2 text-center ${
-                    hasNext
-                      ? "bg-accent text-white shadow-sm"
-                      : isToday
-                        ? "text-primary ring-primary/25 bg-surface ring-1 ring-inset"
-                        : "text-foreground/75"
-                  }`}
-                >
-                  <h3 className="text-sm font-semibold">{localizeGiorno(giorno.giorno, locale)}</h3>
-                  {isToday && (
-                    <span className="text-[11px] font-medium opacity-80">{labels.oggi}</span>
-                  )}
+              <div className="border-b border-foreground/12 px-2 py-2.5">
+                <div className="flex min-h-12 flex-col items-center justify-center text-center">
+                  <h3
+                    className={`font-display text-[1.0625rem] ${
+                      hasNext ? "text-accent" : isToday ? "text-foreground font-semibold" : "text-foreground/75"
+                    }`}
+                  >
+                    {localizeGiorno(giorno.giorno, locale)}
+                  </h3>
+                  {isToday && <span className="rubric text-[0.8125rem]">{labels.oggi}</span>}
                 </div>
               </div>
-              <ul className="flex-1 space-y-1 p-2">
+              <ul className="flex-1 space-y-0.5 p-2">
                 {giorno.celebrazioni.map((cel, ci) => {
                   const isNext = nextKey === celebrationKey(giorno.giorno, cel);
                   return (
                     <li
                       key={`${ci}-${cel.orario}`}
-                      className={`rounded-xl px-3 py-2.5 ${
-                        isNext ? "bg-accent/10 ring-accent/25 ring-1 ring-inset" : ""
+                      className={`rounded-[2px] px-2.5 py-2.5 ${
+                        isNext ? "bg-accent/[0.07] shadow-[inset_0_0_0_1px_rgba(176,40,30,0.22)]" : ""
                       }`}
                     >
                       <time
-                        className={`block text-base font-semibold tabular-nums ${
-                          isNext ? "text-accent" : "text-primary"
+                        className={`font-display block text-[1.125rem] font-medium tabular-nums lining-nums ${
+                          isNext ? "text-accent" : "text-foreground"
                         }`}
                       >
                         {cel.orario}
@@ -212,7 +207,8 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
                         </p>
                       )}
                       {isNext && (
-                        <span className="bg-accent mt-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="rubric mt-1.5 text-[0.8125rem]">
+                          <CopticCross className="h-3 w-3 self-center" />
                           {labels.prossima}
                         </span>
                       )}
@@ -230,9 +226,7 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
 
 function TodayBadge({ label }: { label: string }) {
   return (
-    <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[11px] font-semibold">
-      {label}
-    </span>
+    <span className="rubric text-sm">{label}</span>
   );
 }
 
@@ -247,21 +241,21 @@ function CelebrationRow({
 }) {
   return (
     <li
-      className={`flex items-baseline gap-4 rounded-xl px-3 py-2.5 ${
-        isNext ? "bg-accent/10 ring-accent/25 ring-1 ring-inset" : ""
+      className={`flex items-baseline gap-4 rounded-[2px] px-3 py-3 ${
+        isNext ? "bg-accent/[0.07] shadow-[inset_0_0_0_1px_rgba(176,40,30,0.22)]" : ""
       }`}
     >
       <time
-        className={`w-14 shrink-0 text-base font-semibold tabular-nums ${
-          isNext ? "text-accent" : "text-primary"
+        className={`font-display w-14 shrink-0 text-[1.1875rem] font-medium tabular-nums lining-nums ${
+          isNext ? "text-accent" : "text-foreground"
         }`}
       >
         {cel.orario}
       </time>
       <div className="min-w-0 flex-1">
         <p
-          className={`text-[15px] ${
-            isNext ? "text-foreground font-semibold" : "text-foreground/85"
+          className={`text-base ${
+            isNext ? "text-foreground font-medium" : "text-foreground/85"
           }`}
         >
           {cel.tipo}
@@ -271,7 +265,8 @@ function CelebrationRow({
         )}
       </div>
       {isNext && (
-        <span className="bg-accent shrink-0 self-center rounded-full px-2 py-0.5 text-[11px] font-semibold text-white">
+        <span className="rubric shrink-0 self-center text-sm">
+          <CopticCross className="h-3 w-3 self-center" />
           {nextLabel}
         </span>
       )}
