@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Noto_Naskh_Arabic, Source_Sans_3 } from "next/font/google";
+import {
+  Alegreya,
+  Alegreya_SC,
+  Alegreya_Sans,
+  Amiri,
+  Noto_Naskh_Arabic,
+  Noto_Sans_Coptic,
+} from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
@@ -14,22 +21,54 @@ import "./globals.css";
 
 export const dynamic = "force-dynamic";
 
-const bodyFont = Source_Sans_3({
+// Tipografia «Rubrica»: Alegreya (testo e titoli, con il greco), Alegreya SC
+// per le rubriche, Alegreya Sans per l'interfaccia; Amiri e Noto Naskh Arabic
+// per l'arabo; Noto Sans Coptic come ripiego per i caratteri copti
+// (scaricato solo se compaiono, grazie a unicode-range).
+const bodyFont = Alegreya_Sans({
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext", "greek"],
+  weight: ["400", "500", "700"],
+  display: "swap",
 });
 
-const displayFont = Cormorant_Garamond({
+const displayFont = Alegreya({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  subsets: ["latin", "latin-ext", "greek"],
+  weight: ["400", "500", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const rubricFont = Alegreya_SC({
+  variable: "--font-rubric",
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "700"],
+  display: "swap",
 });
 
 const arabicFont = Noto_Naskh_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+  preload: false,
+});
+
+const arabicDisplayFont = Amiri({
+  variable: "--font-arabic-display",
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  display: "swap",
+  preload: false,
+});
+
+const copticFont = Noto_Sans_Coptic({
+  variable: "--font-coptic",
+  subsets: ["coptic"],
+  weight: "400",
+  display: "swap",
+  preload: false,
 });
 
 const SITE_NAME = "Chiesa Copta Ortodossa di San Marco – Milano";
@@ -82,7 +121,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFF9F2",
+  themeColor: "#FAF9F6",
   colorScheme: "light",
 };
 
@@ -119,7 +158,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir="ltr" data-locale={locale} suppressHydrationWarning>
       <body
-        className={`${bodyFont.variable} ${displayFont.variable} ${arabicFont.variable} force-motion antialiased`}
+        className={`${bodyFont.variable} ${displayFont.variable} ${rubricFont.variable} ${arabicFont.variable} ${arabicDisplayFont.variable} ${copticFont.variable} force-motion antialiased`}
         suppressHydrationWarning
       >
         <script dangerouslySetInnerHTML={{ __html: EARLY_INSTALL_PROMPT_SCRIPT }} />

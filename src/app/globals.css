@@ -1,36 +1,68 @@
 @import "tailwindcss";
 
+/*
+ * «Rubrica»: il sito come libro liturgico.
+ * Le pagine sono la carta (bianco caldo, inchiostro, rubriche in cinabro);
+ * dock, footer e copertina della home sono la legatura (cuoio rosso scuro,
+ * impressioni in oro). I nomi dei token restano quelli storici: componenti
+ * pubblici e area admin li condividono.
+ */
 @theme {
-  --color-background: #FFF9F2;
-  --color-foreground: #231913;
-  --color-primary: #0F1A2E;
-  --color-primary-hover: #1E3A5F;
-  --color-primary-light: #2F6A4F;
-  --color-accent: #B45309;
-  --color-accent-light: #D97706;
-  --color-danger: #DC2626;
-  --color-success: #059669;
-  --color-warning: #D97706;
-  --color-white: #FFFFFF;
+  /* Carta e inchiostro */
+  --color-background: #FAF9F6;
+  --color-foreground: #1A1512;
   --color-surface: #FFFFFF;
-  --color-surface-alt: #FFF3E6;
-  --color-surface-2: #F4E1CC;
-  --color-border: #E7D1B8;
-  --color-sidebar: #231913;
-  --color-sidebar-hover: #36261D;
-  --color-sage: #2F6A4F;
-  --color-gold: #B45309;
-  --color-gold-light: #D97706;
-  --color-burgundy: #0F1A2E;
-  --font-sans: var(--font-body);
+  --color-surface-alt: #F4F1EA;
+  --color-surface-2: #ECE6DB;
+  --color-border: #DDD5C7;
+  --color-white: #FFFFFF;
+
+  /* Inchiostro come colore "primario" (testo forte, bottoni neutri admin) */
+  --color-primary: #1A1512;
+  --color-primary-hover: #3B322B;
+  --color-primary-light: #3F6B4A;
+
+  /* Rubrica: l'unico accento sulla carta */
+  --color-accent: #B0281E;
+  --color-accent-light: #C24A33;
+
+  /* Legatura e doratura */
+  --color-binding: #4B1419;
+  --color-binding-deep: #3A0F13;
+  --color-binding-hover: #5E1D23;
+  --color-gilt: #C9A961;
+  --color-gilt-soft: #D9C9A8;
+
+  /* Alias storici rimappati sul nuovo mondo */
+  --color-sidebar: #4B1419;
+  --color-sidebar-hover: #5E1D23;
+  --color-burgundy: #4B1419;
+  --color-gold: #8C6D2F;
+  --color-gold-light: #A88647;
+  --color-sage: #3F6B4A;
+
+  /* Stati: distinti dalla rubrica (danger più freddo e scuro) */
+  --color-danger: #9B1B3A;
+  --color-success: #3F6B4A;
+  --color-warning: #8F6210;
+
+  --radius-page: 2px;
+}
+
+/* I font arrivano da next/font come variabili su <body>: inline, così le
+   utility non dipendono da variabili non ancora definite su :root. */
+@theme inline {
+  --font-sans: var(--font-body), var(--font-coptic), sans-serif;
+  --font-serif: var(--font-display), var(--font-coptic), serif;
 }
 
 :root {
-  --dock-width: 240px;
+  --dock-width: 248px;
   --dock-width-compact: 72px;
-  --dock-bottom-height: 76px;
+  --dock-bottom-height: 72px;
   --topbar-height: 56px;
   --topbar-offset: var(--topbar-height);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-topbar-hidden="true"] {
@@ -46,8 +78,18 @@ html[data-topbar-hidden="true"] {
 body {
   background: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-body), var(--font-coptic), sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
   overflow-x: hidden;
+  font-variant-numeric: lining-nums;
+  caret-color: var(--color-accent);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-background);
 }
 
 .main-shell {
@@ -56,7 +98,7 @@ body {
 
 @media (min-width: 1024px) {
   .main-shell {
-    padding-left: var(--dock-width);
+    padding-inline-start: var(--dock-width);
     padding-bottom: 0;
   }
 }
@@ -66,49 +108,43 @@ html {
   overflow-x: hidden;
 }
 
-[data-locale="ar"] {
-  text-align: right;
-}
-
 [data-locale="ar"] body {
-  font-family: var(--font-arabic), var(--font-sans), sans-serif;
+  font-family: var(--font-arabic), var(--font-body), var(--font-coptic), sans-serif;
+  line-height: 1.7;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #f1f5f9; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
 
-/* Dashboard card hover */
+/* Scrollbar: inchiostro sottile su carta */
+* { scrollbar-color: #C9BFAF transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C9BFAF; border-radius: 4px; border: 2px solid var(--color-background); }
+::-webkit-scrollbar-thumb:hover { background: #9C9184; }
+
+/* Card cliccabile: nessuno zoom, il filetto si scurisce */
 .card-hover {
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: border-color 0.2s var(--ease-out-expo), background-color 0.2s var(--ease-out-expo);
 }
 .card-hover:hover {
-  transform: scale(1.02);
-  box-shadow: 0 12px 28px rgba(107, 28, 35, 0.12);
-  border-color: var(--color-gold);
+  border-color: color-mix(in srgb, var(--color-foreground) 35%, transparent);
 }
 
-/* Button hover */
+/* Button hover (usato anche in admin) */
 .btn-hover {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.2s var(--ease-out-expo), border-color 0.2s var(--ease-out-expo), color 0.2s var(--ease-out-expo);
 }
-.btn-hover:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-}
-/* FIX [19] — Ensure btn-hover elements have visible focus ring */
 .btn-hover:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-gold), 0 0 0 4px rgba(201, 169, 97, 0.3);
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }
 
 /* Sidebar link transition */
 .sidebar-link {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.2s var(--ease-out-expo), color 0.2s var(--ease-out-expo);
 }
 
 .sidebar-panel {
@@ -116,116 +152,243 @@ html {
   transform: translate3d(0, 0, 0);
 }
 
+@layer base {
+  :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
 @layer components {
+  /* Voce di titolo: Alegreya (latino) / Amiri (arabo) */
   .font-display {
-    font-family: var(--font-display), var(--font-sans), serif;
+    font-family: var(--font-display), var(--font-coptic), serif;
+    font-feature-settings: "kern", "liga";
+    letter-spacing: -0.005em;
   }
 
   [data-locale="ar"] .font-display {
-    font-family: var(--font-arabic), var(--font-sans), serif;
+    font-family: var(--font-arabic-display), var(--font-arabic), var(--font-coptic), serif;
+    letter-spacing: 0;
   }
 
-  /* Eyebrow label */
-  .eyebrow {
-    @apply inline-flex items-baseline gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:tracking-[0.35em];
+  /* Testo di lettura (letture, chi siamo, preghiere) */
+  .font-text {
+    font-family: var(--font-display), var(--font-coptic), serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  [data-locale="ar"] .font-text {
+    font-family: var(--font-arabic-display), var(--font-arabic), serif;
+    font-size: 1.125rem;
+    line-height: 1.9;
   }
 
-  /* Coptic cross mark used as a recurring identity motif, not a stock icon */
+  /*
+   * Rubrica: maiuscoletto rosso, come le indicazioni nei libri liturgici.
+   * Sostituisce il vecchio "eyebrow" maiuscolo spaziato: ora è una testatina
+   * di pagina, non un'etichetta sopra ogni titolo.
+   */
+  .eyebrow,
+  .rubric {
+    @apply inline-flex items-baseline gap-2 text-accent;
+    font-family: var(--font-rubric), var(--font-display), serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+  }
+  [data-locale="ar"] .eyebrow,
+  [data-locale="ar"] .rubric {
+    font-family: var(--font-arabic-display), var(--font-arabic), serif;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  /* Testatina di pagina: rubrica + filetto, come la testata di un libro */
+  .running-head {
+    @apply flex items-baseline gap-3 border-b border-border pb-2;
+  }
+
+  /* Capolettera rosso per i testi lunghi */
+  .initial::first-letter {
+    float: inline-start;
+    font-family: var(--font-display), serif;
+    font-size: 3.4em;
+    line-height: 0.82;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-inline-end: 0.08em;
+    margin-top: 0.06em;
+  }
+  [data-locale="ar"] .initial::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+    color: inherit;
+  }
+
+  /* Doppio filetto (dal doppio cerchio del sigillo) */
+  .rule-double {
+    border-top: 1px solid currentColor;
+    position: relative;
+  }
+  .rule-double::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 3px;
+    border-top: 1px solid currentColor;
+  }
+
+  /* Sigillo impresso: il logo (trasparente) usato come maschera */
+  .seal-stamp {
+    background-color: currentColor;
+    -webkit-mask: url("/logo-san-marco.png") center / contain no-repeat;
+    mask: url("/logo-san-marco.png") center / contain no-repeat;
+    aspect-ratio: 996 / 978;
+  }
+
+  /* Pelle della legatura: grana appena percepibile, nessun gradiente decorativo */
+  .binding {
+    background-color: var(--color-binding);
+    color: var(--color-gilt-soft);
+    background-image:
+      radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1.2px),
+      radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.2px);
+    background-size: 5px 5px, 7px 7px;
+    background-position: 0 0, 2px 3px;
+  }
+
+  /* Filetto dorato impresso sulla legatura */
+  .gilt-frame {
+    border: 1px solid color-mix(in srgb, var(--color-gilt) 55%, transparent);
+    box-shadow: inset 0 0 0 3px var(--color-binding), inset 0 0 0 4px color-mix(in srgb, var(--color-gilt) 35%, transparent);
+  }
+
+  /* Pagina: superficie con filetto, raggio minimo, nessuna ombra diffusa */
+  .page-panel {
+    @apply border border-border bg-surface;
+    border-radius: var(--radius-page);
+  }
+
+  /* Vecchio motivo coptico: ora una croce gigliata disegnata in SVG (vedi Ornament.tsx) */
   .coptic-mark {
     position: relative;
     display: inline-block;
   }
-  .coptic-mark::before,
-  .coptic-mark::after {
-    content: "";
-    position: absolute;
-    background: currentColor;
-  }
 
-  /* Subtle repeating cross-lattice texture for section backgrounds */
+  /* Texture retinata storica: resa come filigrana quasi invisibile */
   .texture-lattice {
     background-image:
-      linear-gradient(45deg, currentColor 1px, transparent 1px),
-      linear-gradient(-45deg, currentColor 1px, transparent 1px);
-    background-size: 22px 22px;
+      linear-gradient(45deg, currentColor 0.5px, transparent 0.5px),
+      linear-gradient(-45deg, currentColor 0.5px, transparent 0.5px);
+    background-size: 18px 18px;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-white px-5 py-2.5 text-sm font-semibold shadow-sm transition-all duration-200 hover:bg-accent/90 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 bg-accent px-5 py-2.5 text-[0.9375rem] font-medium text-white transition-colors duration-200 hover:bg-[#962018] active:bg-[#7F1B14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50;
+    border-radius: var(--radius-page);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white text-accent px-5 py-2.5 text-sm font-semibold border border-accent/30 shadow-sm transition-all duration-200 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border border-foreground/30 bg-transparent px-5 py-2.5 text-[0.9375rem] font-medium text-foreground transition-colors duration-200 hover:border-foreground/60 hover:bg-surface-alt active:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50;
+    border-radius: var(--radius-page);
   }
 
+  /* Su superfici scure (legatura): filetto dorato */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white/5 text-white px-4 py-2 text-xs font-semibold border border-white/20 transition-all duration-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary;
+    @apply inline-flex items-center justify-center gap-2 border border-gilt/50 bg-transparent px-4 py-2 text-sm font-medium text-gilt-soft transition-colors duration-200 hover:border-gilt hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt;
+    border-radius: var(--radius-page);
+  }
+
+  .btn-gilt {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 bg-gilt px-5 py-2.5 text-[0.9375rem] font-medium text-binding-deep transition-colors duration-200 hover:bg-gilt-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-soft;
+    border-radius: var(--radius-page);
   }
 
   .btn-link {
-    @apply inline-flex items-center gap-1.5 text-accent font-semibold text-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    @apply inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
   }
 
   /* Footer links: 40px touch rows on phones, compact list on desktop. */
   .footer-link {
-    @apply inline-flex min-h-10 items-center rounded text-foreground/70 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 lg:min-h-0;
+    @apply inline-flex min-h-10 items-center text-gilt-soft/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt lg:min-h-0;
   }
 
   .btn-option-card {
-    @apply rounded-xl border border-border bg-surface transition-all hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+    @apply border border-border bg-surface transition-colors hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+    border-radius: var(--radius-page);
   }
 
-  /* Single focus-ring standard (gold) for every form control on the public site */
+  /* Single focus-ring standard for every form control on the public site */
   .input-field {
-    @apply w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm text-foreground transition-all focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold;
+    @apply w-full border border-foreground/20 bg-surface px-3.5 py-2.5 text-[0.9375rem] text-foreground transition-colors placeholder:text-foreground/45 hover:border-foreground/35 focus:border-foreground/60 focus:outline-2 focus:outline-offset-1 focus:outline-gold/60;
+    border-radius: var(--radius-page);
   }
 
   .empty-state {
-    @apply rounded-2xl border border-dashed border-border bg-surface px-6 py-12 text-center text-sm text-foreground/60;
+    @apply border-y border-border px-6 py-12 text-center text-[0.9375rem] text-foreground/65;
   }
 
   .badge-success {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-semibold text-success;
+    @apply inline-flex items-center gap-1.5 border border-success/30 px-2 py-0.5 text-xs font-medium text-success;
+    border-radius: var(--radius-page);
   }
 
   .badge-danger {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-danger/20 bg-danger/10 px-3 py-1 text-xs font-semibold text-danger;
+    @apply inline-flex items-center gap-1.5 border border-danger/30 px-2 py-0.5 text-xs font-medium text-danger;
+    border-radius: var(--radius-page);
   }
 
   .badge-neutral {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-semibold text-foreground/70;
+    @apply inline-flex items-center gap-1.5 border border-border bg-surface-alt px-2 py-0.5 text-xs font-medium text-foreground/70;
+    border-radius: var(--radius-page);
   }
 
   .badge-tag {
-    @apply inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-surface/90 px-2 py-1 text-xs font-medium text-accent backdrop-blur-sm;
+    @apply inline-flex items-center gap-1.5 border border-border bg-surface px-2 py-0.5 text-xs font-medium text-accent;
+    border-radius: var(--radius-page);
   }
 
-  /* Registration-type badges: variety via existing palette tones, not new hues */
+  /* Registration-type badges */
   .badge-tipo-self {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent;
+    @apply inline-flex items-center gap-1.5 border border-accent/30 px-2 py-0.5 text-xs font-medium text-accent;
+    border-radius: var(--radius-page);
   }
 
   .badge-tipo-altro {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary;
+    @apply inline-flex items-center gap-1.5 border border-foreground/25 px-2 py-0.5 text-xs font-medium text-foreground;
+    border-radius: var(--radius-page);
   }
 
   .badge-tipo-famiglia {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-xs font-semibold text-foreground/70;
+    @apply inline-flex items-center gap-1.5 border border-border bg-surface-alt px-2 py-0.5 text-xs font-medium text-foreground/70;
+    border-radius: var(--radius-page);
   }
 
   /* Icon-in-box patterns: caller still sets size (h-N w-N) alongside these */
   .icon-box {
-    @apply flex shrink-0 items-center justify-center border border-accent/40 text-accent;
+    @apply flex shrink-0 items-center justify-center text-accent;
   }
 
   .icon-box-circle {
-    @apply flex shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent;
+    @apply flex shrink-0 items-center justify-center rounded-full border border-border text-accent;
   }
 }
 
-/* ====== Entry animations ====== */
+/* ====== Motion ======
+ * Un solo ingresso morbido; niente rimbalzi. Le classi storiche restano
+ * (le usano molti componenti) ma con spostamenti minimi.
+ */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -235,20 +398,27 @@ html {
 }
 
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.985); }
   to   { opacity: 1; transform: scale(1); }
 }
 
 @keyframes scrollHint {
   0% { opacity: 0.6; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(6px); }
+  50% { opacity: 1; transform: translateY(4px); }
   100% { opacity: 0.6; transform: translateY(0); }
 }
 
-.animate-fade-in-up { animation: fadeInUp 0.45s cubic-bezier(0.4, 0, 0.2, 1) both; }
+/* Impressione del sigillo sulla copertina: l'oro "entra" nella pelle */
+@keyframes stampIn {
+  from { opacity: 0; filter: blur(6px); transform: scale(1.03); }
+  to   { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.5s var(--ease-out-expo) both; }
 .animate-fade-in    { animation: fadeIn   0.25s ease both; }
-.animate-scale-in   { animation: scaleIn  0.25s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.animate-scale-in   { animation: scaleIn  0.25s var(--ease-out-expo) both; }
 .animate-scroll-hint { animation: scrollHint 1.6s ease-in-out infinite; }
+.animate-stamp      { animation: stampIn 1.1s var(--ease-out-expo) 0.1s both; }
 
 @media (prefers-reduced-motion: reduce) {
   /* Allow a developer/admin override for testing: elements inside `.force-motion` will keep animations */
@@ -257,6 +427,7 @@ html {
   .animate-fade-in-up,
   .animate-fade-in,
   .animate-scale-in,
+  .animate-stamp,
   .sidebar-panel,
   .sidebar-link,
   * { animation: none !important; transition: none !important; }
