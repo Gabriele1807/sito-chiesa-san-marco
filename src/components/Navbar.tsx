@@ -8,6 +8,7 @@ import MobileMenuButton from "./MobileMenuButton";
 import TopbarTitle from "./TopbarTitle";
 import UserMenu from "./auth/UserMenu";
 import { useTranslations } from "next-intl";
+import { useSidebar } from "./sidebar/SidebarContext";
 
 interface Props {
   locale: string;
@@ -15,7 +16,10 @@ interface Props {
 
 export default function Navbar({ locale }: Props) {
   const t = useTranslations("common");
-  const [isVisible, setIsVisible] = useState(true);
+  const { isMobileOpen } = useSidebar();
+  const [scrollVisible, setIsVisible] = useState(true);
+  // Con il drawer aperto la navbar resta: contiene il bottone che lo chiude.
+  const isVisible = scrollVisible || isMobileOpen;
   const [isAtTop, setIsAtTop] = useState(true);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);

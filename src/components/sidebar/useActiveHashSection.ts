@@ -46,12 +46,23 @@ export function useActiveHashSection(ids: string[]): string | null {
       setActiveId((prev) => (prev === current ? prev : current));
     }
 
+    // Al più un calcolo per frame: lo scroll può emettere molti eventi per frame.
+    let frame = 0;
+    function schedule() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        computeActive();
+      });
+    }
+
     computeActive();
-    window.addEventListener("scroll", computeActive, { passive: true });
-    window.addEventListener("resize", computeActive);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", computeActive);
-      window.removeEventListener("resize", computeActive);
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [pathname, idsKey]);
 

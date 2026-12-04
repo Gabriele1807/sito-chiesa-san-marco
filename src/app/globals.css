@@ -69,7 +69,7 @@
 :root {
   --dock-width: 240px;
   --dock-width-compact: 72px;
-  --dock-bottom-height: 72px;
+  --dock-bottom-height: 64px;
   --topbar-height: 56px;
   --topbar-offset: var(--topbar-height);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -103,7 +103,7 @@ body {
 }
 
 .main-shell {
-  padding-bottom: var(--dock-bottom-height);
+  padding-bottom: calc(var(--dock-bottom-height) + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 1024px) {
@@ -162,10 +162,6 @@ a {
   transition: background-color 0.2s var(--ease-out-expo), color 0.2s var(--ease-out-expo);
 }
 
-.sidebar-panel {
-  will-change: transform, opacity;
-  transform: translate3d(0, 0, 0);
-}
 
 @layer base {
   :focus-visible {

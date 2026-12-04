@@ -324,12 +324,12 @@ export default function SidebarDock() {
 
       <aside
         id="mobile-sidebar"
-        style={{
-          width: "var(--dock-width)",
-          top: "var(--topbar-offset)",
-          height: "calc(100vh - var(--topbar-offset))",
-        }}
-        className={`sidebar-panel binding fixed start-0 z-40 flex flex-col min-h-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-[width,translate,opacity] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
+        style={{ width: "var(--dock-width)" }}
+        // Altezza da top/bottom, non da 100vh: su telefono 100vh supera lo
+        // schermo visibile. Il padding della navbar è costante, così il dock
+        // non salta quando la navbar si nasconde scorrendo. Sotto lg il drawer
+        // finisce sopra la barra in basso, che resta visibile e cliccabile.
+        className={`sidebar-panel binding fixed start-0 top-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-40 flex flex-col min-h-0 pt-[var(--topbar-height)] lg:bottom-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-[width,translate,opacity] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
         ref={panelRef}
         aria-label={tSidebar("navigazione")}
         inert={drawerHidden}
@@ -361,7 +361,9 @@ export default function SidebarDock() {
           })}
         </div>
 
-        <div className="border-t border-gilt/20 px-2 py-3 space-y-2">
+        {/* Utility desktop e toggle del compatto: sotto lg le utility sono in
+            cima al drawer e il compatto non esiste. */}
+        <div className="border-t border-gilt/20 px-2 py-3 space-y-2 max-lg:hidden">
           <nav aria-label={tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}>
             <p className="rubric hidden mb-1.5 ps-[19px] pe-3 whitespace-nowrap text-gilt/80 transition-opacity duration-150 lg:flex dock-compact:opacity-0">
               {tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}
