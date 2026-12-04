@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
+import { DOCK_COMPACT_KEY } from "./dock-compact-script";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
@@ -31,22 +32,13 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   const [isCompact, setIsCompact] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const stored = window.localStorage.getItem("dock_compact") === "true";
-    // Letto dopo l'idratazione di proposito: leggerlo nello stato iniziale
-    // renderebbe il client diverso dall'HTML del server (hydration mismatch).
+    // Lo script inline (dock-compact-script.ts) ha già messo l'attributo prima
+    // del primo paint: qui lo stato React si allinea, senza riscrivere nulla.
+    // Leggerlo nello stato iniziale renderebbe il client diverso dall'HTML del
+    // server (hydration mismatch); l'aspetto dipende comunque solo dal CSS.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsCompact(stored);
+    setIsCompact(document.documentElement.dataset.dock === "compact");
   }, []);
-
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.documentElement.style.setProperty("--dock-width", isCompact ? "72px" : "240px");
-
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem("dock_compact", isCompact ? "true" : "false");
-    }
-  }, [isCompact]);
 
   // Desktop (≥ lg): il dock è sempre visibile e il drawer non esiste.
   // Prima dell'idratazione vale false: il drawer chiuso è comunque fuori schermo.
@@ -95,7 +87,21 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   const openMobile = useCallback(() => setIsMobileOpen(true), []);
   const closeMobile = useCallback(() => setIsMobileOpen(false), []);
   const toggleMobile = useCallback(() => setIsMobileOpen((prev) => !prev), []);
-  const toggleCompact = useCallback(() => setIsCompact((prev) => !prev), []);
+  // Attributo e preferenza si scrivono nel gestore del click, non in un
+  // effetto: un effetto al montaggio sovrascriveva il valore salvato prima
+  // di averlo letto, e il dock tornava largo a ogni ricarica.
+  const toggleCompact = useCallback(() => {
+    const root = document.documentElement;
+    const next = root.dataset.dock !== "compact";
+    if (next) root.dataset.dock = "compact";
+    else delete root.dataset.dock;
+    try {
+      window.localStorage.setItem(DOCK_COMPACT_KEY, next ? "true" : "false");
+    } catch {
+      // Storage non disponibile (es. navigazione privata): vale per la visita.
+    }
+    setIsCompact(next);
+  }, []);
 
   const value = useMemo<SidebarContextValue>(
     () => ({

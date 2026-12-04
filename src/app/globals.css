@@ -56,6 +56,16 @@
   --font-serif: var(--font-display), var(--font-coptic), serif;
 }
 
+/* Dock compatto: solo da lg in su, e solo dall'attributo che lo script
+   inline mette su <html> prima del primo paint (dock-compact-script.ts). */
+@custom-variant dock-compact {
+  @media (width >= 64rem) {
+    html[data-dock="compact"] & {
+      @slot;
+    }
+  }
+}
+
 :root {
   --dock-width: 240px;
   --dock-width-compact: 72px;
@@ -97,9 +107,14 @@ body {
 }
 
 @media (min-width: 1024px) {
+  html[data-dock="compact"] {
+    --dock-width: var(--dock-width-compact);
+  }
   .main-shell {
     padding-inline-start: var(--dock-width);
     padding-bottom: 0;
+    /* Stessa durata e curva del dock: il contenuto lo segue, non salta */
+    transition: padding-inline-start 220ms var(--ease-out-expo);
   }
 }
 

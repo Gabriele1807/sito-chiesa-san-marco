@@ -17,6 +17,7 @@ import RegisterModal from "@/components/auth/RegisterModal";
 import PwaManager from "@/components/pwa/PwaManager";
 import CookieBanner from "@/components/consent/CookieBanner";
 import { EARLY_INSTALL_PROMPT_SCRIPT } from "@/components/pwa/early-install-script";
+import { DOCK_COMPACT_SCRIPT } from "@/components/sidebar/dock-compact-script";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -161,6 +162,7 @@ export default async function RootLayout({
         className={`${bodyFont.variable} ${displayFont.variable} ${rubricFont.variable} ${arabicFont.variable} ${arabicDisplayFont.variable} ${copticFont.variable} force-motion antialiased`}
         suppressHydrationWarning
       >
+        <script dangerouslySetInnerHTML={{ __html: DOCK_COMPACT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: EARLY_INSTALL_PROMPT_SCRIPT }} />
         <script
           type="application/ld+json"

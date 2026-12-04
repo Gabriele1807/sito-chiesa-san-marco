@@ -11,9 +11,6 @@ import { infoSection, modeToggleItems, primarySection, utilitySection } from "./
 import { useSidebar } from "./SidebarContext";
 import { useActiveHashSection } from "./useActiveHashSection";
 
-const DOCK_WIDTH = 240;
-const DOCK_WIDTH_COMPACT = 72;
-
 export default function SidebarDock() {
   const pathname = usePathname();
   const tNav = useTranslations("nav");
@@ -244,18 +241,14 @@ export default function SidebarDock() {
     const isSelected = isToggle && item.actionId === "toggleDock" ? isCompact : false;
     const isActiveState = active || isSelected;
 
-    const spacingClass = isCompact
-      ? "justify-center px-2 py-2.5"
-      : isToggle
-      ? "gap-2 px-3 py-2"
-      : "gap-2.5 px-3 py-2";
-    const baseClass = `sidebar-link group flex min-h-11 w-full items-center rounded-[2px] text-start text-[0.9375rem] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gilt ${spacingClass}`;
-    const labelClass = `min-w-0 flex-1 overflow-hidden transition-[max-width,opacity,transform] duration-200 ease-out ${
-      isCompact ? "max-w-0 opacity-0 -translate-x-2 rtl:translate-x-2" : "max-w-[168px] opacity-100 translate-x-0"
-    }`;
-    const badgeClass = `overflow-hidden transition-[max-width,opacity,transform] duration-200 ease-out ${
-      isCompact ? "max-w-0 opacity-0 translate-x-1 rtl:-translate-x-1" : "max-w-[64px] opacity-100 translate-x-0"
-    }`;
+    // Geometria identica nei due stati: l'icona resta al centro della
+    // colonna compatta (8px del dock + 19px + 9px = 36px), le etichette
+    // vengono solo tagliate dalla larghezza del dock e sfumano. Lo stato
+    // compatto è nel CSS (variante dock-compact, solo da lg), non in React:
+    // così il primo paint è già giusto.
+    const baseClass = `sidebar-link group flex min-h-11 w-full items-center gap-2.5 overflow-hidden rounded-[2px] py-2 ps-[19px] pe-3 text-start text-[0.9375rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gilt`;
+    const labelClass = "min-w-0 flex-1 transition-opacity duration-150 dock-compact:opacity-0";
+    const badgeClass = "transition-opacity duration-150 dock-compact:opacity-0";
     const subLabelClass = isActiveState ? "text-gilt-soft/80" : "text-gilt-soft/65";
 
     if (isComingSoon) {
@@ -310,11 +303,12 @@ export default function SidebarDock() {
         key={item.id}
         type="button"
         onClick={() => handleAction(item)}
+        aria-pressed={isToggle ? isSelected : undefined}
         className={`${baseClass} ${activeClass}`}
         title={label}
       >
         <Icon className="h-4.5 w-4.5 shrink-0" />
-        <span className={labelClass}>{label}</span>
+        <span className={`${labelClass} truncate`}>{label}</span>
       </button>
     );
   }
@@ -331,13 +325,12 @@ export default function SidebarDock() {
       <aside
         id="mobile-sidebar"
         style={{
-          width: isCompact ? DOCK_WIDTH_COMPACT : DOCK_WIDTH,
+          width: "var(--dock-width)",
           top: "var(--topbar-offset)",
           height: "calc(100vh - var(--topbar-offset))",
         }}
-        className={`sidebar-panel binding fixed start-0 z-40 flex flex-col min-h-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-[width,translate,opacity] duration-300 ease-out ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
+        className={`sidebar-panel binding fixed start-0 z-40 flex flex-col min-h-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-[width,translate,opacity] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
         ref={panelRef}
-        data-compact={isCompact ? "true" : "false"}
         aria-label={tSidebar("navigazione")}
         inert={drawerHidden}
       >
@@ -352,12 +345,12 @@ export default function SidebarDock() {
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2 py-3 pb-6 lg:pb-3">
+        <div className="flex-1 min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain px-2 py-3 pb-6 lg:pb-3">
           {sections.map((section) => {
             const sectionLabel = tSidebar(section.labelKey as Parameters<typeof tSidebar>[0]);
             return (
               <nav key={section.id} aria-label={sectionLabel} className="mb-5">
-                <p className={`rubric px-3 mb-1.5 text-gilt/80 ${isCompact ? "sr-only" : ""}`}>
+                <p className="rubric mb-1.5 ps-[19px] pe-3 whitespace-nowrap text-gilt/80 transition-opacity duration-150 dock-compact:opacity-0">
                   {sectionLabel}
                 </p>
                 <div className="space-y-0.5">
@@ -370,7 +363,7 @@ export default function SidebarDock() {
 
         <div className="border-t border-gilt/20 px-2 py-3 space-y-2">
           <nav aria-label={tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}>
-            <p className={`rubric hidden px-3 mb-1.5 text-gilt/80 lg:flex ${isCompact ? "sr-only" : ""}`}>
+            <p className="rubric hidden mb-1.5 ps-[19px] pe-3 whitespace-nowrap text-gilt/80 transition-opacity duration-150 lg:flex dock-compact:opacity-0">
               {tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}
             </p>
             <div className="hidden space-y-1 lg:block">
@@ -380,7 +373,7 @@ export default function SidebarDock() {
               </div>
             </div>
           </nav>
-          <div className={`flex items-center ${isCompact ? "justify-center" : "justify-start"} gap-2 pt-2`}>
+          <div className="pt-2">
             {modeToggleItems.map((item) => renderItem(item))}
           </div>
         </div>
