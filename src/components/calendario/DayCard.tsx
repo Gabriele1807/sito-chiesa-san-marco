@@ -75,7 +75,7 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
                 })}
           </p>
           {state?.isAfterSunset && (
-            <p className="text-foreground/80 inline-flex items-center gap-2 text-sm italic">
+            <p className="text-foreground/80 inline-flex items-center gap-2 text-sm italic rtl:not-italic">
               <Moon className="h-3.5 w-3.5" aria-hidden />
               {t("dopoTramonto")}
             </p>

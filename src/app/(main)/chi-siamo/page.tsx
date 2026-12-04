@@ -150,7 +150,7 @@ export default async function ChiSiamoPage() {
       {/* Apertura del capitolo: titolo e testo con il capolettera rosso */}
       <div className="max-w-3xl">
         <SectionHeading as="h1" title={copy.title} />
-        <p className="initial font-text mt-6 max-w-[50ch] text-pretty text-[1.125rem] leading-[1.75] text-foreground/90 sm:text-[1.1875rem]">
+        <p className="initial font-text mt-6 max-w-[50ch] rtl:max-w-[62ch] text-pretty text-[1.125rem] leading-[1.75] text-foreground/90 sm:text-[1.1875rem]">
           {copy.intro}
         </p>
       </div>
