@@ -35,8 +35,8 @@ export function CopticCross({ className = "h-4 w-4" }: SvgProps) {
   );
 }
 
-export function SealStamp({ className = "h-24 w-24" }: SvgProps) {
-  return <span aria-hidden="true" className={`seal-stamp block ${className}`} />;
+export function SealStamp({ className = "h-24 w-24", bold = false }: SvgProps & { bold?: boolean }) {
+  return <span aria-hidden="true" className={`seal-stamp ${bold ? "seal-stamp-bold" : ""} block ${className}`} />;
 }
 
 export function RuleCross({ className = "text-border" }: SvgProps) {

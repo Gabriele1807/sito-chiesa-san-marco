@@ -247,23 +247,27 @@ a {
     border-top: 1px solid currentColor;
   }
 
-  /* Sigillo impresso: il logo (trasparente) usato come maschera */
+  /* Sigillo impresso: solo il tratto dell'incisione (public/seal-line.png,
+     ricavato dal logo) usato come maschera, nel colore corrente */
   .seal-stamp {
     background-color: currentColor;
-    -webkit-mask: url("/logo-san-marco.png") center / contain no-repeat;
-    mask: url("/logo-san-marco.png") center / contain no-repeat;
+    -webkit-mask: url("/seal-line.png") center / contain no-repeat;
+    mask: url("/seal-line.png") center / contain no-repeat;
     aspect-ratio: 996 / 978;
+  }
+  /* Sotto i ~120px il tratto fine sparisce: versione con tratto ingrossato */
+  .seal-stamp-bold {
+    -webkit-mask-image: url("/seal-line-bold.png");
+    mask-image: url("/seal-line-bold.png");
   }
 
   /* Pelle della legatura: grana appena percepibile, nessun gradiente decorativo */
   .binding {
     background-color: var(--color-binding);
     color: var(--color-gilt-soft);
-    background-image:
-      radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1.2px),
-      radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.2px);
-    background-size: 5px 5px, 7px 7px;
-    background-position: 0 0, 2px 3px;
+    /* Grana del cuoio: rumore frattale SVG a bassa opacità */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
   }
 
   /* Filetto dorato impresso sulla legatura */

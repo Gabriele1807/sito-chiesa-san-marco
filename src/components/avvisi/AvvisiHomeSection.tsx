@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SectionHeading from "@/components/ornament/SectionHeading";
 import { getTranslations } from "next-intl/server";
 import { getActiveAvvisi } from "@/lib/db";
 import AvvisoItem from "./AvvisoItem";
@@ -20,23 +21,23 @@ export default async function AvvisiHomeSection() {
     <section
       id="avvisi"
       aria-labelledby="avvisi-title"
-      className="animate-fade-in-up mt-10 sm:mt-12"
+      className="mt-12 sm:mt-16"
     >
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h2 id="avvisi-title" className="font-display text-foreground mt-2 text-2xl sm:text-3xl">
-            {t("titolo")}
-          </h2>
-        </div>
-        <Link
-          href="/avvisi"
-          className="text-accent inline-flex min-h-10 items-center text-sm font-semibold hover:underline"
-        >
-          {t("vediTutti")}
-          {avvisi.length > HOME_LIMIT ? ` (${avvisi.length})` : ""}
-        </Link>
-      </div>
+      <SectionHeading
+        id="avvisi-title"
+        title={t("titolo")}
+        rubric={t("eyebrow")}
+        action={
+          <Link
+            href="/avvisi"
+            className="text-accent decoration-accent/30 hover:decoration-accent inline-flex min-h-10 items-center text-sm font-medium underline underline-offset-4"
+          >
+            {t("vediTutti")}
+            {avvisi.length > HOME_LIMIT ? ` (${avvisi.length})` : ""}
+          </Link>
+        }
+        className="mb-5"
+      />
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {views.map((view) => (
           <AvvisoItem key={view.id} avviso={view} />

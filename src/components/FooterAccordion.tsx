@@ -44,20 +44,21 @@ export function FooterAccordion({
   }, [isOpen]);
 
   return (
-    <div ref={containerRef} className={`${!isLast ? "border-b border-border/50" : ""}`}>
+    <div ref={containerRef} className={`${!isLast ? "border-b border-gilt/20" : ""}`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between py-4 text-sm font-semibold text-foreground/80 hover:text-accent transition-colors"
+        className="rubric w-full min-h-12 justify-between py-3 !text-gilt transition-colors hover:!text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt"
+        aria-expanded={isOpen}
       >
         <span>{title}</span>
         <ChevronDown
           size={18}
-          className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`shrink-0 self-center transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
       <div
         ref={contentRef}
-        className={`overflow-hidden transition-all duration-300 ${
+        className={`overflow-hidden transition-[max-height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isOpen ? "max-h-96" : "max-h-0"
         }`}
       >

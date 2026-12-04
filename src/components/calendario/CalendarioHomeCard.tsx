@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarRange } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { copticToday, nextLocalMidnight } from "@/lib/calendario/today";
 import { useSectionAccess } from "@/components/useSectionAccess";
 import { useLiveClock, type ClockSnapshot } from "./useLiveClock";
@@ -16,9 +16,9 @@ const SECTION_ID = "calendario";
  * Altezza fissa in ogni stato (caricamento, visibile, nascosta): la card è
  * nell'hero e non deve spostare ciò che sta sotto.
  */
-const SLOT = "h-[8rem]";
-const FRAME =
-  "rounded-[1.75rem] border border-accent/40 bg-gradient-to-br from-surface to-surface-2 shadow-sm sm:rounded-3xl";
+const SLOT = "h-[9.5rem]";
+/** Voce della "prima pagina" della home: niente riquadro, solo carta. */
+const FRAME = "";
 
 /** "30 Baba 1743 A.M." del giorno civile, o null se il calcolo non riesce. */
 function todayLabel(clock: ClockSnapshot, locale: string, era: string): string | null {
@@ -43,12 +43,10 @@ export default function CalendarioHomeCard() {
 
   if (access === null) {
     return (
-      <div className={`${SLOT} ${FRAME} flex items-center gap-4 px-5`} aria-hidden>
-        <div className="bg-surface-2 h-11 w-11 shrink-0 animate-pulse" />
-        <div className="flex-1 space-y-2">
-          <div className="bg-surface-2 h-3 w-28 animate-pulse rounded" />
-          <div className="bg-surface-2 h-4 w-40 animate-pulse rounded" />
-        </div>
+      <div className={`${SLOT} ${FRAME} flex flex-col justify-center gap-2.5 px-1 sm:px-6`} aria-hidden>
+        <div className="bg-surface-2 h-3.5 w-28 animate-pulse" />
+        <div className="bg-surface-2 h-7 w-52 animate-pulse" />
+        <div className="bg-surface-2 h-3 w-40 animate-pulse" />
       </div>
     );
   }
@@ -60,48 +58,43 @@ export default function CalendarioHomeCard() {
 
   return (
     <div
-      className={`${SLOT} ${FRAME} animate-fade-in-up relative flex items-center gap-4 px-5 transition-shadow hover:shadow-md`}
-      style={{ animationDelay: "200ms" }}
+      className={`${SLOT} ${FRAME} group relative flex items-center gap-4 px-1 transition-colors hover:bg-surface-alt/60 sm:px-6`}
     >
-      <div className="border-accent/40 flex h-11 w-11 shrink-0 items-center justify-center border">
-        <CalendarRange className="text-accent h-5 w-5" aria-hidden />
-      </div>
       <div className="min-w-0 flex-1">
-        <h3 className="eyebrow">
+        <h3 className="rubric">
           <Link
             href="/calendario"
             aria-describedby={`${id}-desc`}
-            className="focus-visible:after:ring-gold after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-offset-2 sm:after:rounded-3xl"
+            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold"
           >
             {t("home.titolo")}
           </Link>
         </h3>
         <div id={`${id}-desc`}>
           {today === undefined ? (
-            <div className="bg-surface-2 mt-1.5 h-5 w-44 animate-pulse rounded" aria-hidden />
+            <div className="bg-surface-2 mt-2 h-7 w-52 animate-pulse" aria-hidden />
           ) : (
             today && (
-              <p className="font-display text-foreground mt-1 truncate text-lg leading-snug">
+              <p className="font-display text-foreground mt-1 truncate text-[1.625rem] leading-tight sm:text-[1.75rem]">
                 {t("home.oggi", { data: today })}
               </p>
             )
           )}
-          <p className="text-foreground/60 mt-0.5 truncate text-xs">{t("home.descrizione")}</p>
+          <p className="text-foreground/60 mt-1 truncate text-sm">{t("home.descrizione")}</p>
         </div>
         {/* Secondo collegamento sopra il link "esteso" della card. */}
         <Link
           href="/calendario/feste"
-          className="text-accent hover:text-accent/80 focus-visible:ring-gold relative z-10 mt-1 inline-flex min-h-6 items-center gap-1 rounded text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none"
+          className="text-accent decoration-accent/30 hover:decoration-accent relative z-10 mt-2 inline-flex min-h-8 items-center gap-1 text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           {t("festeAnno.titolo")}
-          <span aria-hidden className="inline-block rtl:-scale-x-100">
-            →
-          </span>
+          <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
         </Link>
       </div>
-      <span aria-hidden className="text-accent inline-block shrink-0 text-lg rtl:-scale-x-100">
-        →
-      </span>
+      <ArrowRight
+        className="text-accent h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+        aria-hidden
+      />
     </div>
   );
 }
