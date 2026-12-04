@@ -65,11 +65,11 @@ export default function IconaQRSection({ slug }: Props) {
   }
 
   return (
-    <div className="bg-gradient-to-br from-accent/5 to-primary/5 rounded-xl border border-accent/20 p-4 sm:p-5">
+    <div className="bg-gradient-to-br from-accent/5 to-primary/5 rounded-[2px] border border-accent/20 p-4 sm:p-5">
       <h3 className="font-bold text-foreground mb-3">{t("qrIcona")}</h3>
       {/* Sotto i 400px il QR va sopra ai pulsanti: affiancati, "Scarica QR" andava a capo. */}
       <div className="flex flex-col items-center gap-4 min-[400px]:flex-row min-[400px]:items-start">
-        <div className="shrink-0 bg-surface p-3 rounded-lg shadow-sm">
+        <div className="shrink-0 bg-surface p-3 rounded-[2px] ">
           <QRCode
             id="qr-code-svg"
             value={iconUrl}
@@ -83,7 +83,7 @@ export default function IconaQRSection({ slug }: Props) {
           {/* FIX [11] — Download button with visual feedback */}
           <button
             onClick={handleDownloadQR}
-            className={`w-full min-h-11 flex items-center justify-center gap-2 px-4 py-2.5 text-white text-sm font-medium rounded-xl transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
+            className={`w-full min-h-11 flex items-center justify-center gap-2 px-4 py-2.5 text-white text-sm font-medium rounded-[2px] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
               qrScaricato ? "bg-sage hover:bg-sage" : "bg-accent hover:bg-accent-light"
             }`}
           >

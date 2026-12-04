@@ -4,6 +4,7 @@ import { ExternalLink, PlayCircle } from "lucide-react";
 import { getVideoCorsi } from "@/lib/db";
 import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 export const revalidate = 60;
 
@@ -21,13 +22,7 @@ export default async function VideoCorsiPage() {
     <SectionVisibilityGate sectionId="video-corsi" title={t("sezioneVideoTitolo")}>
       <div className="space-y-8">
         <div>
-          <p className="eyebrow mb-2">{t("sezioneVideoTitolo")}</p>
-          <h1 className="mb-3 font-display text-3xl text-foreground sm:text-4xl">
-            {t("sezioneVideoTitolo")}
-          </h1>
-          <p className="max-w-2xl text-foreground/60">
-            {t("sezioneVideoDescrizione")}
-          </p>
+          <SectionHeading as="h1" title={t("sezioneVideoTitolo")} description={t("sezioneVideoDescrizione")} />
         </div>
 
         <section className="space-y-5">
@@ -43,7 +38,7 @@ export default async function VideoCorsiPage() {
                 href={video.urlVideo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group overflow-hidden rounded-xl border bg-surface-alt/40 shadow-sm transition-colors hover:bg-surface-alt/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
+                className={`group overflow-hidden rounded-[2px] border bg-surface-alt/40 transition-colors hover:bg-surface-alt/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
                   index === 0 ? "border-accent/40" : "border-border/70"
                 }`}
               >

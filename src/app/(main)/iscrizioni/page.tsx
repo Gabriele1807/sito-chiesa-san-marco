@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthContext";
 import { CalendarDays, MapPin, ClipboardList, LogIn } from "lucide-react";
 import Link from "next/link";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 interface IscrizioneArricchita {
   _id?: string;
@@ -100,13 +101,7 @@ export default function IscrizioniPage() {
     return (
       <div className="space-y-8">
         <div>
-          <p className="eyebrow mb-2 animate-fade-in-up">{t("titolo")}</p>
-          <h1 className="font-display text-3xl sm:text-4xl text-foreground mb-3 animate-fade-in-up">
-            {t("titolo")}
-          </h1>
-          <p className="text-foreground/60 leading-relaxed max-w-2xl animate-fade-in-up [animation-delay:100ms]">
-            {t("sottotitolo")}
-          </p>
+          <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
         </div>
         <div className="flex flex-col items-center justify-center py-20 text-center animate-fade-in-up [animation-delay:200ms]">
           <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6">
@@ -131,13 +126,7 @@ export default function IscrizioniPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <p className="eyebrow mb-2 animate-fade-in-up">{t("titolo")}</p>
-        <h1 className="font-display text-3xl sm:text-4xl text-foreground mb-3 animate-fade-in-up">
-          {t("titolo")}
-        </h1>
-        <p className="text-foreground/60 leading-relaxed max-w-2xl animate-fade-in-up [animation-delay:100ms]">
-          {t("sottotitolo")}
-        </p>
+        <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
       </div>
 
       {/* Loading */}
@@ -152,7 +141,7 @@ export default function IscrizioniPage() {
 
       {/* Errore */}
       {!loading && error && (
-        <div className="bg-danger/10 border border-danger/20 rounded-xl p-6 text-center animate-fade-in">
+        <div className="bg-danger/10 border border-danger/20 rounded-[2px] p-6 text-center animate-fade-in">
           <p className="text-danger text-sm">{error}</p>
         </div>
       )}
@@ -182,7 +171,7 @@ export default function IscrizioniPage() {
             return (
               <div
                 key={isc._id ?? index}
-                className="bg-surface rounded-xl border border-border shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200"
+                className="bg-surface rounded-[2px] border border-border overflow-hidden transition-shadow duration-200"
               >
                 {/* Header card evento */}
                 <div className="bg-primary px-5 py-3 flex items-center justify-between flex-wrap gap-3">
@@ -190,7 +179,7 @@ export default function IscrizioniPage() {
                     {isc.eventoTitolo}
                   </h3>
                   <div className="flex items-center gap-2">
-                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg ${registrationTypeInfo.classes} text-xs font-semibold flex-shrink-0`}>
+                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] ${registrationTypeInfo.classes} text-xs font-semibold flex-shrink-0`}>
                       {registrationTypeInfo.icon} {registrationTypeInfo.label}
                     </span>
                     {isc.createdAt && (
@@ -222,7 +211,7 @@ export default function IscrizioniPage() {
                   {/* Dati iscrizione */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <div className="space-y-1">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-foreground/40">
+                      <p className="text-sm font-medium text-foreground/60">
                         {t("partecipante")}
                       </p>
                       <p className="text-sm font-semibold text-foreground">
@@ -230,7 +219,7 @@ export default function IscrizioniPage() {
                       </p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-foreground/40">
+                      <p className="text-sm font-medium text-foreground/60">
                         {t("padre")}
                       </p>
                       <p className="text-sm font-medium text-foreground/70">
@@ -240,8 +229,8 @@ export default function IscrizioniPage() {
                   </div>
 
                   {isc.eventoReferente && (
-                    <div className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-3">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-warning/80">
+                    <div className="rounded-[2px] border border-warning/30 bg-warning/10 px-3 py-3">
+                      <p className="text-sm font-medium text-warning/80">
                         {t("referenteLabel")}
                       </p>
                       <p className="mt-1 text-sm font-semibold text-foreground">
@@ -257,7 +246,7 @@ export default function IscrizioniPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-border">
                       {isc.telefono && (
                         <div className="space-y-1">
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-foreground/40">
+                          <p className="text-sm font-medium text-foreground/60">
                             {t("telefono")}
                           </p>
                           <p className="text-sm text-foreground/70">{isc.telefono}</p>
@@ -265,7 +254,7 @@ export default function IscrizioniPage() {
                       )}
                       {isc.email && (
                         <div className="space-y-1">
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-foreground/40">
+                          <p className="text-sm font-medium text-foreground/60">
                             {t("email")}
                           </p>
                           <p className="text-sm text-foreground/70 break-all">{isc.email}</p>
@@ -275,7 +264,7 @@ export default function IscrizioniPage() {
                   )}
 
                   {isc.note && (
-                    <div className="bg-surface-alt rounded-lg px-3 py-2">
+                    <div className="bg-surface-alt rounded-[2px] px-3 py-2">
                       <p className="text-xs text-foreground/60 italic">{isc.note}</p>
                     </div>
                   )}

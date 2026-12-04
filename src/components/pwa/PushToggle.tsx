@@ -97,16 +97,16 @@ export default function PushToggle() {
   return (
     <section
       aria-labelledby="push-toggle-title"
-      className="border-border bg-surface rounded-2xl border p-4 sm:p-5"
+      className="border-border bg-surface rounded-[2px] border p-4 sm:p-5"
     >
       <div className="flex items-start gap-3">
         <div
-          className={`rounded-full p-2 ${status === "on" ? "bg-success/10 text-success" : "bg-accent/10 text-accent"}`}
+          className={`p-0.5 ${status === "on" ? "text-success" : "text-accent"}`}
         >
           <Icon className="h-5 w-5" aria-hidden />
         </div>
         <div className="min-w-0 flex-1 space-y-2">
-          <h2 id="push-toggle-title" className="text-foreground font-bold">
+          <h2 id="push-toggle-title" className="font-display text-foreground text-lg">
             {t("pushTitle")}
           </h2>
 

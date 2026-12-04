@@ -6,7 +6,8 @@ import { useLocale } from "next-intl";
 import Link from "next/link";
 import { format } from "date-fns";
 import { it, ar } from "date-fns/locale";
-import { CalendarDays, MapPin, Users, X, AlertTriangle, Lock, BadgeInfo, Info, Plus, Trash2 } from "lucide-react";
+import { CalendarDays, MapPin, Users, X, AlertTriangle, Lock, BadgeInfo, Info, Plus, Trash2, Check } from "lucide-react";
+import { CopticCross } from "@/components/ornament/Ornament";
 import type { Evento, RaccoglimentoPoint } from "@/types";
 import { toGDriveImageUrl } from "@/lib/gdrive";
 import { useAuth } from "@/components/auth/AuthContext";
@@ -351,21 +352,15 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
 
   if (!isAuthenticated) {
     return (
-      <div className="animate-fade-in-up rounded-2xl border border-border bg-surface px-6 py-10 text-center shadow-sm sm:px-10">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-          <Lock className="h-8 w-8 text-primary" />
-        </div>
-        <h2 className="mt-5 text-2xl font-bold text-foreground">
+      <div className="border-y border-foreground/15 px-6 py-12 text-center sm:px-10">
+        <Lock className="mx-auto h-7 w-7 text-accent" aria-hidden />
+        <h2 className="mt-4 font-display text-[1.75rem] font-medium text-foreground">
           {t("guestTitle")}
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-foreground/60 sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-foreground/70 sm:text-base">
           {t("guestDescription")}
         </p>
-        <div className="mx-auto mt-8 inline-flex items-center gap-2 rounded-full border border-border bg-surface-alt px-4 py-2 text-xs font-medium text-foreground/70">
-          <Lock className="h-3.5 w-3.5" />
-          <span>{t("guestDescription")}</span>
-        </div>
-        <div className="mx-auto mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <div className="mx-auto mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <button type="button" onClick={() => setShowLoginModal(true)} className="btn-primary">
             {tAuth("loginButton")}
           </button>
@@ -379,8 +374,8 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
 
   if (eventi.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border bg-surface px-6 py-12 text-center shadow-sm">
-        <p className="text-sm font-semibold text-foreground">Nessun evento disponibile al momento.</p>
+      <div className="empty-state">
+        <p className="font-display text-xl text-foreground">Nessun evento disponibile al momento.</p>
         <p className="mt-2 text-sm text-foreground/60">Torna più tardi quando saranno pubblicati nuovi eventi.</p>
       </div>
     );
@@ -388,7 +383,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
 
   return (
     <>
-      <div className="grid gap-6">
+      <div className="divide-y divide-foreground/10 border-y border-foreground/15">
         {eventi.map((evento, index) => {
           const rimasti = postiRimasti(evento);
           const esaurito = rimasti !== null && rimasti <= 0;
@@ -396,35 +391,32 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
           return (
             <div
               key={evento.id}
-              className={`group card-hover bg-surface rounded-xl shadow-sm overflow-hidden animate-fade-in-up ${
-                isNext ? "border-2 border-accent/40" : "border border-border/70"
-              }`}
-              style={{ animationDelay: `${index * 80}ms` }}
+              className="py-7"
             >
-              <div className="flex flex-col sm:flex-row">
+              <div className="flex flex-col gap-5 sm:flex-row sm:gap-7">
                 {evento.immagine ? (
-                  <div className="sm:w-48 h-40 sm:h-auto bg-surface-alt shrink-0 overflow-hidden">
+                  <div className="sm:w-52 h-44 sm:h-40 shrink-0 overflow-hidden border border-foreground/15 bg-surface-alt p-1">
                     <img
                       src={toGDriveImageUrl(evento.immagine)}
                       alt={evento.titolo}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                 ) : (
-                  <div className="sm:w-32 bg-primary flex sm:flex-col items-center justify-center p-4 gap-2 sm:gap-0">
-                    <CalendarDays className="w-5 h-5 text-accent" />
-                    <span className="text-white font-bold text-sm sm:text-center sm:mt-1">
+                  <div className="sm:w-28 flex sm:flex-col items-center sm:items-center gap-2 sm:gap-1 sm:pt-1 text-accent">
+                    <CalendarDays className="w-5 h-5" aria-hidden />
+                    <span className="font-display text-xl lining-nums sm:text-center">
                       {new Date(evento.data).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}
                     </span>
                   </div>
                 )}
 
-                <div className="flex-1 p-6">
+                <div className="flex-1 min-w-0">
                   {isNext && (
-                    <p className="eyebrow mb-1.5">{t("titolo")}</p>
+                    <p className="rubric mb-1 text-sm"><CopticCross className="h-3 w-3 self-center" />{t("titolo")}</p>
                   )}
-                  <h3 className="font-display text-xl text-foreground">{evento.titolo}</h3>
-                  <div className="flex flex-wrap gap-4 mt-2 text-sm text-foreground/60">
+                  <h3 className="font-display text-[1.5rem] leading-snug text-foreground">{evento.titolo}</h3>
+                  <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-2 text-[0.9375rem] text-foreground/65">
                     <span className="flex items-center gap-1">
                       <CalendarDays className="w-3.5 h-3.5" />
                       {formatDate(evento.data)}
@@ -440,7 +432,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                       </span>
                     )}
                   </div>
-                  <p className="text-foreground/70 mt-3 text-sm leading-relaxed">
+                  <p className="text-foreground/80 mt-3 max-w-[68ch] text-base leading-relaxed">
                     {evento.descrizione}
                   </p>
                   <button
@@ -459,17 +451,17 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
 
       {/* Registration modal */}
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-surface rounded-2xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto animate-scale-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1512]/55 p-4 animate-fade-in">
+          <div className="bg-surface rounded-[2px] shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto animate-scale-in">
 
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-border sticky top-0 bg-surface z-10">
-              <h3 className="text-base font-semibold text-foreground">
+              <h3 className="font-display text-xl text-foreground">
                 {enrollmentFor === null ? t("perChiIscrizione") : t("formTitolo")}
               </h3>
               <button
                 onClick={closeForm}
-                className="p-1 rounded-lg hover:bg-surface-2 transition-colors cursor-pointer"
+                className="p-1 rounded-[2px] hover:bg-surface-2 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5 text-foreground/60" />
               </button>
@@ -479,10 +471,10 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
             {/* Step 1: Scelta per chi iscriversi (solo se loggato e non selezionato) */}
             {isAuthenticated && enrollmentFor === null && (
               <div className="p-6 space-y-5 bg-surface">
-                <div className="rounded-xl border border-primary/10 bg-primary/5 px-4 py-3">
+                <div className="rounded-[2px] border border-primary/10 bg-primary/5 px-4 py-3">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary/60">
+                      <p className="text-sm font-medium text-foreground/60">
                         {t("stepIndicator", { current: 1, total: 2 })}
                       </p>
                       <p className="mt-1 text-sm font-medium text-foreground">
@@ -497,7 +489,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
 
                 {/* Titolo + descrizione */}
                 <div className="text-center">
-                  <h2 className="text-lg font-semibold text-foreground">{t("perChiIscrizione")}</h2>
+                  <h2 className="font-display text-xl text-foreground">{t("perChiIscrizione")}</h2>
                   <p className="text-sm text-foreground/60 mt-1">{t("perChiIscrizioneDesc")}</p>
                 </div>
 
@@ -561,10 +553,10 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
             {enrollmentFor !== null && !submitted && (
               <form onSubmit={handleSubmit} className="p-6 space-y-5">
                 {isAuthenticated && (
-                  <div className="rounded-xl border border-primary/10 bg-primary/5 px-4 py-3">
+                  <div className="rounded-[2px] border border-primary/10 bg-primary/5 px-4 py-3">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary/60">
+                        <p className="text-sm font-medium text-foreground/60">
                           {t("stepIndicator", { current: 2, total: 2 })}
                         </p>
                         <p className="mt-1 text-sm font-medium text-foreground">
@@ -578,16 +570,16 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   </div>
                 )}
 
-                <div className="flex gap-2 items-start bg-warning/10 border border-warning/30 rounded-lg p-3">
+                <div className="flex gap-2 items-start bg-warning/10 border border-warning/30 rounded-[2px] p-3">
                   <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                   <p className="text-xs text-warning leading-relaxed">{t("formAvviso")}</p>
                 </div>
 
                 {selectedEvento?.referente && (
-                  <div className="flex gap-2.5 items-start rounded-lg border border-primary/15 bg-primary/5 p-3">
+                  <div className="flex gap-2.5 items-start rounded-[2px] border border-primary/15 bg-primary/5 p-3">
                     <BadgeInfo className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <div className="space-y-1">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-primary/70">
+                      <p className="text-sm font-medium text-foreground/60">
                         {t("referenteLabel")}
                       </p>
                       <p className="text-sm font-semibold text-foreground">
@@ -601,13 +593,13 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                 )}
 
                 {serverError && (
-                  <div className="bg-danger/10 border border-danger/20 rounded-lg p-3">
+                  <div className="bg-danger/10 border border-danger/20 rounded-[2px] p-3">
                     <p className="text-sm text-danger">{serverError}</p>
                   </div>
                 )}
 
                 {selectedEvento?.paymentDeadline && (
-                  <div className="rounded-xl border border-warning/30 bg-warning/10 p-4">
+                  <div className="rounded-[2px] border border-warning/30 bg-warning/10 p-4">
                     <div className="flex items-start gap-2">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
                       <p className="text-sm font-medium text-warning">
@@ -621,7 +613,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                 {enrollmentFor !== "family" && (
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-xs font-semibold text-foreground/60 uppercase tracking-wide">{t("sezionePartecipante")}</h4>
+                    <h4 className="text-sm font-medium text-foreground/60">{t("sezionePartecipante")}</h4>
                     {enrollmentFor === "me" && (
                       <span className="flex items-center gap-1 text-[10px] font-medium text-primary bg-primary/8 px-2 py-0.5 rounded-full">
                         <Lock className="w-2.5 h-2.5" />
@@ -633,7 +625,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                     <div>
                       <label className="block text-sm font-medium text-foreground/80 mb-1">{t("nome")} <span className="text-danger ms-0.5">*</span></label>
                       {enrollmentFor === "me" ? (
-                        <div className="w-full px-3 py-2 border border-primary/20 bg-primary/5 rounded-lg text-sm text-foreground font-medium">
+                        <div className="w-full px-3 py-2 border border-primary/20 bg-primary/5 rounded-[2px] text-sm text-foreground font-medium">
                           {formData.nome}
                         </div>
                       ) : (
@@ -642,7 +634,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                             type="text"
                             value={formData.nome}
                             onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
-                            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none"
+                            className="input-field"
                             placeholder="Mario"
                           />
                           {errors.nome && <p className="text-xs text-danger mt-1">{errors.nome}</p>}
@@ -652,7 +644,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                     <div>
                       <label className="block text-sm font-medium text-foreground/80 mb-1">{t("cognome")} <span className="text-danger ms-0.5">*</span></label>
                       {enrollmentFor === "me" ? (
-                        <div className="w-full px-3 py-2 border border-primary/20 bg-primary/5 rounded-lg text-sm text-foreground font-medium">
+                        <div className="w-full px-3 py-2 border border-primary/20 bg-primary/5 rounded-[2px] text-sm text-foreground font-medium">
                           {formData.cognome}
                         </div>
                       ) : (
@@ -661,7 +653,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                             type="text"
                             value={formData.cognome}
                             onChange={(e) => setFormData({ ...formData, cognome: e.target.value })}
-                            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none"
+                            className="input-field"
                             placeholder="Rossi"
                           />
                           {errors.cognome && <p className="text-xs text-danger mt-1">{errors.cognome}</p>}
@@ -675,7 +667,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                 {/* Sezione padre */}
                 {enrollmentFor !== "family" && (
                 <div>
-                  <h4 className="text-xs font-semibold text-foreground/60 uppercase tracking-wide mb-2">{t("sezionePadre")}</h4>
+                  <h4 className="text-sm font-medium text-foreground/60 mb-2">{t("sezionePadre")}</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-sm font-medium text-foreground/80 mb-1">{t("padreNome")} <span className="text-danger ms-0.5">*</span></label>
@@ -683,7 +675,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                         type="text"
                         value={formData.padreNome}
                         onChange={(e) => setFormData({ ...formData, padreNome: e.target.value })}
-                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none"
+                        className="input-field"
                         placeholder="Giuseppe"
                       />
                       {errors.padreNome && <p className="text-xs text-danger mt-1">{errors.padreNome}</p>}
@@ -694,27 +686,27 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                         type="text"
                         value={formData.padreCognome}
                         onChange={(e) => setFormData({ ...formData, padreCognome: e.target.value })}
-                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none"
+                        className="input-field"
                         placeholder="Rossi"
                       />
                       {errors.padreCognome && <p className="text-xs text-danger mt-1">{errors.padreCognome}</p>}
                     </div>
                   </div>
-                  <p className="text-xs text-foreground/40 mt-1.5">{t("padreHelper")}</p>
+                  <p className="text-xs text-foreground/60 mt-1.5">{t("padreHelper")}</p>
                 </div>
                 )}
 
                 {selectedEvento?.showRaccoglimento && raccoglimentoPoints.length > 0 && (
                   <div>
-                    <h4 className="text-xs font-semibold text-foreground/60 uppercase tracking-wide mb-2">{t("sezioneRaccoglimento")}</h4>
-                    <div className="rounded-xl border border-primary/15 bg-primary/5 p-4">
+                    <h4 className="text-sm font-medium text-foreground/60 mb-2">{t("sezioneRaccoglimento")}</h4>
+                    <div className="rounded-[2px] border border-primary/15 bg-primary/5 p-4">
                       <div className="space-y-3">
                         {raccoglimentoPoints.map((point) => {
                           const isSelected = formData.raccoglimentoPunto?.label === point.label && formData.raccoglimentoPunto?.orario === point.orario;
                           return (
                             <label
                               key={`${point.label}-${point.orario}`}
-                              className={`flex items-start gap-3 rounded-lg border px-3 py-3 text-sm font-medium transition-colors ${
+                              className={`flex items-start gap-3 rounded-[2px] border px-3 py-3 text-sm font-medium transition-colors ${
                                 isSelected ? "border-primary bg-surface" : "border-border bg-surface/80 hover:border-primary/30"
                               }`}
                             >
@@ -735,7 +727,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                       </div>
                       {errors.raccoglimentoPunto && <p className="mt-2 text-xs text-danger">{errors.raccoglimentoPunto}</p>}
                       {formData.raccoglimentoPunto && (
-                        <div className="mt-3 flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/10 p-3">
+                        <div className="mt-3 flex items-start gap-2 rounded-[2px] border border-warning/30 bg-warning/10 p-3">
                           <Info className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
                           <p className="text-xs leading-relaxed text-warning">
                             {t("raccoglimentoNote", {
@@ -753,14 +745,14 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                 {enrollmentFor === "family" && (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <h4 className="text-xs font-semibold text-foreground/60 uppercase tracking-wide">{t("sezioneFamiglia")}</h4>
-                      <button type="button" onClick={addFamilyMember} disabled={formData.familyMembers.length >= MAX_FAMILY_MEMBERS} className="disabled:opacity-40 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">
+                      <h4 className="text-sm font-medium text-foreground/60">{t("sezioneFamiglia")}</h4>
+                      <button type="button" onClick={addFamilyMember} disabled={formData.familyMembers.length >= MAX_FAMILY_MEMBERS} className="disabled:opacity-40 inline-flex min-h-9 items-center gap-1 rounded-[2px] border border-foreground/25 px-2.5 py-1 text-sm font-medium text-foreground hover:border-foreground/50">
                         <Plus className="h-3.5 w-3.5" /> {t("aggiungiMembro")}
                       </button>
                     </div>
                     <div className="space-y-2">
                       {familyMembers.map((member, index) => (
-                        <div key={index} className="rounded-lg border border-border p-3">
+                        <div key={index} className="rounded-[2px] border border-border p-3">
                           <div className="flex items-center justify-between gap-3 mb-2">
                             <span className="text-sm font-medium text-foreground/80">{t("membro")} {index + 1}</span>
                             <button type="button" onClick={() => removeFamilyMember(index)} className="inline-flex items-center gap-1 text-xs font-medium text-danger">
@@ -773,7 +765,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                               <select
                                 value={member.role}
                                 onChange={(e) => updateFamilyMember(index, "role", e.target.value)}
-                                className="w-full rounded-lg border border-border px-3 py-2 text-sm outline-none focus:border-gold"
+                                className="input-field"
                               >
                                 {availableRolesFor(index).map((option) => (
                                   <option key={option.value} value={option.value}>
@@ -788,7 +780,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                                 type="text"
                                 value={member.fullName}
                                 onChange={(e) => updateFamilyMember(index, "fullName", e.target.value)}
-                                className="w-full rounded-lg border border-border px-3 py-2 text-sm outline-none focus:border-gold"
+                                className="input-field"
                                 placeholder={t("nomeCognomePlaceholder")}
                               />
                             </div>
@@ -808,7 +800,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                               type="text"
                               value={formData.padreNome}
                               onChange={(e) => setFormData({ ...formData, padreNome: e.target.value })}
-                              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none"
+                              className="input-field"
                               placeholder="Giuseppe"
                             />
                             {errors.padreNome && <p className="text-xs text-danger mt-1">{errors.padreNome}</p>}
@@ -819,13 +811,13 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                               type="text"
                               value={formData.padreCognome}
                               onChange={(e) => setFormData({ ...formData, padreCognome: e.target.value })}
-                              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none"
+                              className="input-field"
                               placeholder="Rossi"
                             />
                             {errors.padreCognome && <p className="text-xs text-danger mt-1">{errors.padreCognome}</p>}
                           </div>
                         </div>
-                        <p className="text-xs text-foreground/40">{t("padreHelper")}</p>
+                        <p className="text-xs text-foreground/60">{t("padreHelper")}</p>
                       </div>
                     )}
                   </div>
@@ -833,7 +825,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
 
                 {/* Sezione contatti */}
                 <div>
-                  <h4 className="text-xs font-semibold text-foreground/60 uppercase tracking-wide mb-2">{t("sezioneContatti")}</h4>
+                  <h4 className="text-sm font-medium text-foreground/60 mb-2">{t("sezioneContatti")}</h4>
                   <div className="space-y-3">
                     <div>
                       <label className="block text-sm font-medium text-foreground/80 mb-1">{t("telefono")} <span className="text-danger ms-0.5">*</span></label>
@@ -841,20 +833,20 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                         type="tel"
                         value={formData.telefono}
                         onChange={(e) => handlePhoneChange(e.target.value)}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm outline-none transition-all focus:ring-2 focus:ring-gold/20 ${
-                          errors.telefono ? "border-danger/40 focus:border-danger" : "border-border focus:border-gold"
+                        className={`input-field ${
+                          errors.telefono ? "!border-danger/60 focus:!border-danger" : ""
                         }`}
                         placeholder="+39 000 000 0000"
                       />
                       {errors.telefono && <p className="text-xs text-danger mt-1 animate-fade-in">{errors.telefono}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("email")}{' '}<span className="text-foreground/40 font-normal text-xs">{t("emailOpzionale")}</span></label>
+                      <label className="block text-sm font-medium text-foreground/80 mb-1">{t("email")}{' '}<span className="text-foreground/60 font-normal text-xs">{t("emailOpzionale")}</span></label>
                       <input
                         type="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none"
+                        className="input-field"
                         placeholder="mario@email.com"
                       />
                       {errors.email && <p className="text-xs text-danger mt-1">{errors.email}</p>}
@@ -865,7 +857,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                         value={formData.note}
                         onChange={(e) => setFormData({ ...formData, note: e.target.value })}
                         rows={2}
-                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold outline-none resize-none"
+                        className="input-field resize-none"
                         placeholder="Note aggiuntive..."
                       />
                     </div>
@@ -899,7 +891,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   <button
                     type="button"
                     onClick={() => setEnrollmentFor(null)}
-                    className="w-full rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                    className="btn-secondary w-full"
                   >
                     {t("tornaSceltaIscrizione")}
                   </button>
@@ -910,10 +902,10 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
             {/* Success message */}
             {submitted && (
               <div className="p-8 text-center">
-                <div className="w-16 h-16 bg-success/15 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-3xl">✓</span>
+                <div className="w-14 h-14 border border-success/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Check className="h-7 w-7 text-success" aria-hidden />
                 </div>
-                <p className="text-lg font-semibold text-foreground">
+                <p className="font-display text-xl text-foreground">
                   {t("successMessage")}
                 </p>
                 {successFamily && (

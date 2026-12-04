@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import {
-  Mail,
-  MapPin,
-  Cross,
-  Facebook,
-  ExternalLink,
-} from "lucide-react";
+import { Mail, MapPin, Facebook, ExternalLink } from "lucide-react";
+import { CopticCross } from "@/components/ornament/Ornament";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import ConsentGate from "@/components/consent/ConsentGate";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 export const revalidate = 60;
 
@@ -25,155 +21,51 @@ export default async function ContattiPage() {
 
   return (
     <div className="space-y-14 text-foreground">
-      {/* ── HEADER ── */}
-      <section className="animate-[fadeInUp_0.4s_ease_both]">
-        <p className="eyebrow mb-2">{t("titolo")}</p>
-        <h1 className="font-display text-3xl sm:text-4xl text-foreground mb-3">
-          {t("titolo")}
-        </h1>
-        <p className="text-foreground/70 leading-relaxed max-w-2xl">
-          {t("sottotitolo")}
-        </p>
-      </section>
+      <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
 
-      {/* ══════════════════════════════════════════════════════════
-          GRIGLIA CONTATTI PRINCIPALI
-          ══════════════════════════════════════════════════════════ */}
-       <section>
-         <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-5">
- 
-           {/* Email */}
-          <div
-            key="email"
-            style={{ animationDelay: "0ms" }}
-            className="animate-[fadeInUp_0.4s_ease_both] bg-surface-alt/50 rounded-2xl border border-accent/30 shadow-sm p-5 flex flex-col gap-4 hover:scale-[1.01] hover:shadow-md hover:border-accent/50 transition-all duration-300"
-          >
-            <div className="w-11 h-11 border border-accent/40 flex items-center justify-center">
-              <Mail className="w-5 h-5 text-accent" />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-bold text-foreground mb-1">{t("emailSezione")}</h3>
-              <p className="text-sm text-foreground/70 leading-relaxed mb-3">{t("emailDesc")}</p>
-              <p className="text-sm font-semibold text-accent break-all">{EMAIL}</p>
-            </div>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="btn-primary w-fit"
-            >
-              <Mail className="w-4 h-4" />
+      {/* Recapiti e mappa: testo a sinistra, la tavola della mappa a destra */}
+      <section className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+        <div className="divide-y divide-foreground/10 border-y border-foreground/10">
+          {/* Email */}
+          <div className="space-y-3 py-6">
+            <h2 className="flex items-center gap-2.5 font-display text-[1.375rem] font-medium">
+              <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+              {t("emailSezione")}
+            </h2>
+            <p className="text-[0.9375rem] leading-relaxed text-foreground/70">{t("emailDesc")}</p>
+            <p className="font-display text-lg break-all text-accent">{EMAIL}</p>
+            <a href={`mailto:${EMAIL}`} className="btn-primary w-fit">
+              <Mail className="h-4 w-4" />
               {t("emailButton")}
             </a>
           </div>
 
           {/* Indirizzo */}
-          <div
-            key="indirizzo"
-            style={{ animationDelay: "120ms" }}
-            className="animate-[fadeInUp_0.4s_ease_both] bg-surface rounded-2xl border border-border/80 shadow-sm p-5 flex flex-col gap-4 hover:scale-[1.01] hover:shadow-md hover:border-accent/30 transition-all duration-300"
-          >
-            <div className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center">
-              <MapPin className="w-5 h-5 text-primary" />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-bold text-foreground mb-1">{t("indirizzoSezione")}</h3>
-              <p className="text-sm text-foreground/70 leading-relaxed mb-3">{t("indirizzoDesc")}</p>
-              <address className="not-italic text-sm text-foreground/80 leading-relaxed">
-                <span className="font-medium">{t("indirizzoVia")}</span><br />
-                {t("indirizzo2")}<br />
+          <div className="space-y-3 py-6">
+            <h2 className="flex items-center gap-2.5 font-display text-[1.375rem] font-medium">
+              <MapPin className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+              {t("indirizzoSezione")}
+            </h2>
+            <p className="text-[0.9375rem] leading-relaxed text-foreground/70">{t("indirizzoDesc")}</p>
+            <address className="font-display text-lg leading-snug not-italic text-foreground">
+              {t("indirizzoVia")}
+              <br />
+              <span className="text-foreground/75">
+                {t("indirizzo2")}
+                <br />
                 {t("indirizzo3")}
-              </address>
-            </div>
-            <a
-              href={ADDRESS_MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary w-fit"
-            >
-              <MapPin className="w-4 h-4" />
+              </span>
+            </address>
+            <a href={ADDRESS_MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary w-fit">
+              <MapPin className="h-4 w-4" />
               {t("indicazioniButton")}
             </a>
           </div>
         </div>
-      </section>
 
-      {/* ══════════════════════════════════════════════════════════
-          SACERDOTI
-          ══════════════════════════════════════════════════════════ */}
-      <section className="animate-[fadeIn_0.5s_ease_both]">
-        <p className="eyebrow mb-4 px-1">
-          {t("sacerdoteSezione")}
-        </p>
-        <div className="grid sm:grid-cols-3 gap-4">
-          {/* Padre Mina Kolta */}
-          <div className="bg-gradient-to-br from-surface to-surface-2 rounded-2xl border border-border/80 p-5 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-              <Cross className="w-6 h-6 text-accent" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="font-bold text-foreground text-sm leading-tight">{t("sacerdote1Nome")}</h3>
-              <p className="text-xs text-foreground/60 mt-0.5">{t("sacerdoteRuolo")}</p>
-            </div>
-          </div>
-
-          {/* Padre Gabriele */}
-          <div className="bg-gradient-to-br from-surface to-surface-2 rounded-2xl border border-border/80 p-5 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-              <Cross className="w-6 h-6 text-accent" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="font-bold text-foreground text-sm leading-tight">{t("sacerdote2Nome")}</h3>
-              <p className="text-xs text-foreground/60 mt-0.5">{t("sacerdoteRuolo")}</p>
-            </div>
-          </div>
-
-          {/* Padre Anghelos */}
-          <div className="bg-gradient-to-br from-surface to-surface-2 rounded-2xl border border-border/80 p-5 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-              <Cross className="w-6 h-6 text-accent" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="font-bold text-foreground text-sm leading-tight">{t("sacerdote3Nome")}</h3>
-              <p className="text-xs text-foreground/60 mt-0.5">{t("sacerdoteRuolo")}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════
-          SOCIAL MEDIA
-          ══════════════════════════════════════════════════════════ */}
-      <section>
-        <p className="eyebrow mb-5">
-          {t("socialSezione")}
-        </p>
-
-        {/* Facebook */}
-        <a
-          href={FACEBOOK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-4 bg-surface rounded-2xl border border-border/80 shadow-sm p-5 hover:shadow-md hover:border-accent/30 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-        >
-          <div className="w-12 h-12 rounded-xl bg-[#1877F2] flex items-center justify-center shrink-0">
-            <Facebook className="w-6 h-6 text-white" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-bold text-foreground group-hover:text-accent transition-colors">
-              Facebook
-            </p>
-            <p className="text-sm text-foreground/70">{t("facebookDesc")}</p>
-          </div>
-          <ExternalLink className="w-4 h-4 text-foreground/30 group-hover:text-accent transition-colors shrink-0" />
-        </a>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════
-          MAPPA GOOGLE MAPS EMBED
-          ══════════════════════════════════════════════════════════ */}
-      <section>
-        <div className="rounded-2xl overflow-hidden border border-border/80 shadow-sm relative bg-surface">
-          {/* Google Maps iframe */}
-          <div className="h-52 sm:h-72 relative">
+        {/* Mappa */}
+        <figure className="self-start border border-foreground/15 bg-surface p-2">
+          <div className="relative h-60 overflow-hidden sm:h-80">
             {/* La mappa è di Google (cookie di terze parti): si carica solo con il consenso. */}
             <ConsentGate service="Google Maps" href={ADDRESS_MAPS_URL}>
               <iframe
@@ -198,37 +90,80 @@ export default async function ContattiPage() {
                 aria-label={t("indicazioniButton")}
                 tabIndex={-1}
               />
-              {/* Cross pin — centrato sull'iframe = posizione chiesa */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="relative">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 animate-ping absolute inset-0" />
-                  <div className="relative w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-xl">
-                    <Cross className="w-6 h-6 text-white" />
-                  </div>
+              {/* Croce sulla posizione della chiesa (centro dell'iframe) */}
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-accent shadow-[0_2px_8px_rgba(26,21,18,0.35)]">
+                  <CopticCross className="h-6 w-6 text-white" />
                 </div>
               </div>
             </ConsentGate>
           </div>
-          {/* Bottom bar */}
-          <a
-            href={ADDRESS_MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between px-5 py-3 bg-surface hover:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
-          >
-            <div>
-              <p className="text-sm font-bold text-foreground">{t("indirizzoVia")}</p>
-              <p className="text-xs text-foreground/70">
-                {t("indirizzo2")} · {t("indirizzo3")}
-              </p>
-            </div>
-            <div className="flex items-center gap-1.5 text-accent text-sm font-semibold">
-              <MapPin className="w-4 h-4" />
-              {t("indicazioniButton")}
-              <ExternalLink className="w-3.5 h-3.5" />
-            </div>
-          </a>
-        </div>
+          <figcaption>
+            <a
+              href={ADDRESS_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-4 px-2 pt-3 pb-1.5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <span>
+                <span className="block font-display text-lg text-foreground">{t("indirizzoVia")}</span>
+                <span className="block text-sm text-foreground/65">
+                  {t("indirizzo2")} · {t("indirizzo3")}
+                </span>
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent underline decoration-accent/30 underline-offset-4">
+                {t("indicazioniButton")}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+              </span>
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* Sacerdoti */}
+      <section>
+        <SectionHeading title={t("sacerdoteSezione")} className="mb-1" />
+        <ul className="grid divide-y divide-foreground/10 border-b border-foreground/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:rtl:divide-x-reverse">
+              <li className="flex items-center gap-3 py-4 sm:px-5 sm:first:ps-0">
+                <CopticCross className="h-5 w-5 shrink-0 text-accent" />
+                <div className="min-w-0">
+                  <h3 className="font-display text-lg leading-tight text-foreground">{t("sacerdote1Nome")}</h3>
+                  <p className="mt-0.5 text-sm text-foreground/60">{t("sacerdoteRuolo")}</p>
+                </div>
+              </li>
+              <li className="flex items-center gap-3 py-4 sm:px-5 sm:first:ps-0">
+                <CopticCross className="h-5 w-5 shrink-0 text-accent" />
+                <div className="min-w-0">
+                  <h3 className="font-display text-lg leading-tight text-foreground">{t("sacerdote2Nome")}</h3>
+                  <p className="mt-0.5 text-sm text-foreground/60">{t("sacerdoteRuolo")}</p>
+                </div>
+              </li>
+              <li className="flex items-center gap-3 py-4 sm:px-5 sm:first:ps-0">
+                <CopticCross className="h-5 w-5 shrink-0 text-accent" />
+                <div className="min-w-0">
+                  <h3 className="font-display text-lg leading-tight text-foreground">{t("sacerdote3Nome")}</h3>
+                  <p className="mt-0.5 text-sm text-foreground/60">{t("sacerdoteRuolo")}</p>
+                </div>
+              </li>
+        </ul>
+      </section>
+
+      {/* Social */}
+      <section>
+        <SectionHeading title={t("socialSezione")} className="mb-1" />
+        <a
+          href={FACEBOOK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center gap-4 border-b border-foreground/10 px-1 py-4 transition-colors hover:bg-surface-alt/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        >
+          <Facebook className="h-6 w-6 shrink-0 text-accent" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-lg text-foreground">Facebook</p>
+            <p className="text-sm text-foreground/70">{t("facebookDesc")}</p>
+          </div>
+          <ExternalLink className="h-4 w-4 shrink-0 text-foreground/40 transition-colors group-hover:text-accent" aria-hidden />
+        </a>
       </section>
     </div>
   );

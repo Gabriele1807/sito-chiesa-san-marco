@@ -226,8 +226,11 @@ a {
     margin-inline-end: 0.08em;
     margin-top: 0.06em;
   }
+  /* In arabo le lettere si legano: nessun capolettera, la prima lettera resta come le altre */
   [data-locale="ar"] .initial::first-letter {
     float: none;
+    font-family: inherit;
+    font-weight: inherit;
     font-size: inherit;
     line-height: inherit;
     margin: 0;

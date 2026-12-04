@@ -21,8 +21,8 @@ export default function PreghieraExpand({ testo, labelRead }: Props) {
         {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
       </button>
       {expanded && (
-        <div className="mt-3 p-4 bg-surface-2 rounded-lg border border-border animate-fade-in-up">
-          <p className="text-sm text-foreground/80 leading-relaxed italic whitespace-pre-line">
+        <div className="mt-3 border-t border-foreground/10 pt-4 animate-fade-in-up">
+          <p className="font-text max-w-[68ch] text-[1.0625rem] leading-[1.75] text-foreground/90 whitespace-pre-line">
             {testo}
           </p>
         </div>

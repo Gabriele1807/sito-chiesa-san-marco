@@ -6,6 +6,7 @@ import { getActiveAvvisi } from "@/lib/db";
 import AvvisoItem from "@/components/avvisi/AvvisoItem";
 import { toAvvisoViews } from "@/components/avvisi/avvisi-view";
 import PushToggle from "@/components/pwa/PushToggle";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("avvisi", "titolo", "sottotitolo", "/avvisi");
@@ -18,15 +19,13 @@ export default async function AvvisiPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <header>
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1 className="font-display text-foreground mt-2 text-3xl sm:text-4xl">{t("titolo")}</h1>
-        <p className="text-foreground/70 mt-2 text-sm leading-relaxed">{t("sottotitolo")}</p>
+        <SectionHeading as="h1" title={t("titolo")} rubric={t("eyebrow")} description={t("sottotitolo")} />
       </header>
 
       <PushToggle />
 
       {views.length === 0 ? (
-        <div className="border-border bg-surface rounded-2xl border px-6 py-14 text-center">
+        <div className="border-border bg-surface rounded-[2px] border px-6 py-14 text-center">
           <Megaphone className="text-foreground/30 mx-auto mb-3 h-8 w-8" aria-hidden />
           <p className="text-foreground/60 text-sm">{t("nessuno")}</p>
         </div>

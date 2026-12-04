@@ -4,6 +4,7 @@ import { getIcone } from "@/lib/db";
 import IconeGrid from "@/components/IconeGrid";
 import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 export const revalidate = 60;
 
@@ -17,13 +18,7 @@ export default async function IconePage() {
   const content = (
     <div className="space-y-8">
       <div>
-        <p className="eyebrow mb-2 animate-fade-in-up">{t("titolo")}</p>
-        <h1 className="font-display text-3xl sm:text-4xl text-foreground mb-3 animate-fade-in-up">
-          {t("titolo")}
-        </h1>
-        <p className="text-foreground/60 leading-relaxed max-w-2xl animate-fade-in-up [animation-delay:100ms]">
-          {t("sottotitolo")}
-        </p>
+        <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
       </div>
 
       <IconeGrid icone={icone} />

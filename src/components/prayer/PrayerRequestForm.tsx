@@ -77,7 +77,7 @@ export default function PrayerRequestForm() {
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="border-success/30 bg-success/[0.06] rounded-2xl border p-6 text-center outline-none"
+        className="border-success/30 bg-success/[0.06] rounded-[2px] border p-6 text-center outline-none"
       >
         <CheckCircle2 className="text-success mx-auto mb-3 h-10 w-10" aria-hidden />
         <h2 className="font-display text-foreground text-2xl">{t("grazieTitolo")}</h2>
@@ -94,7 +94,7 @@ export default function PrayerRequestForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border-border bg-surface space-y-5 rounded-2xl border p-5 sm:p-6"
+      className="border-border bg-surface space-y-5 rounded-[2px] border p-5 sm:p-6"
       noValidate
     >
       <fieldset>
@@ -103,7 +103,7 @@ export default function PrayerRequestForm() {
           {TYPES.map((type) => (
             <label
               key={type}
-              className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm transition-colors ${
+              className={`flex cursor-pointer items-center gap-2.5 rounded-[2px] border px-3 py-2.5 text-sm transition-colors ${
                 form.tipo === type
                   ? "border-accent bg-accent/[0.06] text-foreground"
                   : "border-border text-foreground/80 hover:border-accent/40"
@@ -228,7 +228,7 @@ export default function PrayerRequestForm() {
       {error && (
         <p
           role="alert"
-          className="border-danger/20 bg-danger/10 text-danger rounded-xl border px-4 py-3 text-sm"
+          className="border-danger/20 bg-danger/10 text-danger rounded-[2px] border px-4 py-3 text-sm"
         >
           {error}
         </p>

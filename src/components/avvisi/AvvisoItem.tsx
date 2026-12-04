@@ -57,7 +57,7 @@ export default function AvvisoItem({ avviso }: { avviso: AvvisoView }) {
   const { Icon } = style;
 
   return (
-    <article className={`rounded-2xl border p-4 sm:p-5 ${style.box}`}>
+    <article className={`rounded-[2px] border p-4 sm:p-5 ${style.box}`}>
       <div className="flex items-start gap-3">
         <Icon
           className={`mt-0.5 h-5 w-5 shrink-0 ${avviso.livello === "urgente" ? "text-danger" : avviso.livello === "importante" ? "text-accent" : "text-sage"}`}
@@ -66,14 +66,14 @@ export default function AvvisoItem({ avviso }: { avviso: AvvisoView }) {
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase ${style.badge}`}
+              className={`rounded-[2px] px-2 py-0.5 text-sm font-medium ${style.badge}`}
             >
               {avviso.levelLabel}
             </span>
-            {avviso.meta && <span className="text-foreground/55 text-xs">{avviso.meta}</span>}
+            {avviso.meta && <span className="text-foreground/60 text-sm">{avviso.meta}</span>}
           </div>
-          <h3 className="text-foreground text-base font-bold">{avviso.titolo}</h3>
-          <p className="text-foreground/75 text-sm leading-relaxed whitespace-pre-line">
+          <h3 className="font-display text-foreground text-lg leading-snug">{avviso.titolo}</h3>
+          <p className="text-foreground/80 text-[0.9375rem] leading-relaxed whitespace-pre-line">
             {avviso.messaggio}
           </p>
           {avviso.link && (

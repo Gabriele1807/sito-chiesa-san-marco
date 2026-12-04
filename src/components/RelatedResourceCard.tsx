@@ -13,9 +13,9 @@ export default function RelatedResourceCard({ href, tag, tagColor, title, subtit
   const tagColorClass = tagColor === "primary" ? "text-primary" : "text-accent";
 
   return (
-    <Link href={href} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
-      <div className="card-hover bg-surface rounded-xl p-5 shadow-sm border border-border">
-        <span className={`text-xs font-semibold uppercase tracking-wider ${tagColorClass}`}>
+    <Link href={href} className="group block rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
+      <div className="card-hover bg-surface rounded-[2px] p-5 border border-border">
+        <span className={`text-sm font-medium ${tagColorClass}`}>
           {tag}
         </span>
         <h4 className={`font-bold text-foreground mt-1 ${hoverColor} transition-colors`}>

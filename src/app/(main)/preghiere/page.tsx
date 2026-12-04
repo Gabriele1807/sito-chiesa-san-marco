@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { BookOpen, Download, HandHeart } from "lucide-react";
+import { Download, HandHeart } from "lucide-react";
+import { CopticCross } from "@/components/ornament/Ornament";
 import { getPreghiere } from "@/lib/db";
 import PreghieraExpand from "@/components/PreghieraExpand";
 import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import { isGDriveUrl, toGDrivePreviewUrl } from "@/lib/gdrive";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 export const revalidate = 60;
 
@@ -39,44 +41,32 @@ export default async function PreghierePage() {
   const content = (
     <div className="space-y-8">
       <div>
-        <p className="eyebrow mb-2 animate-fade-in-up">{t("titolo")}</p>
-        <h1 className="mb-3 animate-fade-in-up font-display text-3xl text-foreground sm:text-4xl">{t("titolo")}</h1>
-        <p className="max-w-2xl animate-fade-in-up text-foreground/60 [animation-delay:100ms]">{t("sottotitolo")}</p>
+        <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
       </div>
 
       <section className="space-y-5">
         <h2 className="sr-only">{t("sezionePreghiereTitolo")}</h2>
-        <div className="grid gap-4">
-          {preghiere.map((preghiera, index) => {
-            const isSquareIcon = index % 2 === 0;
+        <div className="divide-y divide-foreground/10 border-y border-foreground/15">
+          {preghiere.map((preghiera) => {
             return (
             <article
               key={preghiera.id}
-              className="card-hover rounded-xl border border-border/70 bg-surface p-4 shadow-sm sm:p-6"
-              style={{ animationDelay: `${index * 60}ms` }}
+              className="py-5 sm:px-2"
             >
               <div className="flex items-start gap-3 sm:gap-4">
-                <div
-                  className={
-                    isSquareIcon
-                      ? "flex h-12 w-12 shrink-0 items-center justify-center border border-primary/30 text-primary"
-                      : "flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
-                  }
-                >
-                  <BookOpen className="h-5 w-5" />
-                </div>
+                <CopticCross className="mt-1.5 h-4 w-4 shrink-0 text-accent" />
                 <div className="min-w-0 flex-1">
                   {/* Su telefono il pulsante PDF va sotto al titolo: affiancato lo schiacciava in una colonna di poche lettere. */}
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
                     <div className="min-w-0">
-                      <span className="badge-tag">
+                      <span className="rubric text-sm">
                         {localizeCategoria(preghiera.categoria)}
                       </span>
-                      <h3 className="mt-1 font-display text-lg text-foreground">
+                      <h3 className="mt-0.5 font-display text-[1.375rem] leading-snug text-foreground">
                         {preghiera.titolo}
                       </h3>
                       {preghiera.descrizione ? (
-                        <p className="mt-1 text-sm text-foreground/60">{preghiera.descrizione}</p>
+                        <p className="mt-1 text-[0.9375rem] text-foreground/65">{preghiera.descrizione}</p>
                       ) : null}
                     </div>
 
@@ -85,7 +75,7 @@ export default async function PreghierePage() {
                         href={isGDriveUrl(preghiera.urlPDF) ? toGDrivePreviewUrl(preghiera.urlPDF) : preghiera.urlPDF}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                        className="btn-secondary shrink-0 gap-1.5 px-3"
                       >
                         <Download className="h-3.5 w-3.5" />
                         {t("scaricaPDF")}
@@ -108,8 +98,8 @@ export default async function PreghierePage() {
         </div>
       </section>
 
-      <aside className="flex flex-col items-start gap-3 rounded-2xl border border-accent/25 bg-accent/[0.05] p-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-center gap-2.5 text-sm text-foreground/80">
+      <aside className="flex flex-col items-start gap-4 border-b border-foreground/15 pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-center gap-3 font-display text-lg text-foreground">
           <HandHeart className="h-5 w-5 shrink-0 text-accent" aria-hidden />
           {tRichieste("ctaTesto")}
         </p>

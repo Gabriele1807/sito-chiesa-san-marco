@@ -6,6 +6,7 @@ import { BookOpen, ArrowRight } from "lucide-react";
 import { toGDriveImageUrl } from "@/lib/gdrive";
 import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 export const revalidate = 60;
 
@@ -19,19 +20,13 @@ export default async function LibreriaPage() {
   const content = (
     <div className="space-y-8">
       <div>
-        <p className="eyebrow mb-2 animate-fade-in-up">{t("titolo")}</p>
-        <h1 className="font-display text-3xl sm:text-4xl text-foreground mb-3 animate-fade-in-up">
-          {t("titolo")}
-        </h1>
-        <p className="text-foreground/60 leading-relaxed max-w-2xl animate-fade-in-up [animation-delay:100ms]">
-          {t("sottotitolo")}
-        </p>
+        <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {testi.map((testo, index) => (
-          <Link key={testo.id} href={`/libreria/${testo.slug}`} className="group animate-fade-in-up block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" style={{ animationDelay: `${index * 60}ms` }}>
-            <div className="card-hover bg-surface rounded-2xl overflow-hidden shadow-sm border border-border/70 h-full flex flex-col">
+          <Link key={testo.id} href={`/libreria/${testo.slug}`} className="group animate-fade-in-up block rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" style={{ animationDelay: `${index * 60}ms` }}>
+            <div className="card-hover bg-surface rounded-[2px] overflow-hidden border border-border/70 h-full flex flex-col">
               <div className="h-44 bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center overflow-hidden">
                 {testo.copertina ? (
                   <img

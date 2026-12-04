@@ -10,6 +10,7 @@ import { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { getSectionAccess } from "@/lib/section-access";
 import ComingSoonPage from "@/components/ComingSoonPage";
+import { Lock } from "lucide-react";
 
 interface SectionVisibilityGateProps {
   sectionId: string;
@@ -47,8 +48,8 @@ export default async function SectionVisibilityGate({
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center border border-border text-2xl">🔒</div>
-          <h1 className="font-display text-2xl text-foreground mb-2">{tCommon("accessDenied")}</h1>
+          <Lock className="mx-auto mb-4 h-8 w-8 text-accent" aria-hidden />
+          <h1 className="font-display text-[1.75rem] font-medium text-foreground mb-2">{tCommon("accessDenied")}</h1>
           <p className="text-foreground/60">{tCommon("noPermission")}</p>
         </div>
       </div>

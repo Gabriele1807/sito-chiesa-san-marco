@@ -64,16 +64,16 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
 
       <div>
         {tab === "preghiere" && (
-          <section className="bg-surface rounded-xl shadow-sm border border-border p-6 sm:p-7 space-y-5 animate-fade-in-up">
+          <section className="bg-surface rounded-[2px] border border-border p-6 sm:p-7 space-y-5 animate-fade-in-up">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+                <p className="text-sm font-medium text-accent">
                   {texts.sezionePreghiereTitolo}
                 </p>
                 <h2 className="text-2xl font-bold text-foreground mt-2">{texts.sezionePreghiereTitolo}</h2>
                 <p className="text-sm text-foreground/70 mt-2 max-w-2xl leading-relaxed">{texts.sezionePreghiereDescrizione}</p>
               </div>
-              <div className="hidden sm:flex w-12 h-12 rounded-xl bg-primary/10 items-center justify-center shrink-0">
+              <div className="hidden sm:flex w-12 h-12 rounded-[2px] bg-primary/10 items-center justify-center shrink-0">
                 <BookOpen className="w-5 h-5 text-primary" />
               </div>
             </div>
@@ -82,17 +82,17 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
               {preghiere.map((preghiera, index) => (
                 <article
                   key={preghiera.id}
-                  className="animate-fade-in-up card-hover bg-surface rounded-xl p-6 shadow-sm border border-border"
+                  className="animate-fade-in-up card-hover bg-surface rounded-[2px] p-6 border border-border"
                   style={{ animationDelay: `${index * 60}ms` }}
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-[2px] bg-primary/10 flex items-center justify-center shrink-0">
                       <BookOpen className="w-5 h-5 text-primary" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <span className="text-xs font-semibold text-accent uppercase tracking-wider">{preghiera.categoria}</span>
+                          <span className="text-sm font-medium text-accent">{preghiera.categoria}</span>
                           <h3 className="text-lg font-bold text-foreground mt-1">{preghiera.titolo}</h3>
                           {preghiera.descrizione ? <p className="text-sm text-foreground/70 mt-1">{preghiera.descrizione}</p> : null}
                         </div>
@@ -102,7 +102,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
                             href={isGDriveUrl(preghiera.urlPDF) ? toGDrivePreviewUrl(preghiera.urlPDF) : preghiera.urlPDF}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-lg hover:bg-primary/20 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-[2px] hover:bg-primary/20 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                           >
                             <Download className="w-3.5 h-3.5" />
                             PDF
@@ -122,14 +122,14 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
         )}
 
         {tab === "video" && (
-          <section className="bg-surface rounded-xl shadow-sm border border-border p-6 sm:p-7 space-y-5 animate-fade-in-up">
+          <section className="bg-surface rounded-[2px] border border-border p-6 sm:p-7 space-y-5 animate-fade-in-up">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">{texts.sezioneVideoTitolo}</p>
+                <p className="text-sm font-medium text-accent">{texts.sezioneVideoTitolo}</p>
                 <h2 className="text-2xl font-bold text-foreground mt-2">{texts.sezioneVideoTitolo}</h2>
                 <p className="text-sm text-foreground/70 mt-2 leading-relaxed">{texts.sezioneVideoDescrizione}</p>
               </div>
-              <div className="hidden sm:flex w-12 h-12 rounded-xl bg-accent/10 items-center justify-center shrink-0">
+              <div className="hidden sm:flex w-12 h-12 rounded-[2px] bg-accent/10 items-center justify-center shrink-0">
                 <Youtube className="w-5 h-5 text-accent" />
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
                   href={video.urlVideo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block overflow-hidden rounded-xl border border-border bg-surface-2/50 hover:bg-surface-2 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                  className="group block overflow-hidden rounded-[2px] border border-border bg-surface-2/50 hover:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                   style={{ animationDelay: `${140 + index * 60}ms` }}
                 >
                   <div className="aspect-video bg-gradient-to-br from-[#0f1a2e] via-[#15213b] to-[#c95d00] relative flex items-center justify-center">
@@ -162,7 +162,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
 
                   <div className="p-4 space-y-2 bg-surface">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-accent">{video.categoria}</span>
+                      <span className="text-sm font-medium text-accent">{video.categoria}</span>
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground/60 group-hover:text-accent transition-colors">
                         {texts.videoApri}
                         <ExternalLink className="w-3.5 h-3.5" />

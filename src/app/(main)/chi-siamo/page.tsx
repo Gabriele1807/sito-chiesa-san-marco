@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
-import { BookOpen, Church, Cross, Landmark, Users } from "lucide-react";
+import { BookOpen } from "lucide-react";
+import { CopticCross, RuleCross } from "@/components/ornament/Ornament";
+import SectionHeading from "@/components/ornament/SectionHeading";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -134,113 +136,70 @@ export default async function ChiSiamoPage() {
   const copy = locale === "ar" ? AR_COPY : IT_COPY;
 
   const pillars = [
-    { icon: Church, title: copy.missionTitle, body: copy.mission },
-    { icon: Users, title: copy.communityTitle, body: copy.community },
+    { title: copy.missionTitle, body: copy.mission },
+    { title: copy.communityTitle, body: copy.community },
   ];
 
-  const institutionCards = [
-    { icon: Landmark, title: copy.institutionTitle, items: copy.institutionItems },
-    { icon: Cross, title: copy.milanTitle, items: copy.milanItems },
+  const institutionLists = [
+    { title: copy.institutionTitle, items: copy.institutionItems },
+    { title: copy.milanTitle, items: copy.milanItems },
   ];
 
   return (
-    <div className="space-y-12">
-      <section className="space-y-6">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-8">
-          <div className="texture-lattice pointer-events-none absolute inset-0 text-accent/[0.04]" />
-          <div className="relative">
-            <p className="eyebrow">{copy.title}</p>
-            <h1 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">
-              {copy.title}
-            </h1>
-            <p className="mt-4 max-w-4xl text-base leading-relaxed text-foreground/75">
-              {copy.intro}
-            </p>
-          </div>
-        </div>
+    <article className="mx-auto max-w-5xl space-y-14">
+      {/* Apertura del capitolo: titolo e testo con il capolettera rosso */}
+      <header className="max-w-3xl">
+        <SectionHeading as="h1" title={copy.title} />
+        <p className="initial font-text mt-6 text-[1.125rem] leading-[1.75] text-foreground/90 sm:text-[1.1875rem]">
+          {copy.intro}
+        </p>
+      </header>
 
-        <div className="grid gap-5 lg:grid-cols-2">
-          {pillars.map((pillar, index) => {
-            const Icon = pillar.icon;
-            const isPrimary = index === 0;
-            return (
-              <article
-                key={pillar.title}
-                className={
-                  isPrimary
-                    ? "rounded-2xl border border-accent/30 bg-surface-alt/50 p-5 shadow-sm sm:p-6"
-                    : "rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6"
-                }
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className={
-                      isPrimary
-                        ? "flex h-11 w-11 items-center justify-center border border-accent/40 text-accent"
-                        : "flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary"
-                    }
-                  >
-                    <Icon className="h-5 w-5" />
+      <div className="grid gap-x-12 gap-y-8 border-y border-foreground/15 py-8 md:grid-cols-2">
+        {pillars.map((pillar) => (
+          <section key={pillar.title}>
+            <h2 className="flex items-center gap-2.5 font-display text-[1.375rem] font-medium text-foreground">
+              <CopticCross className="h-4 w-4 shrink-0 text-accent" />
+              {pillar.title}
+            </h2>
+            <p className="font-text mt-3 text-[1.0625rem] leading-[1.7] text-foreground/80">{pillar.body}</p>
+          </section>
+        ))}
+      </div>
+
+      <section className="space-y-8">
+        <SectionHeading
+          title={copy.institutionTitle}
+          description={copy.institutionIntro}
+        />
+
+        <div className="grid gap-x-12 gap-y-10 xl:grid-cols-2">
+          {institutionLists.map((section) => (
+            <section key={section.title}>
+              <h3 className="rubric text-base">{section.title}</h3>
+              <dl className="mt-3 divide-y divide-foreground/10 border-y border-foreground/10">
+                {section.items.map((item) => (
+                  <div key={item.title} className="py-4">
+                    <dt className="font-display text-lg text-foreground">{item.title}</dt>
+                    <dd className="font-text mt-1 text-[1rem] leading-[1.7] text-foreground/75">{item.body}</dd>
                   </div>
-                  <h2 className="font-display text-lg text-foreground">{pillar.title}</h2>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-foreground/70">
-                  {pillar.body}
-                </p>
-              </article>
-            );
-          })}
+                ))}
+              </dl>
+            </section>
+          ))}
         </div>
       </section>
 
-      <section className="space-y-6">
-        <div className="max-w-3xl">
-          <p className="eyebrow">{copy.institutionTitle}</p>
-          <h2 className="mt-2 font-display text-2xl text-foreground">{copy.institutionTitle}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-            {copy.institutionIntro}
-          </p>
-        </div>
+      <RuleCross className="text-foreground/15" />
 
-        <div className="grid gap-6 xl:grid-cols-2">
-          {institutionCards.map((section) => {
-            const Icon = section.icon;
-            return (
-              <article key={section.title} className="rounded-3xl border border-border bg-surface p-4 shadow-sm sm:p-6">
-                <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="font-display text-lg text-foreground">{section.title}</h3>
-                </div>
-                <div className="mt-5 space-y-4">
-                  {section.items.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border/70 bg-surface-alt/60 p-3.5 sm:p-4">
-                      <div className="flex items-start gap-3">
-                        <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
-                        <div>
-                          <h4 className="text-sm font-semibold text-foreground">{item.title}</h4>
-                          <p className="mt-1 text-sm leading-relaxed text-foreground/70">{item.body}</p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
+      <aside className="flex items-start gap-3 text-foreground/70">
+        <BookOpen className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden />
+        <div>
+          <h2 className="font-display text-lg text-foreground">{copy.notesTitle}</h2>
+          <p className="mt-0.5 text-[0.9375rem] leading-relaxed">{copy.notes}</p>
         </div>
-      </section>
-
-      <section className="rounded-2xl border-s-2 border-accent bg-surface-alt/40 p-5 sm:p-6">
-        <div className="flex items-center gap-3">
-          <BookOpen className="h-5 w-5 shrink-0 text-accent" />
-          <div>
-            <h2 className="font-display text-lg text-foreground">{copy.notesTitle}</h2>
-            <p className="text-sm text-foreground/70">{copy.notes}</p>
-          </div>
-        </div>
-      </section>
-    </div>
+      </aside>
+    </article>
   );
 }
+

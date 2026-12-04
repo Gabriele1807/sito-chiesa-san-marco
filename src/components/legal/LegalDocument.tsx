@@ -33,7 +33,7 @@ export default function LegalDocument({
   // finiscono sul lato sbagliato della riga.
   return (
     <div className="space-y-8" dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
-      <header className="border-border bg-surface relative overflow-hidden rounded-3xl border p-5 shadow-sm sm:p-8">
+      <header className="border-border bg-surface relative overflow-hidden rounded-[2px] border p-5 sm:p-8">
         <div className="texture-lattice text-accent/[0.04] pointer-events-none absolute inset-0" />
         <div className="relative">
           <p className="eyebrow">{copy.eyebrow}</p>
@@ -50,9 +50,9 @@ export default function LegalDocument({
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
         <nav
           aria-label={copy.tocTitle}
-          className="border-border bg-surface rounded-2xl border p-5 text-sm lg:sticky lg:top-[calc(var(--topbar-height)+1rem)]"
+          className="border-border bg-surface rounded-[2px] border p-5 text-sm lg:sticky lg:top-[calc(var(--topbar-height)+1rem)]"
         >
-          <p className="text-foreground/50 mb-3 text-xs font-semibold tracking-wide uppercase">
+          <p className="text-foreground/50 mb-3 text-sm font-medium">
             {copy.tocTitle}
           </p>
           <ol className="space-y-0.5 lg:space-y-2">

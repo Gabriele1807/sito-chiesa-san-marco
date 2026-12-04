@@ -30,7 +30,7 @@ export default function IconeGrid({ icone }: Props) {
       {/* Filters */}
       <div className="mb-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
         <div className="min-w-0">
-          <label htmlFor="icone-filtro-categoria" className="block text-xs font-semibold text-foreground/60 uppercase tracking-wider mb-1.5">
+          <label htmlFor="icone-filtro-categoria" className="block text-sm font-medium text-foreground/60 mb-1.5">
             {t("filtraCategoria")}
           </label>
           <select
@@ -46,7 +46,7 @@ export default function IconeGrid({ icone }: Props) {
           </select>
         </div>
         <div className="min-w-0">
-          <label htmlFor="icone-filtro-posizione" className="block text-xs font-semibold text-foreground/60 uppercase tracking-wider mb-1.5">
+          <label htmlFor="icone-filtro-posizione" className="block text-sm font-medium text-foreground/60 mb-1.5">
             {t("filtraPosizione")}
           </label>
           <select
@@ -66,8 +66,8 @@ export default function IconeGrid({ icone }: Props) {
       {/* Grid */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((icona, index) => (
-          <Link key={icona.id} href={`/icone/${icona.slug}`} className="group animate-fade-in-up block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" style={{ animationDelay: `${index * 60}ms` }}>
-            <div className="card-hover bg-surface rounded-xl overflow-hidden border border-border/70 shadow-sm">
+          <Link key={icona.id} href={`/icone/${icona.slug}`} className="group animate-fade-in-up block rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" style={{ animationDelay: `${index * 60}ms` }}>
+            <div className="card-hover bg-surface rounded-[2px] overflow-hidden border border-border/70 ">
               <div className="h-52 bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center relative overflow-hidden">
                 {icona.immagini?.[0] ? (
                   <img
@@ -104,7 +104,7 @@ export default function IconeGrid({ icone }: Props) {
       </div>
 
       {filtered.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-border bg-surface px-6 py-12 text-center">
+        <div className="rounded-[2px] border border-dashed border-border bg-surface px-6 py-12 text-center">
           <p className="text-sm text-foreground/60">
             {icone.length === 0
               ? "Nessuna icona disponibile al momento."
