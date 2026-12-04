@@ -37,11 +37,11 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="border-border bg-surface rounded-2xl border px-5 py-4"
+      className="page-panel px-5 py-5 sm:px-6"
     >
       <h2
         id={`${id}-title`}
-        className="font-display text-foreground flex items-center gap-2 text-xl"
+        className="font-display text-foreground flex items-center gap-2.5 text-[1.375rem] font-medium"
       >
         <ArrowRightLeft className="text-accent h-5 w-5" aria-hidden />
         {t("inversa.titolo")}
@@ -54,7 +54,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
         <div>
           <label
             htmlFor={`${id}-y`}
-            className="text-foreground/70 mb-1 block text-xs font-semibold"
+            className="text-foreground/75 mb-1.5 block text-sm font-medium"
           >
             {t("inversa.anno")}
           </label>
@@ -71,7 +71,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
         <div>
           <label
             htmlFor={`${id}-m`}
-            className="text-foreground/70 mb-1 block text-xs font-semibold"
+            className="text-foreground/75 mb-1.5 block text-sm font-medium"
           >
             {t("inversa.mese")}
           </label>
@@ -91,7 +91,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
         <div>
           <label
             htmlFor={`${id}-d`}
-            className="text-foreground/70 mb-1 block text-xs font-semibold"
+            className="text-foreground/75 mb-1.5 block text-sm font-medium"
           >
             {t("inversa.giorno")}
           </label>
@@ -110,7 +110,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
         </button>
       </form>
 
-      <div aria-live="polite" className="mt-3 text-sm">
+      <div aria-live="polite" className="mt-3 text-[0.9375rem]">
         {result === "invalid" && <p className="text-danger">{t("inversa.nonValida")}</p>}
         {result && result !== "invalid" && (
           <div className="space-y-2">

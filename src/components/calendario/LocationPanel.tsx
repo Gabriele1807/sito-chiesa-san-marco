@@ -114,20 +114,20 @@ export default function LocationPanel({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="border-border bg-surface rounded-2xl border px-5 py-4"
+      className="page-panel px-5 py-4 sm:px-6"
     >
       <h2
         id={`${id}-title`}
-        className="text-foreground/60 text-xs font-semibold tracking-wider uppercase"
+        className="rubric text-[0.875rem]"
       >
         {t("localita")}
       </h2>
-      <p className="text-foreground mt-1 flex items-center gap-2 text-sm font-semibold">
+      <p className="text-foreground mt-1 flex items-center gap-2 text-base font-medium">
         <MapPin className="text-accent h-4 w-4 shrink-0" aria-hidden />
         <span>{sunsetText ?? location.name}</span>
       </p>
       {state && (
-        <p className="text-foreground/60 mt-0.5 text-xs">
+        <p className="text-foreground/60 mt-0.5 text-sm">
           {t("fusoOrario", { fuso: state.timeZone })}
         </p>
       )}
@@ -142,7 +142,7 @@ export default function LocationPanel({
             <div className="min-w-48 flex-1">
               <label
                 htmlFor={`${id}-preset`}
-                className="text-foreground/70 mb-1 block text-xs font-semibold"
+                className="text-foreground/75 mb-1.5 block text-sm font-medium"
               >
                 {t("preimpostate")}
               </label>
@@ -176,7 +176,7 @@ export default function LocationPanel({
               {geoStatus === "pending" ? t("posizioneInCorso") : t("usaPosizione")}
             </button>
           </div>
-          <p className="text-foreground/60 text-xs" role="status">
+          <p className="text-foreground/60 text-sm" role="status">
             {geoStatus === "denied"
               ? t("posizioneNegata", { nome: location.name })
               : t("posizioneNota")}
@@ -184,7 +184,7 @@ export default function LocationPanel({
 
           <form onSubmit={applyCustom} className="space-y-2" noValidate>
             <fieldset>
-              <legend className="text-foreground/70 mb-1 text-xs font-semibold">
+              <legend className="text-foreground/75 mb-1.5 text-sm font-medium">
                 {t("coordinate")}
               </legend>
               <div className="grid gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
@@ -229,7 +229,7 @@ export default function LocationPanel({
               </div>
             </fieldset>
             {customError && (
-              <p className="text-danger text-xs" role="alert">
+              <p className="text-danger text-sm" role="alert">
                 {t("coordinateNonValide")}
               </p>
             )}
@@ -254,7 +254,7 @@ export default function LocationPanel({
               <div className="max-w-40">
                 <label
                   htmlFor={`${id}-sunset`}
-                  className="text-foreground/70 mb-1 block text-xs font-semibold"
+                  className="text-foreground/75 mb-1.5 block text-sm font-medium"
                 >
                   {t("orarioTramonto")}
                 </label>

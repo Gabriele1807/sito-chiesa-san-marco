@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import SectionHeading from "@/components/ornament/SectionHeading";
 import { getTranslations } from "next-intl/server";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import SectionVisibilityGate from "@/components/SectionVisibilityGate";
@@ -35,25 +37,20 @@ export default async function FesteAnnoPage({
       title={t("festeAnno.titolo")}
       timeoutMs={CALENDARIO_TIMEOUT_MS}
     >
-      <div className="mx-auto max-w-3xl space-y-6">
-        <header>
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1 className="font-display text-foreground mt-2 text-3xl sm:text-4xl">
-            {t("festeAnno.titolo")}
-          </h1>
-          <p className="text-foreground/70 mt-2 text-sm leading-relaxed">
-            {t("festeAnno.sottotitolo")}
-          </p>
-          <Link
-            href="/calendario"
-            className="text-accent hover:text-accent/80 focus-visible:ring-gold mt-3 inline-flex min-h-11 items-center gap-1 rounded text-sm font-semibold focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <span aria-hidden className="inline-block rtl:-scale-x-100">
-              ←
-            </span>
-            {t("festeAnno.vaiCalendario")}
-          </Link>
-        </header>
+      <div className="mx-auto max-w-3xl space-y-7">
+        <SectionHeading
+          as="h1"
+          title={t("festeAnno.titolo")}
+          rubric={t("eyebrow")}
+          description={t("festeAnno.sottotitolo")}
+        />
+        <Link
+          href="/calendario"
+          className="text-accent decoration-accent/30 hover:decoration-accent -mt-3 inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        >
+          <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
+          {t("festeAnno.vaiCalendario")}
+        </Link>
         <FesteAnno initialConfig={config} initialYear={parseCopticYearParam(params.anno)} />
       </div>
     </SectionVisibilityGate>

@@ -68,20 +68,20 @@ export default function DayReadings({
 
   if (sections.length === 0) {
     return (
-      <div className="empty-state">
-        <BookOpen className="text-foreground/30 mx-auto mb-3 h-8 w-8" aria-hidden />
-        <p className="text-foreground/80 font-semibold">{t("inArrivo")}</p>
+      <div className="empty-state border-t-0">
+        <BookOpen className="text-accent/70 mx-auto mb-3 h-7 w-7" aria-hidden />
+        <p className="font-display text-foreground text-xl">{t("inArrivo")}</p>
         <p className="mt-1">{t("inArrivoSpiega")}</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="divide-foreground/10 divide-y">
       {sections.map((s) => (
-        <section key={s.id} className="border-border bg-surface rounded-2xl border px-5 py-4">
-          <h3 className="font-display text-foreground text-xl">{s.label}</h3>
-          <p className="text-foreground/80 mt-2 text-sm leading-relaxed whitespace-pre-line">
+        <section key={s.id} className="py-5 first:pt-1">
+          <h3 className="rubric text-base">{s.label}</h3>
+          <p className="font-text text-foreground/90 mt-2 max-w-[68ch] text-[1.0625rem] leading-[1.7] whitespace-pre-line">
             {s.text}
           </p>
         </section>

@@ -158,7 +158,7 @@ export default function CalendarioCopto({
         <div
           role="group"
           aria-label={t("modalita")}
-          className="border-border bg-surface inline-flex rounded-xl border p-1"
+          className="border-foreground/20 inline-flex rounded-[2px] border"
         >
           {(["live", "manual"] as const).map((m) => (
             <button
@@ -166,8 +166,8 @@ export default function CalendarioCopto({
               type="button"
               aria-pressed={mode === m}
               onClick={() => switchMode(m)}
-              className={`focus-visible:ring-gold inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none ${
-                mode === m ? "bg-accent text-white" : "text-foreground/70 hover:bg-surface-2"
+              className={`inline-flex min-h-11 items-center gap-2 px-4 text-[0.9375rem] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold [&:not(:first-child)]:border-s [&:not(:first-child)]:border-foreground/20 ${
+                mode === m ? "bg-foreground text-background" : "text-foreground/70 hover:bg-surface-alt hover:text-foreground"
               }`}
             >
               {m === "live" ? (
@@ -179,7 +179,7 @@ export default function CalendarioCopto({
             </button>
           ))}
         </div>
-        <p className="text-foreground/60 text-xs">
+        <p className="text-foreground/60 text-sm">
           {mode === "live" ? t("liveDescrizione") : t("manualeDescrizione")}
         </p>
       </div>
@@ -188,13 +188,13 @@ export default function CalendarioCopto({
       {mode === "manual" && (
         <section
           aria-label={t("manuale")}
-          className="border-border bg-surface space-y-3 rounded-2xl border px-5 py-4"
+          className="page-panel space-y-4 px-5 py-5"
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label
                 htmlFor={`${id}-date`}
-                className="text-foreground/70 mb-1 block text-xs font-semibold"
+                className="text-foreground/75 mb-1.5 block text-sm font-medium"
               >
                 {t("data")}
               </label>
@@ -211,7 +211,7 @@ export default function CalendarioCopto({
             <div>
               <label
                 htmlFor={`${id}-time`}
-                className="text-foreground/70 mb-1 block text-xs font-semibold"
+                className="text-foreground/75 mb-1.5 block text-sm font-medium"
               >
                 {t("ora")}
               </label>
@@ -256,7 +256,7 @@ export default function CalendarioCopto({
           </div>
         )}
         {mode === "live" && state && (
-          <p className="text-foreground/60 mt-2 text-xs">
+          <p className="text-foreground/60 mt-2 text-sm">
             {state.nextChangeKind === "sunset"
               ? t("prossimoCambioTramonto", {
                   ora: formatTime(state.nextChangeAt, state.timeZone, locale),
@@ -277,8 +277,11 @@ export default function CalendarioCopto({
       />
 
       {/* Letture */}
-      <section aria-labelledby={`${id}-letture`} className="space-y-3">
-        <h2 id={`${id}-letture`} className="font-display text-foreground text-2xl">
+      <section aria-labelledby={`${id}-letture`} className="space-y-4 pt-4">
+        <h2
+          id={`${id}-letture`}
+          className="font-display border-foreground/15 text-foreground border-b pb-2.5 text-[1.625rem] leading-tight font-medium sm:text-[2rem]"
+        >
           {t("letture.titolo")}
         </h2>
         <DayReadings bundle={bundle} loading={Boolean(keys) && loading} />

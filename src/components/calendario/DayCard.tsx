@@ -1,7 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarDays, Moon, Sun, Sunset, Info } from "lucide-react";
+import { CalendarDays, Moon, Sunset, Info } from "lucide-react";
+import { RuleCross } from "@/components/ornament/Ornament";
 import type { LiturgicalDayInfo } from "@/lib/calendario/resolver";
 import type { DayState } from "@/lib/calendario/service";
 import { jdnToGregorian } from "@/lib/calendario/jdn";
@@ -41,27 +42,28 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
 
   return (
     <article
-      className="border-border bg-surface overflow-hidden rounded-2xl border shadow-sm"
+      className="page-panel overflow-hidden"
       aria-labelledby="calendario-giorno-liturgico"
     >
-      {/* Giorno liturgico */}
-      <div className="bg-primary text-white">
-        <div className="space-y-3 px-5 py-6 sm:px-8 sm:py-8">
-          <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-white/70 uppercase">
-            <Sunset className="h-4 w-4 text-[#F0B35B]" aria-hidden />
+      {/* Giorno liturgico: la pagina del giorno, la data in rosso come nel Katameros */}
+      <div className="rule-double text-foreground/20 mx-5 mt-5 sm:mx-8 sm:mt-7" aria-hidden />
+      <div>
+        <div className="space-y-2.5 px-5 pt-5 pb-6 sm:px-8 sm:pt-7 sm:pb-7">
+          <p className="rubric">
+            <Sunset className="h-4 w-4 self-center" aria-hidden />
             {t("giornoLiturgico")}
           </p>
           <h2
             id="calendario-giorno-liturgico"
-            className="font-display text-4xl leading-tight sm:text-5xl"
+            className="font-display text-accent text-[2.5rem] leading-[1.05] font-medium sm:text-[3.5rem]"
             aria-live="polite"
           >
             {formatCoptic(info.coptic, locale, era)}
           </h2>
-          <p className="text-lg text-white/90">
+          <p className="font-display text-foreground text-xl">
             {weekdayName(info.weekday, locale)} · {formatGregorian(info.gregorian, locale, false)}
           </p>
-          <p className="text-sm text-white/70">
+          <p className="text-foreground/65 max-w-[62ch] text-[0.9375rem] leading-relaxed">
             {bounds
               ? t("giornoLiturgicoSpiega", {
                   inizio: `${formatShortGregorian(eve, locale)} (${formatTime(bounds.start, tz, locale)})`,
@@ -73,7 +75,7 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
                 })}
           </p>
           {state?.isAfterSunset && (
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium">
+            <p className="border-foreground/20 text-foreground/80 inline-flex items-center gap-2 rounded-[2px] border px-2.5 py-1 text-sm">
               <Moon className="h-3.5 w-3.5" aria-hidden />
               {t("dopoTramonto")}
             </p>
@@ -81,45 +83,44 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
         </div>
       </div>
 
-      <div className="space-y-5 px-5 py-5 sm:px-8">
+      <RuleCross className="text-foreground/15 px-5 sm:px-8" />
+
+      <div className="space-y-6 px-5 pt-5 pb-6 sm:px-8 sm:pb-7">
         {/* Giorno civile */}
         {state && (
-          <section aria-labelledby="calendario-giorno-civile" className="flex items-start gap-3">
-            <span className="icon-box-circle mt-0.5 h-9 w-9">
-              <Sun className="h-4 w-4" aria-hidden />
-            </span>
+          <section aria-labelledby="calendario-giorno-civile">
             <div>
               <h3
                 id="calendario-giorno-civile"
-                className="text-foreground/60 text-xs font-semibold tracking-wider uppercase"
+                className="rubric text-[0.875rem]"
               >
                 {t("giornoCivile")}
               </h3>
-              <p className="text-foreground text-base font-semibold">
+              <p className="text-foreground mt-0.5 text-lg font-medium">
                 {formatGregorian(state.civil.gregorian, locale)}
               </p>
-              <p className="text-foreground/60 text-xs">{t("giornoCivileSpiega")}</p>
+              <p className="text-foreground/60 text-sm">{t("giornoCivileSpiega")}</p>
             </div>
           </section>
         )}
 
         {/* Tempo liturgico, digiuni, feste */}
-        <dl className="grid gap-4 sm:grid-cols-3">
+        <dl className="border-foreground/10 grid gap-4 border-y py-4 sm:grid-cols-3 sm:gap-6">
           <div>
-            <dt className="text-foreground/60 text-xs font-semibold tracking-wider uppercase">
+            <dt className="rubric text-[0.875rem]">
               {t("stagione")}
             </dt>
-            <dd className="text-foreground mt-1 text-sm">
+            <dd className="text-foreground mt-1 text-base">
               {info.season ? t(`stagioni.${info.season}`) : "—"}
             </dd>
           </div>
           <div>
-            <dt className="text-foreground/60 text-xs font-semibold tracking-wider uppercase">
+            <dt className="rubric text-[0.875rem]">
               {t("digiuni")}
             </dt>
             <dd className="mt-1 flex flex-wrap gap-1.5">
               {info.fasts.length === 0 ? (
-                <span className="text-foreground text-sm">—</span>
+                <span className="text-foreground text-base">—</span>
               ) : (
                 info.fasts.map((f) => (
                   <span key={f} className="badge-neutral">
@@ -130,12 +131,12 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
             </dd>
           </div>
           <div>
-            <dt className="text-foreground/60 text-xs font-semibold tracking-wider uppercase">
+            <dt className="rubric text-[0.875rem]">
               {t("feste")}
             </dt>
             <dd className="mt-1 flex flex-wrap gap-1.5">
               {info.feasts.length === 0 ? (
-                <span className="text-foreground text-sm">—</span>
+                <span className="text-foreground text-base">—</span>
               ) : (
                 info.feasts.map((f) => (
                   <span key={f.id} className="badge-tipo-self">
@@ -147,14 +148,14 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
           </div>
         </dl>
 
-        <ul className="text-foreground/70 space-y-1.5 text-sm">
-          <li className="flex items-center gap-2">
-            <CalendarDays className="text-accent h-4 w-4 shrink-0" aria-hidden />
+        <ul className="text-foreground/75 space-y-2 text-[0.9375rem]">
+          <li className="flex items-baseline gap-2">
+            <CalendarDays className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
             {easterLine}
           </li>
           {info.sundayOfMonth !== null && (
-            <li className="flex items-center gap-2">
-              <CalendarDays className="text-accent h-4 w-4 shrink-0" aria-hidden />
+            <li className="flex items-baseline gap-2">
+              <CalendarDays className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
               {t("domenicaDelMese", {
                 n: formatNumber(info.sundayOfMonth, locale),
                 mese: monthLabel(info.coptic.month, locale),
@@ -162,14 +163,14 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
             </li>
           )}
           {info.isLeapYear && info.coptic.month === 13 && (
-            <li className="flex items-center gap-2">
-              <CalendarDays className="text-accent h-4 w-4 shrink-0" aria-hidden />
+            <li className="flex items-baseline gap-2">
+              <CalendarDays className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
               {t("annoBisestile")}
             </li>
           )}
           {info.uncertain.length > 0 && (
-            <li className="flex items-center gap-2">
-              <Info className="text-accent h-4 w-4 shrink-0" aria-hidden />
+            <li className="flex items-baseline gap-2">
+              <Info className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
               {t("regoleInVerifica")}
             </li>
           )}
