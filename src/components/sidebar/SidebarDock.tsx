@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import HashLink from "@/components/HashLink";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -21,12 +21,58 @@ export default function SidebarDock() {
   const tAuth = useTranslations("auth");
   const tCommon = useTranslations("common");
   const { type, user, admin, setShowLoginModal, setShowRegisterModal } = useAuth();
-  const { isMobileOpen, closeMobile, toggleCompact, isCompact } = useSidebar();
+  const { isMobileOpen, isDesktop, closeMobile, toggleCompact, isCompact } = useSidebar();
+  const panelRef = useRef<HTMLElement>(null);
+  // Sotto lg il drawer chiuso è fuori schermo: inert lo toglie anche da Tab e
+  // dagli screen reader. Da lg in su il dock è la navigazione, sempre attiva.
+  const drawerHidden = !isDesktop && !isMobileOpen;
   const [sectionVisibilities, setSectionVisibilities] = useState<SectionVisibility[]>([]);
   const [visibilitiesLoaded, setVisibilitiesLoaded] = useState(false);
   const [hasLinkedProvider, setHasLinkedProvider] = useState<boolean | null>(null);
 
   const isAdmin = type === "admin";
+
+  // Drawer aperto: il focus entra sulla prima voce e Tab resta nel drawer.
+  // Alla chiusura torna a chi l'aveva aperto (hamburger o "Menu" del dock).
+  useEffect(() => {
+    if (isDesktop || !isMobileOpen) return undefined;
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusables = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+
+    focusables()[0]?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !panel.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      // Solo se il focus è ancora nel drawer: se l'utente l'ha già spostato
+      // altrove (es. sulla navbar) non glielo togliamo.
+      if (opener && opener.isConnected && panel.contains(document.activeElement)) {
+        opener.focus({ preventScroll: true });
+      }
+    };
+  }, [isDesktop, isMobileOpen]);
 
   // Determina il ruolo dell'utente per i controlli di visibilità
   function getUserRole(): "guest" | "credente" | "madre" | "padre" | "ospite_chiesa" | "prete" | "admin" | "superadmin" {
@@ -290,9 +336,10 @@ export default function SidebarDock() {
           height: "calc(100vh - var(--topbar-offset))",
         }}
         className={`sidebar-panel binding fixed start-0 z-40 flex flex-col min-h-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-[width,translate,opacity] duration-300 ease-out ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
+        ref={panelRef}
         data-compact={isCompact ? "true" : "false"}
         aria-label={tSidebar("navigazione")}
-        aria-hidden="true"
+        inert={drawerHidden}
       >
         <div className="shrink-0 border-b border-gilt/20 px-2 py-2.5 lg:hidden">
           <div className="p-0.5">

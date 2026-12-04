@@ -9,9 +9,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
+
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
 interface SidebarContextValue {
   isMobileOpen: boolean;
+  /** true da lg in su, dove il dock è fisso e il drawer non si usa. */
+  isDesktop: boolean;
   openMobile: () => void;
   closeMobile: () => void;
   toggleMobile: () => void;
@@ -43,15 +48,36 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     }
   }, [isCompact]);
 
+  // Desktop (≥ lg): il dock è sempre visibile e il drawer non esiste.
+  // Prima dell'idratazione vale false: il drawer chiuso è comunque fuori schermo.
+  const [isDesktop, setIsDesktop] = useState(false);
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const sync = () => {
+      setIsDesktop(mq.matches);
+      // Allargando la finestra il drawer aperto non deve restare "aperto"
+      // (con lo scroll bloccato) senza essere visibile.
+      if (mq.matches) setIsMobileOpen(false);
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
-    const shouldLockBody = isMobileOpen && window.innerWidth < 1024;
-    document.body.style.overflow = shouldLockBody ? "hidden" : "";
+  // Qualunque cambio di pagina (link, indietro/avanti) chiude il drawer.
+  const pathname = usePathname();
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsMobileOpen(false);
+  }, [pathname]);
 
-    if (!isMobileOpen) {
-      return undefined;
-    }
+  useEffect(() => {
+    if (!isMobileOpen || isDesktop) return undefined;
+
+    // Blocco sull'elemento radice: su <body> Safari iOS continua a scorrere.
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -60,8 +86,11 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     };
 
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isMobileOpen]);
+    return () => {
+      root.style.overflow = previous;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMobileOpen, isDesktop]);
 
   const openMobile = useCallback(() => setIsMobileOpen(true), []);
   const closeMobile = useCallback(() => setIsMobileOpen(false), []);
@@ -71,13 +100,14 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   const value = useMemo<SidebarContextValue>(
     () => ({
       isMobileOpen,
+      isDesktop,
       openMobile,
       closeMobile,
       toggleMobile,
       isCompact,
       toggleCompact,
     }),
-    [closeMobile, isCompact, isMobileOpen, openMobile, toggleCompact, toggleMobile]
+    [closeMobile, isCompact, isDesktop, isMobileOpen, openMobile, toggleCompact, toggleMobile]
   );
 
   return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;

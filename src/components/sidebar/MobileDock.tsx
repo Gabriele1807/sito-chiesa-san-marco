@@ -20,7 +20,7 @@ export default function MobileDock() {
   const tNav = useTranslations("nav");
   const tSidebar = useTranslations("sidebar");
   const tDock = useTranslations("dock");
-  const { toggleMobile } = useSidebar();
+  const { isMobileOpen, toggleMobile } = useSidebar();
   const activeHashSection = useActiveHashSection(HASH_SECTION_IDS);
 
   // Sezioni aperte per il visitatore, in ordine di priorità, più "Menu".
@@ -61,7 +61,7 @@ export default function MobileDock() {
 
   return (
     <nav
-      aria-label="Mobile dock"
+      aria-label={tSidebar("navigazione")}
       className="binding fixed right-0 bottom-0 left-0 z-40 border-t border-gilt/25 pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <div
@@ -87,6 +87,8 @@ export default function MobileDock() {
                 onClick={toggleMobile}
                 className={baseClass}
                 aria-label={label}
+                aria-expanded={isMobileOpen}
+                aria-controls="mobile-sidebar"
               >
                 <Icon className="h-5 w-5 shrink-0" aria-hidden />
                 <span aria-hidden className="max-w-full truncate">
