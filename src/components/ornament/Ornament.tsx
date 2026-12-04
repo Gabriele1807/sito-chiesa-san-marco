@@ -3,8 +3,6 @@
  *
  * - CopticCross: la croce copta con i bracci a trifoglio (tre punte per braccio,
  *   dodici in tutto), disegnata in SVG, nel colore del testo.
- * - SealStamp: il sigillo di San Marco impresso (maschera del logo trasparente)
- *   nel colore corrente: oro sulla legatura, inchiostro sulla carta.
  * - RuleCross: filetto con la croce al centro, separatore tra le parti di una pagina.
  *
  * Tutti decorativi: aria-hidden.
@@ -33,10 +31,6 @@ export function CopticCross({ className = "h-4 w-4" }: SvgProps) {
       <circle cx={16} cy={16} r={1.1} fill="var(--cross-eye, transparent)" />
     </svg>
   );
-}
-
-export function SealStamp({ className = "h-24 w-24", bold = false }: SvgProps & { bold?: boolean }) {
-  return <span aria-hidden="true" className={`seal-stamp ${bold ? "seal-stamp-bold" : ""} block ${className}`} />;
 }
 
 export function RuleCross({ className = "text-border" }: SvgProps) {

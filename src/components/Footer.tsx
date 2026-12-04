@@ -5,7 +5,7 @@ import HashLink from "./HashLink";
 import InstallAppButton from "./pwa/InstallAppButton";
 import ManageCookiesButton from "./consent/ManageCookiesButton";
 import { LEGAL_ENTITY, legalIdentifiers } from "@/lib/legal-entity";
-import { SealStamp } from "./ornament/Ornament";
+import Image from "next/image";
 
 const ADDRESS_MAPS_URL = "https://maps.app.goo.gl/fUqwmy5ZGXMidqWf8";
 const FACEBOOK_URL = "https://www.facebook.com/people/Chiesa-di-San-Marco/61556571205312/";
@@ -29,7 +29,14 @@ export default async function Footer() {
 
   const brand = (
     <div className="flex items-center gap-4">
-      <SealStamp bold className="h-[72px] w-[72px] shrink-0 text-gilt" />
+      {/* Il logo della chiesa così com'è: non si ricolora né si ridisegna */}
+      <Image
+        src="/logo-san-marco.png"
+        alt={tCommon("logoAlt")}
+        width={72}
+        height={71}
+        className="h-[71px] w-[72px] shrink-0"
+      />
       <div className="min-w-0">
         <p className="font-display text-xl leading-snug text-background">{tCommon("nomeChiesa")}</p>
         <p className="mt-0.5 text-sm text-gilt-soft/70">{tFooter("aboutTitle")}</p>
