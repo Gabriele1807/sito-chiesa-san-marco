@@ -215,8 +215,9 @@ a {
     @apply flex items-baseline gap-3 border-b border-border pb-2;
   }
 
-  /* Capolettera rosso per i testi lunghi */
-  .initial::first-letter {
+  /* Capolettera rosso per i testi lunghi. Mai in arabo: le lettere si
+     legano, e anche uno pseudo-elemento "neutro" spezzerebbe la parola. */
+  :root:not([data-locale="ar"]) .initial::first-letter {
     float: inline-start;
     font-family: var(--font-display), serif;
     font-size: 3.4em;
@@ -225,16 +226,6 @@ a {
     color: var(--color-accent);
     margin-inline-end: 0.08em;
     margin-top: 0.06em;
-  }
-  /* In arabo le lettere si legano: nessun capolettera, la prima lettera resta come le altre */
-  [data-locale="ar"] .initial::first-letter {
-    float: none;
-    font-family: inherit;
-    font-weight: inherit;
-    font-size: inherit;
-    line-height: inherit;
-    margin: 0;
-    color: inherit;
   }
 
   /* Doppio filetto (dal doppio cerchio del sigillo) */

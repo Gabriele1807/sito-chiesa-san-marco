@@ -148,12 +148,12 @@ export default async function ChiSiamoPage() {
   return (
     <article className="mx-auto max-w-5xl space-y-14">
       {/* Apertura del capitolo: titolo e testo con il capolettera rosso */}
-      <header className="max-w-3xl">
+      <div className="max-w-3xl">
         <SectionHeading as="h1" title={copy.title} />
         <p className="initial font-text mt-6 text-[1.125rem] leading-[1.75] text-foreground/90 sm:text-[1.1875rem]">
           {copy.intro}
         </p>
-      </header>
+      </div>
 
       <div className="grid gap-x-12 gap-y-8 border-y border-foreground/15 py-8 md:grid-cols-2">
         {pillars.map((pillar) => (
