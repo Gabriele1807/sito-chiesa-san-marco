@@ -80,7 +80,7 @@ export default function Navbar({ locale }: Props) {
               alt={t("logoAlt")}
               width={40}
               height={40}
-              className="h-9 w-9 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-8deg] sm:h-10 sm:w-10"
+              className="h-9 w-9 sm:h-10 sm:w-10"
             />
             <span className="hidden sm:inline font-display text-[1.0625rem] font-medium text-foreground">
               {t("sanMarco")}

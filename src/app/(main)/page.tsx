@@ -1,4 +1,5 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿import Link from "next/link";
+import Image from "next/image";
 import { getTranslations, getLocale } from "next-intl/server";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import type { Metadata } from "next";
@@ -11,7 +12,7 @@ import CalendarioHomeCard from "@/components/calendario/CalendarioHomeCard";
 import OrariTable from "@/components/OrariTable";
 import YouTubeLiveSection from "@/components/YouTubeLiveSection";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { CopticCross, SealStamp } from "@/components/ornament/Ornament";
+import { CopticCross } from "@/components/ornament/Ornament";
 import SectionHeading from "@/components/ornament/SectionHeading";
 
 export const revalidate = 60;
@@ -21,9 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [t, tOrari, locale, preghiere, eventi, orari] = await Promise.all([
+  const [t, tOrari, tCommon, locale, preghiere, eventi, orari] = await Promise.all([
     getTranslations("home"),
     getTranslations("orari"),
+    getTranslations("common"),
     getLocale(),
     getPreghiere(),
     getEventi(),
@@ -49,52 +51,59 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-0">
-      {/* ZONA 1 - COPERTINA: la legatura del libro, con il sigillo impresso in oro */}
-      <section aria-labelledby="home-title" className="binding relative -mx-3 overflow-hidden sm:mx-0 sm:rounded-[2px]">
-        <div className="gilt-frame pointer-events-none absolute inset-3 sm:inset-4" aria-hidden />
-        <div className="relative grid items-center gap-8 px-7 pt-10 pb-9 sm:px-12 sm:pt-14 sm:pb-12 lg:min-h-[520px] lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:px-16 lg:py-14">
+      {/* ZONA 1 - COPERTINA: il logo della chiesa, così com'è, accanto al
+          titolo. Nessun effetto: la gerarchia è logo, titolo, azione. */}
+      <section aria-labelledby="home-title" className="pb-10 sm:pb-12">
+        {/* Testatina: comunità a inizio riga, data a fine riga */}
+        <div className="flex flex-col items-center gap-1 border-b border-border pb-3 text-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:text-start">
+          <span className="rubric">{t("heroEyebrow")}</span>
+          <span className="inline-flex items-center gap-1.5 text-sm text-foreground/70">
+            <CalendarDays className="h-3.5 w-3.5" aria-hidden />
+            {dateStr}
+          </span>
+        </div>
+
+        <div className="grid items-center gap-8 pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pt-14">
           <div className="flex justify-center lg:order-2">
-            <SealStamp className="animate-stamp w-[11.5rem] text-gilt sm:w-[15rem] lg:w-[min(22rem,100%)]" />
+            <Image
+              src="/logo-san-marco.png"
+              alt={tCommon("logoAlt")}
+              width={996}
+              height={978}
+              priority
+              sizes="(min-width: 1280px) 320px, (min-width: 1024px) 272px, (min-width: 640px) 224px, 176px"
+              className="h-auto w-44 sm:w-56 lg:w-[17rem] xl:w-80"
+            />
           </div>
 
           <div className="min-w-0 text-center lg:order-1 lg:text-start">
             <h1
               id="home-title"
-              className="font-display text-[2.25rem] font-medium leading-[1.06] text-gilt sm:text-[3.25rem] lg:text-[3.75rem]"
+              className="font-display text-[2.25rem] font-medium leading-[1.08] text-foreground sm:text-[3rem] lg:text-[3.5rem]"
             >
               {t("heroTitle")}
             </h1>
-            <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-gilt-soft/90 sm:text-[1.0625rem] lg:mx-0">
+            <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-foreground/75 sm:text-[1.0625rem] lg:mx-0">
               {t("heroSubtitle")}
             </p>
 
-            <div className="mt-7 flex flex-col justify-center gap-3 min-[420px]:flex-row min-[420px]:flex-wrap lg:justify-start">
-              <HashLink href="/#orari" className="btn-gilt">
+            <div className="mt-8 flex flex-col justify-center gap-3 min-[420px]:flex-row min-[420px]:flex-wrap lg:justify-start">
+              <HashLink href="/#orari" className="btn-primary">
                 {t("heroCtaPrimary")}
               </HashLink>
-              <Link
-                href="/eventi"
-                className="btn-ghost min-h-11 px-5 text-[0.9375rem]"
-                aria-label={t("eventiOverviewCta")}
-              >
+              <Link href="/eventi" className="btn-secondary">
                 {t("eventiOverviewCta")}
               </Link>
             </div>
 
-            {/* Colophon della copertina: comunità, luogo e data */}
-            <div className="mt-9 flex flex-col items-center gap-x-5 gap-y-1.5 border-t border-gilt/25 pt-4 text-sm text-gilt-soft/75 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
-              <span className="rubric text-gilt">{t("heroEyebrow")}</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-gilt/70" aria-hidden />
-                {t("heroMetaLocation")}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-3.5 w-3.5 text-gilt/70" aria-hidden />
-                {dateStr}
-              </span>
-            </div>
+            <p className="mt-7 inline-flex items-center gap-1.5 text-sm text-foreground/70">
+              <MapPin className="h-3.5 w-3.5" aria-hidden />
+              {t("heroMetaLocation")}
+            </p>
           </div>
         </div>
+
+        <div className="rule-double mt-10 text-border sm:mt-12" aria-hidden />
       </section>
 
       {/* ZONA 1a - LA PRIMA PAGINA: giorno copto e prossima celebrazione */}
