@@ -42,7 +42,7 @@ export default function LegalDocument({
           <p className="text-foreground/60 mt-2 text-sm">
             {copy.updatedLabel}: <time dateTime={updatedAt}>{updatedAt}</time>
           </p>
-          <p className="text-foreground/75 mt-4 max-w-3xl text-base leading-relaxed">
+          <p className="text-foreground/75 mt-4 max-w-[56ch] text-pretty text-base leading-relaxed">
             {copy.intro}
           </p>
         </div>
@@ -81,12 +81,12 @@ export default function LegalDocument({
                 {index + 1}. {section.title}
               </h2>
               {section.paragraphs?.map((paragraph) => (
-                <p key={paragraph} className="text-foreground/75 mt-3 text-sm leading-relaxed">
+                <p key={paragraph} className="text-foreground/75 mt-3 max-w-[56ch] text-pretty text-[0.9375rem] leading-relaxed sm:text-base">
                   {paragraph}
                 </p>
               ))}
               {section.items && (
-                <ul className="text-foreground/75 marker:text-accent mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed">
+                <ul className="text-foreground/75 marker:text-accent mt-3 max-w-[56ch] text-pretty list-disc space-y-2 ps-5 text-[0.9375rem] leading-relaxed sm:text-base">
                   {section.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}

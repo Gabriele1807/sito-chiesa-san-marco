@@ -61,7 +61,7 @@ export default function CalendarioHomeCard() {
       className={`${SLOT} ${FRAME} group relative flex items-center gap-4 px-1 transition-colors hover:bg-surface-alt/60 sm:px-6`}
     >
       <div className="min-w-0 flex-1">
-        <h3 className="rubric">
+        <h2 className="rubric">
           <Link
             href="/calendario"
             aria-describedby={`${id}-desc`}
@@ -69,7 +69,7 @@ export default function CalendarioHomeCard() {
           >
             {t("home.titolo")}
           </Link>
-        </h3>
+        </h2>
         <div id={`${id}-desc`}>
           {today === undefined ? (
             <div className="bg-surface-2 mt-2 h-7 w-52 animate-pulse" aria-hidden />

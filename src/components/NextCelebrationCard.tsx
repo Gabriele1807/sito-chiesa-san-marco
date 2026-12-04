@@ -25,7 +25,7 @@ export default function NextCelebrationCard({ orari, title, emptyLabel }: NextCe
 
   return (
     <div className="flex min-h-[7rem] flex-col justify-center px-1 py-5 sm:h-[9.5rem] sm:px-6 sm:py-0">
-      <h3 className="rubric">{title}</h3>
+      <h2 className="rubric">{title}</h2>
       <p className="font-display mt-1 text-[1.375rem] leading-snug text-foreground sm:text-[1.5rem]">{description}</p>
     </div>
   );

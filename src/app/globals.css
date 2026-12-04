@@ -327,7 +327,7 @@ a {
 
   /* Single focus-ring standard for every form control on the public site */
   .input-field {
-    @apply w-full border border-foreground/20 bg-surface px-3.5 py-2.5 text-[0.9375rem] text-foreground transition-colors placeholder:text-foreground/45 hover:border-foreground/35 focus:border-foreground/60 focus:outline-2 focus:outline-offset-1 focus:outline-gold/60;
+    @apply w-full border border-foreground/20 bg-surface px-3.5 py-2.5 text-[0.9375rem] text-foreground transition-colors placeholder:text-foreground/60 hover:border-foreground/35 focus:border-foreground/60 focus:outline-2 focus:outline-offset-1 focus:outline-gold/60;
     border-radius: var(--radius-page);
   }
 

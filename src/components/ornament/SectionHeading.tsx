@@ -38,7 +38,7 @@ export default function SectionHeading({
         )}
       </div>
       {description && (
-        <p className="mt-3 max-w-[68ch] text-[0.9375rem] leading-relaxed text-foreground/70 sm:text-base">
+        <p className="mt-3 max-w-[60ch] text-pretty text-[0.9375rem] leading-relaxed text-foreground/70 sm:text-base">
           {description}
         </p>
       )}

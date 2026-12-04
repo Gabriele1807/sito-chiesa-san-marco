@@ -168,28 +168,28 @@ export default async function Footer() {
         </div>
 
         {/* Footer Bottom - sempre presente */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gilt/20 pt-6 text-xs text-gilt-soft/65 lg:flex-row lg:items-start">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gilt/20 pt-6 text-xs text-gilt-soft/80 lg:flex-row lg:items-start">
           <p className="text-center lg:text-start">{tCommon("copyright")}</p>
           <nav
             aria-label={`${tLegal("footerPrivacy")} · ${tLegal("footerTerms")} · ${tLegal("footerCookies")}`}
             className="flex flex-wrap items-center justify-center gap-x-4"
           >
-            <Link href="/privacy" className="footer-link text-gilt-soft/65">
+            <Link href="/privacy" className="footer-link text-gilt-soft/80">
               {tLegal("footerPrivacy")}
             </Link>
-            <Link href="/termini" className="footer-link text-gilt-soft/65">
+            <Link href="/termini" className="footer-link text-gilt-soft/80">
               {tLegal("footerTerms")}
             </Link>
-            <Link href="/cookie-policy" className="footer-link text-gilt-soft/65">
+            <Link href="/cookie-policy" className="footer-link text-gilt-soft/80">
               {tLegal("footerCookies")}
             </Link>
             <ManageCookiesButton label={tLegal("manageCookies")} />
-            <InstallAppButton className="footer-link gap-1.5 text-gilt-soft/65" />
+            <InstallAppButton className="footer-link gap-1.5 text-gilt-soft/80" />
           </nav>
           <p className="text-center lg:text-end">{tFooter("note")}</p>
         </div>
         {identifiers.length > 0 && (
-          <p className="mt-4 text-center text-[11px] text-gilt-soft/55">
+          <p className="mt-4 text-center text-xs text-gilt-soft/75">
             {LEGAL_ENTITY.name} · {LEGAL_ENTITY.address} · {identifiers.join(" · ")}
           </p>
         )}

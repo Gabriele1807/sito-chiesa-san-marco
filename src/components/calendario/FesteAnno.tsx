@@ -206,7 +206,7 @@ export default function FesteAnno({
                       href={dayHref(e.start)}
                       className={`flex items-start gap-4 px-2 py-3.5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
                         isNext ? "bg-accent/[0.06] hover:bg-accent/[0.1]" : "hover:bg-surface-alt"
-                      } ${status === "passata" ? "opacity-60" : ""}`}
+                      } ${status === "passata" ? "grayscale" : ""}`}
                     >
                       <span className="w-14 shrink-0 text-center" aria-hidden>
                         <span className={`font-display block text-[1.75rem] leading-none lining-nums ${style.date}`}>
