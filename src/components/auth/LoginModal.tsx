@@ -149,7 +149,7 @@ export default function LoginModal() {
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-[#1A1512]/55 animate-fade-in"
+        className="absolute inset-0 bg-foreground/55 animate-fade-in"
         onClick={() => setShowLoginModal(false)}
       />
 

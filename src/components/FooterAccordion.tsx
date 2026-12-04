@@ -44,10 +44,10 @@ export function FooterAccordion({
   }, [isOpen]);
 
   return (
-    <div ref={containerRef} className={`${!isLast ? "border-b border-gilt/20" : ""}`}>
+    <div ref={containerRef} className={`${!isLast ? "border-b border-gilt/30" : ""}`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="rubric w-full min-h-12 justify-between py-3 !text-gilt transition-colors hover:!text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt"
+        className="rubric w-full min-h-12 justify-between py-3 transition-colors hover:!text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         aria-expanded={isOpen}
       >
         <span>{title}</span>

@@ -184,7 +184,7 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
                     <li
                       key={`${ci}-${cel.orario}`}
                       className={`rounded-[2px] px-2.5 py-2.5 ${
-                        isNext ? "bg-accent/[0.07] shadow-[inset_0_0_0_1px_rgba(176,40,30,0.22)]" : ""
+                        isNext ? "bg-accent/[0.07] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-accent)_22%,transparent)]" : ""
                       }`}
                     >
                       <time
@@ -242,7 +242,7 @@ function CelebrationRow({
   return (
     <li
       className={`flex items-baseline gap-4 rounded-[2px] px-3 py-3 ${
-        isNext ? "bg-accent/[0.07] shadow-[inset_0_0_0_1px_rgba(176,40,30,0.22)]" : ""
+        isNext ? "bg-accent/[0.07] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-accent)_22%,transparent)]" : ""
       }`}
     >
       <time

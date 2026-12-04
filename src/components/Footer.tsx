@@ -22,10 +22,11 @@ export default async function Footer() {
 
   const identifiers = legalIdentifiers();
 
-  // Piatto posteriore della legatura: cuoio, filetti e rubriche in oro.
-  const heading = "rubric text-gilt";
+  // Cornice di chiusura: tela beige, filetti in marrone caldo, rubriche e
+  // collegamenti in bordeaux, testo in inchiostro (mai sotto il 70%).
+  const heading = "rubric";
   const goldLink =
-    "inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-medium text-gilt underline decoration-gilt/40 underline-offset-4 transition-colors hover:decoration-gilt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt lg:min-h-0";
+    "inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-0";
 
   const brand = (
     <div className="flex items-center gap-4">
@@ -38,8 +39,8 @@ export default async function Footer() {
         className="h-[71px] w-[72px] shrink-0"
       />
       <div className="min-w-0">
-        <p className="font-display text-xl leading-snug text-background">{tCommon("nomeChiesa")}</p>
-        <p className="mt-0.5 text-sm text-gilt-soft/70">{tFooter("aboutTitle")}</p>
+        <p className="font-display text-xl leading-snug text-foreground">{tCommon("nomeChiesa")}</p>
+        <p className="mt-0.5 text-sm text-foreground/70">{tFooter("aboutTitle")}</p>
       </div>
     </div>
   );
@@ -82,7 +83,7 @@ export default async function Footer() {
   );
 
   const contacts = (
-    <address className="space-y-1.5 text-[0.9375rem] not-italic text-gilt-soft/85">
+    <address className="space-y-1.5 text-[0.9375rem] not-italic text-foreground/80">
       <p>{tContact("indirizzoVia")}</p>
       <p>{tContact("indirizzo2")}</p>
       <p>{tContact("emailIndirizzo")}</p>
@@ -99,12 +100,12 @@ export default async function Footer() {
         <div className="hidden gap-12 lg:grid lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="space-y-5">
             {brand}
-            <p className="max-w-sm text-[0.9375rem] leading-relaxed text-gilt-soft/85">{tFooter("aboutText")}</p>
+            <p className="max-w-sm text-[0.9375rem] leading-relaxed text-foreground/80">{tFooter("aboutText")}</p>
             <div className="flex flex-wrap gap-2.5">
-              <HashLink href="/#orari" className="btn-gilt">
+              <HashLink href="/#orari" className="btn-primary">
                 {tFooter("orariCta")}
               </HashLink>
-              <Link href="/contatti" className="btn-ghost min-h-11 px-5 text-[0.9375rem]">
+              <Link href="/contatti" className="btn-secondary">
                 {tNav("contatti")}
               </Link>
             </div>
@@ -112,7 +113,7 @@ export default async function Footer() {
 
           <div className="space-y-3">
             <p className={heading}>{tFooter("orariTitle")}</p>
-            <p className="text-[0.9375rem] leading-relaxed text-gilt-soft/85">{tFooter("orariDesc")}</p>
+            <p className="text-[0.9375rem] leading-relaxed text-foreground/80">{tFooter("orariDesc")}</p>
             <HashLink href="/#orari" className={goldLink}>
               {tFooter("orariCta")}
             </HashLink>
@@ -138,21 +139,21 @@ export default async function Footer() {
 
         {/* Mobile/Tablet Layout (< lg) */}
         <div className="lg:hidden">
-          <div className="space-y-5 border-b border-gilt/20 pb-6">
+          <div className="space-y-5 border-b border-gilt/30 pb-6">
             {brand}
-            <p className="text-[0.9375rem] leading-relaxed text-gilt-soft/85">{tFooter("aboutText")}</p>
+            <p className="text-[0.9375rem] leading-relaxed text-foreground/80">{tFooter("aboutText")}</p>
             <div className="flex flex-wrap gap-2.5">
-              <HashLink href="/#orari" className="btn-gilt">
+              <HashLink href="/#orari" className="btn-primary">
                 {tFooter("orariCta")}
               </HashLink>
-              <Link href="/contatti" className="btn-ghost min-h-11 px-5 text-[0.9375rem]">
+              <Link href="/contatti" className="btn-secondary">
                 {tNav("contatti")}
               </Link>
             </div>
           </div>
 
           <FooterAccordion title={tFooter("orariTitle")}>
-            <p className="text-[0.9375rem] leading-relaxed text-gilt-soft/85">{tFooter("orariDesc")}</p>
+            <p className="text-[0.9375rem] leading-relaxed text-foreground/80">{tFooter("orariDesc")}</p>
             <HashLink href="/#orari" className={goldLink}>
               {tFooter("orariCta")}
             </HashLink>
@@ -175,28 +176,28 @@ export default async function Footer() {
         </div>
 
         {/* Footer Bottom - sempre presente */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gilt/20 pt-6 text-xs text-gilt-soft/80 lg:flex-row lg:items-start">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gilt/30 pt-6 text-xs text-foreground/75 lg:flex-row lg:items-start">
           <p className="text-center lg:text-start">{tCommon("copyright")}</p>
           <nav
             aria-label={`${tLegal("footerPrivacy")} · ${tLegal("footerTerms")} · ${tLegal("footerCookies")}`}
             className="flex flex-wrap items-center justify-center gap-x-4"
           >
-            <Link href="/privacy" className="footer-link text-gilt-soft/80">
+            <Link href="/privacy" className="footer-link">
               {tLegal("footerPrivacy")}
             </Link>
-            <Link href="/termini" className="footer-link text-gilt-soft/80">
+            <Link href="/termini" className="footer-link">
               {tLegal("footerTerms")}
             </Link>
-            <Link href="/cookie-policy" className="footer-link text-gilt-soft/80">
+            <Link href="/cookie-policy" className="footer-link">
               {tLegal("footerCookies")}
             </Link>
             <ManageCookiesButton label={tLegal("manageCookies")} />
-            <InstallAppButton className="footer-link gap-1.5 text-gilt-soft/80" />
+            <InstallAppButton className="footer-link gap-1.5" />
           </nav>
           <p className="text-center lg:text-end">{tFooter("note")}</p>
         </div>
         {identifiers.length > 0 && (
-          <p className="mt-4 text-center text-xs text-gilt-soft/75">
+          <p className="mt-4 text-center text-xs text-foreground/70">
             {LEGAL_ENTITY.name} · {LEGAL_ENTITY.address} · {identifiers.join(" · ")}
           </p>
         )}

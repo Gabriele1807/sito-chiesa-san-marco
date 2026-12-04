@@ -451,7 +451,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
 
       {/* Registration modal */}
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1512]/55 p-4 animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/55 p-4 animate-fade-in">
           <div className="bg-surface rounded-[2px] shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto animate-scale-in">
 
             {/* Header */}

@@ -7,7 +7,7 @@ export default function ManageCookiesButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={openConsentPreferences}
-      className="footer-link text-gilt-soft/65"
+      className="footer-link"
     >
       {label}
     </button>

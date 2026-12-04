@@ -115,7 +115,7 @@ export default function PrayerRequestForm() {
                 value={type}
                 checked={form.tipo === type}
                 onChange={() => setForm({ ...form, tipo: type })}
-                className="accent-[#B45309]"
+                className="accent-accent"
                 required
               />
               {t(`tipo_${type}`)}
@@ -198,7 +198,7 @@ export default function PrayerRequestForm() {
             type="checkbox"
             checked={form.leggibileInLiturgia}
             onChange={(e) => setForm({ ...form, leggibileInLiturgia: e.target.checked })}
-            className="mt-0.5 h-4 w-4 accent-[#B45309]"
+            className="mt-0.5 h-4 w-4 accent-accent"
           />
           {t("liturgia")}
         </label>
@@ -208,7 +208,7 @@ export default function PrayerRequestForm() {
             checked={form.consenso}
             onChange={(e) => setForm({ ...form, consenso: e.target.checked })}
             required
-            className="mt-0.5 h-4 w-4 accent-[#B45309]"
+            className="mt-0.5 h-4 w-4 accent-accent"
           />
           <span>
             {t.rich("consenso", {

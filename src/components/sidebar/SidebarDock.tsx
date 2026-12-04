@@ -246,25 +246,25 @@ export default function SidebarDock() {
     // vengono solo tagliate dalla larghezza del dock e sfumano. Lo stato
     // compatto è nel CSS (variante dock-compact, solo da lg), non in React:
     // così il primo paint è già giusto.
-    const baseClass = `sidebar-link group flex min-h-11 w-full items-center gap-2.5 overflow-hidden rounded-[2px] py-2 ps-[19px] pe-3 text-start text-[0.9375rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gilt`;
+    const baseClass = `sidebar-link group flex min-h-11 w-full items-center gap-2.5 overflow-hidden rounded-[2px] py-2 ps-[19px] pe-3 text-start text-[0.9375rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold`;
     const labelClass = "min-w-0 flex-1 transition-opacity duration-150 dock-compact:opacity-0";
     const badgeClass = "transition-opacity duration-150 dock-compact:opacity-0";
-    const subLabelClass = isActiveState ? "text-gilt-soft/80" : "text-gilt-soft/65";
+    const subLabelClass = isActiveState ? "text-accent/80" : "text-foreground/70";
 
     if (isComingSoon) {
       return (
         <div
           key={item.id}
-          className={`${baseClass} cursor-not-allowed text-gilt-soft/40`}
+          className={`${baseClass} cursor-not-allowed text-foreground/40`}
           aria-disabled="true"
           title={label}
         >
           <Icon className="h-4.5 w-4.5 shrink-0" />
           <div className={labelClass}>
             <span className="block truncate">{label}</span>
-            {subLabel && <span className="block text-xs text-gilt-soft/40 truncate leading-tight">{subLabel}</span>}
+            {subLabel && <span className="block text-xs text-foreground/40 truncate leading-tight">{subLabel}</span>}
           </div>
-          <span className={`shrink-0 font-[family-name:var(--font-rubric)] text-xs text-gilt/50 ${badgeClass}`}>
+          <span className={`shrink-0 font-[family-name:var(--font-rubric)] text-xs text-foreground/55 ${badgeClass}`}>
             {tCommon("comingSoonTag")}
           </span>
         </div>
@@ -272,8 +272,10 @@ export default function SidebarDock() {
     }
 
     const activeClass = isActiveState
-      ? "bg-binding-deep text-gilt shadow-[inset_0_0_0_1px_rgba(201,169,97,0.35)]"
-      : "text-gilt-soft/80 hover:text-background hover:bg-white/[0.05]";
+      ? // Voce attiva: pagina chiara con un filetto bordeaux sul lato iniziale
+        // (pseudo-elemento, così la geometria della voce non cambia).
+        "relative bg-surface text-accent before:absolute before:inset-y-1.5 before:start-0 before:w-0.5 before:bg-accent"
+      : "text-foreground/75 hover:bg-binding-hover hover:text-foreground";
     // Contorno discreto sulla voce "Profilo" finché l'utente non ha collegato
     // nessun provider esterno — sparisce da solo appena ne collega uno.
     const needsOAuthNudge = item.id === "profilo" && hasLinkedProvider === false;
@@ -317,7 +319,7 @@ export default function SidebarDock() {
     <>
       <div
         id="sidebar-overlay"
-        className={`fixed inset-0 z-40 bg-binding-deep/50 transition-opacity duration-300 ease-out lg:hidden ${isMobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-40 bg-foreground/35 transition-opacity duration-300 ease-out lg:hidden ${isMobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={closeMobile}
         aria-hidden="true"
       />
@@ -329,14 +331,14 @@ export default function SidebarDock() {
         // schermo visibile. Il padding della navbar è costante, così il dock
         // non salta quando la navbar si nasconde scorrendo. Sotto lg il drawer
         // finisce sopra la barra in basso, che resta visibile e cliccabile.
-        className={`sidebar-panel binding fixed start-0 top-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-40 flex flex-col min-h-0 pt-[var(--topbar-height)] lg:bottom-0 border-e border-black/40 shadow-[0_0_0_1px_rgba(0,0,0,0.15)] transition-[width,translate,opacity] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
+        className={`sidebar-panel binding fixed start-0 top-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-40 flex flex-col min-h-0 pt-[var(--topbar-height)] lg:bottom-0 border-e border-gilt/30 transition-[width,translate,opacity] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
         ref={panelRef}
         aria-label={tSidebar("navigazione")}
         inert={drawerHidden}
       >
-        <div className="shrink-0 border-b border-gilt/20 px-2 py-2.5 lg:hidden">
+        <div className="shrink-0 border-b border-gilt/30 px-2 py-2.5 lg:hidden">
           <div className="p-0.5">
-            <p className="rubric px-3 pb-1.5 text-gilt/80">
+            <p className="rubric ps-[19px] pe-3 pb-1.5">
               {tSidebar("utility")}
             </p>
             <div className="space-y-1">
@@ -350,7 +352,7 @@ export default function SidebarDock() {
             const sectionLabel = tSidebar(section.labelKey as Parameters<typeof tSidebar>[0]);
             return (
               <nav key={section.id} aria-label={sectionLabel} className="mb-5">
-                <p className="rubric mb-1.5 ps-[19px] pe-3 whitespace-nowrap text-gilt/80 transition-opacity duration-150 dock-compact:opacity-0">
+                <p className="rubric mb-1.5 ps-[19px] pe-3 whitespace-nowrap transition-opacity duration-150 dock-compact:opacity-0">
                   {sectionLabel}
                 </p>
                 <div className="space-y-0.5">
@@ -363,9 +365,9 @@ export default function SidebarDock() {
 
         {/* Utility desktop e toggle del compatto: sotto lg le utility sono in
             cima al drawer e il compatto non esiste. */}
-        <div className="border-t border-gilt/20 px-2 py-3 space-y-2 max-lg:hidden">
+        <div className="border-t border-gilt/30 px-2 py-3 space-y-2 max-lg:hidden">
           <nav aria-label={tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}>
-            <p className="rubric hidden mb-1.5 ps-[19px] pe-3 whitespace-nowrap text-gilt/80 transition-opacity duration-150 lg:flex dock-compact:opacity-0">
+            <p className="rubric hidden mb-1.5 ps-[19px] pe-3 whitespace-nowrap transition-opacity duration-150 lg:flex dock-compact:opacity-0">
               {tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}
             </p>
             <div className="hidden space-y-1 lg:block">

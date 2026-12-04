@@ -37,7 +37,7 @@ export default function InstallAppButton({ className }: { className?: string }) 
           role="dialog"
           aria-modal="true"
           aria-labelledby="ios-install-title"
-          className="fixed inset-0 z-[90] flex items-end justify-center bg-[#1A1512]/55 p-3 sm:items-center"
+          className="fixed inset-0 z-[90] flex items-end justify-center bg-foreground/55 p-3 sm:items-center"
           onClick={() => setShowIos(false)}
         >
           <div

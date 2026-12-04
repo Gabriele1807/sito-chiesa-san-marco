@@ -1,42 +1,52 @@
 @import "tailwindcss";
 
 /*
- * «Rubrica»: il sito come libro liturgico.
- * Le pagine sono la carta (bianco caldo, inchiostro, rubriche in cinabro);
- * dock, footer e copertina della home sono la legatura (cuoio rosso scuro,
- * impressioni in oro). I nomi dei token restano quelli storici: componenti
- * pubblici e area admin li condividono.
+ * «Rubrica»: il sito come libro liturgico, in toni di carta e tela.
+ * Le pagine sono carta beige chiaro con inchiostro bruno e rubriche in
+ * bordeaux; dock, barra mobile e footer sono la cornice, una tela beige con
+ * filetti in marrone caldo. Palette di partenza: #E4C59E (beige chiaro),
+ * #AF8260 (marrone caldo), #803D3B (bordeaux), #3B322C (marrone scuro).
+ * I colori chiari servono a filetti e ornamenti, mai al testo.
+ * I nomi dei token restano quelli storici: componenti pubblici, calendario e
+ * area admin li condividono. Contrasto verificato da scripts/contrast-check.mjs.
  */
 @theme {
   /* Carta e inchiostro */
-  --color-background: #FAF9F6;
-  --color-foreground: #1A1512;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #F4F1EA;
-  --color-surface-2: #ECE6DB;
-  --color-border: #DDD5C7;
+  --color-background: #F8F2E9;
+  --color-foreground: #18120F;
+  --color-surface: #FDFAF5;
+  --color-surface-alt: #F4ECE1;
+  --color-surface-2: #EBDFCC;
+  --color-border: #E4C59E;
   --color-white: #FFFFFF;
 
-  /* Inchiostro come colore "primario" (testo forte, bottoni neutri admin) */
-  --color-primary: #1A1512;
-  --color-primary-hover: #3B322B;
+  /* Inchiostro come colore "primario" (testo forte, bottoni neutri admin).
+     Più profondo di #3B322C perché il testo secondario al 60% resti ≥ 4,5:1;
+     #3B322C, il marrone scuro della palette, è il tono morbido dell'hover. */
+  --color-primary: #18120F;
+  --color-primary-hover: #3B322C;
   --color-primary-light: #3F6B4A;
 
-  /* Rubrica: l'unico accento sulla carta */
-  --color-accent: #B0281E;
-  --color-accent-light: #C24A33;
+  /* Rubrica: l'unico accento sulla carta, un bordeaux sobrio */
+  --color-accent: #803D3B;
+  --color-accent-light: #96504D;
+  --color-accent-hover: #6C3331;
+  --color-accent-active: #5A2A29;
 
-  /* Legatura e doratura */
-  --color-binding: #4B1419;
-  --color-binding-deep: #3A0F13;
-  --color-binding-hover: #5E1D23;
-  --color-gilt: #C9A961;
-  --color-gilt-soft: #D9C9A8;
+  /* Cornice: tela beige con filetti in marrone caldo. I nomi "binding" e
+     "gilt" vengono dalla legatura in cuoio e oro della versione precedente. */
+  --color-binding: #F1E6D6;
+  --color-binding-deep: #E6D6BF;
+  --color-binding-hover: #EBDDC9;
+  --color-gilt: #AF8260;
+  --color-gilt-soft: #E4C59E;
 
-  /* Alias storici rimappati sul nuovo mondo */
-  --color-sidebar: #4B1419;
-  --color-sidebar-hover: #5E1D23;
-  --color-burgundy: #4B1419;
+  /* Alias storici rimappati sul nuovo mondo. gold/gold-light restano l'ocra
+     di prima: l'admin li usa per bottoni pieni con testo bianco e il sito
+     pubblico solo per i focus ring. */
+  --color-sidebar: #F1E6D6;
+  --color-sidebar-hover: #EBDDC9;
+  --color-burgundy: #803D3B;
   --color-gold: #8C6D2F;
   --color-gold-light: #A88647;
   --color-sage: #3F6B4A;
@@ -99,7 +109,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-surface);
 }
 
 .main-shell {
@@ -133,12 +143,12 @@ a {
   text-decoration-thickness: 1px;
 }
 
-/* Scrollbar: inchiostro sottile su carta */
-* { scrollbar-color: #C9BFAF transparent; scrollbar-width: thin; }
+/* Scrollbar: filetto beige su carta, marrone caldo all'hover */
+* { scrollbar-color: #D9C2A3 transparent; scrollbar-width: thin; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #C9BFAF; border-radius: 4px; border: 2px solid var(--color-background); }
-::-webkit-scrollbar-thumb:hover { background: #9C9184; }
+::-webkit-scrollbar-thumb { background: #D9C2A3; border-radius: 4px; border: 2px solid var(--color-background); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gilt); }
 
 /* Card cliccabile: nessuno zoom, il filetto si scurisce */
 .card-hover {
@@ -252,13 +262,11 @@ a {
     border-top: 1px solid currentColor;
   }
 
-  /* Pelle della legatura: grana appena percepibile, nessun gradiente decorativo */
+  /* Cornice (dock, barra mobile, footer): tela beige uniforme, senza grana
+     né gradienti; i filetti sono in marrone caldo trasparente. */
   .binding {
     background-color: var(--color-binding);
-    color: var(--color-gilt-soft);
-    /* Grana del cuoio: rumore frattale SVG a bassa opacità */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 220px 220px;
+    color: var(--color-foreground);
   }
 
   /* Pagina: superficie con filetto, raggio minimo, nessuna ombra diffusa */
@@ -282,23 +290,12 @@ a {
   }
 
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 bg-accent px-5 py-2.5 text-[0.9375rem] font-medium text-white transition-colors duration-200 hover:bg-[#962018] active:bg-[#7F1B14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 bg-accent px-5 py-2.5 text-[0.9375rem] font-medium text-white transition-colors duration-200 hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50;
     border-radius: var(--radius-page);
   }
 
   .btn-secondary {
     @apply inline-flex min-h-11 items-center justify-center gap-2 border border-foreground/30 bg-transparent px-5 py-2.5 text-[0.9375rem] font-medium text-foreground transition-colors duration-200 hover:border-foreground/60 hover:bg-surface-alt active:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50;
-    border-radius: var(--radius-page);
-  }
-
-  /* Su superfici scure (legatura): filetto dorato */
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 border border-gilt/50 bg-transparent px-4 py-2 text-sm font-medium text-gilt-soft transition-colors duration-200 hover:border-gilt hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt;
-    border-radius: var(--radius-page);
-  }
-
-  .btn-gilt {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 bg-gilt px-5 py-2.5 text-[0.9375rem] font-medium text-binding-deep transition-colors duration-200 hover:bg-gilt-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-soft;
     border-radius: var(--radius-page);
   }
 
@@ -308,7 +305,7 @@ a {
 
   /* Footer links: 44px touch rows on phones, compact list on desktop. */
   .footer-link {
-    @apply inline-flex min-h-11 items-center text-gilt-soft/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt lg:min-h-0;
+    @apply inline-flex min-h-11 items-center text-foreground/75 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-0;
   }
 
   .btn-option-card {
