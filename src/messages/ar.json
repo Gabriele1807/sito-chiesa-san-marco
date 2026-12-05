@@ -873,6 +873,8 @@
     "pasquaTra": "{n, plural, one {يتبقى يوم واحد على عيد القيامة} other {يتبقى # يومًا على عيد القيامة}} ({data})",
     "pasquaDa": "{n, plural, one {يوم واحد بعد عيد القيامة} other {# يومًا بعد عيد القيامة}} ({data})",
     "pasquaOggi": "اليوم عيد القيامة",
+    "festaTra": "{n, plural, one {يتبقى يوم واحد على {festa}} two {يتبقى يومان على {festa}} few {يتبقى # أيام على {festa}} many {يتبقى # يومًا على {festa}} other {يتبقى # يوم على {festa}}} ({data})",
+    "festaOggi": "اليوم {festa}",
     "stagione": "الزمن الليتورجي",
     "digiuni": "الأصوام",
     "feste": "الأعياد",

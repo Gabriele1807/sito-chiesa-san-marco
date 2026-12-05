@@ -25,7 +25,8 @@ import {
   jdnToGregorian,
   type YMD,
 } from "@/lib/calendario/jdn";
-import { getZonedParts } from "@/lib/calendario/tz";
+import { getZonedParts, localJdn } from "@/lib/calendario/tz";
+import { nextFeast } from "@/lib/calendario/next-feast";
 import type { PublicCalendarConfig } from "@/lib/mongo/calendario";
 import { nowMs, useLiveClock } from "./useLiveClock";
 import { useCalendarPrefs } from "./prefs";
@@ -102,6 +103,13 @@ export default function CalendarioCopto({
   );
 
   const info = state ? resolveLiturgicalDay(state.liturgical.jdn, config) : null;
+
+  // Festività più vicina alla data di OGGI (giorno civile del dispositivo),
+  // anche quando in modalità Manuale si guarda un altro giorno.
+  const upcomingFeast = useMemo(
+    () => (clock ? nextFeast(localJdn(clock.now, clock.timeZone), config) : undefined),
+    [clock, config]
+  );
   const bounds = useMemo(() => {
     if (!state) return undefined;
     const loc = { name, lat, lon };
@@ -248,7 +256,7 @@ export default function CalendarioCopto({
       {/* Giorno */}
       <div id={`${id}-day`} className="scroll-mt-24">
         {info && state ? (
-          <DayCard info={info} state={state} bounds={bounds} />
+          <DayCard info={info} state={state} bounds={bounds} nextFeast={upcomingFeast} />
         ) : (
           <div className="empty-state flex items-center justify-center gap-2" role="status">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />

@@ -6,6 +6,7 @@ import { RuleCross } from "@/components/ornament/Ornament";
 import type { LiturgicalDayInfo } from "@/lib/calendario/resolver";
 import type { DayState } from "@/lib/calendario/service";
 import { jdnToGregorian } from "@/lib/calendario/jdn";
+import type { NextFeast } from "@/lib/calendario/next-feast";
 import { monthLabel } from "./format";
 import {
   formatCoptic,
@@ -23,9 +24,14 @@ interface DayCardProps {
   state?: DayState;
   /** Tramonti che delimitano il giorno liturgico (dal precedente all'attuale). */
   bounds?: { start: number; end: number };
+  /**
+   * Festività più vicina alla data CORRENTE (non al giorno mostrato). Se
+   * assente (anteprima admin) resta la riga storica sulla Pasqua.
+   */
+  nextFeast?: NextFeast | null;
 }
 
-export default function DayCard({ info, state, bounds }: DayCardProps) {
+export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps) {
   const t = useTranslations("calendario");
   const locale = useLocale();
   const era = t("annoMartiri");
@@ -33,12 +39,29 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
   const eve = jdnToGregorian(info.jdn - 1);
   const easterDate = formatGregorian(jdnToGregorian(info.easter.jdn), locale, false);
 
-  const easterLine =
-    info.daysFromEaster === 0
-      ? t("pasquaOggi")
-      : info.daysFromEaster < 0
-        ? t("pasquaTra", { n: -info.daysFromEaster, data: easterDate })
-        : t("pasquaDa", { n: info.daysFromEaster, data: easterDate });
+  // Con la festività più vicina nota, "mancano n giorni a …" riguarda quella
+  // festa; la riga sulla Pasqua resta solo per il giorno di Pasqua e dopo.
+  const feastLine = nextFeast
+    ? nextFeast.daysAway === 0
+      ? t("festaOggi", { festa: localized(nextFeast.name, locale) || nextFeast.id })
+      : t("festaTra", {
+          n: nextFeast.daysAway,
+          festa: localized(nextFeast.name, locale) || nextFeast.id,
+          data: formatGregorian(nextFeast.start.gregorian, locale, false),
+        })
+    : null;
+
+  const easterToday = info.daysFromEaster === 0;
+  const easterLine = easterToday
+    ? t("pasquaOggi")
+    : info.daysFromEaster < 0
+      ? t("pasquaTra", { n: -info.daysFromEaster, data: easterDate })
+      : t("pasquaDa", { n: info.daysFromEaster, data: easterDate });
+  // Niente doppione "Oggi è Pasqua" quando la festa del conto è la Pasqua di oggi.
+  const showEasterLine =
+    nextFeast === undefined ||
+    (info.daysFromEaster >= 0 &&
+      !(easterToday && nextFeast?.key === "mobile:pasqua" && nextFeast.daysAway === 0));
 
   return (
     <article
@@ -149,10 +172,18 @@ export default function DayCard({ info, state, bounds }: DayCardProps) {
         </dl>
 
         <ul className="text-foreground/75 space-y-2 text-[0.9375rem]">
-          <li className="flex items-baseline gap-2">
-            <CalendarDays className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
-            {easterLine}
-          </li>
+          {feastLine && (
+            <li className="flex items-baseline gap-2">
+              <CalendarDays className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
+              {feastLine}
+            </li>
+          )}
+          {showEasterLine && (
+            <li className="flex items-baseline gap-2">
+              <CalendarDays className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
+              {easterLine}
+            </li>
+          )}
           {info.sundayOfMonth !== null && (
             <li className="flex items-baseline gap-2">
               <CalendarDays className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />

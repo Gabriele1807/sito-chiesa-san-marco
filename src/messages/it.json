@@ -873,6 +873,8 @@
     "pasquaTra": "{n, plural, one {Manca # giorno alla Pasqua} other {Mancano # giorni alla Pasqua}} ({data})",
     "pasquaDa": "{n, plural, one {# giorno dopo la Pasqua} other {# giorni dopo la Pasqua}} ({data})",
     "pasquaOggi": "Oggi è Pasqua",
+    "festaTra": "{n, plural, one {Manca # giorno a {festa}} other {Mancano # giorni a {festa}}} ({data})",
+    "festaOggi": "Oggi è {festa}",
     "stagione": "Tempo liturgico",
     "digiuni": "Digiuni",
     "feste": "Feste",
