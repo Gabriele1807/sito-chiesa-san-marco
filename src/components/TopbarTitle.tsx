@@ -16,7 +16,6 @@ import {
   User,
   ClipboardList,
   Megaphone,
-  HandHeart,
   ShieldCheck,
   FileText,
 } from "lucide-react";
@@ -36,7 +35,6 @@ const titlesConfig: Record<string, { icon: React.ElementType; key: string }> = {
   "/profilo": { icon: User, key: "profilo" },
   "/iscrizioni": { icon: ClipboardList, key: "iscrizioni" },
   "/avvisi": { icon: Megaphone, key: "avvisi" },
-  "/richieste-preghiera": { icon: HandHeart, key: "richiestePreghiera" },
   "/privacy": { icon: ShieldCheck, key: "privacy" },
   "/termini": { icon: FileText, key: "termini" },
 };

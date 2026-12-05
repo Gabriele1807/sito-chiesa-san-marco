@@ -20,14 +20,13 @@ const PUBLIC_PATHS = [
   "/preghiere",
   "/video-corsi",
   "/avvisi",
-  "/richieste-preghiera",
 ];
 
 // Legal pages change rarely: use the date of their last revision
 // (UPDATED_AT in each page) instead of "now", so crawlers don't see
 // them as modified on every request.
 const LEGAL_PATHS: { path: string; lastModified: string }[] = [
-  { path: "/privacy", lastModified: "2026-09-28" },
+  { path: "/privacy", lastModified: "2026-12-06" },
   { path: "/termini", lastModified: "2026-09-26" },
   { path: "/cookie-policy", lastModified: "2026-10-26" },
 ];

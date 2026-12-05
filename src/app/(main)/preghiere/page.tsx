@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
-import { Download, HandHeart } from "lucide-react";
+import { Download } from "lucide-react";
 import { CopticCross } from "@/components/ornament/Ornament";
 import { getPreghiere } from "@/lib/db";
 import PreghieraExpand from "@/components/PreghieraExpand";
@@ -17,9 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PreghierePage() {
-  const [t, tRichieste, locale, preghiere] = await Promise.all([
+  const [t, locale, preghiere] = await Promise.all([
     getTranslations("preghiere"),
-    getTranslations("richiestePreghiera"),
     getLocale(),
     getPreghiere(),
   ]);
@@ -97,16 +95,6 @@ export default async function PreghierePage() {
           )}
         </div>
       </section>
-
-      <aside className="flex flex-col items-start gap-4 border-b border-foreground/15 pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-center gap-3 font-display text-lg text-foreground">
-          <HandHeart className="h-5 w-5 shrink-0 text-accent" aria-hidden />
-          {tRichieste("ctaTesto")}
-        </p>
-        <Link href="/richieste-preghiera" className="btn-primary">
-          {tRichieste("cta")}
-        </Link>
-      </aside>
     </div>
   );
 

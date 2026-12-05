@@ -68,14 +68,14 @@ describe("proxy (pagine: CSP con nonce)", () => {
 describe("proxy (/api/*: controllo dell'origine)", () => {
   it("rifiuta una POST cross-site", async () => {
     const res = await proxy(
-      req("/api/richieste-preghiera", undefined, { method: "POST", headers: { origin: "https://evil.example", host: "localhost" } }),
+      req("/api/auth/forgot-password", undefined, { method: "POST", headers: { origin: "https://evil.example", host: "localhost" } }),
     );
     expect(res.status).toBe(403);
   });
 
   it("lascia passare una POST same-origin e le GET cross-site", async () => {
     const post = await proxy(
-      req("/api/richieste-preghiera", undefined, { method: "POST", headers: { origin: "http://localhost", host: "localhost" } }),
+      req("/api/auth/forgot-password", undefined, { method: "POST", headers: { origin: "http://localhost", host: "localhost" } }),
     );
     expect(post.headers.get("x-middleware-next")).toBe("1");
     const get = await proxy(req("/api/youtube/channel", undefined, { headers: { origin: "https://evil.example" } }));

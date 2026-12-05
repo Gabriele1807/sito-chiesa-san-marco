@@ -63,6 +63,12 @@ const nextConfig = {
         destination: "/calendario#feste",
         permanent: true,
       },
+      {
+        // Il modulo delle richieste di preghiera è stato rimosso dal sito.
+        source: "/richieste-preghiera",
+        destination: "/preghiere",
+        permanent: true,
+      },
     ];
   },
   async headers() {

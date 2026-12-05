@@ -22,7 +22,6 @@ const PAGES = [
   "/libreria/testo-di-prova",
   "/preghiere",
   "/video-corsi",
-  "/richieste-preghiera",
   "/contatti",
   "/privacy",
   "/cookie-policy",
@@ -127,7 +126,7 @@ test("header di sicurezza sulle pagine e CSP minima sulle API", async ({ request
 });
 
 test("POST cross-site verso le API è rifiutata con 403", async ({ request }) => {
-  const res = await request.post("/api/richieste-preghiera", {
+  const res = await request.post("/api/auth/forgot-password", {
     headers: { Origin: "https://evil.example", "Content-Type": "application/json" },
     data: {},
   });
