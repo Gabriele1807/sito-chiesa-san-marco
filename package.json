@@ -12,6 +12,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:build": "node scripts/e2e/test-env.mjs npx next build",
+    "test:e2e:seed": "node scripts/e2e/test-env.mjs npx tsx scripts/e2e/seed-test-db.ts",
     "check:contrast": "node scripts/contrast-check.mjs",
     "generate-hash": "npx tsx src/scripts/generate-hash.ts",
     "backfill-has-password": "npx tsx src/scripts/backfill-has-password.ts",
@@ -41,6 +44,7 @@
     "web-push": "^3.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
