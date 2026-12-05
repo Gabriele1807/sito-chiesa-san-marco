@@ -15,7 +15,10 @@ import { randomBytes, createHash } from "node:crypto";
 const COLLECTION = "password_reset_tokens";
 
 function expirationMinutes(): number {
-  const raw = Number(process.env.PASSWORD_RESET_TOKEN_EXPIRATION_MINUTES);
+  const value = process.env.PASSWORD_RESET_TOKEN_EXPIRATION_MINUTES?.trim();
+  // Variabile assente o vuota: Number("") vale 0 e darebbe 5 minuti.
+  if (!value) return 60;
+  const raw = Number(value);
   if (!Number.isFinite(raw)) return 60;
   return Math.min(60, Math.max(5, raw));
 }

@@ -1,5 +1,6 @@
 /**
- * Database utility layer — legge da Supabase tramite content.ts.
+ * Database utility layer — legge i contenuti da MongoDB (src/lib/mongo/content.ts
+ * e registrations.ts) con cache di Next.js; Supabase serve solo per admin_users.
  */
 
 import { unstable_cache } from "next/cache";

@@ -6,6 +6,7 @@ import { getIconaBySlug, getIcone, getTestiSacri } from "@/lib/db";
 import { MapPin, Palette, User, CalendarDays } from "lucide-react";
 import IconaQRSection from "@/components/IconaQRSection";
 import BackLink from "@/components/BackLink";
+import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import RelatedResourceCard from "@/components/RelatedResourceCard";
 import { toGDriveImageUrl } from "@/lib/gdrive";
 
@@ -41,7 +42,10 @@ export default async function IconaDetailPage({ params }: Props) {
 
   const iconeCorrelate = allIcone.filter((i) => icona.iconeCorrelate.includes(i.id));
 
+  // Stessa visibilità della pagina elenco: una sezione nascosta o «in arrivo»
+  // non deve essere raggiungibile aprendo direttamente il link di dettaglio.
   return (
+    <SectionVisibilityGate sectionId="icone" title={t("titolo")}>
     <div className="space-y-12">
       {/* FIX [22] — Back navigation link */}
       <BackLink href="/icone" label={t("tornaGalleria")} />
@@ -164,5 +168,6 @@ export default async function IconaDetailPage({ params }: Props) {
         </section>
       )}
     </div>
+    </SectionVisibilityGate>
   );
 }

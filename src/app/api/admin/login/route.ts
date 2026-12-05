@@ -57,18 +57,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // --- Account disattivato ---
-    if (!user.attivo) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Account disattivato. Contatta il superadmin.",
-        },
-        { status: 403 }
-      );
-    }
-
-    // --- Verifica password ---
+    // --- Verifica password (prima dello stato: altrimenti chi non conosce
+    // la password scoprirebbe che l'account esiste ed è disattivato) ---
     const passwordValid = await verifyPassword(password, user.password_hash);
     if (!passwordValid) {
       await recordFailedAttempt(ip);
@@ -80,6 +70,17 @@ export async function POST(request: Request) {
           remaining,
         },
         { status: 401 }
+      );
+    }
+
+    // --- Account disattivato ---
+    if (!user.attivo) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Account disattivato. Contatta il superadmin.",
+        },
+        { status: 403 }
       );
     }
 
