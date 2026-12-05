@@ -54,6 +54,7 @@ const ENTITY_LABELS: Record<string, string> = {
   accesso: "Accessi",
   avvisi: "Avvisi",
   "richieste-preghiera": "Richieste di preghiera",
+  personalizzazione: "Personalizzazione",
   notifiche: "Notifiche push",
 };
 

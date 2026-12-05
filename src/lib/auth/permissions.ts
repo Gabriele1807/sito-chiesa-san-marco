@@ -29,6 +29,10 @@ export const PERMISSIONS = {
   "libreria-privata.write": "Caricare/eliminare file privati",
   "calendario.read": "Visualizzare contenuti e regole del calendario liturgico",
   "calendario.write": "Modificare contenuti, feste, regole e impostazioni del calendario",
+  "personalizzazione.read": "Visualizzare i testi personalizzabili del sito",
+  "personalizzazione.write": "Modificare i testi personalizzabili del sito (contatti, home, chi siamo, titoli)",
+  // Dati dell'ente (denominazione, sede, C.F., PEC, legale rappresentante): solo superadmin
+  "personalizzazione.sensibili": "Modificare i dati dell'ente mostrati nel piè di pagina e nell'informativa",
 
   // Gestione admin (solo superadmin)
   "admin.read": "Visualizzare la lista admin",
@@ -61,6 +65,8 @@ const ROLE_PERMISSIONS: Record<AdminRuolo, Permission[]> = {
     "libreria-privata.write",
     "calendario.read",
     "calendario.write",
+    "personalizzazione.read",
+    "personalizzazione.write",
   ],
 };
 
