@@ -1,35 +1,88 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyJwt } from "@/lib/auth/jwt";
 import { getRedis } from "@/lib/redis/client";
+import { buildCsp, generateNonce } from "@/lib/security/csp";
+import { isSameOriginRequest } from "@/lib/security/same-origin";
 
 /**
- * Safety net for every route under /api/admin/*: rejects requests with no
- * valid, non-revoked admin session before the route handler runs.
+ * Proxy (ex middleware, convenzione Next.js 16) con tre compiti:
  *
- * This does NOT replace the requireAdminSession()/requireSuperAdminSession()
- * checks already present in each route handler (see PROJECT_CONTEXT.md
- * §6.4.1) — those still run and still enforce role-specific access
- * (superadmin-only routes, etc.). This middleware only closes the gap where
- * a *future* admin route gets added without copying that per-route
- * boilerplate: even then, an unauthenticated request never reaches the
- * handler. It's deliberately additive, not a replacement, to avoid
- * regressing existing per-route behavior in this pass.
+ * 1. Pagine: genera un nonce per richiesta e imposta la Content-Security-
+ *    Policy sull'header della richiesta (Next.js ne estrae il nonce e lo
+ *    applica ai propri script) e su quello della risposta. Vedi
+ *    src/lib/security/csp.ts. Il root layout è già force-dynamic, quindi il
+ *    nonce non toglie cache statica che prima esisteva.
  *
- * Named `proxy.ts` / `proxy()` per the Next.js 16 file convention (the old
- * `middleware.ts` name is deprecated).
+ * 2. /api/*: rifiuta le richieste mutanti (POST, PUT, PATCH, DELETE) con
+ *    Origin di un altro sito (src/lib/security/same-origin.ts).
  *
- * Known limitation: revocation (logout) is only enforced here when Redis is
- * configured (see src/lib/redis/client.ts) — the in-memory revocation Set in
- * session.ts lives in a different module instance than this proxy,
- * so without Redis a just-logged-out token can still pass this check until
- * the corresponding route handler's own requireAdminSession() call — which
- * does share that in-memory Set at least within the same instance — or
- * until the token naturally expires.
+ * 3. /api/admin/*: rete di sicurezza che rifiuta le richieste senza una
+ *    sessione admin valida e non revocata prima che arrivino alla route.
+ *    Non sostituisce i controlli requireAdminSession()/requireSuperAdminSession()
+ *    presenti in ogni route (vedi PROJECT_CONTEXT.md §6.4.1), che restano e
+ *    applicano i permessi per ruolo: copre solo il caso di una futura route
+ *    admin aggiunta senza quel controllo.
+ *
+ *    Limite noto: la revoca (logout) è applicata qui solo se Redis è
+ *    configurato (src/lib/redis/client.ts). Il Set in memoria di session.ts
+ *    vive in un'istanza di modulo diversa da questo proxy, quindi senza Redis
+ *    un token appena revocato passa questo controllo fino al
+ *    requireAdminSession() della route o alla scadenza naturale.
  */
 
 const PUBLIC_ADMIN_PATHS = ["/api/admin/login", "/api/admin/logout"];
 
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (pathname.startsWith("/api/")) {
+    const sameOrigin = isSameOriginRequest({
+      method: request.method,
+      origin: request.headers.get("origin"),
+      secFetchSite: request.headers.get("sec-fetch-site"),
+      hosts: [request.headers.get("host"), request.headers.get("x-forwarded-host")],
+    });
+    if (!sameOrigin) {
+      return NextResponse.json({ success: false, error: "Richiesta non consentita" }, { status: 403 });
+    }
+
+    if (pathname.startsWith("/api/admin/")) {
+      return adminGuard(request);
+    }
+    return NextResponse.next();
+  }
+
+  return withNonceCsp(request);
+}
+
+function withNonceCsp(request: NextRequest) {
+  const nonce = generateNonce();
+  const csp = buildCsp({
+    nonce,
+    isDev: process.env.NODE_ENV === "development",
+    supabaseOrigin: supabaseOrigin(),
+  });
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("Content-Security-Policy", csp);
+
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  response.headers.set("Content-Security-Policy", csp);
+  return response;
+}
+
+function supabaseOrigin(): string | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!url) return null;
+  try {
+    return new URL(url).origin;
+  } catch {
+    return null;
+  }
+}
+
+async function adminGuard(request: NextRequest) {
   if (PUBLIC_ADMIN_PATHS.includes(request.nextUrl.pathname)) {
     return NextResponse.next();
   }
@@ -60,5 +113,21 @@ function unauthorized() {
 }
 
 export const config = {
-  matcher: ["/api/admin/:path*"],
+  matcher: [
+    // Tutte le API: controllo dell'origine sulle richieste mutanti, e
+    // sessione admin su /api/admin/*.
+    "/api/:path*",
+    // Pagine: CSP con nonce. Esclusi asset statici, ottimizzazione immagini,
+    // script di Vercel (/_vercel), file di public/ con estensione (sw.js,
+    // offline.html, icone, manifest, robots, sitemap) e i prefetch, che non
+    // sono documenti e non hanno bisogno della CSP.
+    {
+      source:
+        "/((?!api/|_next/static|_next/image|_vercel|favicon\\.ico|.*\\.(?:js|css|map|json|txt|xml|webmanifest|html|png|jpe?g|gif|webp|avif|svg|ico|woff2?|pdf)$).*)",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+  ],
 };

@@ -2,86 +2,35 @@ const createNextIntlPlugin = require("next-intl/plugin");
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
-  : null;
+// La Content-Security-Policy delle pagine non è qui: è generata per ogni
+// richiesta con un nonce in src/proxy.ts (vedi src/lib/security/csp.ts).
+// Un header CSP statico in più verrebbe applicato insieme a quello del
+// proxy e rimetterebbe 'unsafe-inline' nella risposta.
 
-const isProduction = process.env.NODE_ENV === "production";
-
-// Aggiungi qui nuovi script esterni consentiti dalla CSP.
-// 'unsafe-inline' è richiesto in produzione dai payload RSC di Next.js
-// App Router (script inline `self.__next_f.push(...)` per lo streaming),
-// non risulta rimovibile senza introdurre un middleware con CSP a nonce
-// (cambio architetturale più ampio, fuori scopo qui). 'unsafe-eval' serve
-// solo in sviluppo per Fast Refresh/HMR: in produzione non è necessario.
-const scriptSrc = [
-  "'self'",
-  "'unsafe-inline'",
-  ...(isProduction ? [] : ["'unsafe-eval'"]),
-  "https://www.youtube.com",
-  "https://va.vercel-scripts.com",
-  "https://vitals.vercel-insights.com",
-];
-
-// Aggiungi qui nuovi CDN o origini per immagini.
-const imgSrc = [
-  "'self'",
-  "data:",
-  "blob:",
-  "https://i.ytimg.com",
-  "https://img.youtube.com",
-  "https://yt3.ggpht.com",
-  "https://yt3.googleusercontent.com",
-  "https://lh3.googleusercontent.com",
-  "https://drive.google.com",
-];
-
-// Aggiungi qui nuovi endpoint API o backend esterni.
-const connectSrc = [
-  "'self'",
-  "https://www.googleapis.com",
-  "https://vitals.vercel-insights.com",
-  "https://*.vercel-insights.com",
-  "https://va.vercel-scripts.com",
-  "https://*.vercel-scripts.com",
-];
-
-// Aggiungi qui nuovi provider di embed iframe.
-const frameSrc = [
-  "https://www.youtube.com",
-  "https://www.youtube-nocookie.com",
-  "https://drive.google.com",
-  "https://docs.google.com",
-  "https://maps.google.com",
-  "https://www.google.com",
-];
-
-if (supabaseOrigin) {
-  connectSrc.push(supabaseOrigin);
-}
-
-const contentSecurityPolicy = `
-  default-src 'self';
-  base-uri 'self';
-  form-action 'self';
-  frame-ancestors 'none';
-  object-src 'none';
-  script-src ${scriptSrc.join(" ")};
-  style-src 'self' 'unsafe-inline';
-  img-src ${imgSrc.join(" ")};
-  font-src 'self' data:;
-  connect-src ${connectSrc.join(" ")};
-  frame-src ${frameSrc.join(" ")};
-  media-src 'self' blob:;
-  manifest-src 'self';
-  worker-src 'self' blob:;
-  upgrade-insecure-requests;
-`
-  .replace(/\s{2,}/g, " ")
-  .trim();
+// Funzioni del browser che il sito non usa: disattivate per tutti i frame
+// (la posizione resta al solo dominio del sito, vedi sotto).
+const permissionsPolicy = [
+  "camera=()",
+  "microphone=()",
+  // Il pannello Luogo e sole del calendario chiede la posizione: solo il sito stesso.
+  "geolocation=(self)",
+  "payment=()",
+  "usb=()",
+  "serial=()",
+  "bluetooth=()",
+  "hid=()",
+  "midi=()",
+  "magnetometer=()",
+  "gyroscope=()",
+  "accelerometer=()",
+  "browsing-topics=()",
+].join(", ");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Solo i test end-to-end (scripts/e2e/test-env.mjs) impostano NEXT_DIST_DIR,
+  // così la build di test non si mescola con quella di sviluppo o produzione.
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   reactCompiler: true,
   poweredByHeader: false,
   images: {
@@ -124,10 +73,6 @@ const nextConfig = {
         source: "/(.*)",
         headers: [
           {
-            key: "Content-Security-Policy",
-            value: contentSecurityPolicy,
-          }, // CSP: limita sorgenti consentite per script, immagini, iframe, API e asset.
-          {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           }, // Referrer Policy: riduce i dati inviati verso domini esterni.
@@ -147,7 +92,21 @@ const nextConfig = {
             key: "X-XSS-Protection",
             value: "0",
           }, // Legacy header: disabilita i vecchi filtri XSS del browser.
+          {
+            key: "Permissions-Policy",
+            value: permissionsPolicy,
+          }, // Disattiva le API del browser non usate (fotocamera, microfono, posizione...).
+          {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin",
+          }, // Isola la finestra da quelle aperte da altri siti. Il login OAuth usa un redirect, non un popup.
         ],
+      },
+      {
+        // Le risposte JSON delle API non devono mai eseguire nulla né essere
+        // incorniciate: CSP minima solo per /api (le pagine hanno quella del proxy).
+        source: "/api/(.*)",
+        headers: [{ key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'none'" }],
       },
     ];
   },
