@@ -85,6 +85,8 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* La navbar si nasconde scorrendo: il dock (da lg) recupera lo spazio che
+   lascia libero, con la stessa durata e curva della navbar. */
 html[data-topbar-hidden="true"] {
   --topbar-offset: 0px;
 }
@@ -112,7 +114,9 @@ body {
   color: var(--color-surface);
 }
 
-.main-shell {
+/* Sotto lg la barra in basso è fissa: lo spazio che copre è del footer (la
+   sua tela continua sotto la barra), non una fascia vuota sotto di esso. */
+.footer-clearance {
   padding-bottom: calc(var(--dock-bottom-height) + env(safe-area-inset-bottom));
 }
 
@@ -120,9 +124,11 @@ body {
   html[data-dock="compact"] {
     --dock-width: var(--dock-width-compact);
   }
+  .footer-clearance {
+    padding-bottom: 0;
+  }
   .main-shell {
     padding-inline-start: var(--dock-width);
-    padding-bottom: 0;
     /* Stessa durata e curva del dock: il contenuto lo segue, non salta */
     transition: padding-inline-start 220ms var(--ease-out-expo);
   }

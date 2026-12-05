@@ -331,7 +331,7 @@ export default function SidebarDock() {
         // schermo visibile. Il padding della navbar è costante, così il dock
         // non salta quando la navbar si nasconde scorrendo. Sotto lg il drawer
         // finisce sopra la barra in basso, che resta visibile e cliccabile.
-        className={`sidebar-panel binding fixed start-0 top-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-40 flex flex-col min-h-0 pt-[var(--topbar-height)] lg:bottom-0 border-e border-gilt/30 transition-[width,translate,opacity] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
+        className={`sidebar-panel binding fixed start-0 top-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-40 flex flex-col min-h-0 pt-[var(--topbar-height)] lg:bottom-0 lg:pt-[var(--topbar-offset)] border-e border-gilt/30 [transition-property:width,translate,opacity,padding-top] [transition-duration:220ms,220ms,220ms,300ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
         ref={panelRef}
         aria-label={tSidebar("navigazione")}
         inert={drawerHidden}

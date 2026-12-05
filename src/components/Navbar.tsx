@@ -62,6 +62,11 @@ export default function Navbar({ locale }: Props) {
     }
   }, [isVisible]);
 
+  // Fuori da questo layout (admin, login) l'attributo non deve restare.
+  useEffect(() => () => {
+    delete document.documentElement.dataset.topbarHidden;
+  }, []);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 border-b border-foreground/12 bg-background transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
