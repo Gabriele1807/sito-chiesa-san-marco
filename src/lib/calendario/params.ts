@@ -2,7 +2,8 @@
  * Parametri d'indirizzo delle pagine del calendario, validati.
  *
  * - `/calendario?data=AAAA-MM-GG`: apre la pagina in modalità Manuale su quel giorno;
- * - `/calendario/feste?anno=N`: anno copto dell'elenco delle feste.
+ * - `/calendario?anno=N#feste`: anno copto dell'elenco delle feste
+ *   (la vecchia `/calendario/feste` rimanda qui con un redirect).
  */
 
 import { isValidGregorianDate } from "./jdn";

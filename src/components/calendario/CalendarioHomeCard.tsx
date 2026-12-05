@@ -84,7 +84,7 @@ export default function CalendarioHomeCard() {
         </div>
         {/* Secondo collegamento sopra il link "esteso" della card. */}
         <Link
-          href="/calendario/feste"
+          href="/calendario#feste"
           className="text-accent decoration-accent/30 hover:decoration-accent relative z-10 mt-2 inline-flex min-h-8 items-center gap-1 text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           {t("festeAnno.titolo")}

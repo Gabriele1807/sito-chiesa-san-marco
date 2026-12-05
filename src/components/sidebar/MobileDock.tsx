@@ -40,8 +40,7 @@ export default function MobileDock() {
     if (item.href === "/") {
       return pathname === item.href && !activeHashSection;
     }
-    // Nel dock una voce copre anche le sue sotto-pagine (es. Calendario su
-    // /calendario/feste, che nel dock non ha una voce propria).
+    // Nel dock una voce copre anche le sue sotto-pagine.
     return pathname === item.href || pathname.startsWith(item.href + "/");
   }
 

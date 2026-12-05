@@ -53,6 +53,18 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        // "Feste dell'anno" è ora una sottosezione del calendario copto. I
+        // vecchi collegamenti (anche con ?anno=, che passa alla destinazione)
+        // aprono /calendario con la sezione già espansa.
+        source: "/calendario/feste",
+        destination: "/calendario#feste",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
