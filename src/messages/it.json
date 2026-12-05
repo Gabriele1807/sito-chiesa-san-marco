@@ -943,7 +943,15 @@
       "risultato": "{copto} corrisponde a {gregoriano}.",
       "vigilia": "Come giorno liturgico inizia al tramonto di {vigilia}.",
       "nonValida": "Data copta non valida (Nassi ha 5 giorni, 6 negli anni bisestili).",
-      "mostra": "Mostra questo giorno"
+      "mostra": "Mostra questo giorno",
+      "titoloGregoriano": "Da data gregoriana a copta",
+      "dataGregoriana": "Data gregoriana",
+      "dataVuota": "Scegli una data da convertire.",
+      "dataNonValida": "Data non valida: scegli una data dal 284 d.C. in poi, dall'inizio dell'era dei Martiri.",
+      "risultatoGregoriano": "{gregoriano} corrisponde a {copto}.",
+      "convertiDaGregoriana": "Converti da data gregoriana a copta",
+      "convertiDaCopta": "Converti da data copta a gregoriana",
+      "suggerimento": "Con le due frecce si inverte la direzione della conversione."
     },
     "citta": {
       "milano": "Milano",

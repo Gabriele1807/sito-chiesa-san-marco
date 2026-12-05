@@ -2,7 +2,6 @@
 
 import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowRightLeft } from "lucide-react";
 import { copticToJdn, isValidCopticDate } from "@/lib/calendario/coptic";
 import { jdnToGregorian, type YMD } from "@/lib/calendario/jdn";
 import { COPTIC_MONTHS } from "@/lib/calendario/months";
@@ -35,17 +34,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
   const era = t("annoMartiri");
 
   return (
-    <section
-      aria-labelledby={`${id}-title`}
-      className="page-panel px-5 py-5 sm:px-6"
-    >
-      <h2
-        id={`${id}-title`}
-        className="font-display text-foreground flex items-center gap-2.5 text-[1.375rem] font-medium"
-      >
-        <ArrowRightLeft className="text-accent h-5 w-5" aria-hidden />
-        {t("inversa.titolo")}
-      </h2>
+    <>
       <form
         onSubmit={convert}
         className="mt-3 grid gap-2 sm:grid-cols-[1fr_1.4fr_0.8fr_auto] sm:items-end"
@@ -139,6 +128,6 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
           </div>
         )}
       </div>
-    </section>
+    </>
   );
 }

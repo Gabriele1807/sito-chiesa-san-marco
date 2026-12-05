@@ -943,7 +943,15 @@
       "risultato": "{copto} يوافق {gregoriano}.",
       "vigilia": "كيوم ليتورجي يبدأ عند غروب {vigilia}.",
       "nonValida": "تاريخ قبطي غير صالح (النسيء 5 أيام، و6 في السنوات الكبيسة).",
-      "mostra": "اعرض هذا اليوم"
+      "mostra": "اعرض هذا اليوم",
+      "titoloGregoriano": "من التاريخ الميلادي إلى القبطي",
+      "dataGregoriana": "التاريخ الميلادي",
+      "dataVuota": "اختر تاريخًا للتحويل.",
+      "dataNonValida": "تاريخ غير صالح: اختر تاريخًا من عام 284م فصاعدًا، أي من بداية عصر الشهداء.",
+      "risultatoGregoriano": "{gregoriano} يوافق {copto}.",
+      "convertiDaGregoriana": "حوّل من التاريخ الميلادي إلى القبطي",
+      "convertiDaCopta": "حوّل من التاريخ القبطي إلى الميلادي",
+      "suggerimento": "بالسهمين تعكس اتجاه التحويل."
     },
     "citta": {
       "milano": "ميلانو",

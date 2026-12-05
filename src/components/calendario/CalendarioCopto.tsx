@@ -35,7 +35,7 @@ import { useDayContent } from "./useDayContent";
 import DayCard from "./DayCard";
 import DayReadings from "./DayReadings";
 import LocationPanel from "./LocationPanel";
-import CopticToGregorian from "./CopticToGregorian";
+import CalendarConverter from "./CalendarConverter";
 import { formatTime, parseDateInput, parseTimeInput, toDateInput, toTimeInput } from "./format";
 
 type Mode = "live" | "manual";
@@ -296,7 +296,7 @@ export default function CalendarioCopto({
       </section>
 
       {info && (
-        <CopticToGregorian initialYear={info.coptic.year} locale={locale} onShow={showCopticDay} />
+        <CalendarConverter initialYear={info.coptic.year} locale={locale} onShow={showCopticDay} />
       )}
     </div>
   );
