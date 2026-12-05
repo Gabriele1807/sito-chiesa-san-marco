@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import {
   Users,
   CalendarDays,
-  HandHeart,
   BellRing,
   Loader2,
   MailCheck,
@@ -27,7 +26,6 @@ interface Statistics {
     perRuolo: { ruolo: string; utenti: number }[];
   };
   eventi: { inProgramma: number; personeIscritteInProgramma: number; dettaglio: EventRow[] };
-  richiestePreghiera: { nuova: number; letta: number; archiviata: number };
   notifiche: { dispositivi: number };
   avvisiAttivi: number;
 }
@@ -182,7 +180,7 @@ export default function AdminStatistichePage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <StatTile
           icon={Users}
           label="Utenti registrati"
@@ -194,12 +192,6 @@ export default function AdminStatistichePage() {
           label="Persone iscritte agli eventi in programma"
           value={eventi.personeIscritteInProgramma}
           detail={`${eventi.inProgramma} ${eventi.inProgramma === 1 ? "evento" : "eventi"} in programma`}
-        />
-        <StatTile
-          icon={HandHeart}
-          label="Richieste di preghiera da leggere"
-          value={stats.richiestePreghiera.nuova}
-          detail={`${stats.richiestePreghiera.letta} lette · ${stats.richiestePreghiera.archiviata} archiviate`}
         />
         <StatTile
           icon={BellRing}

@@ -8,13 +8,13 @@ web
 
 ## Users
 
-- **Primari:** i fedeli della Chiesa Copta Ortodossa di San Marco a Milano. Sono famiglie egiziane e italiane, giovani e anziani, e usano il sito soprattutto dal telefono, in arabo o in italiano. Vengono per fare una cosa precisa: vedere gli orari delle liturgie, il giorno del calendario copto con le letture, le feste e i digiuni, gli eventi a cui iscriversi, le preghiere (Agpeya), gli avvisi della chiesa, e per inviare richieste di preghiera.
+- **Primari:** i fedeli della Chiesa Copta Ortodossa di San Marco a Milano. Sono famiglie egiziane e italiane, giovani e anziani, e usano il sito soprattutto dal telefono, in arabo o in italiano. Vengono per fare una cosa precisa: vedere gli orari delle liturgie, il giorno del calendario copto con le letture, le feste e i digiuni, gli eventi a cui iscriversi, le preghiere (Agpeya), gli avvisi della chiesa.
 - **Secondari:** visitatori che vogliono conoscere la chiesa e la fede copta ortodossa (chi siamo, contatti, diretta YouTube).
 - **Amministratori:** gestiscono i contenuti da un'area admin separata (`/admin`), usata da desktop.
 
 ## Product Purpose
 
-È il sito ufficiale della chiesa. Raccoglie in un solo posto la vita liturgica della comunità: calendario copto-gregoriano con il giorno liturgico (che inizia al tramonto), orari settimanali, eventi con iscrizione, preghiere, avvisi con notifiche push, richieste di preghiera, area personale. Funziona anche come PWA installabile. Il sito ha successo quando un fedele, dal telefono, trova in pochi secondi l'orario o il giorno liturgico che cercava, nella sua lingua.
+È il sito ufficiale della chiesa. Raccoglie in un solo posto la vita liturgica della comunità: calendario copto-gregoriano con il giorno liturgico (che inizia al tramonto), orari settimanali, eventi con iscrizione, preghiere, avvisi con notifiche push, area personale. Funziona anche come PWA installabile. Il sito ha successo quando un fedele, dal telefono, trova in pochi secondi l'orario o il giorno liturgico che cercava, nella sua lingua.
 
 ## Positioning
 

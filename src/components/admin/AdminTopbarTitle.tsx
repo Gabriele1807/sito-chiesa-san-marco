@@ -17,7 +17,6 @@ import {
   Eye,
   Lock,
   Megaphone,
-  HandHeart,
   BarChart3,
   History,
 } from "lucide-react";
@@ -38,7 +37,6 @@ const titleMap: Record<string, { label: string; icon: React.ElementType }> = {
   "/admin/gestione-permessi": { label: "Gestione Permessi", icon: Lock },
   "/admin/avvisi": { label: "Avvisi e notifiche", icon: Megaphone },
   "/admin/calendario": { label: "Calendario liturgico", icon: CalendarRange },
-  "/admin/richieste-preghiera": { label: "Richieste di preghiera", icon: HandHeart },
   "/admin/statistiche": { label: "Statistiche", icon: BarChart3 },
   "/admin/registro": { label: "Registro attività", icon: History },
 };

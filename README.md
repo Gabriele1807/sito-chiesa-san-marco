@@ -11,7 +11,6 @@ Chi visita il sito trova gli orari delle celebrazioni, le preghiere, le icone, l
 - **Eventi e iscrizioni** – iscrizione online, email di conferma e promemoria prima dell'evento.
 - **Video e canale YouTube** – ultimo video e dirette direttamente nella home, più la sezione dei video corsi.
 - **Avvisi** – comunicazioni della parrocchia, anche urgenti, con notifiche push.
-- **Richieste di preghiera** – un modulo per affidare un'intenzione alla comunità.
 - **Account** – registrazione con email oppure con **Google** e **Facebook**, verifica dell'email, profilo e recupero password.
 - **App installabile (PWA)** – si aggiunge alla schermata home, funziona anche con connessione debole e invia notifiche.
 

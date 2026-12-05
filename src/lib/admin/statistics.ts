@@ -7,7 +7,6 @@
 
 import { getDb } from "@/lib/mongo/client";
 import { getEventi } from "@/lib/mongo/content";
-import { countPrayerRequestsByState } from "@/lib/mongo/prayer-requests";
 import { countPushSubscriptions } from "@/lib/mongo/push-subscriptions";
 import { listPublishedAvvisi, filterActiveAvvisi } from "@/lib/mongo/announcements";
 
@@ -40,7 +39,6 @@ export interface AdminStatistics {
     perRuolo: { ruolo: string; utenti: number }[];
   };
   eventi: { inProgramma: number; personeIscritteInProgramma: number; dettaglio: EventStat[] };
-  richiestePreghiera: { nuova: number; letta: number; archiviata: number };
   notifiche: { dispositivi: number };
   avvisiAttivi: number;
 }
@@ -67,7 +65,7 @@ export async function getAdminStatistics(now = new Date()): Promise<AdminStatist
   const months = lastMonths(now);
   const since30 = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString();
 
-  const [userFacets, perEvent, eventi, prayer, push, avvisi] = await Promise.all([
+  const [userFacets, perEvent, eventi, push, avvisi] = await Promise.all([
     users
       .aggregate<{
         totale: { n: number }[];
@@ -114,7 +112,6 @@ export async function getAdminStatistics(now = new Date()): Promise<AdminStatist
       ])
       .toArray(),
     getEventi(),
-    countPrayerRequestsByState(),
     countPushSubscriptions().catch(() => ({ total: 0, it: 0, ar: 0 })),
     listPublishedAvvisi(now).then((list) => filterActiveAvvisi(list, now)),
   ]);
@@ -172,7 +169,6 @@ export async function getAdminStatistics(now = new Date()): Promise<AdminStatist
       personeIscritteInProgramma: upcoming.reduce((sum, e) => sum + e.persone, 0),
       dettaglio: shown,
     },
-    richiestePreghiera: prayer,
     notifiche: { dispositivi: push.total },
     avvisiAttivi: avvisi.length,
   };

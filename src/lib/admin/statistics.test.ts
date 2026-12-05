@@ -30,9 +30,6 @@ vi.mock("@/lib/mongo/content", () => ({
     { id: "old", titolo: "Molto vecchio", data: "2025-01-01T10:00" },
   ],
 }));
-vi.mock("@/lib/mongo/prayer-requests", () => ({
-  countPrayerRequestsByState: async () => ({ nuova: 2, letta: 1, archiviata: 0 }),
-}));
 vi.mock("@/lib/mongo/push-subscriptions", () => ({
   countPushSubscriptions: async () => ({ total: 9, it: 8, ar: 1 }),
 }));
@@ -77,7 +74,6 @@ describe("getAdminStatistics", () => {
     expect(stats.eventi.dettaglio[0]).toMatchObject({ persone: 0, passato: true });
     expect(stats.eventi).toMatchObject({ inProgramma: 1, personeIscritteInProgramma: 7 });
 
-    expect(stats.richiestePreghiera.nuova).toBe(2);
     expect(stats.notifiche.dispositivi).toBe(9);
     expect(stats.avvisiAttivi).toBe(1);
     expect(JSON.stringify(stats)).not.toMatch(/@|telefono|email"/);

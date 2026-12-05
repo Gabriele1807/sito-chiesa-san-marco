@@ -1943,7 +1943,7 @@ Problemi trovati e corretti:
   `LanguageSwitcher` ora è una pillola 40px con il codice (`IT` / `ع`) e il
   `<select>` nativo trasparente sopra (nome intero da `sm`); `TopbarTitle`
   su telefono è in minuscolo `text-sm`, maiuscolo spaziato solo da `sm`, e
-  copre anche `/avvisi`, `/richieste-preghiera`, `/privacy`, `/termini`
+  copre anche `/avvisi`, `/privacy`, `/termini`
   (prima mostravano "Home"). Hamburger 44px, spaziature ridotte.
 - **Ospiti senza accesso dall'header**: `UserMenu` restituiva `null`;
   ora mostra "Accedi" (icona + testo da 360px) che apre il modale di login.
@@ -2287,9 +2287,9 @@ Otto funzionalità scelte dal proprietario. Variabili d'ambiente in
   un errore di scrittura non fa fallire l'operazione registrata. TTL 12 mesi.
 - Collegato a tutte le route admin che modificano dati (contenuti, iscrizioni,
   utenti, account admin, richieste admin/superadmin, sezioni, avvisi,
-  richieste di preghiera, invio notifiche) e a login/logout admin (anche
+  invio notifiche) e a login/logout admin (anche
   OAuth e promozione automatica in `/api/auth/me`). Nel riepilogo solo
-  titoli/nomi, mai testo delle richieste di preghiera o dati degli iscritti.
+  titoli/nomi, mai dati degli iscritti.
 - Consultazione: `/admin/registro` + `GET /api/admin/registro`, solo superadmin.
   **Ogni nuova route admin che modifica dati deve chiamare `recordAdminAction`.**
 
@@ -2337,16 +2337,14 @@ Otto funzionalità scelte dal proprietario. Variabili d'ambiente in
   servizio push non risponde; su iPhone richiede l'app installata),
   `PushSendButton` nel pannello.
 
-### 14.4 Richieste di preghiera (`prayer_requests`)
-- Pagina pubblica `/richieste-preghiera` (link dal menu e da `/preghiere`),
-  `POST /api/richieste-preghiera`: consenso esplicito obbligatorio, nome ed
-  email facoltativi (precompilati per chi ha un account), campo trappola
-  `website`, rate limit IP.
-- Admin: `/admin/richieste-preghiera`, **solo superadmin** (da leggere /
-  lette / archiviate, stampa delle intenzioni da leggere in liturgia). Non
-  gestite → archiviate da sole dopo 60 giorni (`archiveStalePrayerRequests`,
-  job giornaliero e apertura della pagina); archiviate eliminate dopo 90
-  giorni (TTL su `deleteAfter`).
+### 14.4 Richieste di preghiera (rimosse)
+- La funzione è stata **tolta dal sito** (pagina pubblica, API, pannello admin,
+  statistiche, archiviazione nel cron, limite per azione, informativa privacy).
+  `/richieste-preghiera` rimanda con un redirect permanente a `/preghiere`.
+- I dati già raccolti restano nella collezione `prayer_requests` finché non
+  vengono cancellati con `src/scripts/prayer-requests-purge.ts` (simulazione
+  per default; vedi la guida in cima allo script). Va lanciato a mano da chi
+  gestisce il sito: nessun processo automatico li elimina più.
 
 ### 14.5 Email degli eventi e verifica email
 - `src/lib/email/send-email.ts`: `deliverEmail` comune. Categoria `auth`
@@ -2403,8 +2401,7 @@ Otto funzionalità scelte dal proprietario. Variabili d'ambiente in
   nessuno può far inviare email dal dominio a indirizzi altrui.
 - **Limiti per azione** (`src/lib/auth/action-limit.ts`, collezione
   `action_rate_limits`, condivisa tra istanze anche senza Redis): registrazione
-  5/ora per IP (contate solo quelle valide), richieste di preghiera 5/ora per
-  IP, iscrizioni alle notifiche 10/ora per IP, iscrizioni agli eventi 20/ora
+  5/ora per IP (contate solo quelle valide), iscrizioni alle notifiche 10/ora per IP, iscrizioni agli eventi 20/ora
   per account. Si aggiungono al limite generico di 60/minuto.
 - **Posti degli eventi**: il controllo conta anche le persone della nuova
   iscrizione (famiglia = numero di membri, come nel pannello); dopo

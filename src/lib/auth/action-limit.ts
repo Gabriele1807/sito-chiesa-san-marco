@@ -1,5 +1,5 @@
 /**
- * Limiti per singola azione pubblica (registrazione, richieste di preghiera,
+ * Limiti per singola azione pubblica (registrazione,
  * iscrizioni alle notifiche, iscrizioni agli eventi).
  *
  * Il limite generico di rate-limit.ts (60 richieste/minuto per IP, condiviso
@@ -28,7 +28,6 @@ export interface ActionLimit {
 
 export const LIMITS = {
   register: { action: "register", max: 5, windowSeconds: 60 * 60 },
-  prayerRequest: { action: "prayer-request", max: 5, windowSeconds: 60 * 60 },
   pushSubscribe: { action: "push-subscribe", max: 10, windowSeconds: 60 * 60 },
   eventRegistration: { action: "event-registration", max: 20, windowSeconds: 60 * 60 },
 } satisfies Record<string, ActionLimit>;

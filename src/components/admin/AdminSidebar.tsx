@@ -21,7 +21,6 @@ import {
   Eye,
   Lock,
   Megaphone,
-  HandHeart,
   BarChart3,
   History,
 } from "lucide-react";
@@ -211,18 +210,6 @@ export default function AdminSidebar() {
             >
               <History className="w-4.5 h-4.5" />
               Registro attività
-            </Link>
-            <Link
-              href="/admin/richieste-preghiera"
-              onClick={closeMobile}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-                pathname === "/admin/richieste-preghiera"
-                  ? "bg-[#B45309]/20 text-[#F59E0B] font-semibold"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <HandHeart className="w-4.5 h-4.5" />
-              Richieste di preghiera
             </Link>
           </>
         )}
