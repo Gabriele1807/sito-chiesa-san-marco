@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
+import { useScrollLock } from "@/lib/use-scroll-lock";
 import { DOCK_COMPACT_KEY } from "./dock-compact-script";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
@@ -66,11 +67,6 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isMobileOpen || isDesktop) return undefined;
 
-    // Blocco sull'elemento radice: su <body> Safari iOS continua a scorrere.
-    const root = document.documentElement;
-    const previous = root.style.overflow;
-    root.style.overflow = "hidden";
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsMobileOpen(false);
@@ -78,11 +74,10 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     };
 
     window.addEventListener("keydown", onKeyDown);
-    return () => {
-      root.style.overflow = previous;
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMobileOpen, isDesktop]);
+
+  useScrollLock(isMobileOpen && !isDesktop);
 
   const openMobile = useCallback(() => setIsMobileOpen(true), []);
   const closeMobile = useCallback(() => setIsMobileOpen(false), []);

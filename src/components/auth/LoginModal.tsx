@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useScrollLock } from "@/lib/use-scroll-lock";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,6 +16,8 @@ export default function LoginModal() {
   const tc = useTranslations("common");
   const { showLoginModal, setShowLoginModal, setShowRegisterModal, setIsExplicitGuest, refresh } = useAuth();
   const pathname = usePathname();
+  useScrollLock(showLoginModal);
+
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
@@ -154,7 +157,7 @@ export default function LoginModal() {
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-sm bg-surface rounded-[2px] shadow-2xl overflow-hidden animate-scale-in border border-border">
+      <div className="relative w-full max-w-sm bg-surface rounded-[2px] shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto overscroll-contain animate-scale-in border border-border">
         {/* Close button */}
         <button
           onClick={() => setShowLoginModal(false)}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useScrollLock } from "@/lib/use-scroll-lock";
 import Image from "next/image";
 import { X, AlertTriangle, Eye, EyeOff, ChevronRight, ChevronLeft, AlertCircle, CheckCircle, XCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -21,7 +22,8 @@ type RegisterFieldName =
   | "confirmPassword"
   | "role"
   | "ageGroup"
-  | "chiesa";
+  | "chiesa"
+  | "terms";
 
 function PasswordMatchIndicator({ password, confirm }: { password: string; confirm: string }) {
   const t = useTranslations("auth");
@@ -47,6 +49,8 @@ export default function RegisterModal() {
   const tc = useTranslations("common");
   const { showRegisterModal, setShowRegisterModal, setShowLoginModal, refresh } = useAuth();
 
+  useScrollLock(showRegisterModal);
+
   const [step, setStep] = useState<Step>("credentials");
 
   // Step 1: credenziali
@@ -57,6 +61,7 @@ export default function RegisterModal() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<RegisterFieldName, string>>>({});
   const passwordRules = validatePasswordRules(password);
   const trimmedUsername = username.trim();
@@ -154,7 +159,7 @@ export default function RegisterModal() {
   }
 
   function scrollToFirstError(errorsToHandle: Partial<Record<RegisterFieldName, string>>) {
-    const fieldOrder: RegisterFieldName[] = ["nome", "cognome", "email", "username", "password", "confirmPassword", "role", "ageGroup", "chiesa"];
+    const fieldOrder: RegisterFieldName[] = ["nome", "cognome", "email", "username", "password", "confirmPassword", "role", "ageGroup", "chiesa", "terms"];
     const firstErrorField = fieldOrder.find((field) => errorsToHandle[field]);
     if (!firstErrorField) return;
 
@@ -187,6 +192,7 @@ export default function RegisterModal() {
       setAgeGroup("");
       setChiesa("");
       setRequestAdmin(false);
+      setAcceptedTerms(false);
       if (!oauthPending) {
         setOauthManualEmail("");
       }
@@ -320,6 +326,12 @@ export default function RegisterModal() {
       return;
     }
 
+    if (!acceptedTerms) {
+      setFieldErrors({ terms: t("registerErrorTerms") });
+      scrollToFirstError({ terms: t("registerErrorTerms") });
+      return;
+    }
+
     if (oauthPending) {
       if (!oauthPending.providerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(oauthManualEmail)) {
         setError(t("registerErrorEmailInvalid"));
@@ -435,7 +447,7 @@ export default function RegisterModal() {
       />
 
       {/* Modal */}
-      <div ref={modalScrollRef} className="relative w-full max-w-md bg-surface rounded-[2px] shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-scale-in border border-border">
+      <div ref={modalScrollRef} className="relative w-full max-w-md bg-surface rounded-[2px] shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto overscroll-contain animate-scale-in border border-border">
         {/* Close */}
         <button
           onClick={() => setShowRegisterModal(false)}
@@ -841,20 +853,50 @@ export default function RegisterModal() {
                 </p>
               </div>
 
-              <p className="text-xs leading-relaxed text-foreground/60">
-                {tLegal.rich("registerNotice", {
-                  terms: (chunks) => (
-                    <a href="/termini" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
-                      {chunks}
-                    </a>
-                  ),
-                  privacy: (chunks) => (
-                    <a href="/privacy" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
-                      {chunks}
-                    </a>
-                  ),
-                })}
-              </p>
+              {/* Consenso: obbligatorio per procedere */}
+              <div>
+                <div
+                  className={`flex items-start gap-3 rounded-[2px] border p-3 transition-colors ${
+                    fieldErrors.terms ? "border-danger/60 bg-danger/5" : "border-border bg-background/30"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    id="reg-accept-terms"
+                    name="terms"
+                    checked={acceptedTerms}
+                    onChange={(e) => {
+                      setAcceptedTerms(e.target.checked);
+                      if (e.target.checked) clearFieldError("terms");
+                    }}
+                    required
+                    aria-required="true"
+                    aria-invalid={fieldErrors.terms ? true : undefined}
+                    aria-describedby={fieldErrors.terms ? "reg-accept-terms-error" : undefined}
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-border bg-background/50 accent-accent focus:ring-accent focus:ring-offset-0"
+                  />
+                  <label htmlFor="reg-accept-terms" className="cursor-pointer text-sm leading-relaxed text-foreground/75">
+                    {tLegal.rich("registerConsent", {
+                      terms: (chunks) => (
+                        <a href="/termini" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
+                          {chunks}
+                        </a>
+                      ),
+                      privacy: (chunks) => (
+                        <a href="/privacy" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
+                          {chunks}
+                        </a>
+                      ),
+                    })}
+                  </label>
+                </div>
+                {fieldErrors.terms && (
+                  <p id="reg-accept-terms-error" role="alert" className="mt-2 flex items-start gap-2 text-sm text-danger">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{fieldErrors.terms}</span>
+                  </p>
+                )}
+              </div>
 
               {/* Bottoni */}
               <div className="flex gap-3">

@@ -475,7 +475,8 @@
     "registerErrorPasswordRules": "La password deve contenere almeno una lettera maiuscola, una lettera minuscola, un numero e un carattere speciale",
     "registerErrorPasswordMismatch": "Le password non coincidono",
     "registerErrorRoleAge": "Seleziona il tuo ruolo e la fascia d'età",
-    "registerErrorChurch": "Seleziona la tua chiesa di provenienza",
+    "registerErrorChurch": "Seleziona la tua chiesa di provenienza",
+    "registerErrorTerms": "Per registrarti devi accettare i Termini di servizio e l’Informativa sulla privacy.",
     "registerErrorGeneric": "Errore nella registrazione",
     "registerErrorConnection": "Errore di connessione",
     "registerErrorServer": "Errore del server",
@@ -715,7 +716,7 @@
     "manageCookies": "Gestisci cookie",
     "cookiePolicyTitle": "Cookie policy",
     "cookiePolicyDescription": "Quali cookie e dati nel browser usa il sito della Chiesa Copta Ortodossa di San Marco – Milano e come gestire il consenso ai contenuti di terze parti.",
-    "registerNotice": "Registrandoti accetti i <terms>Termini di servizio</terms> e dichiari di aver letto l’<privacy>Informativa sulla privacy</privacy>.",
+    "registerConsent": "Ho letto e accetto i <terms>Termini di servizio</terms> e l’<privacy>Informativa sulla privacy</privacy>.",
     "eventNotice": "Iscrivendoti dichiari di aver letto l’<privacy>Informativa sulla privacy</privacy>. I dati (anche quelli del padre) servono solo a organizzare l’evento e a verificare l’ingresso."
   },
   "cookieBanner": {
