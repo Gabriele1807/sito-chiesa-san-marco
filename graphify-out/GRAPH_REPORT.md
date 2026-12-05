@@ -1,34 +1,34 @@
-# Graph Report - sito-chiesa-san-marco  (2026-11-12)
+# Graph Report - sito-chiesa-san-marco  (2026-12-05)
 
 ## Corpus Check
-- 776 files · ~2,175,376 words
+- 650 files · ~2,022,602 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 9 file(s) not represented in the graph (top: (none) 4, .css 3, .example 1)
+- Unclassified: 10 file(s) not represented in the graph (top: (none) 5, .css 3, .example 1)
 
 ## Summary
-- 4536 nodes · 11870 edges · 221 communities (168 shown, 53 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 403 edges (avg confidence: 0.85)
+- 4661 nodes · 12123 edges · 239 communities (184 shown, 55 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 409 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `639c22c9`
+- Built from commit: `8dcdc131`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Vendored React DOM Hooks
 - Vendored React Reconciler Begin
-- buildPageMetadata
+- proxy.ts
 - performWorkOnRoot
 - Vendored React DOM Resources
 - Vendored React Commit Effects
-- User Registration & Admin Users
-- Admin Auth & Password Reset
+- sessions.ts
+- users.ts
 - DS Bundle Components
 - react
 - callback/route.ts
 - In-Memory Content Store
-- oauth-identities.ts
+- booking-confirmation.ts
 - Vendored React Events
 - Login Rate Limiting
 - export/route.ts
@@ -36,19 +36,19 @@
 - riferimento.py
 - Vendored React Core
 - OAuth Providers Design
-- App Layout & Admin Login
+- useAuth
 - Vendored React State Dispatch
 - calendario.ts
 - PWA Install Store
-- Navbar.tsx
+- (dashboard)/avvisi/page.tsx
 - Admin Content API Routes
 - Admin Dashboard Content Pages
-- Liturgical Rules Resolver
+- resolver.ts
 - Admin Metrics & StatTile
-- Admin Security Architecture
-- (dashboard)/layout.tsx
+- session.ts
+- registration-emails.ts
 - Avvisi API & Push
-- Email & Registration Flows
+- forgot-password/route.ts
 - Site Export Script
 - Mongo Content Layer
 - Password Reset Plan
@@ -58,53 +58,53 @@
 - Vendored prop-types
 - Admin Iscrizioni Export
 - Lint & Dev Tooling
-- Admin Calendar Content Editor
-- jdn.ts
-- Coptic Calendar UI
+- ContentEditor.tsx
+- password-reset-tokens.ts
+- service.ts
 - Vendored React Complete Work
 - DS General Component Previews
 - Coptic Calendar Docs
 - Public UI Review & Orari
 - Prayer Requests & Event Reminders API
-- Day Content API & Hook
-- session.ts
-- db.ts
+- calendario/content.ts
+- reminders.ts
+- registrations.ts
 - adminFetch
 - ICU Message Parser
-- Calendar Home Card & Clock
-- Coptic-Gregorian Converter UI
+- FesteAnno.tsx
+- admin_users table (Supabase)
 - Location & Sun Panel
 - Runtime Dependencies
 - send-email.ts
 - Mongo Client Connection
 - PWA Install & Notification UI
 - Public Events List
-- Redis Rate Limit & Revocation
+- (dashboard)/richieste-preghiera/page.tsx
 - Security/UX Audit Plan
 - Admin Statistics Page
 - _common.py
 - audit-log.ts
 - Section Visibility
-- Email Verification Resend
-- Home Page & Footer
+- complete-registration/route.ts
+- (dashboard)/layout.tsx
 - OAuth Setup Docs
 - MongoDB Cold Start Docs
 - README & Offline Page
 - complete-registration/route.ts
-- Avvisi Public Pages
+- db.ts
 - TypeScript Config
 - Security, Bug and Technical Issues Audit (2026-09-27)
 - DS Profile & PWA Previews
 - renderRootConcurrent
-- vitest
-- Admin Contenuti Tab
-- start/route.ts
+- (main)/layout.tsx
+- test-env.mjs
+- FakeCollection
 - consent.ts
 - confronta.py
 - General Component Screenshots
 - re
 - beginWork
-- privacy/page.tsx
+- next
 - ICU Message Format Types
 - Vendored React Hydration Diff
 - npm Scripts
@@ -112,10 +112,10 @@
 - Auth Provider & Minified DS
 - i18n Audit Script v2
 - i18n Audit Texts Script
-- (main)/preghiere/page.tsx
+- admin/iscrizioni/route.ts
 - push-subscriptions.ts
 - esporta-sito.mjs
-- Event Reminders Job
+- contrast-check.mjs
 - Intl Message Formatter
 - DS QuickAccessCard Story
 - Auth & Chart Screenshots
@@ -125,8 +125,8 @@
 - DS StatTile Story
 - i18n Audit Script
 - Legacy Supabase Client
-- ref_node_crypto
-- OAuth & Auth State
+- AdminOrariPage
+- Google/Facebook OAuth login and registration
 - Service Worker
 - Minified DS Helpers
 - DS AdminGate Story
@@ -141,7 +141,7 @@
 - DS InstallAppButton Story
 - DS PreghieraExpand Story
 - DS UrgentAvvisiBanner Story
-- Next Config & CSP
+- next.config.js
 - Admin Eventi Page
 - Translation Compare Script
 - Frontend Design Skill
@@ -154,24 +154,24 @@
 - DS PushToggle Story
 - DS ScrollDownHint Story
 - DS YouTubeLiveSection Story
-- (main)/layout.tsx
+- Design System: Chiesa Copta Ortodossa di San Marco
 - Admin Audit Log Page
 - confronto-algoritmi/calendario_copto.py
-- Task 6: Provider adapters (Google, Facebook) via arctic
+- statistics.ts
 - Email Service Setup
 - PWA Icons (Church Seal)
-- useSectionAccess.ts
+- (main)/richieste-preghiera/page.tsx
 - Vercel Config
 - Notification Screenshots
-- SidebarDock
+- @playwright/test
 - Prettier Config
 - test-mongodb.js
-- dock-items.ts
+- Redis (Upstash) rate limiting and token revocation
 - Rapporto di analisi del sito San Marco {#rapporto}
 - Message Catalog Tests
 - Admin UI Screenshots
 - Church Logo & Identity
-- LanguageSwitcher.tsx
+- utenti/page.tsx
 - Mobile-first visual review (2026-09-28)
 - YouTube Section Screenshot
 - iOS Install Screenshot
@@ -181,11 +181,11 @@
 - Small: FacebookIcon screenshot
 - Small: UrgentAvvisiBanner screenshot 
 - Small: Hero 'Chiesa Copta Ortodossa d
-- IconaQRSection
+- Redis Setup - Rate Limiting and Admin Token Revocation
 - Small: "node_modules/object-assign/in
 - Small: "node_modules/react-qr-code/li
 - Small: "node_modules/react-qr-code/li
-- chi-siamo/page.tsx
+- event-reminders/route.ts
 - Small: Note: migration of event gathe
 - Small: newsletter.ts
 - Small: postcss.config.mjs
@@ -195,21 +195,38 @@
 - Small: File Icon (document glyph SVG)
 - Small: Globe Icon (web/world glyph SV
 - Small: Browser Window Icon (SVG)
-- Come far crescere il sito senza rompere nulla {#guida}
+- FakeCache
 - bcryptjs
 - Documentazione per diagrammi (Archify)
-- QuickAccessCard.tsx
+- AdminPreghierePage
 - fin.sh
+- LanguageSwitcher.tsx
+- Product
+- Forgot/reset password flow
+- Ambiente di test locale (build e Playwright)
+- index.ts
+- reset-password.ts
+- Note: ha_pagato column for event registrations
+- config.ts
+- Prompt: Security/Compliance Assessment (P0-P3, containment, 30-60-90)
+- send.test.ts
+- FakeCacheStorage
+- permissions.ts
+- AdminLibreriaPage
+- getIscrizioniByEvento
+- registrations-capacity.test.ts
+- Come far crescere il sito senza rompere nulla {#guida}
+- src-app-main-page-tsx.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `"node_modules/react-dom/cjs/react-dom-client.development.js"()` - 709 edges
-2. `next` - 138 edges
+2. `next` - 139 edges
 3. `adminFetch()` - 112 edges
-4. `react` - 106 edges
+4. `react` - 107 edges
 5. `getDb()` - 93 edges
-6. `lucide-react` - 88 edges
-7. `next-intl` - 83 edges
-8. `vitest` - 80 edges
+6. `lucide-react` - 89 edges
+7. `vitest` - 84 edges
+8. `next-intl` - 83 edges
 9. `showToast()` - 79 edges
 10. `requireAdminSession()` - 67 edges
 
@@ -262,7 +279,7 @@
 - **PWA install and push notification UI components** — ds_bundle__screenshots_pwa__iosinstallsteps_iosinstallsteps, ds_bundle__screenshots_pwa__notificationprompt_notificationprompt, ds_bundle__screenshots_pwa__pushtoggle_pushtoggle [INFERRED 0.85]
 - **Assessment prompt family (P0-P3 findings, 30-60-90 plan)** — _github_prompts_code_quality_assessment_it_prompt, _github_prompts_code_quality_followup_prompt, _github_prompts_security_assessment_prompt, _github_prompts_security_assessment_followup_prompt [INFERRED 0.95]
 
-## Communities (221 total, 53 thin omitted)
+## Communities (239 total, 55 thin omitted)
 
 ### Community 0 - "Vendored React DOM Hooks"
 Cohesion: 0.03
@@ -272,9 +289,9 @@ Nodes (118): "node_modules/react-dom/cjs/react-dom-client.development.js"(), act
 Cohesion: 0.06
 Nodes (63): attemptEarlyBailoutIfNoScheduledUpdate(), bailoutOffscreenComponent(), buildHydrationDiffNode(), canHydrateHydrationBoundary(), canHydrateInstance(), canHydrateTextInstance(), createFiberFromDehydratedFragment(), deferHiddenOffscreenComponent() (+55 more)
 
-### Community 2 - "buildPageMetadata"
-Cohesion: 0.12
-Nodes (24): generateMetadata(), FesteAnnoPage(), generateMetadata(), CalendarioPage(), generateMetadata(), generateMetadata(), generateMetadata(), IconePage() (+16 more)
+### Community 2 - "proxy.ts"
+Cohesion: 0.11
+Nodes (20): Lazy MongoDB connection without unhandledRejection, PDF WinAnsi text sanitizer for registration export, Vercel deployment preparation (2026-09-26), buildCsp(), CONNECT_SRC, CspOptions, FRAME_SRC, generateNonce() (+12 more)
 
 ### Community 3 - "performWorkOnRoot"
 Cohesion: 0.08
@@ -288,13 +305,13 @@ Nodes (88): accumulateSuspenseyCommitOnFiber(), acquireResource(), addTrappedEve
 Cohesion: 0.07
 Nodes (86): bubbleNestedEffectDurations(), callCallback(), callGetSnapshotBeforeUpdates(), captureCommitPhaseError(), clearHydrationBoundary(), commitActivityHydrationCallbacks(), commitAttachRef(), commitCachePassiveMountEffect() (+78 more)
 
-### Community 6 - "User Registration & Admin Users"
-Cohesion: 0.07
-Nodes (53): Task 8: OAuth callback route, GET(), GET(), requestUrlFromHeaders(), afterCallbacks, consumeActionLimit, startEmailVerification, validBody (+45 more)
+### Community 6 - "sessions.ts"
+Cohesion: 0.09
+Nodes (39): POST /api/auth/reset-password, withDbRetry Operation Wrapper, GET(), POST(), GET(), requestUrlFromHeaders(), POST(), afterCallbacks (+31 more)
 
-### Community 7 - "Admin Auth & Password Reset"
-Cohesion: 0.12
-Nodes (32): DELETE(), PUT(), requireSuperAdmin(), GET(), POST(), requireSuperAdmin(), PATCH(), POST() (+24 more)
+### Community 7 - "users.ts"
+Cohesion: 0.05
+Nodes (88): M-02 Admin pagination without validation or max limit, GET(), POST(), adminUpdate, approve(), GET(), POST(), DELETE() (+80 more)
 
 ### Community 8 - "DS Bundle Components"
 Cohesion: 0.03
@@ -302,35 +319,35 @@ Nodes (42): AdminGate(), assemble(), AvvisoLink(), ColumnChart(), detectIos(), d
 
 ### Community 9 - "react"
 Cohesion: 0.03
-Nodes (59): AdminToastProps, ConfirmModalProps, AdminGateProps, FacebookIconProps, GoogleIconProps, GuestGateProps, UrgentAvvisiBannerProps, BarListProps (+51 more)
+Nodes (33): AdminToastProps, ConfirmModalProps, AdminGateProps, FacebookIconProps, GoogleIconProps, GuestGateProps, UrgentAvvisiBannerProps, BarListProps (+25 more)
 
 ### Community 10 - "callback/route.ts"
-Cohesion: 0.16
-Nodes (20): errorRedirect(), GET(), handleGet(), isSupportedProvider(), purgeIfOrphaned(), relativeLocation(), replayCallback(), successRedirect() (+12 more)
+Cohesion: 0.05
+Nodes (71): arctic@^3.7.0, arctic, errorRedirect(), GET(), handleGet(), isSupportedProvider(), purgeIfOrphaned(), relativeLocation() (+63 more)
 
 ### Community 11 - "In-Memory Content Store"
 Cohesion: 0.07
 Nodes (61): addEvento(), addFilePrivato(), addIcona(), addLibro(), addOrario(), addPreghiera(), deleteEvento(), deleteIcona() (+53 more)
 
-### Community 12 - "oauth-identities.ts"
-Cohesion: 0.14
-Nodes (24): Task 2: oauth_identities Mongo layer, GET(), handleGet(), handlePost(), POST(), VALID_PROVIDERS, col(), countOAuthIdentitiesByUserId() (+16 more)
+### Community 12 - "booking-confirmation.ts"
+Cohesion: 0.31
+Nodes (15): BookingConfirmationTemplateParams, eventDetails(), EventEmailData, renderBookingConfirmationEmail(), EventReminderTemplateParams, renderEventReminderEmail(), EmailDetail, EmailLayoutParams (+7 more)
 
 ### Community 13 - "Vendored React Events"
 Cohesion: 0.05
 Nodes (57): accumulateEnterLeaveListenersForEvent(), accumulateOrCreateContinuousQueuedReplayableEvent(), accumulateTwoPhaseListeners(), acquireSingletonInstance(), assertIsMounted(), attemptContinuousHydration(), attemptExplicitHydrationTarget(), attemptReplayContinuousQueuedEvent() (+49 more)
 
 ### Community 14 - "Login Rate Limiting"
-Cohesion: 0.09
-Nodes (34): Quali regole non vanno dimenticate? {#regole}, next, POST(), POST(), consumeEmailVerificationToken, markEmailVerified, POST(), afterCallbacks (+26 more)
+Cohesion: 0.06
+Nodes (62): Quali regole non vanno dimenticate? {#regole}, vitest, M-01 Rate limit keyed on spoofable X-Forwarded-For, POST(), login(), mocked(), supabaseReturns(), POST() (+54 more)
 
 ### Community 15 - "export/route.ts"
-Cohesion: 0.12
-Nodes (23): Debug Session: registrations export failing on Vercel, createPdfTextSanitizer (replace unencodable chars with ?), PDF export column selection (columns= param), pdf-lib WinAnsi encoding failure on non-Latin characters (Arabic/Coptic), withDbRetry Operation Wrapper, pdf-lib@^1.17.1, pdf-lib, buildPdfBuffer() (+15 more)
+Cohesion: 0.17
+Nodes (16): Debug Session: registrations export failing on Vercel, createPdfTextSanitizer (replace unencodable chars with ?), PDF export column selection (columns= param), pdf-lib WinAnsi encoding failure on non-Latin characters (Arabic/Coptic), pdf-lib@^1.17.1, pdf-lib, buildPdfBuffer(), EXPORT_COLUMNS (+8 more)
 
 ### Community 16 - "libreria/[slug]/page.tsx"
-Cohesion: 0.10
-Nodes (31): ContattiPage(), generateMetadata(), IconaDetailPage(), Props, revalidate, LibreriaPage(), revalidate, generateMetadata() (+23 more)
+Cohesion: 0.05
+Nodes (59): IconaQRSection(), lucide-react, ContattiPage(), revalidate, generateMetadata(), IconePage(), revalidate, generateMetadata() (+51 more)
 
 ### Community 17 - "riferimento.py"
 Cohesion: 0.13
@@ -341,68 +358,68 @@ Cohesion: 0.05
 Nodes (35): "node_modules/react/cjs/react.development.js"(), aggregateErrors(), checkKeyStringCoercion(), cloneAndReplaceKey(), defineKeyPropWarningGetter(), elementRefGetterWithDeprecationWarning(), enqueueTask(), escape() (+27 more)
 
 ### Community 19 - "OAuth Providers Design"
-Cohesion: 0.10
-Nodes (38): backfill-has-password script, UserProfile.hasPassword field, IP Rate Limiting on OAuth Start, LinkedAccountsSection (/profilo Accessi collegati), linkedSessionHash (SHA-256 of user_session), LoginModal provider buttons, Manual OAuth Browser Verification Checklist (17 scenarios), oauthError redirect codes (+30 more)
+Cohesion: 0.09
+Nodes (51): Apple provider (reserved, not implemented), arctic (OAuth library), backfill-has-password script, Facebook OAuth provider (Graph API /me), Google OAuth provider, UserProfile.hasPassword field, IP Rate Limiting on OAuth Start, LinkedAccountsSection (/profilo Accessi collegati) (+43 more)
 
-### Community 20 - "App Layout & Admin Login"
-Cohesion: 0.05
-Nodes (36): ADMIN_REQUEST_FILTER_OPTIONS, AGE_GROUP_OPTIONS, AGE_LABELS, getCallerRuolo(), ROLE_FILTER_OPTIONS, ROLE_LABELS, UserPublic, arabicFont (+28 more)
+### Community 20 - "useAuth"
+Cohesion: 0.04
+Nodes (51): arabicDisplayFont, arabicFont, bodyFont, copticFont, displayFont, dynamic, metadata, RootLayout() (+43 more)
 
 ### Community 21 - "Vendored React State Dispatch"
 Cohesion: 0.06
 Nodes (60): attemptHydrationAtCurrentPriority(), captureCommitPhaseErrorOnRoot(), chainThenableValue(), checkIfSnapshotChanged(), createRootErrorUpdate(), createUpdate(), dispatchActionState(), dispatchOptimisticSetState() (+52 more)
 
 ### Community 22 - "calendario.ts"
-Cohesion: 0.06
-Nodes (77): mongodb, DELETE(), GET(), PUT(), DELETE(), GET(), POST(), PUT() (+69 more)
+Cohesion: 0.09
+Nodes (68): mongodb, DELETE(), GET(), PUT(), DELETE(), GET(), POST(), PUT() (+60 more)
 
 ### Community 23 - "PWA Install Store"
 Cohesion: 0.09
-Nodes (39): BeforeInstallPromptEvent, canOfferInstall(), detectIos(), detectStandalone(), emit(), initInstallStore(), InstallPlatform, InstallState (+31 more)
+Nodes (40): next-intl, BeforeInstallPromptEvent, canOfferInstall(), detectIos(), detectStandalone(), emit(), initInstallStore(), InstallPlatform (+32 more)
 
-### Community 24 - "Navbar.tsx"
-Cohesion: 0.18
-Nodes (10): UserMenu(), MobileMenuButton(), Navbar(), Props, SidebarContext, SidebarContextValue, useSidebar(), titlesConfig (+2 more)
+### Community 24 - "(dashboard)/avvisi/page.tsx"
+Cohesion: 0.19
+Nodes (14): AdminAvvisiPage(), fetchData(), handleDelete(), handleSubmit(), openEdit(), togglePublished(), Avviso, emptyForm (+6 more)
 
 ### Community 25 - "Admin Content API Routes"
-Cohesion: 0.10
-Nodes (50): Dove si aggiunge un contenuto gestito dall'admin? {#contenuto}, H-04 Admin content CRUD without runtime validation (mass assignment), DELETE(), POST(), PUT(), DELETE(), GET(), POST() (+42 more)
+Cohesion: 0.08
+Nodes (57): Dove si aggiunge un contenuto gestito dall'admin? {#contenuto}, next, DELETE(), GET(), POST(), PUT(), unauthorized(), DELETE() (+49 more)
 
 ### Community 26 - "Admin Dashboard Content Pages"
-Cohesion: 0.07
-Nodes (33): AdminAvvisiPage(), fetchData(), handleDelete(), handleSubmit(), openEdit(), togglePublished(), Avviso, emptyForm (+25 more)
-
-### Community 27 - "Liturgical Rules Resolver"
 Cohesion: 0.08
-Nodes (47): Props, LocalizedText, copticFixedKey(), copticKey(), pad(), CalendarConfig, compute(), DEFAULT_CONFIG (+39 more)
+Nodes (26): emptyForm, Evento, categorie, emptyForm, Icona, emptyForm, Libro, tipi (+18 more)
+
+### Community 27 - "resolver.ts"
+Cohesion: 0.07
+Nodes (74): ContenutiTab(), openFromList(), search(), Props, convert(), contentKeysFor(), LocalizedText, COPTIC_EPOCH_JDN (+66 more)
 
 ### Community 28 - "Admin Metrics & StatTile"
 Cohesion: 0.05
 Nodes (43): Admin dashboard metrics (Iscritti totali, Nuovi questo mese, Eventi pubblicati, Notifiche attive), StatTile ARow variant (2x2 grid), StatTile Default variant, StatTile component screenshot, StatTile StringValue variant (Prossima liturgia dom 05/10), StatTile WithoutDetail variant, AdminGate, AdminToast (+35 more)
 
-### Community 29 - "Admin Security Architecture"
-Cohesion: 0.06
-Nodes (34): Per-action rate limits (action_rate_limits), Admin audit log (admin_audit_log), admin_session JWT cookie, Admin to user link via shared username, Facebook Graph appsecret_proof, Cookie-based i18n (single URL per page, no locale prefix), Lazy MongoDB connection without unhandledRejection, OAuth/email audit (2026-09-26) (+26 more)
+### Community 29 - "session.ts"
+Cohesion: 0.12
+Nodes (23): POST(), bytesToBase64Url(), encoder, getJwtSecret(), importJwtKey(), JwtHeader, JwtPayload, JwtPayloadBase (+15 more)
 
-### Community 30 - "(dashboard)/layout.tsx"
-Cohesion: 0.26
-Nodes (6): AdminDashboardLayout(), AdminMobileMenuButton(), AdminSidebar(), AdminToast(), AdminTopbarTitle(), titleMap
+### Community 30 - "registration-emails.ts"
+Cohesion: 0.24
+Nodes (12): sendBookingConfirmationEmail(), SendEmailResult, sendEventReminderEmail(), registrationEmailData(), registrationRecipient(), sendRegistrationConfirmation(), sendRegistrationReminder(), base (+4 more)
 
 ### Community 31 - "Avvisi API & Push"
-Cohesion: 0.10
-Nodes (38): clip(), POST(), DELETE(), GET(), POST(), PUT(), unauthorized(), GET() (+30 more)
+Cohesion: 0.15
+Nodes (23): clip(), POST(), Avviso, AVVISO_LEVELS, AvvisoInput, col(), createAvviso(), deleteAvviso() (+15 more)
 
-### Community 32 - "Email & Registration Flows"
-Cohesion: 0.10
-Nodes (31): Email service (Resend + Brevo, send-email.ts), Email verification (email_verification_tokens), Event seat capacity check with post-insert recheck, Event registration confirmation and reminder emails, Event registration ownership (createdByUserId) and contact redaction, GENERIC_RESPONSE, POST(), requestLocale() (+23 more)
+### Community 32 - "forgot-password/route.ts"
+Cohesion: 0.22
+Nodes (13): GENERIC_RESPONSE, POST(), requestLocale(), knownUser, getCount(), incrWithWindow(), isForgotPasswordRateLimited(), isResetPasswordRateLimited() (+5 more)
 
 ### Community 33 - "Site Export Script"
-Cohesion: 0.12
-Nodes (12): dispatch(), FakeCache, FakeCacheStorage, FakeEvent, FakeRequest, Handler, keyOf(), loadWorker() (+4 more)
+Cohesion: 0.24
+Nodes (9): dispatch(), FakeEvent, FakeRequest, Handler, loadWorker(), navigate(), page(), request() (+1 more)
 
 ### Community 34 - "Mongo Content Layer"
-Cohesion: 0.12
-Nodes (44): AdminDashboardPage(), giorniMap, GET(), getDb(), addEvento(), addFilePrivato(), addIcona(), addLibro() (+36 more)
+Cohesion: 0.10
+Nodes (50): AdminDashboardPage(), giorniMap, getDb(), addEvento(), addFilePrivato(), addIcona(), addLibro(), addOrario() (+42 more)
 
 ### Community 35 - "Password Reset Plan"
 Cohesion: 0.08
@@ -417,8 +434,8 @@ Cohesion: 0.17
 Nodes (38): coerceRef(), createChildReconciler(), createChild(), deleteChild(), deleteRemainingChildren(), mapRemainingChildren(), placeChild(), placeSingleChild() (+30 more)
 
 ### Community 38 - "SidebarDock.tsx"
-Cohesion: 0.19
-Nodes (12): CANDIDATES, HASH_SECTION_IDS, infoSection, mobileDockMenuItem, modeToggleItems, primarySection, SidebarItem, SidebarItemType (+4 more)
+Cohesion: 0.13
+Nodes (23): DOCK_PRIORITY, DOCK_SLOTS, dockCandidates(), pickDockItems(), ids(), CANDIDATES, HASH_SECTION_IDS, MobileDock() (+15 more)
 
 ### Community 39 - "Vendored prop-types"
 Cohesion: 0.12
@@ -432,17 +449,17 @@ Nodes (27): AdminIscrizioniPage(), backToList(), confirmPdfExport(), downloadExp
 Cohesion: 0.08
 Nodes (34): eslintConfig, devDependencies, babel-plugin-react-compiler@1.0.0, eslint@^9, eslint-config-next@16.3.6, prettier@^3.9.6, prettier-plugin-tailwindcss@^0.8.1, tailwindcss@^4 (+26 more)
 
-### Community 42 - "Admin Calendar Content Editor"
-Cohesion: 0.11
-Nodes (33): AdminCalendarioPage(), Tab, TABS, AdminUser, emptyForm, FormData, listeners, ToastMessage (+25 more)
-
-### Community 43 - "jdn.ts"
-Cohesion: 0.27
-Nodes (15): cache, copticEaster(), copticEasterJdn(), easterJdnForCopticYear(), fdiv(), gregorianMonthLength(), isGregorianLeapYear(), isoKeyOfJdn() (+7 more)
-
-### Community 44 - "Coptic Calendar UI"
+### Community 42 - "ContentEditor.tsx"
 Cohesion: 0.15
-Nodes (30): CalendarioCopto(), goToday(), setManualFrom(), shiftDay(), showCopticDay(), switchMode(), Mode, parseDateInput() (+22 more)
+Nodes (27): AdminCalendarioPage(), Tab, TABS, ContentEditor(), remove(), save(), Draft, draftFrom() (+19 more)
+
+### Community 43 - "password-reset-tokens.ts"
+Cohesion: 0.26
+Nodes (12): col(), consumePasswordResetToken(), createPasswordResetToken(), ensurePasswordResetTokenIndexes(), expirationMinutes(), hashToken(), releasePasswordResetToken(), createIndex (+4 more)
+
+### Community 44 - "service.ts"
+Cohesion: 0.08
+Nodes (47): CalendarioHomeCard(), todayLabel(), Props, ClockSnapshot, getServerSnapshot(), getSnapshot(), refresh(), useLiveClock() (+39 more)
 
 ### Community 45 - "Vendored React Complete Work"
 Cohesion: 0.11
@@ -458,71 +475,71 @@ Nodes (31): Coptic-Gregorian Calendar Documentation, Certain Liturgical Rules (f
 
 ### Community 48 - "Public UI Review & Orari"
 Cohesion: 0.16
-Nodes (20): NextCelebrationCardProps, celebrationKey(), CelebrationRow(), Celebrazione, OrariTable(), OrariTableProps, TodayBadge(), getMinute() (+12 more)
+Nodes (21): NextCelebrationCard(), NextCelebrationCardProps, celebrationKey(), CelebrationRow(), Celebrazione, OrariTable(), OrariTableProps, TodayBadge() (+13 more)
 
 ### Community 49 - "Prayer Requests & Event Reminders API"
-Cohesion: 0.13
-Nodes (28): DELETE(), GET(), PATCH(), STATE_LABELS, unauthorized(), authorized(), GET(), maxDuration (+20 more)
+Cohesion: 0.16
+Nodes (23): DELETE(), GET(), PATCH(), STATE_LABELS, unauthorized(), archiveStalePrayerRequests(), AUTO_ARCHIVE_DAYS, col() (+15 more)
 
-### Community 50 - "Day Content API & Hook"
-Cohesion: 0.10
-Nodes (29): GET(), Props, DayReadings(), Section, sectionsOf(), cache, cacheKey(), EMPTY (+21 more)
-
-### Community 51 - "session.ts"
+### Community 50 - "calendario/content.ts"
 Cohesion: 0.09
-Nodes (38): Redis Setup - Rate Limiting and Admin Token Revocation, Admin JWT Revocation on Logout (admin_revoked:{token}), Redis key schema (ratelimit:login, ratelimit:request, admin_revoked) with INCR+EXPIRE, Upstash Redis (REST API) shared state, M-01 Rate limit keyed on spoofable X-Forwarded-For, POST(), POST(), POST() (+30 more)
+Nodes (30): GET(), Props, Props, cache, cacheKey(), EMPTY, useDayContent(), CONTENT_LEVELS (+22 more)
 
-### Community 52 - "db.ts"
-Cohesion: 0.06
-Nodes (63): Note: ha_pagato column for event registrations, event_registrations MongoDB collection, ha_pagato boolean payment field (default false), PATCH /api/admin/iscrizioni?id= payment toggle (strict boolean validation), H-02 Unescaped regex exposes other users' registrations, countIscrittiInRegistrations(), DELETE(), GET() (+55 more)
+### Community 51 - "reminders.ts"
+Cohesion: 0.24
+Nodes (10): ReminderRunResult, runEventReminders(), claimIscrizioneReminder, getEventi, getIscrizioniWithoutReminder, releaseIscrizioneReminder, sendRegistrationReminder, tomorrowInRome() (+2 more)
+
+### Community 52 - "registrations.ts"
+Cohesion: 0.16
+Nodes (18): H-02 Unescaped regex exposes other users' registrations, getIscrizioniByUser(), MAX_FAMILY_MEMBERS, createIscrizione(), escapeRegex(), exactInsensitive(), familyKey(), getIscrizioniByUser() (+10 more)
 
 ### Community 53 - "adminFetch"
-Cohesion: 0.05
-Nodes (65): GestioneAdminPage(), handleApproveRequest(), handleApproveSuperAdminRequest(), handleDelete(), handleRejectRequest(), handleRejectSuperAdminRequest(), handleSave(), handleToggle() (+57 more)
+Cohesion: 0.09
+Nodes (39): AdminUser, emptyForm, FormData, GestioneAdminPage(), handleApproveRequest(), handleApproveSuperAdminRequest(), handleDelete(), handleRejectRequest() (+31 more)
 
 ### Community 54 - "ICU Message Parser"
 Cohesion: 0.21
 Nodes (35): bump(), bumpIf(), bumpSpace(), bumpTo(), bumpUntil(), char(), clonePosition(), createLocation() (+27 more)
 
-### Community 55 - "Calendar Home Card & Clock"
-Cohesion: 0.11
-Nodes (32): CalendarioHomeCard(), todayLabel(), Props, dayHref(), FesteAnno(), entryName(), KIND_STYLE, localized() (+24 more)
+### Community 55 - "FesteAnno.tsx"
+Cohesion: 0.14
+Nodes (21): FesteAnnoPage(), CalendarioPage(), dayHref(), FesteAnno(), entryName(), KIND_STYLE, CALENDARIO_TIMEOUT_MS, getCalendarConfigSafe() (+13 more)
 
-### Community 56 - "Coptic-Gregorian Converter UI"
+### Community 56 - "admin_users table (Supabase)"
 Cohesion: 0.22
-Nodes (20): CopticToGregorian(), DayCard(), dtf(), formatCoptic(), formatGregorian(), formatGregorianWith(), formatNumber(), formatShortGregorian() (+12 more)
+Nodes (10): Prompt: Debug Admin CRUD (step-by-step diagnosis), In-memory globalThis data store (src/lib/data/store.ts), Admin CRUD symptom-to-cause table (401/403/404/200 no effect), admin_sessions table (Supabase), admin_users table (Supabase), Supabase Service Role Key (bypasses RLS, server-only), Supabase-based Admin Authentication, Superadmin Role (manages other admins) (+2 more)
 
 ### Community 57 - "Location & Sun Panel"
-Cohesion: 0.09
-Nodes (32): DayCardProps, applyCustom(), locate(), Props, LocationSource, PRESET_LOCATIONS, cachedValue, CalendarPrefs (+24 more)
+Cohesion: 0.08
+Nodes (60): CalendarioCopto(), goToday(), setManualFrom(), shiftDay(), showCopticDay(), switchMode(), Mode, CopticToGregorian() (+52 more)
 
 ### Community 58 - "Runtime Dependencies"
-Cohesion: 0.07
-Nodes (27): dependencies, agentation@^3.0.2, arctic@^3.7.0, date-fns@^4.4.0, lucide-react@^0.575.0, mongodb@^7.1.1, next@16.3.6, next-intl@^4.14.7 (+19 more)
+Cohesion: 0.08
+Nodes (26): dependencies, agentation@^3.0.2, date-fns@^4.4.0, lucide-react@^0.575.0, mongodb@^7.1.1, next@16.3.6, next-intl@^4.14.7, react@19.2.3 (+18 more)
 
 ### Community 59 - "send-email.ts"
-Cohesion: 0.09
-Nodes (42): BrevoSendParams, BrevoSendResult, sendViaBrevo(), getResendClient(), deliverEmail(), EmailCategory, OutgoingEmail, renderAndDeliver() (+34 more)
+Cohesion: 0.16
+Nodes (15): BrevoSendParams, BrevoSendResult, sendViaBrevo(), getResendClient(), deliverEmail(), EmailCategory, OutgoingEmail, renderAndDeliver() (+7 more)
 
 ### Community 60 - "Mongo Client Connection"
-Cohesion: 0.22
-Nodes (11): closeExistingClient(), createClientConnection(), getClient(), getClientPromise(), getMongoClient(), globalForMongo, initializeClientPromise(), isConnectionFailure() (+3 more)
+Cohesion: 0.11
+Nodes (23): assertTestDatabase(), future(), LOCAL_HOSTS, main(), upsertAll(), closeExistingClient(), createClientConnection(), getClient() (+15 more)
 
 ### Community 61 - "PWA Install & Notification UI"
 Cohesion: 0.12
 Nodes (21): canOfferInstall(), currentPushSubscription(), InstallAppButton(), IosInstallSteps(), NotificationPrompt(), dismiss(), enable(), pushSupported() (+13 more)
 
 ### Community 62 - "Public Events List"
-Cohesion: 0.08
-Nodes (15): EventiPage(), generateMetadata(), revalidate, emptyForm, EventiList(), handleSubmit(), validate(), extractSurname() (+7 more)
+Cohesion: 0.07
+Nodes (19): AR_COPY, ChiSiamoPage(), Copy, generateMetadata(), IT_COPY, emptyForm, EventiList(), handleSubmit() (+11 more)
 
-### Community 63 - "Redis Rate Limit & Revocation"
-Cohesion: 0.17
-Nodes (13): POST /api/auth/reset-password, POST(), col(), ensureIndexes(), hashToken(), isUserSessionTokenRevoked(), revokeUserSessionToken(), createIndex (+5 more)
+### Community 63 - "(dashboard)/richieste-preghiera/page.tsx"
+Cohesion: 0.22
+Nodes (8): AdminRichiestePreghieraPage(), handleDelete(), setStato(), formatDate(), Richiesta, Stato, TABS, TIPI
 
 ### Community 64 - "Security/UX Audit Plan"
-Cohesion: 0.13
-Nodes (13): Security/UX/Graphics Audit Implementation Plan, In-Memory Rate-Limit and Token Revocation Limits (Task 5), PROJECT_CONTEXT.md Post-Audit Update (Task 15), Audit of Analogous Issues on Public APIs (Task 7), Public Sections Empty States Check (Task 10), Light UI Refinements on Public Site IT/AR (Task 12), Follow-up Prompt: Public Site Graphics Refinements, RTL via [data-locale=ar] with Hardcoded dir=ltr (+5 more)
+Cohesion: 0.12
+Nodes (14): Security/UX/Graphics Audit Implementation Plan, In-Memory Rate-Limit and Token Revocation Limits (Task 5), PROJECT_CONTEXT.md Post-Audit Update (Task 15), Audit of Analogous Issues on Public APIs (Task 7), Public Sections Empty States Check (Task 10), Light UI Refinements on Public Site IT/AR (Task 12), Follow-up Prompt: Public Site Graphics Refinements, RTL via [data-locale=ar] with Hardcoded dir=ltr (+6 more)
 
 ### Community 65 - "Admin Statistics Page"
 Cohesion: 0.16
@@ -533,48 +550,48 @@ Cohesion: 0.08
 Nodes (4): emit(), _lines(), seq_messages(), src()
 
 ### Community 67 - "audit-log.ts"
-Cohesion: 0.10
-Nodes (35): Centralized admin dashboard layout guard, GET(), GET(), POST(), adminUpdate, approve(), GET(), POST() (+27 more)
+Cohesion: 0.16
+Nodes (19): GET(), AdminUser, AUDIT_PAGE_SIZE_MAX, AuditActor, AuditEntry, AuditEntryInput, AuditQuery, clampInt() (+11 more)
 
 ### Community 68 - "Section Visibility"
-Cohesion: 0.09
-Nodes (34): metadata, SuperAdminPermissionsPage(), AdminSectionsPage(), metadata, GET(), GET(), PUT(), RouteParams (+26 more)
+Cohesion: 0.23
+Nodes (17): GET(), PUT(), RouteParams, GET(), clean(), createSectionVisibility(), DEFAULT_SECTIONS, ensureIndexes() (+9 more)
 
-### Community 69 - "Email Verification Resend"
-Cohesion: 0.36
-Nodes (9): col(), consumeEmailVerificationToken(), createEmailVerificationToken(), EMAIL_VERIFICATION_HOURS, EMAIL_VERIFICATION_RESEND_SECONDS, ensureIndexes(), hashToken(), secondsUntilNextVerificationEmail() (+1 more)
+### Community 69 - "complete-registration/route.ts"
+Cohesion: 0.19
+Nodes (17): POST(), call(), findUserByIdFull, secondsUntilNextVerificationEmail, startEmailVerification, validateUserSession, localeFromRequest(), startEmailVerification() (+9 more)
 
-### Community 70 - "Home Page & Footer"
-Cohesion: 0.16
-Nodes (14): HomePage(), revalidate, ManageCookiesButton(), Footer(), FooterAccordion(), HashLink(), Props, NextCelebrationCard() (+6 more)
+### Community 70 - "(dashboard)/layout.tsx"
+Cohesion: 0.26
+Nodes (6): AdminDashboardLayout(), AdminMobileMenuButton(), AdminSidebar(), AdminToast(), AdminTopbarTitle(), titleMap
 
 ### Community 71 - "OAuth Setup Docs"
-Cohesion: 0.12
-Nodes (20): Google/Facebook Login Setup Guide, Facebook Login App Setup, Google Cloud OAuth Client Setup, Semantic Design Tokens (globals.css), Design: Google and Facebook Login/Registration, Apple Sign In (Reserved, Not Implemented), arctic OAuth Library, GET /api/auth/oauth/[provider]/callback (+12 more)
+Cohesion: 0.13
+Nodes (19): Google/Facebook Login Setup Guide, Facebook Login App Setup, Google Cloud OAuth Client Setup, Design: Google and Facebook Login/Registration, Apple Sign In (Reserved, Not Implemented), arctic OAuth Library, GET /api/auth/oauth/[provider]/callback, POST /api/auth/oauth/complete-registration (+11 more)
 
 ### Community 72 - "MongoDB Cold Start Docs"
-Cohesion: 0.18
-Nodes (15): MongoDB Cold Start Fix Summary, MongoDB Atlas Network Access 0.0.0.0/0 (dynamic Vercel IPs), MongoServerSelectionError (30s server selection timeout), Vercel Serverless Cold Start, Vercel functions maxDuration 60s (src/app/api/**), MongoDB Cold Start Troubleshooting Guide, connectWithRetry (maxAttempts 3, backoffFactor 2), Connection string w=majority / retryWrites (+7 more)
+Cohesion: 0.26
+Nodes (10): MongoDB Cold Start Fix Summary, MongoDB Atlas Network Access 0.0.0.0/0 (dynamic Vercel IPs), MongoServerSelectionError (30s server selection timeout), Vercel Serverless Cold Start, Vercel functions maxDuration 60s (src/app/api/**), MongoDB Cold Start Troubleshooting Guide, connectWithRetry (maxAttempts 3, backoffFactor 2), Connection string w=majority / retryWrites (+2 more)
 
 ### Community 73 - "README & Offline Page"
-Cohesion: 0.12
-Nodes (22): PWA Offline Fallback Page, Auto reload on 'online' event / Retry button, Lists service-worker cached pages (sm-pages-* caches), Locale cookie IT/AR text and dir switch, README - Chiesa Copta Ortodossa di San Marco (Milano), Admin Panel (content, registrations, statistics, activity log, roles), Bilingual Italian/Arabic site with RTL layout, Event Registrations with confirmation and reminder emails (+14 more)
+Cohesion: 0.13
+Nodes (21): PWA Offline Fallback Page, Auto reload on 'online' event / Retry button, Lists service-worker cached pages (sm-pages-* caches), Locale cookie IT/AR text and dir switch, README - Chiesa Copta Ortodossa di San Marco (Milano), Bilingual Italian/Arabic site with RTL layout, Event Registrations with confirmation and reminder emails, Web Push notifications for parish notices (avvisi) (+13 more)
 
 ### Community 74 - "complete-registration/route.ts"
 Cohesion: 0.10
-Nodes (30): Task 3: pending_oauth_registrations Mongo layer, generateAvailableUsername(), handlePost(), isDuplicateKeyError(), POST(), afterCallbacks, startEmailVerification, validPending (+22 more)
+Nodes (27): generateAvailableUsername(), handlePost(), isDuplicateKeyError(), POST(), afterCallbacks, startEmailVerification, validPending, usernameFromEmail() (+19 more)
 
-### Community 75 - "Avvisi Public Pages"
-Cohesion: 0.22
-Nodes (13): AvvisiPage(), toAvvisoViews(), AvvisiHomeSection(), AvvisoItem(), AvvisoLink(), AvvisoView, LEVEL_STYLES, readDismissed() (+5 more)
+### Community 75 - "db.ts"
+Cohesion: 0.09
+Nodes (35): AvvisiPage(), EventiPage(), generateMetadata(), revalidate, HomePage(), revalidate, generateMetadata(), revalidate (+27 more)
 
 ### Community 76 - "TypeScript Config"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+11 more)
 
 ### Community 77 - "Security, Bug and Technical Issues Audit (2026-09-27)"
-Cohesion: 0.07
-Nodes (34): Prompt: Code Quality Assessment (P0-P3, 30-60-90 plan), Prompt: Code Quality Fix + Follow-up Analysis, Prompt: Debug Admin CRUD (step-by-step diagnosis), In-memory globalThis data store (src/lib/data/store.ts), Admin CRUD symptom-to-cause table (401/403/404/200 no effect), Prompt: Security Assessment with Secondary Analysis, Prompt: Security/Compliance Assessment (P0-P3, containment, 30-60-90), Admin Setup Guide (Supabase Auth) (+26 more)
+Cohesion: 0.12
+Nodes (16): Admin Setup Guide (Supabase Auth), generate-hash CLI (bcrypt hash for first superadmin), Probely security scanner domain verification file, Security, Bug and Technical Issues Audit (2026-09-27), C-01 Vulnerable runtime dependencies incl. Next.js, Audit remediation status (branch claude/eager-bardeen-h13079), H-01 Admin sessions valid after deactivation/role change, H-03 User logout without bearer JWT revocation (+8 more)
 
 ### Community 78 - "DS Profile & PWA Previews"
 Cohesion: 0.22
@@ -584,21 +601,21 @@ Nodes (17): EmailVerificationStatus Preview Card, window.ChiesaSanMarco DS bundl
 Cohesion: 0.11
 Nodes (35): addFiberToLanesMap(), attachPingListener(), completeUnitOfWork(), createCapturedValueAtFiber(), createClassErrorUpdate(), enqueueCapturedUpdate(), finishQueueingConcurrentUpdates(), getSuspendedThenable() (+27 more)
 
-### Community 80 - "vitest"
+### Community 80 - "(main)/layout.tsx"
 Cohesion: 0.07
-Nodes (18): vitest, body, insert, call(), findUserByIdFull, secondsUntilNextVerificationEmail, startEmailVerification, validateUserSession (+10 more)
+Nodes (33): Prompt: Improve Navbar + Sidebar Graphics, Scroll-direction-aware fixed navbar fade (hysteresis, reduced motion), L-01 Lint not clean (31 errors), MainLayout(), EmailVerifyBanner(), NOTICES, OAuthNoticeBanner(), UserMenu() (+25 more)
 
-### Community 81 - "Admin Contenuti Tab"
-Cohesion: 0.25
-Nodes (17): ContenutiTab(), openFromList(), search(), convert(), contentKeysFor(), COPTIC_EPOCH_JDN, copticMonthLength(), copticNewYearJdn() (+9 more)
+### Community 81 - "test-env.mjs"
+Cohesion: 0.28
+Nodes (6): buildTestEnv(), LOCAL_HOSTS, MASKED_FILES, parseKeys(), parseValues(), root
 
-### Community 82 - "start/route.ts"
-Cohesion: 0.21
-Nodes (18): Task 5: OAuth flow cookies (oauth_flow, oauth_pending), resolveCallback(), errorRedirect(), GET(), handleGet(), isSupportedProvider(), hashSessionToken(), OAuthFlowPayload (+10 more)
+### Community 82 - "FakeCollection"
+Cohesion: 0.17
+Nodes (5): Doc, FakeCollection, FakeDb, Filter, matches()
 
 ### Community 83 - "consent.ts"
-Cohesion: 0.16
-Nodes (16): revalidate, ConsentGateProps, CookieBanner(), YouTubeData, YouTubeVideo, CONSENT_COOKIE, CONSENT_VERSION, ConsentChoice (+8 more)
+Cohesion: 0.23
+Nodes (12): CookieBanner(), CONSENT_COOKIE, CONSENT_VERSION, ConsentChoice, ConsentState, onOpenConsentPreferences(), openConsentPreferences(), parse() (+4 more)
 
 ### Community 84 - "confronta.py"
 Cohesion: 0.15
@@ -616,9 +633,9 @@ Nodes (8): gate_of(), node_id(), describe(), nid(), nid(), summary(), guard_of()
 Cohesion: 0.08
 Nodes (56): addObjectDiffToProperties(), addObjectToProperties(), addValueToProperties(), applyDerivedStateFromProps(), bailoutHooks(), bailoutOnAlreadyFinishedWork(), beginWork(), callComponentWillReceiveProps() (+48 more)
 
-### Community 88 - "privacy/page.tsx"
-Cohesion: 0.15
-Nodes (16): AR_COPY, CookiePolicyPage(), generateMetadata(), IT_COPY, AR_COPY, generateMetadata(), IDS, IT_COPY (+8 more)
+### Community 88 - "next"
+Cohesion: 0.09
+Nodes (29): generateMetadata(), generateMetadata(), generateMetadata(), generateMetadata(), AR_COPY, CookiePolicyPage(), generateMetadata(), IT_COPY (+21 more)
 
 ### Community 89 - "ICU Message Format Types"
 Cohesion: 0.20
@@ -629,40 +646,40 @@ Cohesion: 0.30
 Nodes (15): added(), describeElementDiff(), describeExpandedElement(), describeFiberType(), describeNode(), describePropertiesDiff(), describePropValue(), describeSiblingFiber() (+7 more)
 
 ### Community 91 - "npm Scripts"
-Cohesion: 0.13
-Nodes (15): scripts, backfill-has-password, build, dev, format, format:check, generate-hash, generate-pwa-icons (+7 more)
+Cohesion: 0.11
+Nodes (19): scripts, backfill-has-password, build, check:contrast, dev, format, format:check, generate-hash (+11 more)
 
 ### Community 92 - "Profile Page"
-Cohesion: 0.14
-Nodes (7): ProfiloPage(), closeAdminEdit(), closeEdit(), handleAdminEditSubmit(), handleEditSubmit(), translateProfileError(), LinkedAccountsSection()
+Cohesion: 0.17
+Nodes (6): ProfiloPage(), closeAdminEdit(), closeEdit(), handleAdminEditSubmit(), handleEditSubmit(), translateProfileError()
 
 ### Community 93 - "Auth Provider & Minified DS"
 Cohesion: 0.19
 Nodes (11): AuthProvider(), clearOfflinePageCache(), DsPreviewProvider(), l(), s(), E3(), l3(), S2() (+3 more)
 
 ### Community 94 - "i18n Audit Script v2"
-Cohesion: 0.21
+Cohesion: 0.23
 Nodes (9): collectHardcodedStrings(), collectTranslationKeys(), flatten(), fs, getTranslatorNamespaces(), main(), path, ts (+1 more)
 
 ### Community 95 - "i18n Audit Texts Script"
 Cohesion: 0.15
 Nodes (11): entries, files, fs, grouped, ignores, items, path, ts (+3 more)
 
-### Community 96 - "(main)/preghiere/page.tsx"
-Cohesion: 0.18
-Nodes (14): PreghierePage(), revalidate, PreghieraExpand(), Props, Preghiera, PreghiereTabs(), Props, Video (+6 more)
+### Community 96 - "admin/iscrizioni/route.ts"
+Cohesion: 0.24
+Nodes (14): countIscrittiInRegistrations(), DELETE(), GET(), PATCH(), hasPermission(), countIscrizioniByEvento(), deleteIscrizione(), updateIscrizionePagamento() (+6 more)
 
 ### Community 97 - "push-subscriptions.ts"
-Cohesion: 0.06
-Nodes (43): Admin content validation whitelist, Announcements (avvisi), Chiesa di San Marco website (Coptic Orthodox Church of Milan), Legacy Supabase compatibility layer (store.ts), MongoDB content layer (content.ts collections), Public read layer (db.ts, unstable_cache 60s), Web push notifications (push_subscriptions, VAPID), Push notification VAPID configuration diagnosis (+35 more)
+Cohesion: 0.21
+Nodes (16): POST(), ALLOWED_PUSH_HOST_SUFFIXES, col(), countPendingPushSubscriptions(), deletePushSubscription(), ensureIndexes(), isAllowedPushEndpoint(), iteratePushSubscriptions() (+8 more)
 
 ### Community 98 - "esporta-sito.mjs"
-Cohesion: 0.11
+Cohesion: 0.15
 Nodes (7): from, here, last, lib, lines, [out, fromArg, toArg], to
 
-### Community 99 - "Event Reminders Job"
-Cohesion: 0.23
-Nodes (12): registrationRecipient(), sendRegistrationReminder(), ReminderRunResult, runEventReminders(), claimIscrizioneReminder, getEventi, getIscrizioniWithoutReminder, releaseIscrizioneReminder (+4 more)
+### Community 99 - "contrast-check.mjs"
+Cohesion: 0.16
+Nodes (11): BASELINE, checks, css, cssPath, FRAME, lum(), over(), PAPER (+3 more)
 
 ### Community 100 - "Intl Message Formatter"
 Cohesion: 0.18
@@ -693,20 +710,20 @@ Cohesion: 0.22
 Nodes (4): "shim:react-shim"(), jsx2(), jsxs2(), np()
 
 ### Community 107 - "i18n Audit Script"
-Cohesion: 0.31
+Cohesion: 0.27
 Nodes (8): collectHardcodedStrings(), collectTranslationKeys(), flatten(), fs, main(), path, ts, walk()
 
 ### Community 108 - "Legacy Supabase Client"
 Cohesion: 0.18
 Nodes (9): @supabase/supabase-js@^2.98.0, dotenv@^17.3.1, dotenv, @supabase/supabase-js, supabase, main(), runTests(), supabase (+1 more)
 
-### Community 109 - "ref_node_crypto"
-Cohesion: 0.20
-Nodes (10): arctic, buildFacebookAdapter(), buildGoogleAdapter(), callbackUrl(), getProviderAdapter(), OAuthProfile, ProviderAdapter, SUPPORTED_PROVIDERS (+2 more)
+### Community 109 - "AdminOrariPage"
+Cohesion: 0.31
+Nodes (5): AdminOrariPage(), fetchData(), handleAddDay(), handleDelete(), handleSave()
 
-### Community 110 - "OAuth & Auth State"
-Cohesion: 0.25
-Nodes (7): AuthContext client auth state (guest/user/admin), oauth_flow / oauth_pending signed cookies, Google/Facebook OAuth login and registration, oauth_identities collection, OAuth account linking flow, OAuth new registration flow with quiz, pending_oauth_registrations collection (TTL 24h)
+### Community 110 - "Google/Facebook OAuth login and registration"
+Cohesion: 0.10
+Nodes (18): Admin content validation whitelist, AuthContext client auth state (guest/user/admin), Announcements (avvisi), Chiesa di San Marco website (Coptic Orthodox Church of Milan), Legacy Supabase compatibility layer (store.ts), MongoDB content layer (content.ts collections), oauth_flow / oauth_pending signed cookies, Google/Facebook OAuth login and registration (+10 more)
 
 ### Community 111 - "Service Worker"
 Cohesion: 0.33
@@ -764,13 +781,13 @@ Nodes (4): "shim:react-shim"(), jsx2(), jsxs2(), np()
 Cohesion: 0.24
 Nodes (4): "shim:react-shim"(), jsx2(), jsxs(), np()
 
-### Community 125 - "Next Config & CSP"
-Cohesion: 0.20
-Nodes (8): connectSrc, contentSecurityPolicy, createNextIntlPlugin, frameSrc, imgSrc, nextConfig, scriptSrc, withNextIntl
+### Community 125 - "next.config.js"
+Cohesion: 0.33
+Nodes (4): createNextIntlPlugin, nextConfig, permissionsPolicy, withNextIntl
 
 ### Community 126 - "Admin Eventi Page"
-Cohesion: 0.19
-Nodes (7): AdminEventiPage(), fetchData(), handleDelete(), handleSubmit(), slugify(), emptyForm, Evento
+Cohesion: 0.27
+Nodes (5): AdminEventiPage(), fetchData(), handleDelete(), handleSubmit(), slugify()
 
 ### Community 127 - "Translation Compare Script"
 Cohesion: 0.20
@@ -816,9 +833,9 @@ Nodes (4): "shim:react-shim"(), jsx2(), jsxs2(), np()
 Cohesion: 0.28
 Nodes (4): "shim:react-shim"(), jsx2(), jsxs(), np()
 
-### Community 138 - "(main)/layout.tsx"
-Cohesion: 0.21
-Nodes (10): Prompt: Improve Navbar + Sidebar Graphics, Scroll-direction-aware fixed navbar fade (hysteresis, reduced motion), MainLayout(), EmailVerifyBanner(), OAuthNoticeBanner(), MobileDock(), getLabel(), getShortLabel() (+2 more)
+### Community 138 - "Design System: Chiesa Copta Ortodossa di San Marco"
+Cohesion: 0.08
+Nodes (25): Buttons, Cards / Containers, Chips, Colors, Components, Copertina con il logo (componente distintivo), Design System: Chiesa Copta Ortodossa di San Marco, Do: (+17 more)
 
 ### Community 139 - "Admin Audit Log Page"
 Cohesion: 0.25
@@ -828,9 +845,9 @@ Nodes (7): ACTION_LABELS, ACTION_STYLES, AdminRegistroPage(), AuditEntry, emptyF
 Cohesion: 0.21
 Nodes (8): easter_rd(), julian_to_rd(), rd_to_coptic(), show(), easter_rd(), julian_to_rd(), rd_to_coptic(), show()
 
-### Community 141 - "Task 6: Provider adapters (Google, Facebook) via arctic"
-Cohesion: 0.31
-Nodes (10): Apple provider (reserved, not implemented), arctic (OAuth library), Facebook OAuth provider (Graph API /me), Google OAuth provider, OAuth callback URLs (/api/auth/oauth/{provider}/callback), GOOGLE_/FACEBOOK_ CLIENT_ID/SECRET env vars, PROJECT_CONTEXT.md OAuth documentation, ProviderAdapter / OAuthProfile interface (+2 more)
+### Community 141 - "statistics.ts"
+Cohesion: 0.25
+Nodes (9): AdminStatistics, AGE_GROUPS, eventDay(), EventStat, getAdminStatistics(), lastMonths(), perEvent, userFacets (+1 more)
 
 ### Community 142 - "Email Service Setup"
 Cohesion: 0.29
@@ -840,9 +857,9 @@ Nodes (10): Email Service Setup Guide (Resend + Brevo), Sender Domain DNS (SPF/D
 Cohesion: 0.32
 Nodes (8): Apple Touch Icon (church seal, 180px), Notification Badge Icon 96px (monochrome white), PWA Icon 192px (church seal), PWA Icon 512px (church seal), Seal: Diocesi Copta Ortodossa di Milano - Chiesa di San Marco l'Apostolo, St. Mark the Evangelist with Lion (engraving), PWA Maskable Icon 192px (padded seal), PWA Maskable Icon 512px (padded seal)
 
-### Community 144 - "useSectionAccess.ts"
-Cohesion: 0.38
-Nodes (6): loadVisibilities(), SECTION_ACCESS_TIMEOUT_MS, useSectionAccess(), useSectionAccessResolver(), accessForRole(), viewerRole()
+### Community 144 - "(main)/richieste-preghiera/page.tsx"
+Cohesion: 0.28
+Nodes (6): generateMetadata(), RichiestePreghieraPage(), emptyForm, KNOWN_ERRORS, PrayerRequestForm(), TYPES
 
 ### Community 145 - "Vercel Config"
 Cohesion: 0.25
@@ -852,21 +869,21 @@ Nodes (7): buildCommand, crons, framework, functions, src/app/api/**, headers, m
 Cohesion: 0.29
 Nodes (6): NotificationPrompt (screenshot), NotificationPrompt.prompt.md, Impostazioni notifiche settings card, PushToggle notifications-blocked state, PushToggle (screenshot), NotificationPromptProps
 
-### Community 147 - "SidebarDock"
-Cohesion: 0.39
-Nodes (8): SidebarDock(), canShow(), getAccessForSection(), getLabel(), getUserRole(), handleAction(), isActive(), renderItem()
+### Community 147 - "@playwright/test"
+Cohesion: 0.25
+Nodes (3): PAGES, @playwright/test@^1.65.2, @playwright/test
 
 ### Community 148 - "Prettier Config"
 Cohesion: 0.29
 Nodes (6): plugins, printWidth, semi, singleQuote, tabWidth, trailingComma
 
 ### Community 149 - "test-mongodb.js"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (4): MongoDB connection test scripts (test-mongodb.js, test-mongodb-vercel.ps1), dotenv, path, testConnection()
 
-### Community 150 - "dock-items.ts"
-Cohesion: 0.50
-Nodes (6): DOCK_PRIORITY, DOCK_SLOTS, dockCandidates(), pickDockItems(), ids(), RoleAccessType
+### Community 150 - "Redis (Upstash) rate limiting and token revocation"
+Cohesion: 0.12
+Nodes (14): Per-action rate limits (action_rate_limits), Admin audit log (admin_audit_log), admin_session JWT cookie, Admin to user link via shared username, Centralized admin dashboard layout guard, Event seat capacity check with post-insert recheck, Event registration confirmation and reminder emails, Prayer requests (prayer_requests) (+6 more)
 
 ### Community 151 - "Rapporto di analisi del sito San Marco {#rapporto}"
 Cohesion: 0.29
@@ -884,9 +901,9 @@ Nodes (6): AdminToast screenshot, Success toast (Avviso pubblicato correttamente
 Cohesion: 0.70
 Nodes (5): Chiesa di San Marco l'Apostolo, Diocesi Copta Ortodossa di Milano, Lion of Saint Mark (evangelist symbol), Logo Chiesa di San Marco (circular seal), Saint Mark the Evangelist (haloed, writing with quill)
 
-### Community 155 - "LanguageSwitcher.tsx"
-Cohesion: 0.48
-Nodes (5): LanguageSwitcher(), handleSwitch(), Props, setLocale(), Locale
+### Community 155 - "utenti/page.tsx"
+Cohesion: 0.25
+Nodes (7): ADMIN_REQUEST_FILTER_OPTIONS, AGE_GROUP_OPTIONS, AGE_LABELS, getCallerRuolo(), ROLE_FILTER_OPTIONS, ROLE_LABELS, UserPublic
 
 ### Community 156 - "Mobile-first visual review (2026-09-28)"
 Cohesion: 0.40
@@ -924,17 +941,81 @@ Nodes (3): UrgentAvvisiBanner screenshot (avvisi), Dismissible urgent alert card
 Cohesion: 0.67
 Nodes (3): Hero 'Chiesa Copta Ortodossa di San Marco' (serif title, cream background), ScrollDownHint onHero variant (circular chevron below hero title), ScrollDownHint (screenshot)
 
-### Community 165 - "IconaQRSection"
+### Community 165 - "Redis Setup - Rate Limiting and Admin Token Revocation"
+Cohesion: 0.43
+Nodes (5): Redis Setup - Rate Limiting and Admin Token Revocation, Admin JWT Revocation on Logout (admin_revoked:{token}), Redis key schema (ratelimit:login, ratelimit:request, admin_revoked) with INCR+EXPIRE, Upstash Redis (REST API) shared state, Environment variables matrix (Production vs Preview)
+
+### Community 169 - "event-reminders/route.ts"
+Cohesion: 0.36
+Nodes (6): authorized(), GET(), maxDuration, archiveStalePrayerRequests, call(), runEventReminders
+
+### Community 218 - "AdminPreghierePage"
+Cohesion: 0.43
+Nodes (5): AdminPreghierePage(), fetchData(), handleDelete(), handleSubmit(), slugify()
+
+### Community 221 - "LanguageSwitcher.tsx"
+Cohesion: 0.48
+Nodes (5): LanguageSwitcher(), handleSwitch(), Props, setLocale(), Locale
+
+### Community 222 - "Product"
+Cohesion: 0.17
+Nodes (11): Accessibility & Inclusion, Brand Commitments, Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product (+3 more)
+
+### Community 223 - "Forgot/reset password flow"
 Cohesion: 0.29
-Nodes (3): IconaQRSection(), IconaQRSection(), subscribeNoop()
+Nodes (7): Facebook Graph appsecret_proof, Cookie-based i18n (single URL per page, no locale prefix), Email service (Resend + Brevo, send-email.ts), Email verification (email_verification_tokens), OAuth/email audit (2026-09-26), Forgot/reset password flow, SEO metadata (buildPageMetadata, sitemap, robots, JSON-LD)
 
-### Community 169 - "chi-siamo/page.tsx"
+### Community 224 - "Ambiente di test locale (build e Playwright)"
 Cohesion: 0.33
-Nodes (4): AR_COPY, Copy, generateMetadata(), IT_COPY
+Nodes (5): 1. MongoDB locale, 2. `.env.test` (non tracciato da git: `.env*` è in `.gitignore`), 3. Comandi, Ambiente di test locale (build e Playwright), Errori attesi in locale
 
-### Community 215 - "Come far crescere il sito senza rompere nulla {#guida}"
+### Community 225 - "index.ts"
+Cohesion: 0.08
+Nodes (34): metadata, SuperAdminPermissionsPage(), AdminSectionsPage(), metadata, AdminSectionVisibilityManager(), fetchSections(), handleToggle(), AdminSectionVisibilityManagerProps (+26 more)
+
+### Community 226 - "reset-password.ts"
+Cohesion: 0.47
+Nodes (4): escapeHtml(), RenderedEmail, renderResetPasswordEmail(), ResetPasswordTemplateParams
+
+### Community 227 - "Note: ha_pagato column for event registrations"
+Cohesion: 0.70
+Nodes (4): Note: ha_pagato column for event registrations, event_registrations MongoDB collection, ha_pagato boolean payment field (default false), PATCH /api/admin/iscrizioni?id= payment toggle (strict boolean validation)
+
+### Community 228 - "config.ts"
+Cohesion: 0.25
+Nodes (8): checkVapidConfig(), decodeBase64Url(), getVapidConfig(), b64url(), keyPair(), pair, VapidCheck, VapidConfig
+
+### Community 230 - "Prompt: Security/Compliance Assessment (P0-P3, containment, 30-60-90)"
+Cohesion: 0.50
+Nodes (4): Prompt: Code Quality Assessment (P0-P3, 30-60-90 plan), Prompt: Code Quality Fix + Follow-up Analysis, Prompt: Security Assessment with Secondary Analysis, Prompt: Security/Compliance Assessment (P0-P3, containment, 30-60-90)
+
+### Community 231 - "send.test.ts"
+Cohesion: 0.25
+Nodes (5): deletePushSubscription, sendNotification, Sub, subscriptions, TEST_VAPID
+
+### Community 233 - "permissions.ts"
+Cohesion: 0.40
+Nodes (4): AdminRuolo, Permission, PERMISSIONS, ROLE_PERMISSIONS
+
+### Community 234 - "AdminLibreriaPage"
+Cohesion: 0.43
+Nodes (5): AdminLibreriaPage(), fetchData(), handleDelete(), handleSubmit(), slugify()
+
+### Community 235 - "getIscrizioniByEvento"
+Cohesion: 0.50
+Nodes (5): getIscrizioniByEvento(), ensureIndexes(), getIscrizioniByEvento(), getIscrizioniWithoutReminder(), toIscrizione()
+
+### Community 236 - "registrations-capacity.test.ts"
+Cohesion: 0.40
+Nodes (3): deleteOne, single, stored
+
+### Community 237 - "Come far crescere il sito senza rompere nulla {#guida}"
 Cohesion: 0.50
 Nodes (3): Come far crescere il sito senza rompere nulla {#guida}, Cosa controllare prima di un push su main? {#controlli}, Dove si aggiunge una sezione pubblica? {#sezione}
+
+### Community 239 - "src-app-main-page-tsx.md"
+Cohesion: 0.40
+Nodes (4): Direction contract, Memorable moment, Scope, Unresolved
 
 ## Ambiguous Edges - Review These
 - `mongo/content.ts` → `In-memory globalThis data store (src/lib/data/store.ts)`  [AMBIGUOUS]
@@ -944,22 +1025,22 @@ Nodes (3): Come far crescere il sito senza rompere nulla {#guida}, Cosa controll
 
 ## Knowledge Gaps
 - **121 isolated node(s):** `GuestGate locked overlay (blurred content + lock icon + 'Accedi o registrati' CTA)`, `BarList demographic breakdowns (age bands, language Italiano/Arabo, city of residence)`, `ColumnChart peak/last value labelling (monthly trend, liturgy time slots)`, `Concluded event shown dimmed ('concluso')`, `Paid vs unpaid stacked bar per event (Pagate / Da pagare)` (+116 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1173 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **53 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1241 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **55 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `User Registration & Admin Users`, `Admin Auth & Password Reset`, `callback/route.ts`, `oauth-identities.ts`, `Login Rate Limiting`, `export/route.ts`, `useSectionAccess.ts`, `calendario.ts`, `PWA Install Store`, `dock-items.ts`, `Admin Content API Routes`, `Message Catalog Tests`, `Liturgical Rules Resolver`, `Admin Security Architecture`, `Avvisi API & Push`, `Email & Registration Flows`, `Site Export Script`, `Mongo Content Layer`, `Lint & Dev Tooling`, `jdn.ts`, `Public UI Review & Orari`, `Prayer Requests & Event Reminders API`, `Day Content API & Hook`, `session.ts`, `db.ts`, `Calendar Home Card & Clock`, `Location & Sun Panel`, `send-email.ts`, `Mongo Client Connection`, `Redis Rate Limit & Revocation`, `audit-log.ts`, `Section Visibility`, `Email Verification Resend`, `complete-registration/route.ts`, `Admin Contenuti Tab`, `start/route.ts`, `push-subscriptions.ts`, `Event Reminders Job`, `Legacy Supabase Client`, `ref_node_crypto`?**
-  _High betweenness centrality (0.100) - this node is a cross-community bridge._
+- **Why does `vitest` connect `Login Rate Limiting` to `proxy.ts`, `sessions.ts`, `users.ts`, `callback/route.ts`, `statistics.ts`, `export/route.ts`, `calendario.ts`, `PWA Install Store`, `Message Catalog Tests`, `Admin Content API Routes`, `resolver.ts`, `session.ts`, `registration-emails.ts`, `Avvisi API & Push`, `forgot-password/route.ts`, `Site Export Script`, `Mongo Content Layer`, `SidebarDock.tsx`, `Lint & Dev Tooling`, `event-reminders/route.ts`, `password-reset-tokens.ts`, `service.ts`, `Public UI Review & Orari`, `Prayer Requests & Event Reminders API`, `calendario/content.ts`, `reminders.ts`, `registrations.ts`, `FesteAnno.tsx`, `Location & Sun Panel`, `send-email.ts`, `Mongo Client Connection`, `audit-log.ts`, `complete-registration/route.ts`, `complete-registration/route.ts`, `push-subscriptions.ts`, `reset-password.ts`, `index.ts`, `config.ts`, `send.test.ts`, `registrations-capacity.test.ts`, `Legacy Supabase Client`?**
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `"node_modules/react-dom/cjs/react-dom-client.development.js"()` (e.g. with `basicStateReducer()` and `defaultOnDefaultTransitionIndicator()`) actually correct?**
   _`"node_modules/react-dom/cjs/react-dom-client.development.js"()` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `GuestGate locked overlay (blurred content + lock icon + 'Accedi o registrati' CTA)`, `BarList demographic breakdowns (age bands, language Italiano/Arabo, city of residence)`, `ColumnChart peak/last value labelling (monthly trend, liturgy time slots)` to the rest of the system?**
   _121 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Vendored React DOM Hooks` be split into smaller, more focused modules?**
   _Cohesion score 0.025095852213314743 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `Login Rate Limiting` to `buildPageMetadata`, `User Registration & Admin Users`, `Admin Auth & Password Reset`, `react`, `callback/route.ts`, `oauth-identities.ts`, `export/route.ts`, `libreria/[slug]/page.tsx`, `App Layout & Admin Login`, `calendario.ts`, `PWA Install Store`, `Navbar.tsx`, `Admin Content API Routes`, `LanguageSwitcher.tsx`, `Admin Security Architecture`, `(dashboard)/layout.tsx`, `Avvisi API & Push`, `Email & Registration Flows`, `Mongo Content Layer`, `SidebarDock.tsx`, `Lint & Dev Tooling`, `chi-siamo/page.tsx`, `Prayer Requests & Event Reminders API`, `Day Content API & Hook`, `session.ts`, `db.ts`, `Calendar Home Card & Clock`, `Runtime Dependencies`, `Public Events List`, `Redis Rate Limit & Revocation`, `audit-log.ts`, `Section Visibility`, `Home Page & Footer`, `complete-registration/route.ts`, `Avvisi Public Pages`, `vitest`, `start/route.ts`, `consent.ts`, `privacy/page.tsx`, `QuickAccessCard.tsx`, `(main)/preghiere/page.tsx`, `push-subscriptions.ts`?**
-  _High betweenness centrality (0.089) - this node is a cross-community bridge._
+- **Why does `next` connect `Admin Content API Routes` to `proxy.ts`, `sessions.ts`, `users.ts`, `react`, `callback/route.ts`, `Login Rate Limiting`, `export/route.ts`, `libreria/[slug]/page.tsx`, `(main)/richieste-preghiera/page.tsx`, `useAuth`, `calendario.ts`, `PWA Install Store`, `session.ts`, `Avvisi API & Push`, `forgot-password/route.ts`, `Mongo Content Layer`, `SidebarDock.tsx`, `Lint & Dev Tooling`, `event-reminders/route.ts`, `service.ts`, `Prayer Requests & Event Reminders API`, `calendario/content.ts`, `FesteAnno.tsx`, `Runtime Dependencies`, `Public Events List`, `audit-log.ts`, `Section Visibility`, `complete-registration/route.ts`, `(dashboard)/layout.tsx`, `complete-registration/route.ts`, `db.ts`, `(main)/layout.tsx`, `consent.ts`, `next`, `LanguageSwitcher.tsx`, `admin/iscrizioni/route.ts`, `index.ts`, `push-subscriptions.ts`?**
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
