@@ -92,8 +92,8 @@ export default async function Footer() {
   );
 
   return (
-    <footer className="binding mt-20">
-      <div className="mx-auto max-w-6xl px-6 py-12 sm:px-8 lg:px-10 lg:py-14">
+    <footer className="binding footer-clearance mt-20">
+      <div className="mx-auto max-w-6xl px-6 pt-12 pb-6 sm:px-8 lg:px-10 lg:pt-14 lg:pb-8">
         <div className="rule-double mb-10 text-gilt/45" aria-hidden="true" />
 
         {/* Desktop Layout (lg e superiori) */}
