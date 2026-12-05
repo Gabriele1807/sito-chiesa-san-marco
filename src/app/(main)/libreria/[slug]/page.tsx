@@ -6,6 +6,7 @@ import { getTestoSacroBySlug, getIcone } from "@/lib/db";
 import { BookOpen, Download, User, FileText } from "lucide-react";
 import { toGDriveImageUrl, toGDrivePreviewUrl, toGDriveDownloadUrl, isGDriveUrl } from "@/lib/gdrive";
 import BackLink from "@/components/BackLink";
+import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import RelatedResourceCard from "@/components/RelatedResourceCard";
 import ConsentGate from "@/components/consent/ConsentGate";
 
@@ -34,7 +35,10 @@ export default async function TestoSacroDetailPage({ params }: Props) {
 
   const iconeCorrelate = allIcone.filter((i) => testo.iconeCorrelate.includes(i.id));
 
+  // Stessa visibilità della pagina elenco: una sezione nascosta o «in arrivo»
+  // non deve essere raggiungibile aprendo direttamente il link di dettaglio.
   return (
+    <SectionVisibilityGate sectionId="libreria" title={t("titolo")}>
     <div className="space-y-10">
       {/* FIX [22] — Back navigation link */}
       <BackLink href="/libreria" label={t("tornaLibreria")} />
@@ -144,5 +148,6 @@ export default async function TestoSacroDetailPage({ params }: Props) {
         </section>
       )}
     </div>
+    </SectionVisibilityGate>
   );
 }

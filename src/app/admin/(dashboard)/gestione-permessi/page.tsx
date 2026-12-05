@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { requireSuperAdminSession } from "@/lib/auth/session";
 import SuperAdminSectionVisibilityManager from "@/components/admin/SuperAdminSectionVisibilityManager";
 import { getAllSectionVisibilities } from "@/lib/mongo/visibility";
 import type { SectionVisibility } from "@/types";
@@ -9,6 +11,12 @@ export const metadata: Metadata = {
 };
 
 export default async function SuperAdminPermissionsPage() {
+  // La voce è nascosta agli admin nella sidebar, ma la pagina era raggiungibile
+  // da URL: le modifiche erano già bloccate dall'API, ora anche la vista.
+  if (!(await requireSuperAdminSession())) {
+    redirect("/admin");
+  }
+
   // Carica i dati lato server
   let sections: SectionVisibility[] = [];
   try {

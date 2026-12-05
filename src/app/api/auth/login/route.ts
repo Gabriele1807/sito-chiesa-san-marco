@@ -93,15 +93,17 @@ async function tryAdminLogin(
   const user = byUsername ?? byEmail;
 
   if (!user) return null;
+
+  // Prima la password, poi lo stato: altrimenti chiunque scoprirebbe che un
+  // nome admin esiste (ed è disattivato) senza conoscerne la password.
+  const valid = await verifyPassword(password, user.password_hash);
+  if (!valid) return null;
   if (!user.attivo) {
     return NextResponse.json(
       { success: false, error: "Account admin disattivato. Contatta il superadmin." },
       { status: 403 }
     );
   }
-
-  const valid = await verifyPassword(password, user.password_hash);
-  if (!valid) return null;
 
   // Login admin riuscito
   await supabaseAdmin
@@ -150,15 +152,15 @@ async function tryUserLogin(
     : await findUserByUsername(identifier);
 
   if (!user) return null;
+
+  const valid = await verifyPassword(password, user.passwordHash);
+  if (!valid) return null;
   if (!user.attivo) {
     return NextResponse.json(
       { success: false, error: "Account disattivato." },
       { status: 403 }
     );
   }
-
-  const valid = await verifyPassword(password, user.passwordHash);
-  if (!valid) return null;
 
   // Login utente riuscito
   await updateUserLastAccess(user._id);

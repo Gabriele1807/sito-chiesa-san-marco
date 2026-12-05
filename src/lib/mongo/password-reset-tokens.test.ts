@@ -78,3 +78,26 @@ describe("password-reset-tokens", () => {
     expect(update).toEqual({ $set: { usedAt: null } });
   });
 });
+
+describe("password-reset-tokens: durata", () => {
+  const minutes = (d: Date) => Math.round((d.getTime() - Date.now()) / 60000);
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    insertOne.mockResolvedValue({ insertedId: { toString: () => "id1" } });
+  });
+
+  it("variabile vuota: durata predefinita di 60 minuti (non 5)", async () => {
+    vi.stubEnv("PASSWORD_RESET_TOKEN_EXPIRATION_MINUTES", "");
+    const { expiresAt } = await createPasswordResetToken("user-1");
+    expect(minutes(expiresAt)).toBe(60);
+    vi.unstubAllEnvs();
+  });
+
+  it("valore valido: rispettato entro 5-60 minuti", async () => {
+    vi.stubEnv("PASSWORD_RESET_TOKEN_EXPIRATION_MINUTES", "15");
+    const { expiresAt } = await createPasswordResetToken("user-1");
+    expect(minutes(expiresAt)).toBe(15);
+    vi.unstubAllEnvs();
+  });
+});
