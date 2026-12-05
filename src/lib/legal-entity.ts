@@ -1,9 +1,12 @@
 /**
  * Dati identificativi del titolare del trattamento / dell'ente.
  *
- * TODO (prima della pubblicazione): compilare i campi vuoti con i dati
- * ufficiali dell'ente. I campi vuoti non vengono mostrati da nessuna parte
- * (footer, informativa privacy), quindi non compaiono segnaposto sul sito.
+ * Questi sono i valori PREDEFINITI. Codice fiscale, partita IVA, PEC e legale
+ * rappresentante si compilano dal pannello admin (Personalizzazione, solo
+ * superamministratori) senza toccare il codice: le pagine leggono i dati
+ * attuali con getLegalEntity() (src/lib/site-content/data.ts). I campi vuoti
+ * non vengono mostrati da nessuna parte (footer, informativa privacy), quindi
+ * non compaiono segnaposto sul sito.
  */
 export const LEGAL_ENTITY = {
   name: "Chiesa Copta Ortodossa di San Marco – Milano",
@@ -19,11 +22,14 @@ export const LEGAL_ENTITY = {
   legalRepresentative: "",
 } as const;
 
+/** Dati dell'ente nella forma usata dalle pagine (valori predefiniti o modificati dal pannello). */
+export type LegalEntity = { [K in keyof typeof LEGAL_ENTITY]: string };
+
 /** Righe di identificazione fiscale, solo per i campi compilati. */
-export function legalIdentifiers(): string[] {
+export function legalIdentifiers(entity: LegalEntity = LEGAL_ENTITY): string[] {
   const out: string[] = [];
-  if (LEGAL_ENTITY.taxCode) out.push(`C.F. ${LEGAL_ENTITY.taxCode}`);
-  if (LEGAL_ENTITY.vatNumber) out.push(`P.IVA ${LEGAL_ENTITY.vatNumber}`);
-  if (LEGAL_ENTITY.pec) out.push(`PEC ${LEGAL_ENTITY.pec}`);
+  if (entity.taxCode) out.push(`C.F. ${entity.taxCode}`);
+  if (entity.vatNumber) out.push(`P.IVA ${entity.vatNumber}`);
+  if (entity.pec) out.push(`PEC ${entity.pec}`);
   return out;
 }
