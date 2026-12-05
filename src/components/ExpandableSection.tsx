@@ -1,0 +1,123 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
+import { withHash } from "@/lib/url-state";
+
+/**
+ * Sezione che si espande al clic e scorre fino a sé.
+ *
+ * - Intestazione = pulsante (`aria-expanded`, `aria-controls`); il pannello
+ *   è nascosto con `inert` finché è chiuso, quindi non entra nella tastiera.
+ * - Il contenuto si monta alla prima apertura (utile per elenchi pesanti) e
+ *   poi resta montato: richiudendo non si perde lo stato.
+ * - All'apertura la sezione scorre in cima alla vista (`smooth`, `auto` con
+ *   `prefers-reduced-motion`); il margine `scroll-mt-24` lascia spazio alla
+ *   barra superiore.
+ * - L'indirizzo segue la sezione: `#id` mentre è aperta. Un indirizzo con
+ *   `#id` (anche dopo un redirect) la apre e scorre fino a lei.
+ */
+export default function ExpandableSection({
+  id,
+  title,
+  description,
+  icon,
+  headingLevel = 2,
+  children,
+}: {
+  /** Frammento dell'indirizzo, ad es. "feste" per `#feste`. */
+  id: string;
+  title: string;
+  description?: string;
+  icon?: ReactNode;
+  headingLevel?: 2 | 3;
+  children: ReactNode;
+}) {
+  const uid = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+
+  function reveal() {
+    setMounted(true);
+    setOpen(true);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() =>
+      sectionRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
+    );
+  }
+
+  function toggle() {
+    if (open) {
+      setOpen(false);
+      if (window.location.hash === `#${id}`) {
+        window.history.replaceState(null, "", withHash(window.location.href, null));
+      }
+    } else {
+      reveal();
+      window.history.replaceState(null, "", withHash(window.location.href, id));
+    }
+  }
+
+  // Indirizzo con #id (apertura della pagina o cambio di frammento).
+  useEffect(() => {
+    const syncWithHash = () => {
+      if (window.location.hash === `#${id}`) reveal();
+    };
+    syncWithHash();
+    window.addEventListener("hashchange", syncWithHash);
+    return () => window.removeEventListener("hashchange", syncWithHash);
+  }, [id]);
+
+  const headingId = `${uid}-heading`;
+  const panelId = `${uid}-panel`;
+
+  return (
+    <section
+      id={id}
+      ref={sectionRef}
+      aria-labelledby={headingId}
+      className="border-foreground/15 scroll-mt-24 border-b"
+    >
+      <Heading id={headingId}>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={toggle}
+          className="group hover:bg-surface-alt/70 flex w-full items-center gap-4 px-1 py-4 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        >
+          {icon}
+          <span className="min-w-0 flex-1">
+            <span className="font-display text-foreground block text-xl">{title}</span>
+            {description && (
+              <span className="text-foreground/60 mt-0.5 block text-sm leading-relaxed">
+                {description}
+              </span>
+            )}
+          </span>
+          <ChevronDown
+            className={`text-accent h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:duration-300 ${
+              open ? "rotate-180" : ""
+            }`}
+            aria-hidden
+          />
+        </button>
+      </Heading>
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={headingId}
+        inert={!open}
+        className={`grid motion-safe:transition-[grid-template-rows] motion-safe:duration-300 ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="pt-4 pb-6">{mounted ? children : null}</div>
+        </div>
+      </div>
+    </section>
+  );
+}

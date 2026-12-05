@@ -11,6 +11,7 @@ import { isoKeyOfJdn } from "@/lib/calendario/jdn";
 import { localJdn } from "@/lib/calendario/tz";
 import { jdnToCoptic } from "@/lib/calendario/coptic";
 import { nextLocalMidnight } from "@/lib/calendario/today";
+import { withSearchParam } from "@/lib/url-state";
 import { COPTIC_YEAR_MAX, COPTIC_YEAR_MIN, parseCopticYearParam } from "@/lib/calendario/params";
 import {
   buildCopticYearCalendar,
@@ -77,8 +78,12 @@ export default function FesteAnno({
   function selectYear(next: number | null) {
     setChosen(next);
     setDraft(null);
-    const url = next === null ? window.location.pathname : `?anno=${next}`;
-    window.history.replaceState(null, "", url);
+    // Cambia solo `anno`: restano gli altri parametri (es. ?data=) e il frammento (#feste).
+    window.history.replaceState(
+      null,
+      "",
+      withSearchParam(window.location.href, "anno", next === null ? null : String(next))
+    );
   }
 
   const era = t("annoMartiri");
@@ -130,7 +135,11 @@ export default function FesteAnno({
                 const y = parseCopticYearParam(e.target.value);
                 if (y !== null) {
                   setChosen(y);
-                  window.history.replaceState(null, "", `?anno=${y}`);
+                  window.history.replaceState(
+                    null,
+                    "",
+                    withSearchParam(window.location.href, "anno", String(y))
+                  );
                 }
               }}
               onBlur={() => setDraft(null)}
@@ -190,9 +199,9 @@ export default function FesteAnno({
       ) : (
         <>
           <section aria-labelledby={`${id}-elenco`} className="space-y-3">
-            <h2 id={`${id}-elenco`} className="font-display text-foreground text-[1.625rem] leading-tight font-medium sm:text-[2rem]">
+            <h3 id={`${id}-elenco`} className="font-display text-foreground text-[1.625rem] leading-tight font-medium sm:text-[2rem]">
               {t("festeAnno.elenco", { anno: `${formatNumber(cal.year, locale)} ${era}` })}
-            </h2>
+            </h3>
             <ol className="border-foreground/15 divide-foreground/10 divide-y border-y">
               {cal.entries.map((e) => {
                 const status = timeline?.status[e.key];
@@ -258,9 +267,9 @@ export default function FesteAnno({
 
           {cal.pending.length > 0 && (
             <section aria-labelledby={`${id}-verifica`} className="space-y-2">
-              <h2 id={`${id}-verifica`} className="font-display text-foreground text-[1.375rem] font-medium">
+              <h3 id={`${id}-verifica`} className="font-display text-foreground text-[1.375rem] font-medium">
                 {t("festeAnno.inVerificaTitolo")}
-              </h2>
+              </h3>
               <ul className="space-y-2">
                 {cal.pending.map((p) => (
                   <li

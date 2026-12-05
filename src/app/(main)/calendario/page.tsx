@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, CalendarHeart } from "lucide-react";
+import { CalendarHeart } from "lucide-react";
 import SectionHeading from "@/components/ornament/SectionHeading";
+import ExpandableSection from "@/components/ExpandableSection";
+import FesteAnno from "@/components/calendario/FesteAnno";
 import { getTranslations } from "next-intl/server";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import CalendarioCopto from "@/components/calendario/CalendarioCopto";
 import { getCalendarConfigSafe, CALENDARIO_TIMEOUT_MS } from "@/lib/calendario-data";
 import { CALENDARIO_SECTION_ID } from "@/lib/mongo/calendario";
-import { parseDateParam } from "@/lib/calendario/params";
+import { parseCopticYearParam, parseDateParam } from "@/lib/calendario/params";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("calendario", "titolo", "sottotitolo", "/calendario");
@@ -37,23 +38,15 @@ export default async function CalendarioPage({
     >
       <div className="mx-auto max-w-3xl space-y-7">
         <SectionHeading as="h1" title={t("titolo")} rubric={t("eyebrow")} description={t("sottotitolo")} />
-        {/* Accesso ben visibile all'elenco delle feste, per chi apre il calendario. */}
-        <Link
-          href="/calendario/feste"
-          className="group border-foreground/15 hover:bg-surface-alt/70 flex items-center gap-4 border-b px-1 py-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        {/* Sottosezione del calendario copto: si espande al clic e scorre fino a sé. */}
+        <ExpandableSection
+          id="feste"
+          title={t("festeAnno.titolo")}
+          description={t("festeAnno.ctaDescrizione")}
+          icon={<CalendarHeart className="text-accent h-6 w-6 shrink-0" aria-hidden />}
         >
-          <CalendarHeart className="text-accent h-6 w-6 shrink-0" aria-hidden />
-          <span className="min-w-0 flex-1">
-            <span className="font-display text-foreground block text-xl">{t("festeAnno.cta")}</span>
-            <span className="text-foreground/60 mt-0.5 block text-sm leading-relaxed">
-              {t("festeAnno.ctaDescrizione")}
-            </span>
-          </span>
-          <ArrowRight
-            className="text-accent h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-            aria-hidden
-          />
-        </Link>
+          <FesteAnno initialConfig={config} initialYear={parseCopticYearParam(params.anno)} />
+        </ExpandableSection>
         <CalendarioCopto
           key={initialDate ?? "live"}
           initialConfig={config}
