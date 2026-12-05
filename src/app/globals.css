@@ -91,6 +91,14 @@ html[data-topbar-hidden="true"] {
   --topbar-offset: 0px;
 }
 
+/* Solo in sviluppo: Next inserisce in fondo al body il contenitore dell'overlay
+   (indicatore e errori) come elemento assoluto. Occupando il fondo del
+   documento allunga l'area scorrevole e sotto il footer compare una fascia
+   vuota. Fisso, non partecipa più allo scroll. In produzione non esiste. */
+body > script[data-nextjs-dev-overlay] {
+  position: fixed !important;
+}
+
 /* Keeps in-page anchor targets (e.g. #orari) from landing under the fixed navbar */
 #orari,
 #live {
