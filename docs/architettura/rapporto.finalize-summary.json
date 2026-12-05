@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\rapporto.archify.md",
+    "sha256": "1d0ebd26bedd486543ed4d9d367bb2561ad25202cf6c15b2a0677fbbd3e6a84a",
+    "bytes": 6129
+  },
+  "artifact": {
+    "path": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\rapporto.html",
+    "sha256": "913d0c0e98a24ff5a35d49bc8eedb305486a772ad3bce9c19862e94a0f8bf0bf",
+    "bytes": 184643
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\rapporto.finalize.json",
+    "summaryReceipt": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\rapporto.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-12T22:04:14.176Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1640,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

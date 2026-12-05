@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2a0759ff-bbbf-4d09-bba8-e6fe9af568b9",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\12-calendario.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\12-calendario.html",
+  "specification": {
+    "sha256": "5ef32b89383652591bbc4b23c28227d0b199ee9f9a9c05eb0a45723fb65caf72",
+    "bytes": 39888
+  },
+  "artifact": {
+    "sha256": "8ae3dc4e8f52b40f164c2b8cfa2aaa011b0a365870ae3135318ff1389a291ac9",
+    "bytes": 851952
+  }
+}

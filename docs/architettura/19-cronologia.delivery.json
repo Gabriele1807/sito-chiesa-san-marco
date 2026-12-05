@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bf4729e3-8b36-461e-8bcd-329da0807e63",
+  "status": "current",
+  "command": "deliver",
+  "type": "timeline",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\19-cronologia.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\19-cronologia.html",
+  "specification": {
+    "sha256": "d3d5b6d0b58eccefc0a5e1b185038e7869053f0eae5c2edaab08d62eebe33e3d",
+    "bytes": 41395
+  },
+  "artifact": {
+    "sha256": "36e10addfbb206395769e8d2be01655493cb6126a3d8186695d399d60c8027ba",
+    "bytes": 880737
+  }
+}

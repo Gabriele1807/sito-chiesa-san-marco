@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ca981c9c-d9f5-464a-b717-d37a5a17a440",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\13a-stati-preghiera.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\13a-stati-preghiera.html",
+  "specification": {
+    "sha256": "decfe313f74e2d622d327fdd54228427a6704bb4c2f73eb529264a4ef11b26fe",
+    "bytes": 36900
+  },
+  "artifact": {
+    "sha256": "5a4cdc98e8b8947bae48f85db413371aa3e55d4b1f0c43ff772b870c4832c696",
+    "bytes": 844497
+  }
+}

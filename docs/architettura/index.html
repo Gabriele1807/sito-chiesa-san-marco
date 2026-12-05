@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentazione San Marco</title>
+<style>
+  :root {
+    --bg: #fbf8f3; --surface: #ffffff; --text: #1f1a14; --muted: #6b6257;
+    --border: #e7dfd3; --accent: #8a3b12; --chip: #f3ece2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16130f; --surface: #1f1b16; --text: #f1ebe2; --muted: #b3a998;
+      --border: #3a332a; --accent: #e7a37a; --chip: #2a251f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 .25rem; }
+  .lead { color: var(--muted); margin: 0 0 1.5rem; max-width: 70ch; }
+  .first { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .75rem; padding-bottom: .35rem; border-bottom: 1px solid var(--border); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  a.card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; color: inherit; text-decoration: none; }
+  a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
+  a.card.big { border-left: 4px solid var(--accent); }
+  .t { font-weight: 600; }
+  .d { color: var(--muted); font-size: .92rem; margin-top: 2px; }
+  .k { display: inline-block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em;
+    background: var(--chip); color: var(--muted); border-radius: 4px; padding: 1px 6px; margin-bottom: 6px; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .88rem; }
+  code { font-size: .88em; background: var(--chip); padding: 0 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Documentazione del sito San Marco</h1>
+  <p class="lead">Diagrammi interattivi generati con Archify leggendo il codice al commit <code>639c22c</code> (main, 9 novembre 2026). Ogni nodo porta ai file sorgente reali; i diagrammi si aprono offline nel browser.</p>
+
+  <div class="first">
+    <a class="card big" href="01-architettura.html"><span class="k">Inizia da qui</span><div class="t">Architettura del sito</div><div class="d">Chi parla con chi: pagine, API, MongoDB, Supabase, Redis, servizi esterni.</div></a>
+    <a class="card big" href="rapporto.html"><span class="k">Pagina esplicativa</span><div class="t">Rapporto di analisi</div><div class="d">7 problemi corretti, 10 proposte, confronto con il grafo Graphify.</div></a>
+    <a class="card big" href="guida.html"><span class="k">Pagina esplicativa</span><div class="t">Come far crescere il sito</div><div class="d">Dove intervenire per aggiungere sezioni, contenuti e API.</div></a>
+  </div>
+
+  <h2>Panoramica e infrastruttura</h2>
+  <div class="grid">
+    <a class="card" href="15-sicurezza.html"><span class="k">architettura</span><div class="t">Livelli di sicurezza</div><div class="d">Intestazioni, proxy.ts, guardie, JWT, revoche, rate limit.</div></a>
+    <a class="card" href="17-deploy.html"><span class="k">workflow</span><div class="t">Sviluppo e deploy su Vercel</div><div class="d">Dal computer locale alla produzione; variabili d'ambiente.</div></a>
+    <a class="card" href="18-dipendenze.html"><span class="k">albero</span><div class="t">Dipendenze</div><div class="d">Pacchetti npm per ruolo, con i file che li importano.</div></a>
+    <a class="card" href="19-cronologia.html"><span class="k">timeline</span><div class="t">Cronologia del progetto</div><div class="d">Le tappe da febbraio a novembre 2026 e lo stato attuale.</div></a>
+  </div>
+
+  <h2>Pagine e navigazione</h2>
+  <div class="grid">
+    <a class="card" href="02-pagine.html"><span class="k">albero</span><div class="t">Mappa delle pagine</div><div class="d">Tutte le route pubbliche e admin, generate dal filesystem.</div></a>
+    <a class="card" href="10-visibilita-sezioni.html"><span class="k">workflow</span><div class="t">Visibilità delle sezioni per ruolo</div><div class="d">full, coming_soon o hidden: come si decide.</div></a>
+    <a class="card" href="20-pwa.html"><span class="k">workflow</span><div class="t">PWA e cache offline</div><div class="d">Cosa salva il service worker e cosa no.</div></a>
+  </div>
+
+  <h2>Dati e codice</h2>
+  <div class="grid">
+    <a class="card" href="05a-dati-utenti.html"><span class="k">ERD</span><div class="t">Dati: utenti, accesso e admin</div><div class="d">users, token, OAuth, admin_users (Supabase), registro.</div></a>
+    <a class="card" href="05b-dati-contenuti.html"><span class="k">ERD</span><div class="t">Dati: contenuti, eventi, calendario, comunità</div><div class="d">Icone, libreria, eventi e iscrizioni, calendario, avvisi, push, preghiere.</div></a>
+    <a class="card" href="04-moduli.html"><span class="k">albero</span><div class="t">Mappa dei moduli</div><div class="d">Ogni file di src/lib e src/components, con chi lo importa.</div></a>
+  </div>
+
+  <h2>API e flussi</h2>
+  <div class="grid">
+    <a class="card" href="03-api.html"><span class="k">albero</span><div class="t">Mappa delle API</div><div class="d">55 route con metodi e protezioni rilevate nel codice.</div></a>
+    <a class="card" href="06-login.html"><span class="k">sequenza</span><div class="t">Login, sessione e logout</div><div class="d">Login unificato admin + utente, /api/auth/me, revoche.</div></a>
+    <a class="card" href="21-registrazione.html"><span class="k">sequenza</span><div class="t">Registrazione e verifica email</div><div class="d">Quiz, accesso automatico, link di conferma.</div></a>
+    <a class="card" href="07-oauth.html"><span class="k">sequenza</span><div class="t">Accesso con Google o Facebook</div><div class="d">state + PKCE, callback idempotente, registrazione provvisoria.</div></a>
+    <a class="card" href="08-reset-password.html"><span class="k">sequenza</span><div class="t">Password dimenticata e reset</div><div class="d">Token monouso, chiusura di tutte le sessioni.</div></a>
+    <a class="card" href="09-iscrizione-evento.html"><span class="k">workflow</span><div class="t">Iscrizione a un evento</div><div class="d">Limiti, famiglie, duplicati, posti, email di conferma.</div></a>
+    <a class="card" href="11-avvisi-push.html"><span class="k">dataflow</span><div class="t">Avvisi e notifiche push</div><div class="d">Dal pannello admin al banner e alle notifiche.</div></a>
+    <a class="card" href="12-calendario.html"><span class="k">dataflow</span><div class="t">Calendario copto</div><div class="d">Dal momento attuale al giorno liturgico e ai contenuti.</div></a>
+    <a class="card" href="14-cron.html"><span class="k">sequenza</span><div class="t">Cron giornaliero</div><div class="d">Promemoria degli eventi e archiviazione delle preghiere.</div></a>
+  </div>
+
+  <h2>Pannello admin</h2>
+  <div class="grid">
+    <a class="card" href="16-pannello-admin.html"><span class="k">albero</span><div class="t">Pagine, API e permessi</div><div class="d">Ogni pagina admin con le API che chiama e il ruolo richiesto.</div></a>
+    <a class="card" href="13b-stati-richiesta-admin.html"><span class="k">ciclo di vita</span><div class="t">Richiesta di diventare admin</div><div class="d">none, pending, approved, rejected, revoke.</div></a>
+    <a class="card" href="13a-stati-preghiera.html"><span class="k">ciclo di vita</span><div class="t">Richiesta di preghiera</div><div class="d">Da nuova ad archiviata ed eliminata in automatico.</div></a>
+  </div>
+
+  <footer>
+    Sorgenti dei diagrammi in <code>docs/architettura/src/</code>: ogni <code>NN-nome.py</code> genera il JSON e
+    <code>sh docs/architettura/src/fin.sh &lt;tipo&gt; &lt;nome&gt;</code> lo valida e lo rende con Archify. Vedi <code>docs/architettura/README.md</code>.
+  </footer>
+</main>
+</body>
+</html>

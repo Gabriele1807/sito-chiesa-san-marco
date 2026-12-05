@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7e722a87-a985-4172-8b75-5f6e69164eea",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\04-moduli.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\04-moduli.html",
+  "specification": {
+    "sha256": "5c875557c569f7a57b41ceba101619ecf2e52887fd9c98609b53b8de719d22b0",
+    "bytes": 100662
+  },
+  "artifact": {
+    "sha256": "5f8618e09828b75c6408737d1a7dec9fda56904973f93a7f0abb59e7395900ab",
+    "bytes": 1323280
+  }
+}

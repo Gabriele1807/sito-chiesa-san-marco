@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "be64bd99-5c37-40f4-bdb1-e1f8800efe5c",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\21-registrazione.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\21-registrazione.html",
+  "specification": {
+    "sha256": "775a59e4a51b95f6f27545522088f36a1686e4cf3dba0d06df827ce8375e997b",
+    "bytes": 38138
+  },
+  "artifact": {
+    "sha256": "8635c72ab0608089c9d9a56b060d5a2d3118bfe2ef692f39b4ffeefe014585ca",
+    "bytes": 844539
+  }
+}

@@ -1,0 +1,2908 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Mappa dei moduli (src/)",
+    "output": "docs/architettura/04-moduli.html",
+    "locale": "it",
+    "translations": {
+      "page.title": "{title} · Diagramma",
+      "diagram.description.architecture": "Un diagramma di architettura generato da Archify.",
+      "diagram.description.workflow": "Un diagramma di flusso di lavoro generato da Archify.",
+      "diagram.description.sequence": "Un diagramma di sequenza generato da Archify.",
+      "diagram.description.dataflow": "Un diagramma di flusso dati generato da Archify.",
+      "diagram.description.lifecycle": "Un diagramma di ciclo di vita generato da Archify.",
+      "node.focus": "Metti a fuoco {label}",
+      "node.focus.detail": "Metti a fuoco {label}, {detail}",
+      "node.context.architecture": "Componente di architettura",
+      "node.context.workflow": "Nodo del flusso di lavoro",
+      "node.context.sequence": "Partecipante alla sequenza",
+      "node.context.dataflow": "Nodo del flusso dati",
+      "node.context.lifecycle": "Stato del ciclo di vita",
+      "legend.title": "Legenda",
+      "legend.architecture.frontend": "Frontend",
+      "legend.architecture.backend": "Backend",
+      "legend.architecture.database": "Database",
+      "legend.architecture.cloud": "Cloud",
+      "legend.architecture.security": "Sicurezza",
+      "legend.architecture.messagebus": "Bus di messaggi",
+      "legend.architecture.external": "Esterno",
+      "legend.workflow.frontend": "Interfaccia utente",
+      "legend.workflow.backend": "Logica dell'agente",
+      "legend.workflow.security": "Criterio",
+      "legend.workflow.messagebus": "Azione dello strumento",
+      "legend.workflow.database": "Contesto / traccia",
+      "legend.workflow.cloud": "Servizio cloud",
+      "legend.workflow.external": "Sistema esterno",
+      "legend.sequence.emphasis": "richiesta principale",
+      "legend.sequence.return": "risposta",
+      "legend.sequence.security": "sicurezza",
+      "legend.sequence.dashed": "traccia asincrona",
+      "legend.sequence.default": "messaggio",
+      "legend.dataflow.emphasis": "dati primari",
+      "legend.dataflow.security": "criterio / PII",
+      "legend.dataflow.dashed": "batch asincrono",
+      "legend.dataflow.database": "archivio dati",
+      "legend.dataflow.default": "flusso dati",
+      "legend.lifecycle.start": "stato iniziale",
+      "legend.lifecycle.active": "attivo",
+      "legend.lifecycle.waiting": "attesa",
+      "legend.lifecycle.decision": "decisione",
+      "legend.lifecycle.success": "successo",
+      "legend.lifecycle.failure": "errore / uscita",
+      "legend.lifecycle.neutral": "neutro",
+      "legend.lifecycle.external": "esterno",
+      "legend.lifecycle.final": "stato finale",
+      "viewer.kind.frontend": "Frontend",
+      "viewer.kind.backend": "Backend",
+      "viewer.kind.database": "Database",
+      "viewer.kind.cloud": "Cloud",
+      "viewer.kind.security": "Sicurezza",
+      "viewer.kind.messagebus": "Bus di messaggi",
+      "viewer.kind.external": "Esterno",
+      "viewer.kind.neutral": "Neutro",
+      "viewer.kind.node": "Nodo",
+      "viewer.kind.start": "Inizio",
+      "viewer.kind.active": "Attivo",
+      "viewer.kind.waiting": "In attesa",
+      "viewer.kind.decision": "Decisione",
+      "viewer.kind.success": "Successo",
+      "viewer.kind.failure": "Errore",
+      "viewer.toolbar.actions": "Azioni del diagramma",
+      "viewer.theme.toggle.title": "Cambia tema (T)",
+      "viewer.theme.toggle": "Cambia tema colore",
+      "viewer.theme.dark": "Scuro",
+      "viewer.theme.light": "Chiaro",
+      "viewer.preset.choose.title": "Scegli lo stile visivo (S per scorrere)",
+      "viewer.preset.choose": "Scegli lo stile visivo",
+      "viewer.preset.style": "Stile",
+      "viewer.preset.menu": "Stile visivo",
+      "viewer.preset.identity": "Identità visiva",
+      "viewer.preset.cycles": "S per scorrere",
+      "viewer.preset.classic": "Classico",
+      "viewer.preset.classic.short": "Classico",
+      "viewer.preset.classic.hint": "Predefinito tecnico stabile",
+      "viewer.preset.flow": "Flusso di segnale",
+      "viewer.preset.flow.short": "Flusso",
+      "viewer.preset.flow.hint": "Presentazione dinamica",
+      "viewer.preset.blueprint": "Progetto",
+      "viewer.preset.blueprint.hint": "Revisione tecnica",
+      "viewer.preset.editorial": "Editoriale",
+      "viewer.preset.editorial.hint": "Note di pubblicazione e lancio",
+      "viewer.preset.badge.signalFlow": "FLUSSO DI SEGNALE",
+      "viewer.preset.badge.blueprint": "PROGETTO / REV. 01",
+      "viewer.preset.badge.editorial": "EDITORIALE / NOTA SUL CAMPO",
+      "viewer.preset.badge.editorialPlate": "ARCHIFY / TAVOLA 04",
+      "viewer.preset.current": "Stile visivo: {style}. Scegli lo stile visivo",
+      "viewer.motion.live": "Attiva",
+      "viewer.motion.still": "Statica",
+      "viewer.motion.pause": "Metti in pausa l'animazione",
+      "viewer.motion.resume": "Riprendi l'animazione",
+      "viewer.motion.reduced": "Animazione in pausa per preferenza di movimento ridotto",
+      "viewer.motion.hidden": "Animazione in pausa mentre la pagina è nascosta",
+      "viewer.motion.yielding": "Metti in pausa l'animazione; attualmente cede il posto a {owner}",
+      "viewer.motion.yielding.title": "Anteprima dinamica attiva · cede il posto a {owner}",
+      "viewer.owner.route": "Esplora percorso",
+      "viewer.owner.lens": "Lente semantica",
+      "viewer.owner.relationship": "Anteprima relazione",
+      "viewer.owner.intent": "Traccia intento",
+      "viewer.owner.focus": "focus semantico",
+      "viewer.owner.legend": "anteprima legenda",
+      "viewer.owner.reader": "interazione del lettore",
+      "viewer.present.enter": "Entra in modalità presentazione",
+      "viewer.present.enter.title": "Modalità presentazione (F)",
+      "viewer.present.exit": "Esci dalla modalità presentazione",
+      "viewer.present.exit.title": "Esci dalla modalità presentazione (F o Esc)",
+      "viewer.present.present": "Presenta",
+      "viewer.present.exit.label": "Esci",
+      "viewer.export.button": "Esporta",
+      "viewer.export.button.title": "Esporta diagramma (E)",
+      "viewer.export.diagram": "Esporta diagramma",
+      "viewer.export.menu": "Esporta",
+      "viewer.export.subtitle": "Output portatili e puliti",
+      "viewer.export.share": "Condividi",
+      "viewer.export.shareCard": "Scheda di condivisione",
+      "viewer.export.routeShareCard": "Scheda di condivisione del percorso",
+      "viewer.export.reachShareCard": "Scheda di condivisione della raggiungibilità",
+      "viewer.export.copyDiagram": "Copia diagramma",
+      "viewer.export.clipboardPng": "PNG negli appunti",
+      "viewer.export.raster": "Immagini raster",
+      "viewer.export.image": "Immagine",
+      "viewer.export.lossless": "Immagine senza perdita",
+      "viewer.export.compact": "Immagine compatta",
+      "viewer.export.modern": "Immagine moderna",
+      "viewer.export.vectorMotion": "Vettoriale e animazione",
+      "viewer.export.vectorMotion.heading": "Vettoriale e animazione",
+      "viewer.export.editable": "Vettoriale modificabile",
+      "viewer.export.motion6s": "Animazione di 6s",
+      "viewer.export.unsupported": "Non supportato da questo browser",
+      "viewer.export.clipboardUnsupported": "La scrittura di immagini negli appunti non è supportata da questo browser",
+      "viewer.export.clipboardUnsupported.short": "La scrittura di immagini negli appunti non è supportata in questo browser.",
+      "viewer.export.motionUnavailable": "Cattura dell'animazione non disponibile in questo browser",
+      "viewer.export.webmUnavailable": "WebM non disponibile in questo browser",
+      "viewer.export.failed": "Esportazione non riuscita: {message}",
+      "viewer.export.unknownVariant": "Variante scheda di condivisione sconosciuta: {variant}",
+      "viewer.export.routeRequired": "Traccia un percorso prima di esportare una scheda di condivisione del percorso",
+      "viewer.export.reachRequired": "Traccia la raggiungibilità prima di esportare una scheda di condivisione della raggiungibilità",
+      "viewer.export.unknown": "sconosciuto",
+      "viewer.export.routeFailed": "Esportazione della scheda di condivisione del percorso non riuscita: {message}",
+      "viewer.export.reachFailed": "Esportazione della scheda di condivisione della raggiungibilità non riuscita: {message}",
+      "viewer.export.copyFailed": "Copia non riuscita: {message}",
+      "viewer.export.copiedPng": "PNG copiato negli appunti",
+      "viewer.export.downloadedRoute": "Scheda di condivisione del percorso scaricata",
+      "viewer.export.downloadedReach": "Scheda di condivisione della raggiungibilità scaricata",
+      "viewer.export.downloadedWebm": "WebM scaricato",
+      "viewer.export.recording": "Registrazione di 6 secondi di animazione…",
+      "viewer.export.card.routeSummary.one": "Percorso: {source} → {target} · {count} salto diretto",
+      "viewer.export.card.routeSummary.other": "Percorso: {source} → {target} · {count} salti diretti",
+      "viewer.export.card.reachSummary": "{direction} generata da {origin} · {nodes} · {links} · max {hops}",
+      "viewer.export.card.node.one": "{count} nodo",
+      "viewer.export.card.node.other": "{count} nodi",
+      "viewer.export.card.link.one": "{count} collegamento",
+      "viewer.export.card.link.other": "{count} collegamenti",
+      "viewer.export.card.hop.one": "{count} salto",
+      "viewer.export.card.hop.other": "{count} salti",
+      "viewer.export.card.routeBadge": "ARCHIFY · PERCORSO · {hops}",
+      "viewer.export.card.reachBadge": "ARCHIFY · RAGGIUNGIBILITÀ {direction}",
+      "viewer.export.direction.upstream": "A monte",
+      "viewer.export.direction.downstream": "A valle",
+      "viewer.export.error.canvasUnavailable": "Canvas non disponibile per {label}",
+      "viewer.export.error.contextUnavailable": "Contesto canvas 2D non disponibile per {label}",
+      "viewer.export.error.toBlobUnavailable": "canvas.toBlob non disponibile per {label}",
+      "viewer.export.error.toBlobNull": "canvas.toBlob non ha restituito dati per {label}",
+      "viewer.export.error.variantsCombined": "Le varianti della scheda di condivisione non possono essere combinate",
+      "viewer.export.error.viewerState": "L'esportazione della scheda di condivisione non è riuscita a rimuovere lo stato temporaneo del visualizzatore",
+      "viewer.export.error.routeState": "L'esportazione della scheda del percorso non è riuscita a preservare in modo sicuro il percorso risolto",
+      "viewer.export.error.reachState": "L'esportazione della scheda di raggiungibilità non è riuscita a preservare in modo sicuro la raggiungibilità generata",
+      "viewer.export.error.webmRequirements": "L'esportazione dell'animazione WebM richiede un'animazione di traccia e il supporto MediaRecorder del browser",
+      "viewer.export.error.mediaRecorder": "MediaRecorder non riuscito",
+      "viewer.export.error.emptyWebm": "MediaRecorder ha prodotto un WebM vuoto",
+      "viewer.export.error.webmBackground": "Impossibile caricare lo sfondo SVG per l'esportazione WebM",
+      "viewer.guide.eyebrow": "Guida al diagramma",
+      "viewer.guide.close": "Chiudi la guida al diagramma",
+      "viewer.guide.inspecting": "Analisi della semantica compilata",
+      "viewer.guide.actions": "Azioni di esplorazione del diagramma",
+      "viewer.guide.find": "Trova un nodo qualsiasi",
+      "viewer.guide.find.hint": "Cerca etichette, responsabilità, tipi e ID stabili.",
+      "viewer.guide.route": "Traccia un percorso",
+      "viewer.guide.route.aria": "Traccia un percorso diretto",
+      "viewer.guide.route.hint": "Chiedi come si collegano due nodi semantici nella direzione generata.",
+      "viewer.guide.map": "Guarda l'intero sistema",
+      "viewer.guide.map.hint": "Apri il Radar semantico con un viewport dal vivo e nodi stabili.",
+      "viewer.guide.lens": "Confronta i tipi semantici",
+      "viewer.guide.lens.hint": "Conta i ruoli, mostra il loro traffico e confronta i collegamenti diretti generati.",
+      "viewer.guide.present": "Entra in modalità presentazione",
+      "viewer.guide.present.hint": "Assegna il viewport al diagramma dal vivo senza modificare l'esportazione.",
+      "viewer.guide.shortcuts": "Altre scorciatoie da tastiera",
+      "viewer.guide.shortcut.export": "Esporta",
+      "viewer.guide.shortcut.theme": "Tema",
+      "viewer.guide.shortcut.style": "Stile",
+      "viewer.guide.shortcut.reset": "Ripristina",
+      "viewer.guide.shortcut.zoomIn": "Zoom avanti",
+      "viewer.guide.shortcut.zoomOut": "Zoom indietro",
+      "viewer.guide.shortcut.close": "Chiudi",
+      "viewer.guide.facts": "{nodes} · {relationships}",
+      "viewer.guide.fact.node.one": "{count} nodo semantico",
+      "viewer.guide.fact.node.other": "{count} nodi semantici",
+      "viewer.guide.fact.relationship.one": "{count} relazione",
+      "viewer.guide.fact.relationship.other": "{count} relazioni",
+      "viewer.guide.open": "Apri la guida al diagramma",
+      "viewer.finder.title": "Trova un nodo",
+      "viewer.finder.close": "Chiudi il cercatore di nodi",
+      "viewer.finder.placeholder": "Cerca etichette o ID",
+      "viewer.finder.search": "Cerca nodi del diagramma",
+      "viewer.finder.results": "Nodi del diagramma",
+      "viewer.finder.empty": "Nessun nodo corrispondente",
+      "viewer.finder.result.focus": "Metti a fuoco {label}",
+      "viewer.finder.result.routeStart": "Scegli {label} come inizio del percorso",
+      "viewer.finder.result.routeTarget": "Scegli {label} come destinazione del percorso, {links}",
+      "viewer.finder.status.empty": "Nessun nodo corrispondente",
+      "viewer.finder.status.count.one": "{count} nodo corrispondente",
+      "viewer.finder.status.count.other": "{count} nodi corrispondenti",
+      "viewer.finder.noun.nodes": "nodi",
+      "viewer.finder.link.one": "{count} collegamento",
+      "viewer.finder.link.other": "{count} collegamenti",
+      "viewer.finder.result.focus.one": "Metti a fuoco {label}, {count} connessione correlata",
+      "viewer.finder.result.focus.other": "Metti a fuoco {label}, {count} connessioni correlate",
+      "viewer.finder.status.filtered": "{visible} di {available} {noun}",
+      "viewer.finder.status.all": "{available} {noun}",
+      "viewer.passport.eyebrow": "Passaporto semantico",
+      "viewer.passport.metadata": "Metadati del nodo",
+      "viewer.passport.evidence": "Fonte verificata",
+      "viewer.passport.verified": "Fonte verificata",
+      "viewer.passport.verificationScope": "Verificato rispetto al Git locale alla revisione fissata. L'accesso remoto non è stato verificato.",
+      "viewer.passport.reach": "Raggiungibilità generata",
+      "viewer.passport.reach.trace": "Traccia la raggiungibilità generata",
+      "viewer.passport.upstream": "A monte",
+      "viewer.passport.downstream": "A valle",
+      "viewer.passport.upstream.trace": "Traccia la raggiungibilità generata a monte",
+      "viewer.passport.downstream.trace": "Traccia la raggiungibilità generata a valle",
+      "viewer.passport.close": "Chiudi il passaporto semantico",
+      "viewer.passport.copy": "Copia link",
+      "viewer.passport.copy.focus": "Copia il link al nodo in focus",
+      "viewer.passport.relations": "Relazioni",
+      "viewer.passport.relations.show": "Mostra le relazioni collegate",
+      "viewer.passport.relations.hide": "Nascondi le relazioni collegate",
+      "viewer.passport.relations.list": "Relazioni collegate",
+      "viewer.passport.copyRelation": "Copia relazione",
+      "viewer.passport.copyNode": "Copia nodo",
+      "viewer.passport.copyPinned": "Copia il link alla relazione fissata",
+      "viewer.passport.copySource": "Copia il link al nodo di origine",
+      "viewer.passport.copy.focused.success": "Link del nodo in focus copiato",
+      "viewer.passport.copy.pinned.success": "Link della relazione fissata copiato",
+      "viewer.passport.copy.focused.failed": "Impossibile copiare il link del nodo in focus",
+      "viewer.passport.copy.pinned.failed": "Impossibile copiare il link della relazione fissata",
+      "viewer.passport.relationship.none": "Nessuna relazione collegata",
+      "viewer.passport.relationship.count.one": "{count} relazione",
+      "viewer.passport.relationship.count.other": "{count} relazioni",
+      "viewer.passport.relationship.show.one": "Mostra {count} relazione collegata",
+      "viewer.passport.relationship.show.other": "Mostra {count} relazioni collegate",
+      "viewer.passport.relationship.summary": "{out} in uscita · {in} in entrata{loops}",
+      "viewer.passport.relationship.loops": " · {count} autoanello",
+      "viewer.passport.relationship.explorer": "Esploratore delle relazioni dirette",
+      "viewer.passport.relationship.help": "Usa i tasti freccia per esplorare le relazioni. Premi Invio o Spazio per fissare i dettagli; Esc per annullare.",
+      "viewer.passport.relationship.loopsBack": "torna su se stesso",
+      "viewer.passport.relationship.connectsTo": "si collega a",
+      "viewer.passport.relationship.connectsFrom": "si collega da",
+      "viewer.passport.relationship.pinned": "Relazione fissata · {from} → {to} · {label}",
+      "viewer.passport.relationship.inspect": "Analizza la relazione {index} di {total}: da {from} a {to}, {label}. Premi Invio per i dettagli.",
+      "viewer.passport.relationship.group.out": "In uscita",
+      "viewer.passport.relationship.group.in": "In entrata",
+      "viewer.passport.relationship.group.loop": "Autoanelli",
+      "viewer.passport.relationship.row": "{group}: {relationship}, {neighbor}",
+      "viewer.passport.relationship.direction.out": "USCITA →",
+      "viewer.passport.relationship.direction.in": "← ENTRATA",
+      "viewer.passport.relationship.direction.loop": "ANELLO",
+      "viewer.passport.sourceCount.one": "{count} riferimento a fonte verificata",
+      "viewer.passport.sourceCount.other": "{count} riferimenti a fonti verificate",
+      "viewer.passport.repository.open": "Apri la revisione {revision} del repository verificato",
+      "viewer.passport.source.open": "Apri la fonte verificata {path} alla revisione {revision}",
+      "viewer.passport.source.openLink": "Apri ↗",
+      "viewer.passport.reach.upstream.one": "Traccia {count} nodo generato a monte",
+      "viewer.passport.reach.upstream.other": "Traccia {count} nodi generati a monte",
+      "viewer.passport.reach.downstream.one": "Traccia {count} nodo generato a valle",
+      "viewer.passport.reach.downstream.other": "Traccia {count} nodi generati a valle",
+      "viewer.passport.reach.noUpstream": "Nessun nodo generato a monte",
+      "viewer.passport.reach.noDownstream": "Nessun nodo generato a valle",
+      "viewer.passport.reach.status": "{direction} · {nodes} nodi · {links} collegamenti · max {hops} salti",
+      "viewer.route.eyebrow": "Esplora percorso",
+      "viewer.route.start": "Scegli un nodo di partenza",
+      "viewer.route.start.find": "Trova partenza",
+      "viewer.route.start.find.aria": "Trova una partenza del percorso",
+      "viewer.route.copy": "Copia link",
+      "viewer.route.copy.aria": "Copia il link al percorso tracciato",
+      "viewer.route.clear": "Cancella",
+      "viewer.route.clear.aria": "Cancella l'esplorazione del percorso",
+      "viewer.route.traced": "Percorso tracciato",
+      "viewer.route.pickTwo": "Scegli due nodi semantici sul diagramma",
+      "viewer.route.pickOne": "Scegli un nodo semantico sul diagramma",
+      "viewer.route.controls": "Controlli del tragitto del percorso",
+      "viewer.route.previous": "Posizione precedente nel percorso",
+      "viewer.route.play": "Riproduci il tragitto del percorso",
+      "viewer.route.pause": "Metti in pausa il tragitto del percorso",
+      "viewer.route.replay": "Riavvia il tragitto del percorso",
+      "viewer.route.next": "Posizione successiva nel percorso",
+      "viewer.route.journey": "Tragitto",
+      "viewer.route.pause.label": "Pausa",
+      "viewer.route.replay.label": "Riavvia",
+      "viewer.route.overview": "Panoramica",
+      "viewer.route.overview.aria": "Mostra la panoramica completa del percorso",
+      "viewer.route.instructions": "Scegli prima l'origine, poi la destinazione. La direzione è importante.",
+      "viewer.route.destination": "Scegli una destinazione da {label}",
+      "viewer.route.destination.find": "Trova destinazione",
+      "viewer.route.destination.find.aria": "Trova una destinazione raggiungibile del percorso",
+      "viewer.route.differentDestination": "Scegli una destinazione diversa",
+      "viewer.route.distinct": "Un percorso richiede due nodi semantici distinti.",
+      "viewer.route.unreachable": "Nessun percorso diretto verso {label}",
+      "viewer.route.unreachable.detail": "{target} non è raggiungibile da {source}. Scegli una destinazione evidenziata.",
+      "viewer.route.start.instructions": "Seleziona l'origine. Il passo successivo mostrerà solo le destinazioni dirette.",
+      "viewer.route.copy.success": "Link del percorso tracciato copiato",
+      "viewer.route.copy.failed": "Impossibile copiare il link del percorso tracciato",
+      "viewer.route.position": "Posizione {index} di {total} nel percorso: {label}",
+      "viewer.route.step": "Passo {index} di {total} · {phase} · {label}",
+      "viewer.route.motionRequired": "Il tragitto automatico richiede l'animazione attiva",
+      "viewer.route.trigger.clear": "Cancella il percorso tracciato",
+      "viewer.route.overview.status": "{nodes} · {hops} · percorso generato più breve",
+      "viewer.route.overview.node.one": "{count} nodo",
+      "viewer.route.overview.node.other": "{count} nodi",
+      "viewer.route.overview.hop.one": "{count} salto diretto",
+      "viewer.route.overview.hop.other": "{count} salti diretti",
+      "viewer.route.phase.playing": "In riproduzione",
+      "viewer.route.phase.complete": "Completato",
+      "viewer.route.phase.inspecting": "Analisi in corso",
+      "viewer.route.destination.count.one": "{count} destinazione diretta disponibile. Scegli un nodo evidenziato.",
+      "viewer.route.destination.count.other": "{count} destinazioni dirette disponibili. Scegli un nodo evidenziato.",
+      "viewer.route.noOutgoing": "Nessun percorso in uscita da qui. Cancella e scegli un'altra origine.",
+      "viewer.route.result.title": "{source} verso {target}",
+      "viewer.route.finder.source.title": "Scegli l'inizio del percorso",
+      "viewer.route.finder.source.placeholder": "Cerca origini del percorso",
+      "viewer.route.finder.source.empty": "Nessuna origine del percorso corrispondente",
+      "viewer.route.finder.source.results": "Nodi che possono avviare un percorso",
+      "viewer.route.finder.source.noun": "origini del percorso",
+      "viewer.route.finder.source.badge": "inizio",
+      "viewer.route.finder.target.title": "Destinazione da {label}",
+      "viewer.route.finder.target.placeholder": "Cerca destinazioni raggiungibili",
+      "viewer.route.finder.target.empty": "Nessuna destinazione raggiungibile corrispondente",
+      "viewer.route.finder.target.results": "Destinazioni raggiungibili del percorso",
+      "viewer.route.finder.target.noun": "destinazioni raggiungibili",
+      "viewer.route.hop.one": "{count} salto",
+      "viewer.route.hop.other": "{count} salti",
+      "viewer.lens.eyebrow": "Lente semantica",
+      "viewer.lens.title": "Confronta i ruoli del sistema",
+      "viewer.lens.close": "Chiudi la lente semantica",
+      "viewer.lens.instruction": "Scegli fino a due tipi semantici. Uno mostra il traffico reale; due confrontano solo le relazioni dirette generate.",
+      "viewer.lens.kinds": "Tipi semantici",
+      "viewer.lens.choose": "Scegli un tipo per analizzarne i nodi e le relazioni collegate.",
+      "viewer.lens.copy": "Copia il link alla lente semantica",
+      "viewer.lens.clear": "Cancella la lente semantica",
+      "viewer.lens.open": "Apri la lente semantica",
+      "viewer.lens.openActive": "Apri la lente semantica attiva",
+      "viewer.lens.legend": "Legenda semantica",
+      "viewer.lens.legend.inspect.one": "Analizza {label}, {count} nodo",
+      "viewer.lens.legend.inspect.other": "Analizza {label}, {count} nodi",
+      "viewer.lens.kind.count.one": "{label}, {count} nodo",
+      "viewer.lens.kind.count.other": "{label}, {count} nodi",
+      "viewer.lens.compare.one": "{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} relazione diretta",
+      "viewer.lens.compare.other": "{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} relazioni dirette",
+      "viewer.lens.single": "{nodes} · {relationships} · i nodi collegati restano visibili",
+      "viewer.lens.node.one": "{count} nodo {label}",
+      "viewer.lens.node.other": "{count} nodi {label}",
+      "viewer.lens.relationship.one": "{count} relazione a contatto",
+      "viewer.lens.relationship.other": "{count} relazioni a contatto",
+      "viewer.radar.title": "Radar semantico",
+      "viewer.radar.building": "Costruzione della panoramica",
+      "viewer.radar.openFull": "Apri il radar semantico completo",
+      "viewer.radar.open": "Apri radar",
+      "viewer.radar.close": "Chiudi il radar semantico",
+      "viewer.radar.surface": "Panoramica del diagramma. Clicca su un nodo per metterlo a fuoco, oppure usa i tasti freccia per scorrere.",
+      "viewer.radar.click": "Clicca sul nodo",
+      "viewer.radar.drag": "Trascina per scorrere",
+      "viewer.radar.space": "Il radar semantico richiede più spazio nella MAPPA.",
+      "viewer.radar.nodes": "Nodi del radar semantico del diagramma",
+      "viewer.radar.focus": "Metti a fuoco {label} dal radar semantico",
+      "viewer.radar.status": "{count} nodi · {viewport}",
+      "viewer.radar.fullMap": "{count} nodi · mappa completa",
+      "viewer.radar.compacted": "Radar compattato per evitare di coprire il passaporto semantico o i controlli della MAPPA.",
+      "viewer.radar.cancelWaiting": "Annulla l'attesa del radar semantico per più spazio nella MAPPA",
+      "viewer.radar.needsSpace": "Il radar semantico richiede più spazio visibile nella MAPPA",
+      "viewer.radar.viewport.full": "mappa completa",
+      "viewer.radar.viewport.width": "{percent}% di larghezza",
+      "viewer.radar.viewport.scale": "{percent}% del viewport",
+      "viewer.nav.controls": "Controlli della vista del diagramma",
+      "viewer.nav.route": "Traccia un percorso diretto",
+      "viewer.nav.route.title": "Traccia percorso (R)",
+      "viewer.nav.route.short": "PERCORSO",
+      "viewer.nav.radar": "Apri il radar semantico",
+      "viewer.nav.radar.title": "Radar semantico (M)",
+      "viewer.nav.radar.short": "MAPPA",
+      "viewer.nav.lens": "Apri la lente semantica",
+      "viewer.nav.lens.title": "Lente semantica (L)",
+      "viewer.nav.lens.short": "LENTE",
+      "viewer.nav.find": "Trova un nodo",
+      "viewer.nav.find.title": "Trova un nodo (/)",
+      "viewer.nav.guide": "Apri la guida al diagramma",
+      "viewer.nav.guide.title": "Guida al diagramma (?)",
+      "viewer.nav.zoomOut": "Zoom indietro",
+      "viewer.nav.zoomOut.title": "Zoom indietro (-)",
+      "viewer.nav.reset": "Ripristina la vista del diagramma",
+      "viewer.nav.reset.title": "Ripristina vista (0)",
+      "viewer.nav.read": "LEGGI",
+      "viewer.nav.zoomIn": "Zoom avanti",
+      "viewer.nav.zoomIn.title": "Zoom avanti (+)",
+      "viewer.nav.camera": "{hint}. Ripristina la vista del diagramma",
+      "viewer.nav.camera.title": "{semantic}{hint} · ripristina vista (0)",
+      "viewer.nav.camera.semantic": "Camera semantica attiva · ",
+      "viewer.nav.level.map": "MAPPA",
+      "viewer.nav.level.read": "LEGGI",
+      "viewer.nav.level.full": "COMPLETO",
+      "viewer.nav.level.auto": "AUTO",
+      "viewer.nav.detail.map": "Ingrandisci per mostrare le etichette delle relazioni e il contesto dei nodi",
+      "viewer.nav.detail.read": "Ingrandisci ancora per mostrare tag e annotazioni",
+      "viewer.nav.detail.full": "Dettaglio completo del diagramma",
+      "viewer.intent.summary": "{label}. {out} in uscita, {in} in entrata{loops}. {total} connessioni. Premi Invio per i dettagli.",
+      "viewer.intent.loops": ", {count} autoanello",
+      "viewer.common.copied": "Copiato",
+      "viewer.common.copyFailed": "Copia non riuscita",
+      "viewer.common.copyLink": "Copia link",
+      "viewer.common.clear": "Cancella",
+      "viewer.common.close": "Chiudi",
+      "diagram.description.tree": "Un diagramma gerarchico generato da Archify.",
+      "node.context.tree.root": "Radice",
+      "node.context.tree.branch": "Ramo",
+      "node.context.tree.leaf": "Foglia",
+      "tree.toggle.collapse": "Comprimi {label} ({count} discendenti)",
+      "tree.toggle.expand": "Espandi {label} ({count} nascosti)",
+      "tree.expandAll": "Espandi tutto",
+      "diagram.description.class": "Un diagramma di classi e interfacce generato da Archify.",
+      "node.context.class.class": "Classe",
+      "node.context.class.abstract": "Classe astratta",
+      "node.context.class.interface": "Interfaccia",
+      "node.context.class.enum": "Enumerazione",
+      "node.context.class.record": "Record",
+      "legend.class.dependency": "Dipende da",
+      "legend.class.association": "Associazione",
+      "legend.class.inheritance": "Eredita da",
+      "legend.class.realization": "Implementa",
+      "legend.class.composition": "Composizione",
+      "legend.class.aggregation": "Aggregazione",
+      "diagram.description.timeline": "Una cronologia di eventi generata da Archify.",
+      "timeline.axis": "Tempo",
+      "timeline.break": "Interruzione dell’asse: omesso intervallo di {duration} senza eventi",
+      "timeline.compressed": "{count} periodi di inattività compressi (≈)",
+      "timeline.evidence.observed": "Eventi osservati",
+      "timeline.evidence.illustrative": "Dati illustrativi",
+      "legend.timeline.default": "Evento",
+      "legend.timeline.change": "Modifica",
+      "legend.timeline.alert": "Avviso",
+      "legend.timeline.action": "Risposta",
+      "legend.timeline.recovery": "Ripristino",
+      "diagram.description.waterfall": "Un diagramma a cascata dell’esecuzione generato da Archify.",
+      "waterfall.evidence.measured": "Tempi misurati",
+      "waterfall.evidence.illustrative": "Tempi illustrativi",
+      "waterfall.wall": "Tempo totale {duration}",
+      "waterfall.share": "{percent} del tempo totale {total}",
+      "waterfall.incomplete": "incompleto, ≥ {duration}",
+      "waterfall.operation": "Operazione",
+      "legend.waterfall.ok": "Completato",
+      "legend.waterfall.error": "Errore",
+      "legend.waterfall.cancelled": "Annullato",
+      "legend.waterfall.incomplete": "Incompleto (fine non registrata)",
+      "viewer.export.svg.auto": "SVG · Automatico",
+      "viewer.export.svg.auto.hint": "Segue il tema della pagina",
+      "viewer.export.svg.light": "SVG · Chiaro",
+      "viewer.export.svg.light.hint": "Sempre chiaro",
+      "viewer.export.svg.dark": "SVG · Scuro",
+      "viewer.export.svg.dark.hint": "Sempre scuro",
+      "viewer.guide.title": "Esplora questo sistema",
+      "viewer.focus.selectedNodes": "{count} nodi selezionati",
+      "viewer.guide.credit": "Archify ti è utile? Una stella su GitHub aiuta",
+      "viewer.guide.star": "Stella",
+      "viewer.passport.move": "Sposta la scheda del nodo. Trascina, usa le frecce o premi Home per ripristinare.",
+      "viewer.outline.title": "Indice dei nodi",
+      "viewer.rail.show": "Note e indice",
+      "viewer.rail.controls": "Pannello laterale",
+      "viewer.rail.collapse": "Comprimi il pannello laterale",
+      "viewer.rail.bottom": "Sposta il pannello sotto il diagramma",
+      "viewer.rail.right": "Sposta il pannello accanto al diagramma",
+      "diagram.description.erd": "Un diagramma entità-relazione generato da Archify.",
+      "node.context.erd": "Entità",
+      "legend.erd.pk": "Chiave primaria",
+      "legend.erd.fk": "Chiave esterna",
+      "legend.erd.uk": "Chiave univoca",
+      "legend.erd.one": "Uno",
+      "legend.erd.many": "Molti",
+      "legend.erd.optional": "Facoltativo"
+    },
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Gabriele1807/sito-chiesa-san-marco.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "639c22c94e8036783c855c7f63bde3718f289c56"
+    }
+  },
+  "layout": {
+    "direction": "right"
+  },
+  "nodes": [
+    {
+      "id": "m_root",
+      "label": "src/",
+      "sublabel": "Codice dell'applicazione"
+    },
+    {
+      "id": "m_lib",
+      "label": "lib/",
+      "parent": "m_root",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_actions",
+      "label": "actions.ts",
+      "parent": "m_lib",
+      "sublabel": "setLocale · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/actions.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_data",
+      "label": "calendario-data.ts",
+      "parent": "m_lib",
+      "sublabel": "Letture pubbliche del calendario dal database, con cache e… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_churches",
+      "label": "churches.ts",
+      "parent": "m_lib",
+      "sublabel": "CHIESE_LIST, ChurchName · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/churches.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_consent",
+      "label": "consent.ts",
+      "parent": "m_lib",
+      "sublabel": "Consenso ai contenuti di terze parti (Google Maps, YouTube… · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/consent.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_db",
+      "label": "db.ts",
+      "parent": "m_lib",
+      "sublabel": "Database utility layer — legge i contenuti da MongoDB (src… · 13 import",
+      "sources": [
+        {
+          "path": "src/lib/db.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_gdrive",
+      "label": "gdrive.ts",
+      "parent": "m_lib",
+      "sublabel": "Google Drive URL utilities · 7 import",
+      "sources": [
+        {
+          "path": "src/lib/gdrive.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_legal_entity",
+      "label": "legal-entity.ts",
+      "parent": "m_lib",
+      "sublabel": "Dati identificativi del titolare del trattamento / dell'en… · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/legal-entity.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_next_celebration",
+      "label": "next-celebration.ts",
+      "parent": "m_lib",
+      "sublabel": "I giorni sono salvati nel database in italiano. · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/next-celebration.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_section_access_client",
+      "label": "section-access-client.ts",
+      "parent": "m_lib",
+      "sublabel": "Visibilità delle sezioni calcolata nel browser. · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/section-access-client.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_section_access",
+      "label": "section-access.ts",
+      "parent": "m_lib",
+      "sublabel": "Utilità server-side per controllare l'accesso alle sezioni · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/section-access.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_site_url",
+      "label": "site-url.ts",
+      "parent": "m_lib",
+      "sublabel": "URL base assoluto del sito, da `NEXT_PUBLIC_SITE_URL`, sen… · 6 import",
+      "sources": [
+        {
+          "path": "src/lib/site-url.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_admin",
+      "label": "admin/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_admin_calendario_route",
+      "label": "calendario-route.ts",
+      "parent": "m_lib_admin",
+      "sublabel": "Utilità comuni alle API admin del calendario: riusano la s… · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/admin/calendario-route.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_admin_content_validation",
+      "label": "content-validation.ts",
+      "parent": "m_lib_admin",
+      "sublabel": "Validazione runtime dei contenuti inviati dal pannello adm… · 11 import",
+      "sources": [
+        {
+          "path": "src/lib/admin/content-validation.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_admin_fetch_with_auth_redirect",
+      "label": "fetch-with-auth-redirect.ts",
+      "parent": "m_lib_admin",
+      "sublabel": "Wrapper su fetch per le chiamate client-side verso /api/ad… · 23 import",
+      "sources": [
+        {
+          "path": "src/lib/admin/fetch-with-auth-redirect.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_admin_statistics",
+      "label": "statistics.ts",
+      "parent": "m_lib_admin",
+      "sublabel": "Statistiche per il pannello admin: solo conteggi aggregati… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/admin/statistics.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth",
+      "label": "auth/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_auth_action_limit",
+      "label": "action-limit.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "Limiti per singola azione pubblica (registrazione, richies… · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/action-limit.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_email_verification",
+      "label": "email-verification.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "Invio del link di verifica dell'indirizzo email di un uten… · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/email-verification.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_jwt",
+      "label": "jwt.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "JwtPayload, signJwt, verifyJwt · 5 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/jwt.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_password_reset_rate_limit",
+      "label": "password-reset-rate-limit.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "Rate limiting per forgot-password / reset-password. Stesso… · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/password-reset-rate-limit.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_password_rules",
+      "label": "password-rules.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "PasswordRuleKey, PasswordRuleState, validatePasswordRules · 10 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/password-rules.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_password",
+      "label": "password.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "Utility per hashing e verifica password con bcryptjs. · 10 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/password.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_permissions",
+      "label": "permissions.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "Sistema di permessi basato su ruoli per l'area admin. · 6 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/permissions.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_rate_limit",
+      "label": "rate-limit.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "Rate limiting per tentativi di login e richieste pubbliche. · 11 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/rate-limit.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_registration_constants",
+      "label": "registration-constants.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "VALID_ROLES, VALID_AGE_GROUPS · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/registration-constants.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_session",
+      "label": "session.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "Gestione sessioni admin tramite JWT firmati. · 39 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/session.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_auth_username",
+      "label": "username.ts",
+      "parent": "m_lib_auth",
+      "sublabel": "Regole e unicità dei nomi utente, condivise da registrazio… · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/auth/username.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_cache",
+      "label": "cache/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_cache_content_revalidate",
+      "label": "content-revalidate.ts",
+      "parent": "m_lib_cache",
+      "sublabel": "PublicContentTag, revalidatePublicContent · 9 import",
+      "sources": [
+        {
+          "path": "src/lib/cache/content-revalidate.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario",
+      "label": "calendario/",
+      "parent": "m_lib",
+      "collapsed": true
+    },
+    {
+      "id": "m_lib_calendario_content",
+      "label": "content.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Contenuti del giorno (Sinassario, letture, note) a tre liv… · 14 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/content.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_coptic",
+      "label": "coptic.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Calendario copto (Anno dei Martiri, A.M.) ↔ JDN. · 9 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/coptic.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_easter",
+      "label": "easter.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Pasqua copta: computo giuliano (algoritmo di Meeus) espres… · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/easter.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_jdn",
+      "label": "jdn.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Aritmetica sui numeri di giorno (Julian Day Number, JDN). · 14 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/jdn.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_lookup",
+      "label": "lookup.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Ricerca inversa: dato un livello e una chiave, un giorno (… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/lookup.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_months",
+      "label": "months.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Nomi dei mesi copti. · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/months.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_params",
+      "label": "params.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Parametri d'indirizzo delle pagine del calendario, validat… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/params.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_resolver",
+      "label": "resolver.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Risolutore del giorno liturgico: dato un giorno (JDN) rest… · 9 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/resolver.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_rules",
+      "label": "rules.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Regole liturgiche esplicite. · 6 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/rules.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_service",
+      "label": "service.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Servizio: dato un istante, un fuso e una località, calcola · 8 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/service.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_sun",
+      "label": "sun.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Tramonto calcolato in locale con l'algoritmo semplificato … · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/sun.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_today",
+      "label": "today.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Data copta del giorno civile del dispositivo (da mezzanott… · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/today.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_tz",
+      "label": "tz.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Fusi orari con la sola API Intl nativa (nessuna libreria, … · 6 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/tz.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_calendario_year",
+      "label": "year.ts",
+      "parent": "m_lib_calendario",
+      "sublabel": "Feste, digiuni e periodi di un anno copto (1 Tut → ultimo … · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/calendario/year.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_data",
+      "label": "data/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_data_store",
+      "label": "store.ts",
+      "parent": "m_lib_data",
+      "sublabel": "In-memory data store — funge da \"database\" condiviso tra a… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/data/store.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email",
+      "label": "email/",
+      "parent": "m_lib",
+      "collapsed": true
+    },
+    {
+      "id": "m_lib_email_brevo",
+      "label": "brevo.ts",
+      "parent": "m_lib_email",
+      "sublabel": "Wrapper sottile attorno alle API Brevo (transactional emai… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/email/brevo.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email_resend",
+      "label": "resend.ts",
+      "parent": "m_lib_email",
+      "sublabel": "Wrapper sottile attorno al client Resend. Usato solo per l… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/email/resend.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email_send_email",
+      "label": "send-email.ts",
+      "parent": "m_lib_email",
+      "sublabel": "Funzioni tipizzate di invio email, una per categoria. Rese… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/email/send-email.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email_templates",
+      "label": "templates/",
+      "parent": "m_lib_email",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_email_templates_booking_confirmation",
+      "label": "booking-confirmation.ts",
+      "parent": "m_lib_email_templates",
+      "sublabel": "Data dell'evento come salvata (\"2026-05-01T10:00\", ora ita… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/email/templates/booking-confirmation.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email_templates_event_reminder",
+      "label": "event-reminder.ts",
+      "parent": "m_lib_email_templates",
+      "sublabel": "Pagina dell'evento (assoluta). */ · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/email/templates/event-reminder.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email_templates_layout",
+      "label": "layout.ts",
+      "parent": "m_lib_email_templates",
+      "sublabel": "Struttura HTML comune delle email della chiesa (conferma i… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/email/templates/layout.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email_templates_newsletter",
+      "label": "newsletter.ts",
+      "parent": "m_lib_email_templates",
+      "sublabel": "Stub: firma tipizzata, nessun invio reale in questa fase (… · 0 import",
+      "sources": [
+        {
+          "path": "src/lib/email/templates/newsletter.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email_templates_reset_password",
+      "label": "reset-password.ts",
+      "parent": "m_lib_email_templates",
+      "sublabel": "ResetPasswordTemplateParams, RenderedEmail, renderResetPas… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/email/templates/reset-password.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_email_templates_verify_email",
+      "label": "verify-email.ts",
+      "parent": "m_lib_email_templates",
+      "sublabel": "VerifyEmailTemplateParams, renderVerifyEmail · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/email/templates/verify-email.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_events",
+      "label": "events/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_events_limits",
+      "label": "limits.ts",
+      "parent": "m_lib_events",
+      "sublabel": "Limiti delle iscrizioni agli eventi, condivisi da modulo (… · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/events/limits.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_events_registration_emails",
+      "label": "registration-emails.ts",
+      "parent": "m_lib_events",
+      "sublabel": "Email legate alle iscrizioni agli eventi: conferma subito … · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/events/registration-emails.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_events_reminders",
+      "label": "reminders.ts",
+      "parent": "m_lib_events",
+      "sublabel": "Promemoria email del giorno prima degli eventi. · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/events/reminders.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo",
+      "label": "mongo/",
+      "parent": "m_lib",
+      "collapsed": true
+    },
+    {
+      "id": "m_lib_mongo_admin_password_changes",
+      "label": "admin-password-changes.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Data dell'ultimo cambio password di ogni admin (Supabase `… · 5 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/admin-password-changes.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_announcements",
+      "label": "announcements.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Avvisi e annunci della comunità (\"Liturgia spostata alle 1… · 7 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/announcements.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_audit_log",
+      "label": "audit-log.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Registro delle attività admin. Collezione: \"admin_audit_lo… · 25 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/audit-log.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_calendario",
+      "label": "calendario.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Persistenza del calendario liturgico su MongoDB. · 12 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/calendario.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_client",
+      "label": "client.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "MongoDB client singleton for server-side usage. · 20 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/client.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_connection_utils",
+      "label": "connection-utils.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "MongoDB Connection utilities with retry logic and optimiza… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/connection-utils.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_content",
+      "label": "content.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "MongoDB content layer — persistenza dei contenuti del sito. · 16 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/content.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_email_verification_tokens",
+      "label": "email-verification-tokens.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Token di verifica dell'indirizzo email. Collezione: \"email… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/email-verification-tokens.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_oauth_callback_results",
+      "label": "oauth-callback-results.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Esito dei callback OAuth, per rendere il callback idempote… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/oauth-callback-results.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_oauth_identities",
+      "label": "oauth-identities.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Identità esterne (Google, Facebook) collegate ad account u… · 6 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/oauth-identities.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_operation_retry",
+      "label": "operation-retry.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Database operation wrapper with retry logic and error hand… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/operation-retry.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_password_reset_tokens",
+      "label": "password-reset-tokens.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Token di reset password. Collezione: \"password_reset_token… · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/password-reset-tokens.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_pending_oauth_registrations",
+      "label": "pending-oauth-registrations.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Registrazioni provvisorie tramite provider esterno, in att… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/pending-oauth-registrations.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_prayer_requests",
+      "label": "prayer-requests.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Richieste di preghiera / intenzioni per la liturgia inviat… · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/prayer-requests.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_push_subscriptions",
+      "label": "push-subscriptions.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Iscrizioni alle notifiche push (un documento per browser/d… · 5 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/push-subscriptions.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_registrations",
+      "label": "registrations.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "CRUD iscrizioni eventi su MongoDB. · 7 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/registrations.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_revoked_sessions",
+      "label": "revoked-sessions.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Revoca per-token delle sessioni utente (`user_session`), u… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/revoked-sessions.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_sessions",
+      "label": "sessions.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "Sessioni utenti normali tramite JWT firmati. · 16 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/sessions.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_users",
+      "label": "users.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "CRUD utenti normali su MongoDB. · 22 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/users.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_mongo_visibility",
+      "label": "visibility.ts",
+      "parent": "m_lib_mongo",
+      "sublabel": "MongoDB visibility layer — gestione della visibilità delle… · 7 import",
+      "sources": [
+        {
+          "path": "src/lib/mongo/visibility.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_oauth",
+      "label": "oauth/",
+      "parent": "m_lib",
+      "collapsed": true
+    },
+    {
+      "id": "m_lib_oauth_error_messages",
+      "label": "error-messages.ts",
+      "parent": "m_lib_oauth",
+      "sublabel": "OAUTH_ERROR_KEYS · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/oauth/error-messages.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_oauth_flow_cookie",
+      "label": "flow-cookie.ts",
+      "parent": "m_lib_oauth",
+      "sublabel": "Cookie firmati per il flusso OAuth: `oauth_flow` (state/PK… · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/oauth/flow-cookie.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_oauth_http",
+      "label": "http.ts",
+      "parent": "m_lib_oauth",
+      "sublabel": "Applica `Cache-Control: no-store` a una risposta delle rou… · 6 import",
+      "sources": [
+        {
+          "path": "src/lib/oauth/http.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_oauth_providers",
+      "label": "providers.ts",
+      "parent": "m_lib_oauth",
+      "sublabel": "Adapter per i provider OAuth supportati, costruiti su `arc… · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/oauth/providers.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_oauth_safe_redirect",
+      "label": "safe-redirect.ts",
+      "parent": "m_lib_oauth",
+      "sublabel": "Consente solo percorsi relativi interni come destinazione … · 2 import",
+      "sources": [
+        {
+          "path": "src/lib/oauth/safe-redirect.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_oauth_session_resolver",
+      "label": "session-resolver.ts",
+      "parent": "m_lib_oauth",
+      "sublabel": "Risolve la sessione corrente (utente normale o admin) dai … · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/oauth/session-resolver.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_pdf",
+      "label": "pdf/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_pdf_winansi",
+      "label": "winansi.ts",
+      "parent": "m_lib_pdf",
+      "sublabel": "I font standard di pdf-lib (Helvetica, ecc.) usano la codi… · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/pdf/winansi.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_push",
+      "label": "push/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_push_config",
+      "label": "config.ts",
+      "parent": "m_lib_push",
+      "sublabel": "Configurazione delle notifiche push (Web Push con chiavi V… · 3 import",
+      "sources": [
+        {
+          "path": "src/lib/push/config.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_push_send",
+      "label": "send.ts",
+      "parent": "m_lib_push",
+      "sublabel": "Invio delle notifiche push a tutti i dispositivi iscritti. · 1 import",
+      "sources": [
+        {
+          "path": "src/lib/push/send.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_redis",
+      "label": "redis/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_redis_client",
+      "label": "client.ts",
+      "parent": "m_lib_redis",
+      "sublabel": "Shared Upstash Redis client (HTTP-based, no persistent TCP… · 4 import",
+      "sources": [
+        {
+          "path": "src/lib/redis/client.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_seo",
+      "label": "seo/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_seo_metadata",
+      "label": "metadata.ts",
+      "parent": "m_lib_seo",
+      "sublabel": "Builds per-page Metadata (title/description + matching Ope… · 19 import",
+      "sources": [
+        {
+          "path": "src/lib/seo/metadata.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_supabase",
+      "label": "supabase/",
+      "parent": "m_lib",
+      "collapsed": false
+    },
+    {
+      "id": "m_lib_supabase_client",
+      "label": "client.ts",
+      "parent": "m_lib_supabase",
+      "sublabel": "Client Supabase per uso lato CLIENT (browser). · MAI importato",
+      "sources": [
+        {
+          "path": "src/lib/supabase/client.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_supabase_content",
+      "label": "content.ts",
+      "parent": "m_lib_supabase",
+      "sublabel": "Supabase content layer — sostituisce src/lib/data/store.ts · MAI importato",
+      "sources": [
+        {
+          "path": "src/lib/supabase/content.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_supabase_schema",
+      "label": "schema.sql",
+      "parent": "m_lib_supabase",
+      "sublabel": "schema.sql · 0 import",
+      "sources": [
+        {
+          "path": "src/lib/supabase/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "m_lib_supabase_server",
+      "label": "server.ts",
+      "parent": "m_lib_supabase",
+      "sublabel": "Client Supabase per uso ESCLUSIVAMENTE lato SERVER · 16 import",
+      "sources": [
+        {
+          "path": "src/lib/supabase/server.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components",
+      "label": "components/",
+      "parent": "m_root",
+      "collapsed": true
+    },
+    {
+      "id": "m_components_BackLink",
+      "label": "BackLink.tsx",
+      "parent": "m_components",
+      "sublabel": "BackLink · 2 import",
+      "sources": [
+        {
+          "path": "src/components/BackLink.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_ComingSoonPage",
+      "label": "ComingSoonPage.tsx",
+      "parent": "m_components",
+      "sublabel": "ComingSoonPage · 1 import",
+      "sources": [
+        {
+          "path": "src/components/ComingSoonPage.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_EventiList",
+      "label": "EventiList.tsx",
+      "parent": "m_components",
+      "sublabel": "EventiList · 1 import",
+      "sources": [
+        {
+          "path": "src/components/EventiList.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_Footer",
+      "label": "Footer.tsx",
+      "parent": "m_components",
+      "sublabel": "Footer · 1 import",
+      "sources": [
+        {
+          "path": "src/components/Footer.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_FooterAccordion",
+      "label": "FooterAccordion.tsx",
+      "parent": "m_components",
+      "sublabel": "FooterAccordion · 1 import",
+      "sources": [
+        {
+          "path": "src/components/FooterAccordion.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_HashLink",
+      "label": "HashLink.tsx",
+      "parent": "m_components",
+      "sublabel": "Drop-in replacement for next/link that also works for link… · 4 import",
+      "sources": [
+        {
+          "path": "src/components/HashLink.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_IconaQRSection",
+      "label": "IconaQRSection.tsx",
+      "parent": "m_components",
+      "sublabel": "IconaQRSection · 1 import",
+      "sources": [
+        {
+          "path": "src/components/IconaQRSection.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_IconeGrid",
+      "label": "IconeGrid.tsx",
+      "parent": "m_components",
+      "sublabel": "IconeGrid · 1 import",
+      "sources": [
+        {
+          "path": "src/components/IconeGrid.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_LanguageSwitcher",
+      "label": "LanguageSwitcher.tsx",
+      "parent": "m_components",
+      "sublabel": "LanguageSwitcher · 1 import",
+      "sources": [
+        {
+          "path": "src/components/LanguageSwitcher.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_MobileMenuButton",
+      "label": "MobileMenuButton.tsx",
+      "parent": "m_components",
+      "sublabel": "MobileMenuButton · 1 import",
+      "sources": [
+        {
+          "path": "src/components/MobileMenuButton.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_Navbar",
+      "label": "Navbar.tsx",
+      "parent": "m_components",
+      "sublabel": "Navbar · 1 import",
+      "sources": [
+        {
+          "path": "src/components/Navbar.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_NextCelebrationCard",
+      "label": "NextCelebrationCard.tsx",
+      "parent": "m_components",
+      "sublabel": "NextCelebrationCard · 1 import",
+      "sources": [
+        {
+          "path": "src/components/NextCelebrationCard.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_OrariTable",
+      "label": "OrariTable.tsx",
+      "parent": "m_components",
+      "sublabel": "OrariTable · 1 import",
+      "sources": [
+        {
+          "path": "src/components/OrariTable.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_PreghieraExpand",
+      "label": "PreghieraExpand.tsx",
+      "parent": "m_components",
+      "sublabel": "PreghieraExpand · 2 import",
+      "sources": [
+        {
+          "path": "src/components/PreghieraExpand.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_PreghiereTabs",
+      "label": "PreghiereTabs.tsx",
+      "parent": "m_components",
+      "sublabel": "PreghiereTabs · MAI importato",
+      "sources": [
+        {
+          "path": "src/components/PreghiereTabs.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_QuickAccessCard",
+      "label": "QuickAccessCard.tsx",
+      "parent": "m_components",
+      "sublabel": "QuickAccessCard · MAI importato",
+      "sources": [
+        {
+          "path": "src/components/QuickAccessCard.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_RelatedResourceCard",
+      "label": "RelatedResourceCard.tsx",
+      "parent": "m_components",
+      "sublabel": "RelatedResourceCard · 2 import",
+      "sources": [
+        {
+          "path": "src/components/RelatedResourceCard.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_ScrollDownHint",
+      "label": "ScrollDownHint.tsx",
+      "parent": "m_components",
+      "sublabel": "ScrollDownHint · 1 import",
+      "sources": [
+        {
+          "path": "src/components/ScrollDownHint.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_SectionVisibilityGate",
+      "label": "SectionVisibilityGate.tsx",
+      "parent": "m_components",
+      "sublabel": "SectionVisibilityGate - Server Component · 9 import",
+      "sources": [
+        {
+          "path": "src/components/SectionVisibilityGate.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_Sidebar",
+      "label": "Sidebar.tsx",
+      "parent": "m_components",
+      "sublabel": "Sidebar · 1 import",
+      "sources": [
+        {
+          "path": "src/components/Sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_TopbarTitle",
+      "label": "TopbarTitle.tsx",
+      "parent": "m_components",
+      "sublabel": "TopbarTitle · 1 import",
+      "sources": [
+        {
+          "path": "src/components/TopbarTitle.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_YouTubeLiveSection",
+      "label": "YouTubeLiveSection.tsx",
+      "parent": "m_components",
+      "sublabel": "eslint-disable @next/next/no-img-element */ · 1 import",
+      "sources": [
+        {
+          "path": "src/components/YouTubeLiveSection.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_useMinuteClock",
+      "label": "useMinuteClock.ts",
+      "parent": "m_components",
+      "sublabel": "Ora corrente arrotondata al minuto, letta solo nel browser… · 2 import",
+      "sources": [
+        {
+          "path": "src/components/useMinuteClock.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_useSectionAccess",
+      "label": "useSectionAccess.ts",
+      "parent": "m_components",
+      "sublabel": "Oltre questo tempo (database lento o giù) la sezione si co… · 2 import",
+      "sources": [
+        {
+          "path": "src/components/useSectionAccess.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin",
+      "label": "admin/",
+      "parent": "m_components",
+      "collapsed": true
+    },
+    {
+      "id": "m_components_admin_AdminMobileMenuButton",
+      "label": "AdminMobileMenuButton.tsx",
+      "parent": "m_components_admin",
+      "sublabel": "AdminMobileMenuButton · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/AdminMobileMenuButton.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_AdminSectionVisibilityManager",
+      "label": "AdminSectionVisibilityManager.tsx",
+      "parent": "m_components_admin",
+      "sublabel": "AdminSectionVisibilityManager · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/AdminSectionVisibilityManager.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_AdminSidebar",
+      "label": "AdminSidebar.tsx",
+      "parent": "m_components_admin",
+      "sublabel": "AdminSidebar · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/AdminSidebar.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_AdminToast",
+      "label": "AdminToast.tsx",
+      "parent": "m_components_admin",
+      "sublabel": "showToast, AdminToast · 18 import",
+      "sources": [
+        {
+          "path": "src/components/admin/AdminToast.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_AdminTopbarTitle",
+      "label": "AdminTopbarTitle.tsx",
+      "parent": "m_components_admin",
+      "sublabel": "AdminTopbarTitle · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/AdminTopbarTitle.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_ConfirmModal",
+      "label": "ConfirmModal.tsx",
+      "parent": "m_components_admin",
+      "sublabel": "Testo del pulsante di conferma (predefinito \"Elimina\"). */ · 13 import",
+      "sources": [
+        {
+          "path": "src/components/admin/ConfirmModal.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_PushSendButton",
+      "label": "PushSendButton.tsx",
+      "parent": "m_components_admin",
+      "sublabel": "Dispositivi non raggiunti dall'ultimo invio (fermato per l… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/PushSendButton.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_SuperAdminSectionVisibilityManager",
+      "label": "SuperAdminSectionVisibilityManager.tsx",
+      "parent": "m_components_admin",
+      "sublabel": "SuperAdminSectionVisibilityManager · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/SuperAdminSectionVisibilityManager.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_calendario",
+      "label": "calendario/",
+      "parent": "m_components_admin",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_admin_calendario_ContentEditor",
+      "label": "ContentEditor.tsx",
+      "parent": "m_components_admin_calendario",
+      "sublabel": "ContentEditor · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/calendario/ContentEditor.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_calendario_ContenutiTab",
+      "label": "ContenutiTab.tsx",
+      "parent": "m_components_admin_calendario",
+      "sublabel": "ContenutiTab · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/calendario/ContenutiTab.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_calendario_FesteTab",
+      "label": "FesteTab.tsx",
+      "parent": "m_components_admin_calendario",
+      "sublabel": "FesteTab · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/calendario/FesteTab.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_calendario_ImpostazioniTab",
+      "label": "ImpostazioniTab.tsx",
+      "parent": "m_components_admin_calendario",
+      "sublabel": "ImpostazioniData, ImpostazioniTab · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/calendario/ImpostazioniTab.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_calendario_RegoleTab",
+      "label": "RegoleTab.tsx",
+      "parent": "m_components_admin_calendario",
+      "sublabel": "RegoleTab · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/calendario/RegoleTab.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_calendario_shared",
+      "label": "shared.ts",
+      "parent": "m_components_admin_calendario",
+      "sublabel": "inputClass, labelClass, cardClass · 6 import",
+      "sources": [
+        {
+          "path": "src/components/admin/calendario/shared.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_charts",
+      "label": "charts/",
+      "parent": "m_components_admin",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_admin_charts_BarList",
+      "label": "BarList.tsx",
+      "parent": "m_components_admin_charts",
+      "sublabel": "Barre orizzontali a una serie per categorie ordinate (fasc… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/charts/BarList.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_charts_ColumnChart",
+      "label": "ColumnChart.tsx",
+      "parent": "m_components_admin_charts",
+      "sublabel": "Etichetta estesa per tooltip e tabella (es. \"settembre 202… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/charts/ColumnChart.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_charts_EventRegistrations",
+      "label": "EventRegistrations.tsx",
+      "parent": "m_components_admin_charts",
+      "sublabel": "EventRow, EventRegistrations · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/charts/EventRegistrations.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_charts_StatTile",
+      "label": "StatTile.tsx",
+      "parent": "m_components_admin_charts",
+      "sublabel": "Riquadro con un numero chiave (etichetta, valore, dettagli… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/admin/charts/StatTile.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_admin_charts_chart_tokens",
+      "label": "chart-tokens.ts",
+      "parent": "m_components_admin_charts",
+      "sublabel": "Colori dei grafici del pannello admin. Una sola tinta (l'a… · 3 import",
+      "sources": [
+        {
+          "path": "src/components/admin/charts/chart-tokens.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth",
+      "label": "auth/",
+      "parent": "m_components",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_auth_AdminGate",
+      "label": "AdminGate.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "Wrapper che mostra COMING SOON se l'utente non è admin. · MAI importato",
+      "sources": [
+        {
+          "path": "src/components/auth/AdminGate.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_AuthContext",
+      "label": "AuthContext.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "--------------- Types --------------- · 16 import",
+      "sources": [
+        {
+          "path": "src/components/auth/AuthContext.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_EmailVerifyBanner",
+      "label": "EmailVerifyBanner.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "Promemoria per chi non ha ancora confermato l'email: in ci… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/auth/EmailVerifyBanner.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_GuestGate",
+      "label": "GuestGate.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "Messaggio da mostrare quando la sezione è bloccata */ · 1 import",
+      "sources": [
+        {
+          "path": "src/components/auth/GuestGate.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_LoginModal",
+      "label": "LoginModal.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "LoginModal · 1 import",
+      "sources": [
+        {
+          "path": "src/components/auth/LoginModal.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_OAuthNoticeBanner",
+      "label": "OAuthNoticeBanner.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "Avviso dopo un accesso con Google/Facebook (?oauthNotice=<… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/auth/OAuthNoticeBanner.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_ProviderIcons",
+      "label": "ProviderIcons.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "GoogleIcon, FacebookIcon · 3 import",
+      "sources": [
+        {
+          "path": "src/components/auth/ProviderIcons.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_RegisterModal",
+      "label": "RegisterModal.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "RegisterModal · 1 import",
+      "sources": [
+        {
+          "path": "src/components/auth/RegisterModal.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_RestrictedSection",
+      "label": "RestrictedSection.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "Wrapper per pagine che richiedono autenticazione. · MAI importato",
+      "sources": [
+        {
+          "path": "src/components/auth/RestrictedSection.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_UserMenu",
+      "label": "UserMenu.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "UserMenu · 1 import",
+      "sources": [
+        {
+          "path": "src/components/auth/UserMenu.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_auth_VerifyEmailPanel",
+      "label": "VerifyEmailPanel.tsx",
+      "parent": "m_components_auth",
+      "sublabel": "Conferma dell'email con un clic esplicito (non all'apertur… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/auth/VerifyEmailPanel.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_avvisi",
+      "label": "avvisi/",
+      "parent": "m_components",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_avvisi_AvvisiHomeSection",
+      "label": "AvvisiHomeSection.tsx",
+      "parent": "m_components_avvisi",
+      "sublabel": "Bacheca avvisi in home: compare solo se c'è almeno un avvi… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/avvisi/AvvisiHomeSection.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_avvisi_AvvisoItem",
+      "label": "AvvisoItem.tsx",
+      "parent": "m_components_avvisi",
+      "sublabel": "Testi già formattati nella lingua del visitatore. */ · 4 import",
+      "sources": [
+        {
+          "path": "src/components/avvisi/AvvisoItem.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_avvisi_UrgentAvvisiBanner",
+      "label": "UrgentAvvisiBanner.tsx",
+      "parent": "m_components_avvisi",
+      "sublabel": "id + data di modifica: un avviso nascosto ricompare se vie… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/avvisi/UrgentAvvisiBanner.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_avvisi_avvisi_view",
+      "label": "avvisi-view.ts",
+      "parent": "m_components_avvisi",
+      "sublabel": "Converte gli avvisi nel formato mostrato, nella lingua del… · 2 import",
+      "sources": [
+        {
+          "path": "src/components/avvisi/avvisi-view.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario",
+      "label": "calendario/",
+      "parent": "m_components",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_calendario_CalendarioCopto",
+      "label": "CalendarioCopto.tsx",
+      "parent": "m_components_calendario",
+      "sublabel": "CalendarioCopto · 1 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/CalendarioCopto.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_CalendarioHomeCard",
+      "label": "CalendarioHomeCard.tsx",
+      "parent": "m_components_calendario",
+      "sublabel": "CalendarioHomeCard · 1 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/CalendarioHomeCard.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_CopticToGregorian",
+      "label": "CopticToGregorian.tsx",
+      "parent": "m_components_calendario",
+      "sublabel": "CopticToGregorian · 1 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/CopticToGregorian.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_DayCard",
+      "label": "DayCard.tsx",
+      "parent": "m_components_calendario",
+      "sublabel": "DayCard · 2 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/DayCard.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_DayReadings",
+      "label": "DayReadings.tsx",
+      "parent": "m_components_calendario",
+      "sublabel": "Unisce i livelli (fisso, mobile, stagionale) in un elenco … · 2 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/DayReadings.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_FesteAnno",
+      "label": "FesteAnno.tsx",
+      "parent": "m_components_calendario",
+      "sublabel": "FesteAnno · 1 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/FesteAnno.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_LocationPanel",
+      "label": "LocationPanel.tsx",
+      "parent": "m_components_calendario",
+      "sublabel": "LocationPanel · 1 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/LocationPanel.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_format",
+      "label": "format.ts",
+      "parent": "m_components_calendario",
+      "sublabel": "Formattazione con Intl nativo, formatter memoizzati. */ · 8 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/format.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_locations",
+      "label": "locations.ts",
+      "parent": "m_components_calendario",
+      "sublabel": "Località preimpostate; i nomi visibili sono in calendario.… · 2 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/locations.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_prefs",
+      "label": "prefs.ts",
+      "parent": "m_components_calendario",
+      "sublabel": "Preferenze personali del visitatore (località e tramonto m… · 3 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/prefs.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_useDayContent",
+      "label": "useDayContent.ts",
+      "parent": "m_components_calendario",
+      "sublabel": "useDayContent · 1 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/useDayContent.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_calendario_useLiveClock",
+      "label": "useLiveClock.ts",
+      "parent": "m_components_calendario",
+      "sublabel": "Tetto al ritardo del timer: ricontrolla almeno ogni ora (s… · 4 import",
+      "sources": [
+        {
+          "path": "src/components/calendario/useLiveClock.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_consent",
+      "label": "consent/",
+      "parent": "m_components",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_consent_ConsentGate",
+      "label": "ConsentGate.tsx",
+      "parent": "m_components_consent",
+      "sublabel": "Nome del servizio mostrato all'utente, es. \"Google Maps\". … · 3 import",
+      "sources": [
+        {
+          "path": "src/components/consent/ConsentGate.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_consent_CookieBanner",
+      "label": "CookieBanner.tsx",
+      "parent": "m_components_consent",
+      "sublabel": "Banner di consenso ai contenuti di terze parti. · 1 import",
+      "sources": [
+        {
+          "path": "src/components/consent/CookieBanner.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_consent_ManageCookiesButton",
+      "label": "ManageCookiesButton.tsx",
+      "parent": "m_components_consent",
+      "sublabel": "ManageCookiesButton · 1 import",
+      "sources": [
+        {
+          "path": "src/components/consent/ManageCookiesButton.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_legal",
+      "label": "legal/",
+      "parent": "m_components",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_legal_LegalDocument",
+      "label": "LegalDocument.tsx",
+      "parent": "m_components_legal",
+      "sublabel": "Layout condiviso delle pagine Privacy e Termini (testi IT/… · 3 import",
+      "sources": [
+        {
+          "path": "src/components/legal/LegalDocument.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_prayer",
+      "label": "prayer/",
+      "parent": "m_components",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_prayer_PrayerRequestForm",
+      "label": "PrayerRequestForm.tsx",
+      "parent": "m_components_prayer",
+      "sublabel": "PrayerRequestForm · 1 import",
+      "sources": [
+        {
+          "path": "src/components/prayer/PrayerRequestForm.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_profile",
+      "label": "profile/",
+      "parent": "m_components",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_profile_EmailVerificationStatus",
+      "label": "EmailVerificationStatus.tsx",
+      "parent": "m_components_profile",
+      "sublabel": "Stato di verifica dell'email nel profilo, con reinvio del … · 1 import",
+      "sources": [
+        {
+          "path": "src/components/profile/EmailVerificationStatus.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_profile_LinkedAccountsSection",
+      "label": "LinkedAccountsSection.tsx",
+      "parent": "m_components_profile",
+      "sublabel": "LinkedAccountsSection · 1 import",
+      "sources": [
+        {
+          "path": "src/components/profile/LinkedAccountsSection.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa",
+      "label": "pwa/",
+      "parent": "m_components",
+      "collapsed": true
+    },
+    {
+      "id": "m_components_pwa_InstallAppButton",
+      "label": "InstallAppButton.tsx",
+      "parent": "m_components_pwa",
+      "sublabel": "Link \"Installa l'app\" sempre raggiungibile (footer), anche… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/InstallAppButton.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_InstallPrompt",
+      "label": "InstallPrompt.tsx",
+      "parent": "m_components_pwa",
+      "sublabel": "InstallPrompt · 1 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/InstallPrompt.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_IosInstallSteps",
+      "label": "IosInstallSteps.tsx",
+      "parent": "m_components_pwa",
+      "sublabel": "Passaggi per installare la PWA da Safari su iPhone/iPad (n… · 3 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/IosInstallSteps.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_NotificationPrompt",
+      "label": "NotificationPrompt.tsx",
+      "parent": "m_components_pwa",
+      "sublabel": "NotificationPrompt · 1 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/NotificationPrompt.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_PushToggle",
+      "label": "PushToggle.tsx",
+      "parent": "m_components_pwa",
+      "sublabel": "PushToggle · 1 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/PushToggle.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_PwaManager",
+      "label": "PwaManager.tsx",
+      "parent": "m_components_pwa",
+      "sublabel": "Registra il service worker (/sw.js), segnala gli aggiornam… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/PwaManager.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_early_install_script",
+      "label": "early-install-script.ts",
+      "parent": "m_components_pwa",
+      "sublabel": "Script inline eseguito prima di React (incluso nel layout … · 1 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/early-install-script.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_install_store",
+      "label": "install-store.ts",
+      "parent": "m_components_pwa",
+      "sublabel": "Stato condiviso dell'installazione PWA, letto con useSyncE… · 5 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/install-store.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_offline_cache",
+      "label": "offline-cache.ts",
+      "parent": "m_components_pwa",
+      "sublabel": "Svuota le copie offline delle pagine salvate dal service w… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/offline-cache.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_pwa_push_client",
+      "label": "push-client.ts",
+      "parent": "m_components_pwa",
+      "sublabel": "Funzioni condivise per l'iscrizione alle notifiche push de… · 2 import",
+      "sources": [
+        {
+          "path": "src/components/pwa/push-client.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_sidebar",
+      "label": "sidebar/",
+      "parent": "m_components",
+      "collapsed": false
+    },
+    {
+      "id": "m_components_sidebar_MobileDock",
+      "label": "MobileDock.tsx",
+      "parent": "m_components_sidebar",
+      "sublabel": "MobileDock · 1 import",
+      "sources": [
+        {
+          "path": "src/components/sidebar/MobileDock.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_sidebar_SidebarContext",
+      "label": "SidebarContext.tsx",
+      "parent": "m_components_sidebar",
+      "sublabel": "SidebarProvider, useSidebar · 4 import",
+      "sources": [
+        {
+          "path": "src/components/sidebar/SidebarContext.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_sidebar_SidebarDock",
+      "label": "SidebarDock.tsx",
+      "parent": "m_components_sidebar",
+      "sublabel": "SidebarDock · 1 import",
+      "sources": [
+        {
+          "path": "src/components/sidebar/SidebarDock.tsx"
+        }
+      ]
+    },
+    {
+      "id": "m_components_sidebar_dock_items",
+      "label": "dock-items.ts",
+      "parent": "m_components_sidebar",
+      "sublabel": "Voci del dock in basso su telefono, scelte in base alle se… · 1 import",
+      "sources": [
+        {
+          "path": "src/components/sidebar/dock-items.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_sidebar_nav_config",
+      "label": "nav-config.ts",
+      "parent": "m_components_sidebar",
+      "sublabel": "SidebarItemType, SidebarLabelNamespace, SidebarItem · 3 import",
+      "sources": [
+        {
+          "path": "src/components/sidebar/nav-config.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_components_sidebar_useActiveHashSection",
+      "label": "useActiveHashSection.ts",
+      "parent": "m_components_sidebar",
+      "sublabel": "Tracks which in-page section (by element id) is currently … · 2 import",
+      "sources": [
+        {
+          "path": "src/components/sidebar/useActiveHashSection.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_i18n",
+      "label": "i18n/",
+      "parent": "m_root",
+      "collapsed": false
+    },
+    {
+      "id": "m_i18n_request",
+      "label": "request.ts",
+      "parent": "m_i18n",
+      "sublabel": "Solo le lingue con un file di messaggi: un cookie con un v… · caricato da next-intl",
+      "sources": [
+        {
+          "path": "src/i18n/request.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_scripts",
+      "label": "scripts/",
+      "parent": "m_root",
+      "collapsed": false
+    },
+    {
+      "id": "m_scripts_backfill_has_password",
+      "label": "backfill-has-password.ts",
+      "parent": "m_scripts",
+      "sublabel": "Imposta esplicitamente hasPassword:true su tutti i documen…",
+      "sources": [
+        {
+          "path": "src/scripts/backfill-has-password.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_scripts_generate_hash",
+      "label": "generate-hash.ts",
+      "parent": "m_scripts",
+      "sublabel": "Script CLI per generare hash bcrypt di una password.",
+      "sources": [
+        {
+          "path": "src/scripts/generate-hash.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_scripts_generate_pwa_icons",
+      "label": "generate-pwa-icons.mjs",
+      "parent": "m_scripts",
+      "sublabel": "Genera le icone della PWA in public/icons/ a partire da pu…",
+      "sources": [
+        {
+          "path": "src/scripts/generate-pwa-icons.mjs"
+        }
+      ]
+    },
+    {
+      "id": "m_scripts_seed_calendario",
+      "label": "seed-calendario.ts",
+      "parent": "m_scripts",
+      "sublabel": "Seed idempotente del calendario liturgico:",
+      "sources": [
+        {
+          "path": "src/scripts/seed-calendario.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_scripts_test_db",
+      "label": "test-db.ts",
+      "parent": "m_scripts",
+      "sublabel": "Script di test per verificare la connessione Supabase",
+      "sources": [
+        {
+          "path": "src/scripts/test-db.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_types",
+      "label": "types/",
+      "parent": "m_root",
+      "collapsed": false
+    },
+    {
+      "id": "m_types_css_d",
+      "label": "css.d.ts",
+      "parent": "m_types",
+      "sublabel": "Import di fogli di stile globali (es. `import \"./globals.c… · MAI importato",
+      "sources": [
+        {
+          "path": "src/types/css.d.ts"
+        }
+      ]
+    },
+    {
+      "id": "m_types_index",
+      "label": "index.ts",
+      "parent": "m_types",
+      "sublabel": "==========================================================… · 40 import",
+      "sources": [
+        {
+          "path": "src/types/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "t_root",
+      "label": "fuori da src/",
+      "parent": "m_root",
+      "sublabel": "strumenti e materiali di supporto",
+      "collapsed": true
+    },
+    {
+      "id": "t_scripts",
+      "label": "scripts/confronto-algoritmi/",
+      "parent": "t_root",
+      "sublabel": "Python + mjs: confronto calendario copto",
+      "sources": [
+        {
+          "path": "scripts/confronto-algoritmi/README.md"
+        }
+      ]
+    },
+    {
+      "id": "t_i18n",
+      "label": ".i18n-audit*.js, .translation-compare.js",
+      "parent": "t_root",
+      "sublabel": "audit traduzioni it/ar (manuali)",
+      "sources": [
+        {
+          "path": ".i18n-audit.js"
+        }
+      ]
+    },
+    {
+      "id": "t_ds",
+      "label": "ds-bundle/, dist/",
+      "parent": "t_root",
+      "sublabel": "design system esportato (React incluso)",
+      "sources": [
+        {
+          "path": "ds-bundle/README.md"
+        }
+      ]
+    },
+    {
+      "id": "t_ps",
+      "label": "deployment-checklist.ps1, test-mongo*",
+      "parent": "t_root",
+      "sublabel": "verifiche manuali MongoDB/deploy",
+      "sources": [
+        {
+          "path": "deployment-checklist.ps1"
+        }
+      ]
+    },
+    {
+      "id": "t_prompts",
+      "label": ".github/prompts/",
+      "parent": "t_root",
+      "sublabel": "prompt di audit e debug (non CI)",
+      "sources": [
+        {
+          "path": ".github/prompts/security-assessment.prompt.md"
+        }
+      ]
+    },
+    {
+      "id": "t_docs",
+      "label": "docs/, *.md in radice",
+      "parent": "t_root",
+      "sublabel": "spec, piani, guide di setup",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "t_note",
+      "label": "note/",
+      "parent": "t_root",
+      "sublabel": "appunti di migrazione",
+      "sources": [
+        {
+          "path": "note/iscrizioni-ha-pagato.md"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Come leggerlo",
+      "items": [
+        "Generato dal filesystem: tutti i file non di test sotto src/lib, components, i18n, scripts, types.",
+        "La descrizione è il primo commento del file; «N import» = file che lo importano con @/ o ./ (test esclusi).",
+        "Cartelle grandi partono chiuse: clic per espandere."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Moduli mai importati dall'app",
+      "items": [
+        "lib/supabase/client.ts, lib/supabase/content.ts, components/PreghiereTabs.tsx, components/QuickAccessCard.tsx, components/auth/AdminGate.tsx, components/auth/RestrictedSection.tsx, types/css.d.ts",
+        "Alcuni (PreghiereTabs, QuickAccessCard, AdminGate) restano usati solo da ds-bundle (design system).",
+        "lib/data/store.ts è importato solo per il tipo FilePrivato."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Nodi centrali (Graphify)",
+      "items": [
+        "adminFetch() 110 collegamenti, getDb() 92, showToast() 79, requireAdminSession() 65.",
+        "Sono il client fetch dell'admin, la connessione MongoDB, i toast admin e la guardia di sessione."
+      ]
+    }
+  ]
+}

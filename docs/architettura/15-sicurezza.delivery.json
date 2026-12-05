@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3d6c107d-6ecb-4082-8fc8-9d385c712761",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\15-sicurezza.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\15-sicurezza.html",
+  "specification": {
+    "sha256": "53bd7305f125c89ffacfbb0da9675e78b986c3b86108a46556d701775a204f11",
+    "bytes": 40943
+  },
+  "artifact": {
+    "sha256": "e085b06ce625c40ace8703e6dd6a102ab997a10a79c01c30338bd2e142705bda",
+    "bytes": 857088
+  }
+}

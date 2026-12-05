@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "40f45061-e141-472d-b573-44ed67120432",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\05b-dati-contenuti.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\05b-dati-contenuti.html",
+  "specification": {
+    "sha256": "4c3a77a702e61242a166b1adc29f50c6cd087d1f9b97c9b621bf78d614a1dbc8",
+    "bytes": 52797
+  },
+  "artifact": {
+    "sha256": "6102f4fec9cac485df1de38346ddea2d477fdea695087f07c0d9e575866a4fef",
+    "bytes": 925549
+  }
+}

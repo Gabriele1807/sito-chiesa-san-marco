@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7aa0ab7c-d351-41dd-85d9-5eec3c9e2013",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\13b-stati-richiesta-admin.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\13b-stati-richiesta-admin.html",
+  "specification": {
+    "sha256": "ab6cc796b4a37234a527f7630bb14ff93ad346ca53f828ec32615b6c2d5fe75c",
+    "bytes": 35964
+  },
+  "artifact": {
+    "sha256": "eea22e44a9149a2d8428e7c6770817095c82acd84c248fbf3106ddd352db2733",
+    "bytes": 837153
+  }
+}

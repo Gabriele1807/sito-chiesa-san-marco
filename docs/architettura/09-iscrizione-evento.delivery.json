@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "64e60b41-9bca-44ab-812a-f76a84894e17",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\09-iscrizione-evento.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\09-iscrizione-evento.html",
+  "specification": {
+    "sha256": "c5e05e393e5b0b6290b28b7696c4f5458e04f58c1755ab1788aeae32524f7051",
+    "bytes": 40409
+  },
+  "artifact": {
+    "sha256": "3452a2fa17f1e1dc3fc2dfdfecfffedf7318e2f729ed8ba8028760133ea3db92",
+    "bytes": 857149
+  }
+}

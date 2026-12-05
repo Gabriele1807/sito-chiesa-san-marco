@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3c919632-1f18-41c0-871e-90cb00a07f39",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\06-login.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\06-login.html",
+  "specification": {
+    "sha256": "2544c64cc2ccda161ce13f803728ffb32db616c28d16c059ab84d4bd530bdb7e",
+    "bytes": 39392
+  },
+  "artifact": {
+    "sha256": "3ada518b66b43793fead7c734b93462f9d963faec4b457a05908282b9ba6d3c0",
+    "bytes": 849377
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c3b53372-2f81-4788-8ac4-69cd1392925d",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\14-cron.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\14-cron.html",
+  "specification": {
+    "sha256": "c329532b73da564b4a6073b24ad744729a246466a49298dc040841fdf6b47d97",
+    "bytes": 37809
+  },
+  "artifact": {
+    "sha256": "62a34e7be7e9a8f730eb7f1d24f008776d1c735e4d15d7df97b67d78a447d679",
+    "bytes": 842713
+  }
+}

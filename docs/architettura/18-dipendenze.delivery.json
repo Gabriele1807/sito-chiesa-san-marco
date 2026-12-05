@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "32dc466f-91d4-44c4-8931-8d0670fd1c3b",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\18-dipendenze.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\18-dipendenze.html",
+  "specification": {
+    "sha256": "f2b804b3d8bedc54974d1aa9c4c90d938d837723f6fcf72133b2b1fb1c5862d8",
+    "bytes": 44137
+  },
+  "artifact": {
+    "sha256": "f124fcd4ee6df29bd810c2f22a431cc24d259c04afa31b980b1daeaaf1584f23",
+    "bytes": 916590
+  }
+}

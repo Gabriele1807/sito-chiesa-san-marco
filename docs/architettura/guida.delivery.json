@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "85702636-896a-4045-8a72-cf0b0cbf6b79",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\guida.archify.md",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\guida.html",
+  "specification": {
+    "sha256": "63875a6abf61ee4e2de33bef43f5551122acf0a2d8c60a05223b034e1ece400e",
+    "bytes": 5459
+  },
+  "artifact": {
+    "sha256": "cad0b59a18f68a49a553f04ace5fc443e5ff11dd0f4e05c9c304613abb3773a6",
+    "bytes": 561934
+  },
+  "explainer": {
+    "preparedSha256": "fa432439d0ae8789592f1f3ae2059056527575b2bc427f8b2527124cdecdc588",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "nuova-sezione",
+        "inline": true,
+        "sha256": "1517a1d327d4cf5b1c0d0e6b141bbba646df64d7cef3b03721786ebe1101b09d",
+        "bytes": 1173
+      }
+    ]
+  }
+}

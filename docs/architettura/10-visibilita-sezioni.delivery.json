@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bf5bd192-f813-4dfe-a992-04173a4743f3",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\10-visibilita-sezioni.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\10-visibilita-sezioni.html",
+  "specification": {
+    "sha256": "a05ebeac40df99e34104f77adb722dc63b2f94fc38e052e51a39c5ddb4c8b766",
+    "bytes": 39846
+  },
+  "artifact": {
+    "sha256": "b344c4d556b0c3d08229925c615858683051f2bb65c7f570b8753052394693ce",
+    "bytes": 855209
+  }
+}

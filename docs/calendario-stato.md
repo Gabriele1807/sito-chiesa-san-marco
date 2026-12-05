@@ -2,14 +2,14 @@
 
 > Incolla questo file nella chat che prepara i prompt. Descrive cosa esiste
 > oggi, cosa è aperto e le regole da rispettare. Dettagli tecnici completi:
-> `docs/calendario.md`. Ultimo aggiornamento: 9 novembre 2026, `feat/calendario-copto`
-> (6 commit avanti rispetto a `main` @ `374ae25`, non ancora uniti né pubblicati).
+> `docs/calendario.md`. Ultimo aggiornamento: 12 novembre 2026. `feat/calendario-copto`
+> è stato unito in `main` (merge `7d40132`) e poi pubblicato; il dock dinamico in `e1c4b9e`.
 
 ## Contesto
 - Sito della Chiesa copta ortodossa San Marco: Next.js 16 (App Router, Turbopack),
   React 19, next-intl (it/ar), MongoDB, deploy su Vercel da `main`.
 - Il calendario è il "motore" per le future letture del giorno.
-- Branch di lavoro: `feat/calendario-copto` (avanti rispetto a `main`, vedi sotto).
+- Branch di lavoro: `main` (il branch `feat/calendario-copto` è già unito).
 
 ## Fasi completate (tutte su `main`)
 | Commit | Contenuto |
@@ -21,7 +21,7 @@
 | `6703f8e` | Documentazione `docs/calendario.md` |
 | `11ed8f8` | Nuovi nomi dei mesi (Tut … Nassi) |
 
-## Fasi su `feat/calendario-copto` (non ancora su `main`)
+## Fasi di `feat/calendario-copto` (unite in `main` con `7d40132`)
 | Commit | Contenuto |
 |---|---|
 | `9167929`, `7b8549a` | Confronto con l'algoritmo alternativo: script `scripts/confronto-algoritmi/` e rapporto `docs/confronto-algoritmi.md` (nessuna differenza su 1-9999) |

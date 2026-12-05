@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "01e7f513-a06b-4102-8b66-d023c846e5fb",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\20-pwa.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\20-pwa.html",
+  "specification": {
+    "sha256": "566c84434a1d445aecfba76e6aabe0ac8f8e3d55e8702647ac29c54436325480",
+    "bytes": 39092
+  },
+  "artifact": {
+    "sha256": "fc097f88cb1efd2fb742203c66debd05b4545affecf44b38fb0933f68008bcfa",
+    "bytes": 853115
+  }
+}

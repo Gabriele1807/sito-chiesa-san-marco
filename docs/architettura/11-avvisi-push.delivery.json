@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "fe670503-729b-450f-8afc-70ea5b05bf36",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\11-avvisi-push.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\11-avvisi-push.html",
+  "specification": {
+    "sha256": "cc0c37f9de579f27bfe36392876e6c65c2569f048a4977d7f4a3a610ff204ad6",
+    "bytes": 39806
+  },
+  "artifact": {
+    "sha256": "04617e460e62d8c5f2eac07cae4f667ee8918c8a490df7ce97420498c29fe109",
+    "bytes": 852539
+  }
+}

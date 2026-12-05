@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "890f596c-8bcb-4031-9de9-e2e3b5d51487",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\src\\16-pannello-admin.json",
+  "output": "C:\\Users\\Gabriele\\Downloads\\sito-v5\\sito-chiesa-san-marco\\docs\\architettura\\16-pannello-admin.html",
+  "specification": {
+    "sha256": "83ee831a4afc5798c177bd2bd18b9d26849d3f2b21adf3f998e596178d00635f",
+    "bytes": 47566
+  },
+  "artifact": {
+    "sha256": "d148608a6575fbfb491bf38062f304a1b68874a86112faae5e7d6169518d9b09",
+    "bytes": 932868
+  }
+}
