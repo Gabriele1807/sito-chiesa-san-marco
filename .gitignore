@@ -61,3 +61,6 @@ env.setup-istruzioni.md
 /blob-report/
 /playwright/.cache/
 /.next-test/
+
+# Grafo del codice (graphify): file generati, si rigenerano con `graphify update .`
+/graphify-out/
