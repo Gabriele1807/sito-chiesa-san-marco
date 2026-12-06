@@ -19,6 +19,7 @@ import PwaManager from "@/components/pwa/PwaManager";
 import CookieBanner from "@/components/consent/CookieBanner";
 import { EARLY_INSTALL_PROMPT_SCRIPT } from "@/components/pwa/early-install-script";
 import { DOCK_COMPACT_SCRIPT } from "@/components/sidebar/dock-compact-script";
+import { getLegalEntity } from "@/lib/site-content/data";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -130,7 +131,7 @@ export const viewport: Viewport = {
 // JSON-LD (schema.org) per la scheda locale/religiosa: aiuta i motori di
 // ricerca a mostrare indirizzo e orari nella ricerca senza dover fare
 // scraping del testo della pagina.
-const structuredData = {
+const buildStructuredData = (sameAs: string[]) => ({
   "@context": "https://schema.org",
   "@type": "PlaceOfWorship",
   name: SITE_NAME,
@@ -143,11 +144,8 @@ const structuredData = {
     postalCode: "20121",
     addressCountry: "IT",
   },
-  sameAs: [
-    "https://www.facebook.com/people/Chiesa-di-San-Marco/61556571205312/",
-    "https://www.youtube.com/@SanMarco-Milano",
-  ],
-};
+  sameAs,
+});
 
 export default async function RootLayout({
   children,
@@ -156,6 +154,8 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const messages = await getMessages();
+  const entity = await getLegalEntity();
+  const structuredData = buildStructuredData([entity.facebookUrl, entity.youtubeUrl]);
   // Nonce della CSP generato in src/proxy.ts: gli script inline qui sotto
   // non sono di Next.js e vanno marcati a mano.
   const nonce = (await headers()).get("x-nonce") ?? undefined;

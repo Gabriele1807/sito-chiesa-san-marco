@@ -31,5 +31,8 @@ export function buildLegalEntity(base: LegalEntity, overrides: Overrides, itMess
     vatNumber: resolveEntityValue("ente.vatNumber", overrides, base.vatNumber),
     pec: resolveEntityValue("ente.pec", overrides, base.pec),
     legalRepresentative: resolveEntityValue("ente.legalRepresentative", overrides, base.legalRepresentative),
+    facebookUrl: resolveEntityValue("ente.facebookUrl", overrides, base.facebookUrl),
+    youtubeUrl: resolveEntityValue("ente.youtubeUrl", overrides, base.youtubeUrl),
+    mapsUrl: resolveEntityValue("ente.mapsUrl", overrides, base.mapsUrl),
   };
 }

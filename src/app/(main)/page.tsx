@@ -11,6 +11,7 @@ import NextCelebrationCard from "@/components/NextCelebrationCard";
 import CalendarioHomeCard from "@/components/calendario/CalendarioHomeCard";
 import OrariTable from "@/components/OrariTable";
 import YouTubeLiveSection from "@/components/YouTubeLiveSection";
+import { getLegalEntity } from "@/lib/site-content/data";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CopticCross } from "@/components/ornament/Ornament";
 import SectionHeading from "@/components/ornament/SectionHeading";
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [t, tOrari, tCommon, locale, preghiere, eventi, orari] = await Promise.all([
+  const [t, tOrari, tCommon, locale, preghiere, eventi, orari, entity] = await Promise.all([
     getTranslations("home"),
     getTranslations("orari"),
     getTranslations("common"),
@@ -30,6 +31,7 @@ export default async function HomePage() {
     getPreghiere(),
     getEventi(),
     getOrari(),
+    getLegalEntity(),
   ]);
 
   const now = new Date();
@@ -194,7 +196,7 @@ export default async function HomePage() {
           </div>
 
           <div id="live" className="min-w-0">
-            <YouTubeLiveSection />
+            <YouTubeLiveSection channelUrl={entity.youtubeUrl} />
           </div>
         </div>
       </section>

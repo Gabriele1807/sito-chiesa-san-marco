@@ -37,7 +37,14 @@ export interface FieldGroup {
   sensitive: boolean;
 }
 
-export type EntityField = "taxCode" | "vatNumber" | "pec" | "legalRepresentative";
+export type EntityField =
+  | "taxCode"
+  | "vatNumber"
+  | "pec"
+  | "legalRepresentative"
+  | "facebookUrl"
+  | "youtubeUrl"
+  | "mapsUrl";
 
 export interface FieldDef {
   /** Identificativo stabile salvato nel database (per i testi è il percorso in messages). */
@@ -117,11 +124,12 @@ function entity(
   label: string,
   type: FieldType,
   maxLen: number,
-  hint?: string
+  hint?: string,
+  group: GroupId = "ente"
 ): FieldDef {
   return {
     key: `ente.${field}`,
-    group: "ente",
+    group,
     label,
     type,
     maxLen,
@@ -153,6 +161,9 @@ export const FIELDS: readonly FieldDef[] = [
   msg("contatti.emailDesc", "contatti", "Descrizione del contatto email", "textarea", 300),
   msg("contatti.telefonoDesc", "contatti", "Descrizione del contatto telefonico", "textarea", 300),
   msg("contatti.indirizzoDesc", "contatti", "Descrizione \"Dove siamo\"", "textarea", 300),
+  entity("facebookUrl", "Pagina Facebook (indirizzo web)", "url", 300, "Deve iniziare con https://", "contatti"),
+  entity("youtubeUrl", "Canale YouTube (indirizzo web)", "url", 300, "Deve iniziare con https://", "contatti"),
+  entity("mapsUrl", "Mappa e indicazioni (indirizzo web)", "url", 300, "Il collegamento a Google Maps della sede.", "contatti"),
   msg("contatti.facebookDesc", "contatti", "Descrizione della pagina Facebook", "text", 160),
   msg("contatti.youtubeDesc", "contatti", "Descrizione del canale YouTube", "textarea", 300),
 

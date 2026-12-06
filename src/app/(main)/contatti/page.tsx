@@ -5,6 +5,7 @@ import { CopticCross } from "@/components/ornament/Ornament";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import ConsentGate from "@/components/consent/ConsentGate";
 import SectionHeading from "@/components/ornament/SectionHeading";
+import { getLegalEntity } from "@/lib/site-content/data";
 
 export const revalidate = 60;
 
@@ -12,12 +13,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("contatti", "titolo", "sottotitolo", "/contatti");
 }
 
-const EMAIL = "info@sanmarcocopti.it";
-const ADDRESS_MAPS_URL = "https://maps.app.goo.gl/fUqwmy5ZGXMidqWf8";
-const FACEBOOK_URL = "https://www.facebook.com/people/Chiesa-di-San-Marco/61556571205312/";
-
 export default async function ContattiPage() {
-  const t = await getTranslations("contatti");
+  const [t, entity] = await Promise.all([getTranslations("contatti"), getLegalEntity()]);
+  // Email e collegamenti si modificano da Admin → Personalizzazione.
+  const EMAIL = t("emailIndirizzo");
+  const ADDRESS_MAPS_URL = entity.mapsUrl;
+  const FACEBOOK_URL = entity.facebookUrl;
 
   return (
     <div className="space-y-14 text-foreground">

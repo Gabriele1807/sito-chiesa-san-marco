@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import LegalDocument, { type LegalDocumentCopy } from "@/components/legal/LegalDocument";
-import { LEGAL_ENTITY, legalIdentifiers } from "@/lib/legal-entity";
+import { legalIdentifiers, type LegalEntity } from "@/lib/legal-entity";
+import { getLegalEntity } from "@/lib/site-content/data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("legal", "privacyTitle", "privacyDescription", "/privacy");
@@ -10,17 +11,20 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const UPDATED_AT = "2026-12-06";
 
-// Dati fiscali dell'ente: mostrati solo se compilati in src/lib/legal-entity.ts.
-const IDS = legalIdentifiers();
-const IDS_SUFFIX = IDS.length > 0 ? ` (${IDS.join(", ")})` : "";
-const REP_IT = LEGAL_ENTITY.legalRepresentative
-  ? ` Legale rappresentante: ${LEGAL_ENTITY.legalRepresentative}.`
-  : "";
-const REP_AR = LEGAL_ENTITY.legalRepresentative
-  ? ` الممثل القانوني: ${LEGAL_ENTITY.legalRepresentative}.`
-  : "";
+// Dati dell'ente: letti a ogni richiesta (valori del codice + modifiche di Admin →
+// Personalizzazione), gli stessi del piè di pagina. I campi vuoti non compaiono.
+function entityContext(entity: LegalEntity) {
+  const ids = legalIdentifiers(entity);
+  return {
+    entity,
+    idsSuffix: ids.length > 0 ? ` (${ids.join(", ")})` : "",
+    repIt: entity.legalRepresentative ? ` Legale rappresentante: ${entity.legalRepresentative}.` : "",
+    repAr: entity.legalRepresentative ? ` الممثل القانوني: ${entity.legalRepresentative}.` : "",
+  };
+}
+type EntityContext = ReturnType<typeof entityContext>;
 
-const IT_COPY: LegalDocumentCopy = {
+const itCopy = ({ entity, idsSuffix, repIt }: EntityContext): LegalDocumentCopy => ({
   eyebrow: "Informativa",
   title: "Informativa sulla privacy",
   updatedLabel: "Ultimo aggiornamento",
@@ -32,7 +36,7 @@ const IT_COPY: LegalDocumentCopy = {
       id: "titolare",
       title: "Titolare del trattamento",
       paragraphs: [
-        `Il titolare del trattamento è la ${LEGAL_ENTITY.name}${IDS_SUFFIX}, ${LEGAL_ENTITY.address}.${REP_IT} Per qualsiasi domanda sui tuoi dati o per esercitare i tuoi diritti puoi scrivere a ${LEGAL_ENTITY.email}.`,
+        `Il titolare del trattamento è la ${entity.name}${idsSuffix}, ${entity.address}.${repIt} Per qualsiasi domanda sui tuoi dati o per esercitare i tuoi diritti puoi scrivere a ${entity.email}.`,
         "Non è stato designato un Responsabile della protezione dei dati (DPO), perché non ricorrono i casi di nomina obbligatoria previsti dall'art. 37 GDPR.",
       ],
     },
@@ -143,9 +147,9 @@ const IT_COPY: LegalDocumentCopy = {
     },
   ],
   related: { href: "/cookie-policy", label: "Leggi la Cookie policy" },
-};
+});
 
-const AR_COPY: LegalDocumentCopy = {
+const arCopy = ({ entity, idsSuffix, repAr }: EntityContext): LegalDocumentCopy => ({
   eyebrow: "إشعار",
   title: "سياسة الخصوصية",
   updatedLabel: "آخر تحديث",
@@ -157,7 +161,7 @@ const AR_COPY: LegalDocumentCopy = {
       id: "titolare",
       title: "الجهة المسؤولة عن المعالجة",
       paragraphs: [
-        `الجهة المسؤولة عن معالجة البيانات هي كنيسة القديس مرقس القبطية الأرثوذكسية – ميلانو${IDS_SUFFIX}، ${LEGAL_ENTITY.address}.${REP_AR} لأي استفسار بخصوص بياناتك أو لممارسة حقوقك يمكنك الكتابة إلى ${LEGAL_ENTITY.email}.`,
+        `الجهة المسؤولة عن معالجة البيانات هي كنيسة القديس مرقس القبطية الأرثوذكسية – ميلانو${idsSuffix}، ${entity.address}.${repAr} لأي استفسار بخصوص بياناتك أو لممارسة حقوقك يمكنك الكتابة إلى ${entity.email}.`,
         "لم يُعيَّن مسؤول عن حماية البيانات (DPO) لأن حالات التعيين الإلزامي المنصوص عليها في المادة 37 من اللائحة الأوروبية غير متوفرة.",
       ],
     },
@@ -270,13 +274,14 @@ const AR_COPY: LegalDocumentCopy = {
   languageNotice:
     "هذه ترجمة لتسهيل الاطلاع. في حال وجود أي اختلاف، تكون النسخة الإيطالية هي المرجع.",
   related: { href: "/cookie-policy", label: "اقرأ سياسة ملفات تعريف الارتباط" },
-};
+});
 
 export default async function PrivacyPage() {
-  const locale = await getLocale();
+  const [locale, entity] = await Promise.all([getLocale(), getLegalEntity()]);
+  const ctx = entityContext(entity);
   return (
     <LegalDocument
-      copy={locale === "ar" ? AR_COPY : IT_COPY}
+      copy={locale === "ar" ? arCopy(ctx) : itCopy(ctx)}
       updatedAt={UPDATED_AT}
       locale={locale}
     />

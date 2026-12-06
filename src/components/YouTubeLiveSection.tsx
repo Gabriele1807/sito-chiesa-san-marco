@@ -7,7 +7,7 @@ import { Youtube, Play, Bell } from "lucide-react";
 import ConsentGate from "@/components/consent/ConsentGate";
 import { useConsent } from "@/lib/consent";
 
-const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@SanMarco-Milano";
+const DEFAULT_YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@SanMarco-Milano";
 
 interface YouTubeVideo {
   id: string;
@@ -40,7 +40,13 @@ interface YouTubeData {
  * - Impaginazione decisa dalla larghezza della sezione (container query):
  *   testo e video affiancati solo da @4xl, così a 1024px non si schiacciano.
  */
-export default function YouTubeLiveSection() {
+export default function YouTubeLiveSection({
+  channelUrl = DEFAULT_YOUTUBE_CHANNEL_URL,
+}: {
+  /** Indirizzo del canale (modificabile da Admin → Personalizzazione). */
+  channelUrl?: string;
+}) {
+  const YOUTUBE_CHANNEL_URL = channelUrl;
   const t = useTranslations("contatti");
   const locale = useLocale();
   const numberLocale = locale === "ar" ? "ar-EG" : "it-IT";

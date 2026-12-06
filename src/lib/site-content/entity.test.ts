@@ -50,6 +50,20 @@ describe("buildLegalEntity", () => {
     expect(e.pec).toBe("");
   });
 
+  it("i collegamenti web si modificano solo con indirizzi https validi", () => {
+    const e = buildLegalEntity(
+      LEGAL_ENTITY,
+      {
+        "ente.facebookUrl": { it: "https://www.facebook.com/nuova" },
+        "ente.youtubeUrl": { it: "javascript:alert(1)" },
+      },
+      it_
+    );
+    expect(e.facebookUrl).toBe("https://www.facebook.com/nuova");
+    expect(e.youtubeUrl).toBe(LEGAL_ENTITY.youtubeUrl);
+    expect(e.mapsUrl).toBe(LEGAL_ENTITY.mapsUrl);
+  });
+
   it("senza dati compilati legalIdentifiers non restituisce nulla", () => {
     expect(legalIdentifiers(LEGAL_ENTITY)).toEqual([]);
   });

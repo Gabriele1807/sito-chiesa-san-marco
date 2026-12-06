@@ -1,206 +1,200 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { FooterAccordion } from "./FooterAccordion";
 import HashLink from "./HashLink";
 import InstallAppButton from "./pwa/InstallAppButton";
 import ManageCookiesButton from "./consent/ManageCookiesButton";
-import { LEGAL_ENTITY, legalIdentifiers } from "@/lib/legal-entity";
-import Image from "next/image";
+import { getLegalEntity } from "@/lib/site-content/data";
 
-const ADDRESS_MAPS_URL = "https://maps.app.goo.gl/fUqwmy5ZGXMidqWf8";
-const FACEBOOK_URL = "https://www.facebook.com/people/Chiesa-di-San-Marco/61556571205312/";
-const YOUTUBE_URL = "https://www.youtube.com/@SanMarco-Milano";
+/** Numero per il collegamento tel:, senza spazi e simboli (il testo mostrato resta com'è). */
+function telHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
 
+/**
+ * Piè di pagina: identità dell'ente, sede e contatti, navigazione essenziale,
+ * social, collegamenti legali. I testi e i dati (denominazione, sede, C.F.,
+ * PEC, contatti, collegamenti) arrivano dai messaggi e da getLegalEntity(),
+ * quindi si modificano da Admin → Personalizzazione. I campi vuoti non
+ * compaiono. Nessun blocco promozionale né pulsante: chi cerca gli orari li
+ * trova nel menu e nella home.
+ */
 export default async function Footer() {
-  const [tCommon, tFooter, tNav, tContact, tLegal] = await Promise.all([
+  const [tCommon, tFooter, tNav, tContact, tLegal, entity] = await Promise.all([
     getTranslations("common"),
     getTranslations("footer"),
     getTranslations("nav"),
     getTranslations("contatti"),
     getTranslations("legal"),
+    getLegalEntity(),
   ]);
 
-  const identifiers = legalIdentifiers();
-
-  // Cornice di chiusura: tela beige, filetti in marrone caldo, rubriche e
-  // collegamenti in bordeaux, testo in inchiostro (mai sotto il 70%).
   const heading = "rubric";
   const goldLink =
-    "inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-0";
+    "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-0";
+  const dt = "text-xs text-foreground/70";
+  const dd = "text-[0.9375rem] text-foreground/85";
 
-  const brand = (
-    <div className="flex items-center gap-4">
-      {/* Il logo della chiesa così com'è: non si ricolora né si ridisegna */}
-      <Image
-        src="/logo-san-marco.png"
-        alt={tCommon("logoAlt")}
-        width={72}
-        height={71}
-        className="h-[71px] w-[72px] shrink-0"
-      />
-      <div className="min-w-0">
-        <p className="font-display text-xl leading-snug text-foreground">{tCommon("nomeChiesa")}</p>
-        <p className="mt-0.5 text-sm text-foreground/70">{tFooter("aboutTitle")}</p>
-      </div>
-    </div>
-  );
+  const email = tContact("emailIndirizzo");
+  const phone = tContact("telefonoNumero");
+  const hours = tContact("telefonoOrari");
 
-  const quickLinks = (
-    <>
-      <Link href="/" className="footer-link">
-        {tNav("home")}
-      </Link>
-      <HashLink href="/#orari" className="footer-link">
-        {tNav("orari")}
-      </HashLink>
-      <Link href="/video-corsi" className="footer-link">
-        {tNav("videoCorsi")}
-      </Link>
-      <Link href="/eventi" className="footer-link">
-        {tNav("eventi")}
-      </Link>
-      <Link href="/libreria" className="footer-link">
-        {tNav("libreria")}
-      </Link>
-      <Link href="/icone" className="footer-link">
-        {tNav("icone")}
-      </Link>
-      <Link href="/chi-siamo" className="footer-link">
-        {tNav("chiSiamo")}
-      </Link>
-    </>
-  );
+  const ids: Array<[string, string]> = [];
+  if (entity.taxCode) ids.push([tFooter("taxCode"), entity.taxCode]);
+  if (entity.vatNumber) ids.push([tFooter("vatNumber"), entity.vatNumber]);
+  if (entity.legalRepresentative) ids.push([tFooter("legalRepresentative"), entity.legalRepresentative]);
 
-  const social = (
-    <>
-      <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
-        {tFooter("facebook")}
-      </a>
-      <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
-        {tFooter("youtube")}
-      </a>
-    </>
-  );
-
-  const contacts = (
-    <address className="space-y-1.5 text-[0.9375rem] not-italic text-foreground/80">
-      <p>{tContact("indirizzoVia")}</p>
-      <p>{tContact("indirizzo2")}</p>
-      <p>{tContact("emailIndirizzo")}</p>
-      <p dir="ltr" className="text-start">{tContact("telefonoNumero")}</p>
-    </address>
-  );
+  const year = new Date().getFullYear();
+  const srExternal = <span className="sr-only"> {tFooter("externalLink")}</span>;
 
   return (
     <footer className="binding footer-clearance mt-20">
       <div className="mx-auto max-w-6xl px-6 pt-12 pb-6 sm:px-8 lg:px-10 lg:pt-14 lg:pb-8">
         <div className="rule-double mb-10 text-gilt/45" aria-hidden="true" />
 
-        {/* Desktop Layout (lg e superiori) */}
-        <div className="hidden gap-12 lg:grid lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="space-y-5">
-            {brand}
-            <p className="max-w-sm text-[0.9375rem] leading-relaxed text-foreground/80">{tFooter("aboutText")}</p>
-            <div className="flex flex-wrap gap-2.5">
-              <HashLink href="/#orari" className="btn-primary">
-                {tFooter("orariCta")}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.8fr_0.7fr] lg:gap-12">
+          {/* Ente */}
+          <section aria-labelledby="footer-ente" className="space-y-4">
+            <div className="flex items-center gap-4">
+              {/* Il logo della chiesa così com'è: non si ricolora né si ridisegna */}
+              <Image
+                src="/logo-san-marco.png"
+                alt={tCommon("logoAlt")}
+                width={72}
+                height={71}
+                className="h-[71px] w-[72px] shrink-0"
+              />
+              <div className="min-w-0">
+                <h2 id="footer-ente" className="font-display text-xl leading-snug text-foreground">
+                  {tCommon("nomeChiesa")}
+                </h2>
+              </div>
+            </div>
+            {ids.length > 0 && (
+              <dl className="space-y-1.5">
+                {ids.map(([label, value]) => (
+                  <div key={label}>
+                    <dt className={dt}>{label}</dt>
+                    <dd className={dd}>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
+
+          {/* Sede e contatti */}
+          <section aria-labelledby="footer-contatti" className="space-y-4">
+            <h2 id="footer-contatti" className={heading}>
+              {tFooter("contactTitle")}
+            </h2>
+            <address className="space-y-0.5 text-[0.9375rem] not-italic text-foreground/85">
+              <p className={dt}>{tFooter("sedeTitle")}</p>
+              <p>{tContact("indirizzoVia")}</p>
+              <p>{tContact("indirizzo2")}</p>
+              <p>{tContact("indirizzo3")}</p>
+            </address>
+            <a href={entity.mapsUrl} target="_blank" rel="noopener noreferrer" className={goldLink}>
+              {tContact("indicazioniButton")}
+              {srExternal}
+            </a>
+            <dl className="space-y-1.5">
+              <div>
+                <dt className={dt}>{tFooter("emailLabel")}</dt>
+                <dd className={dd}>
+                  <a href={`mailto:${email}`} className="footer-link break-all">
+                    {email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className={dt}>{tFooter("phoneLabel")}</dt>
+                <dd className={dd}>
+                  <a href={telHref(phone)} dir="ltr" className="footer-link inline-block text-start">
+                    {phone}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className={dt}>{tFooter("hoursLabel")}</dt>
+                <dd className={dd}>{hours}</dd>
+              </div>
+              {entity.pec && (
+                <div>
+                  <dt className={dt}>{tFooter("pecLabel")}</dt>
+                  <dd className={dd}>
+                    <a href={`mailto:${entity.pec}`} className="footer-link break-all">
+                      {entity.pec}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </section>
+
+          {/* Navigazione essenziale */}
+          <nav aria-labelledby="footer-naviga" className="space-y-3">
+            <h2 id="footer-naviga" className={heading}>
+              {tFooter("quickLinksTitle")}
+            </h2>
+            <div className="grid gap-1.5 text-[0.9375rem]">
+              <HashLink href="/#orari" className="footer-link">
+                {tNav("orari")}
               </HashLink>
-              <Link href="/contatti" className="btn-secondary">
+              <Link href="/calendario" className="footer-link">
+                {tNav("calendario")}
+              </Link>
+              <Link href="/preghiere" className="footer-link">
+                {tNav("preghiere")}
+              </Link>
+              <Link href="/eventi" className="footer-link">
+                {tNav("eventi")}
+              </Link>
+              <Link href="/chi-siamo" className="footer-link">
+                {tNav("chiSiamo")}
+              </Link>
+              <Link href="/contatti" className="footer-link">
                 {tNav("contatti")}
               </Link>
             </div>
-          </div>
+          </nav>
 
-          <div className="space-y-3">
-            <p className={heading}>{tFooter("orariTitle")}</p>
-            <p className="text-[0.9375rem] leading-relaxed text-foreground/80">{tFooter("orariDesc")}</p>
-            <HashLink href="/#orari" className={goldLink}>
-              {tFooter("orariCta")}
-            </HashLink>
-          </div>
-
-          <div className="space-y-3">
-            <p className={heading}>{tNav("contatti")}</p>
-            {contacts}
-            <a href={ADDRESS_MAPS_URL} target="_blank" rel="noopener noreferrer" className={goldLink}>
-              {tContact("indicazioniButton")}
-            </a>
-          </div>
-
-          <div className="space-y-3">
-            <p className={heading}>{tFooter("quickLinksTitle")}</p>
-            <nav className="grid gap-1.5 text-[0.9375rem]">{quickLinks}</nav>
-            <div className="pt-4">
-              <p className={`${heading} mb-2`}>{tFooter("socialTitle")}</p>
-              <div className="flex items-center gap-4 text-[0.9375rem]">{social}</div>
+          {/* Social */}
+          <section aria-labelledby="footer-social" className="space-y-3">
+            <h2 id="footer-social" className={heading}>
+              {tFooter("socialTitle")}
+            </h2>
+            <div className="grid gap-1.5 text-[0.9375rem]">
+              <a href={entity.facebookUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
+                {tFooter("facebook")}
+                {srExternal}
+              </a>
+              <a href={entity.youtubeUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
+                {tFooter("youtube")}
+                {srExternal}
+              </a>
             </div>
-          </div>
+          </section>
         </div>
 
-        {/* Mobile/Tablet Layout (< lg) */}
-        <div className="lg:hidden">
-          <div className="space-y-5 border-b border-gilt/30 pb-6">
-            {brand}
-            <p className="text-[0.9375rem] leading-relaxed text-foreground/80">{tFooter("aboutText")}</p>
-            <div className="flex flex-wrap gap-2.5">
-              <HashLink href="/#orari" className="btn-primary">
-                {tFooter("orariCta")}
-              </HashLink>
-              <Link href="/contatti" className="btn-secondary">
-                {tNav("contatti")}
-              </Link>
-            </div>
-          </div>
-
-          <FooterAccordion title={tFooter("orariTitle")}>
-            <p className="text-[0.9375rem] leading-relaxed text-foreground/80">{tFooter("orariDesc")}</p>
-            <HashLink href="/#orari" className={goldLink}>
-              {tFooter("orariCta")}
-            </HashLink>
-          </FooterAccordion>
-
-          <FooterAccordion title={tNav("contatti")}>
-            {contacts}
-            <a href={ADDRESS_MAPS_URL} target="_blank" rel="noopener noreferrer" className={goldLink}>
-              {tContact("indicazioniButton")}
-            </a>
-          </FooterAccordion>
-
-          <FooterAccordion title={tFooter("quickLinksTitle")}>
-            <nav className="grid text-[0.9375rem]">{quickLinks}</nav>
-          </FooterAccordion>
-
-          <FooterAccordion title={tFooter("socialTitle")} isLast={true}>
-            <div className="flex items-center gap-5 text-[0.9375rem]">{social}</div>
-          </FooterAccordion>
-        </div>
-
-        {/* Footer Bottom - sempre presente */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gilt/30 pt-6 text-xs text-foreground/75 lg:flex-row lg:items-start">
-          <p className="text-center lg:text-start">{tCommon("copyright")}</p>
-          <nav
-            aria-label={`${tLegal("footerPrivacy")} · ${tLegal("footerTerms")} · ${tLegal("footerCookies")}`}
-            className="flex flex-wrap items-center justify-center gap-x-4"
-          >
+        {/* Barra finale: sempre presente */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gilt/30 pt-6 text-xs text-foreground/75 lg:flex-row">
+          <p className="text-center lg:text-start">
+            © {year} {tCommon("nomeChiesa")}. {tFooter("rights")}
+          </p>
+          <nav aria-label={tFooter("legalNavLabel")} className="flex flex-wrap items-center justify-center gap-x-4">
             <Link href="/privacy" className="footer-link">
               {tLegal("footerPrivacy")}
-            </Link>
-            <Link href="/termini" className="footer-link">
-              {tLegal("footerTerms")}
             </Link>
             <Link href="/cookie-policy" className="footer-link">
               {tLegal("footerCookies")}
             </Link>
+            <Link href="/termini" className="footer-link">
+              {tLegal("footerTerms")}
+            </Link>
             <ManageCookiesButton label={tLegal("manageCookies")} />
             <InstallAppButton className="footer-link gap-1.5" />
           </nav>
-          <p className="text-center lg:text-end">{tFooter("note")}</p>
         </div>
-        {identifiers.length > 0 && (
-          <p className="mt-4 text-center text-xs text-foreground/70">
-            {LEGAL_ENTITY.name} · {LEGAL_ENTITY.address} · {identifiers.join(" · ")}
-          </p>
-        )}
       </div>
     </footer>
   );

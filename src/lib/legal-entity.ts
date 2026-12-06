@@ -20,6 +20,10 @@ export const LEGAL_ENTITY = {
   pec: "",
   /** Legale rappresentante (es. parroco pro tempore) */
   legalRepresentative: "",
+  /** Collegamenti pubblici (modificabili dal pannello Personalizzazione) */
+  facebookUrl: "https://www.facebook.com/people/Chiesa-di-San-Marco/61556571205312/",
+  youtubeUrl: "https://www.youtube.com/@SanMarco-Milano",
+  mapsUrl: "https://maps.app.goo.gl/fUqwmy5ZGXMidqWf8",
 } as const;
 
 /** Dati dell'ente nella forma usata dalle pagine (valori predefiniti o modificati dal pannello). */
