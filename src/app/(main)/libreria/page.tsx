@@ -27,7 +27,7 @@ export default async function LibreriaPage() {
         {testi.map((testo, index) => (
           <Link key={testo.id} href={`/libreria/${testo.slug}`} className="group animate-fade-in-up block rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" style={{ animationDelay: `${index * 60}ms` }}>
             <div className="card-hover bg-surface rounded-[2px] overflow-hidden border border-border/70 h-full flex flex-col">
-              <div className="h-44 bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center overflow-hidden">
+              <div className="h-44 bg-surface-alt flex items-center justify-center overflow-hidden">
                 {testo.copertina ? (
                   <img
                     src={toGDriveImageUrl(testo.copertina)}

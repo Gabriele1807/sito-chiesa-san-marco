@@ -479,8 +479,8 @@ export default function ProfiloPage() {
       <div
         className={`relative overflow-hidden rounded-[2px] p-4 sm:p-6 text-white ${
           isAdmin
-            ? "bg-gradient-to-br from-gold to-gold-light"
-            : "bg-gradient-to-br from-primary to-primary-light"
+            ? "bg-gold"
+            : "bg-primary"
         }`}
       >
         <div aria-hidden className="texture-lattice pointer-events-none absolute inset-0 text-white/[0.06]" />
