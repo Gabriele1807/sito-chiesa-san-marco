@@ -31,7 +31,7 @@ export default async function Footer() {
 
   const heading = "rubric";
   const goldLink =
-    "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-0";
+    "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-6";
   const dt = "text-xs text-foreground/70";
   const dd = "text-[0.9375rem] text-foreground/85";
 

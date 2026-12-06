@@ -226,7 +226,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
                 onBlur={() => setErrors((er) => ({ ...er, [lang]: check(lang, values[lang]) }))}
                 aria-invalid={errors[lang] ? true : undefined}
                 aria-describedby={errors[lang] ? errId : undefined}
-                className={`${inputClass} ${readOnly ? "bg-foreground/5" : ""} ${errors[lang] ? "border-danger" : ""}`}
+                className={`${inputClass} max-lg:min-h-11 ${readOnly ? "bg-foreground/5" : ""} ${errors[lang] ? "border-danger" : ""}`}
               />
               <div className="mt-1 flex items-start justify-between gap-3 text-xs">
                 <p id={errId} role={errors[lang] ? "alert" : undefined} className="text-danger">
@@ -254,18 +254,18 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
 
       <div className="flex flex-wrap items-center gap-2">
         {!readOnly && (
-          <button type="submit" className={primaryButton} aria-busy={saving}>
+          <button type="submit" className={`${primaryButton} max-lg:min-h-11`} aria-busy={saving}>
             {saving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Save className="h-4 w-4" aria-hidden />}
             {saving ? "Salvataggio…" : "Salva"}
           </button>
         )}
         {!readOnly && modified && (
-          <button type="button" onClick={() => setConfirmReset(true)} className={secondaryButton}>
+          <button type="button" onClick={() => setConfirmReset(true)} className={`${secondaryButton} max-lg:min-h-11`}>
             <RotateCcw className="h-4 w-4" aria-hidden />
             Ripristina predefinito
           </button>
         )}
-        <button type="button" onClick={toggleHistory} aria-expanded={historyOpen} className={secondaryButton}>
+        <button type="button" onClick={toggleHistory} aria-expanded={historyOpen} className={`${secondaryButton} max-lg:min-h-11`}>
           <History className="h-4 w-4" aria-hidden />
           Cronologia
         </button>
@@ -291,7 +291,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
                     <button
                       type="button"
                       onClick={() => restoreVersion(h)}
-                      className="text-gold mt-2 text-xs font-semibold underline underline-offset-2"
+                      className="text-gold -mx-1 mt-1 inline-flex min-h-11 items-center px-1 text-sm font-semibold underline underline-offset-2 lg:min-h-8"
                     >
                       Torna alla versione “Prima”
                     </button>

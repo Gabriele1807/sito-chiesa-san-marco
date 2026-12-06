@@ -317,9 +317,9 @@ a {
     @apply inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
   }
 
-  /* Footer links: 44px touch rows on phones, compact list on desktop. */
+  /* Footer links: 44px touch rows on phones, compact list (min. 24px, WCAG 2.5.8) on desktop. */
   .footer-link {
-    @apply inline-flex min-h-11 items-center text-foreground/75 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-0;
+    @apply inline-flex min-h-11 items-center text-foreground/75 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-6;
   }
 
   .btn-option-card {
