@@ -1,8 +1,16 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { withHash } from "@/lib/url-state";
+
+/** Chi sta dentro la sezione può chiuderla (es. dopo aver scelto una festa dall'elenco). */
+const ExpandableSectionContext = createContext<{ close: () => void } | null>(null);
+
+/** `null` fuori da una ExpandableSection. */
+export function useExpandableSection() {
+  return useContext(ExpandableSectionContext);
+}
 
 /**
  * Sezione che si espande al clic e scorre fino a sé.
@@ -14,6 +22,9 @@ import { withHash } from "@/lib/url-state";
  * - All'apertura la sezione scorre in cima alla vista (`smooth`, `auto` con
  *   `prefers-reduced-motion`); il margine `scroll-mt-24` lascia spazio alla
  *   barra superiore.
+ * - Chi sta dentro può chiuderla con `useExpandableSection().close()`: la
+ *   chiusura è immediata (senza animazione) perché chi la chiede sta per
+ *   scorrere altrove e non deve inseguire un contenuto che si sposta.
  * - L'indirizzo segue la sezione: `#id` mentre è aperta. Un indirizzo con
  *   `#id` (anche dopo un redirect) la apre e scorre fino a lei.
  */
@@ -37,9 +48,11 @@ export default function ExpandableSection({
   const sectionRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [instant, setInstant] = useState(false);
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   function reveal() {
+    setInstant(false);
     setMounted(true);
     setOpen(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,8 +61,17 @@ export default function ExpandableSection({
     );
   }
 
+  function close() {
+    setInstant(true);
+    setOpen(false);
+    if (window.location.hash === `#${id}`) {
+      window.history.replaceState(null, "", withHash(window.location.href, null));
+    }
+  }
+
   function toggle() {
     if (open) {
+      setInstant(false);
       setOpen(false);
       if (window.location.hash === `#${id}`) {
         window.history.replaceState(null, "", withHash(window.location.href, null));
@@ -74,6 +96,7 @@ export default function ExpandableSection({
   const panelId = `${uid}-panel`;
 
   return (
+    <ExpandableSectionContext.Provider value={{ close }}>
     <section
       id={id}
       ref={sectionRef}
@@ -110,7 +133,7 @@ export default function ExpandableSection({
         role="region"
         aria-labelledby={headingId}
         inert={!open}
-        className={`grid motion-safe:transition-[grid-template-rows] motion-safe:duration-300 ${
+        className={`grid ${instant ? "" : "motion-safe:transition-[grid-template-rows] motion-safe:duration-300"} ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
@@ -119,5 +142,6 @@ export default function ExpandableSection({
         </div>
       </div>
     </section>
+    </ExpandableSectionContext.Provider>
   );
 }

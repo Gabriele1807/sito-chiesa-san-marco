@@ -12,6 +12,7 @@ import { localJdn } from "@/lib/calendario/tz";
 import { jdnToCoptic } from "@/lib/calendario/coptic";
 import { nextLocalMidnight } from "@/lib/calendario/today";
 import { withSearchParam } from "@/lib/url-state";
+import { useExpandableSection } from "@/components/ExpandableSection";
 import { COPTIC_YEAR_MAX, COPTIC_YEAR_MIN, parseCopticYearParam } from "@/lib/calendario/params";
 import {
   buildCopticYearCalendar,
@@ -41,6 +42,10 @@ const KIND_STYLE: Record<YearEntryKind, { date: string; badge: string }> = {
 
 const dayHref = (day: DayRef) => `/calendario?data=${isoKeyOfJdn(day.jdn)}`;
 
+/** Clic normale (non in nuova scheda o finestra): serve a chiudere l'elenco. */
+const isPlainClick = (e: React.MouseEvent) =>
+  e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+
 /**
  * Elenco di feste, digiuni e periodi di un anno copto, con selettore
  * dell'anno. Il calcolo è nel browser e non dipende dal database (la
@@ -57,6 +62,7 @@ export default function FesteAnno({
   const t = useTranslations("calendario");
   const locale = useLocale();
   const id = useId();
+  const section = useExpandableSection();
 
   const config = useMemo<CalendarConfig>(
     () => ({ feasts: initialConfig.feasts, rules: initialConfig.rules }),
@@ -213,6 +219,8 @@ export default function FesteAnno({
                   <li key={e.key}>
                     <Link
                       href={dayHref(e.start)}
+                      scroll={false}
+                      onClick={(ev) => isPlainClick(ev) && section?.close()}
                       className={`flex items-start gap-4 px-2 py-3.5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
                         isNext ? "bg-accent/[0.06] hover:bg-accent/[0.1]" : "hover:bg-surface-alt"
                       } ${status === "passata" ? "grayscale" : ""}`}
@@ -289,6 +297,8 @@ export default function FesteAnno({
                       p.day && (
                         <Link
                           href={dayHref(p.day)}
+                          scroll={false}
+                          onClick={(ev) => isPlainClick(ev) && section?.close()}
                           className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                         >
                           <span className="text-foreground font-semibold">

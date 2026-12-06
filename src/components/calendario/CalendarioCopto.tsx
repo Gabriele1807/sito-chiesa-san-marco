@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   ChevronLeft,
@@ -152,6 +152,20 @@ export default function CalendarioCopto({
   function goToday() {
     if (clock) setManualFrom(nowMs(), clock.timeZone);
   }
+
+  // Aperta su una data precisa (clic su una festa dell'elenco, o indirizzo
+  // con ?data=): scorre fino alla scheda del giorno. Con un #frammento
+  // nell'indirizzo comanda il frammento.
+  useEffect(() => {
+    if (!initialDate || window.location.hash) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById(`${id}-day`)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
+    );
+    return () => cancelAnimationFrame(frame);
+    // Solo al montaggio: la pagina rimonta il componente a ogni cambio di ?data=.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function showCopticDay(date: YMD) {
     setManual({ date: toDateInput(date), time: "12:00" });
