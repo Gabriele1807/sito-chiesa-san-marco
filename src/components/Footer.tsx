@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import HashLink from "./HashLink";
 import InstallAppButton from "./pwa/InstallAppButton";
 import ManageCookiesButton from "./consent/ManageCookiesButton";
-import { getLegalEntity } from "@/lib/site-content/data";
+import { getHiddenKeys, getLegalEntity } from "@/lib/site-content/data";
 
 /** Numero per il collegamento tel:, senza spazi e simboli (il testo mostrato resta com'è). */
 function telHref(phone: string): string {
@@ -20,14 +20,17 @@ function telHref(phone: string): string {
  * trova nel menu e nella home.
  */
 export default async function Footer() {
-  const [tCommon, tFooter, tNav, tContact, tLegal, entity] = await Promise.all([
+  const [tCommon, tFooter, tNav, tContact, tLegal, entity, hiddenKeys] = await Promise.all([
     getTranslations("common"),
     getTranslations("footer"),
     getTranslations("nav"),
     getTranslations("contatti"),
     getTranslations("legal"),
     getLegalEntity(),
+    getHiddenKeys(),
   ]);
+  // Dati nascosti da Admin → Personalizzazione: non compaiono (il testo resta salvato).
+  const show = (key: string) => !hiddenKeys.has(key);
 
   const heading = "rubric";
   const goldLink =
@@ -40,10 +43,12 @@ export default async function Footer() {
   const hours = tContact("telefonoOrari");
 
   const ids: Array<[string, string]> = [];
-  if (entity.taxCode) ids.push([tFooter("taxCode"), entity.taxCode]);
-  if (entity.vatNumber) ids.push([tFooter("vatNumber"), entity.vatNumber]);
-  if (entity.legalRepresentative) ids.push([tFooter("legalRepresentative"), entity.legalRepresentative]);
+  if (entity.taxCode && show("ente.taxCode")) ids.push([tFooter("taxCode"), entity.taxCode]);
+  if (entity.vatNumber && show("ente.vatNumber")) ids.push([tFooter("vatNumber"), entity.vatNumber]);
+  if (entity.legalRepresentative && show("ente.legalRepresentative")) ids.push([tFooter("legalRepresentative"), entity.legalRepresentative]);
 
+  const showFacebook = show("ente.facebookUrl");
+  const showYoutube = show("ente.youtubeUrl");
   const year = new Date().getFullYear();
   const srExternal = <span className="sr-only"> {tFooter("externalLink")}</span>;
 
@@ -98,27 +103,33 @@ export default async function Footer() {
               {srExternal}
             </a>
             <dl className="space-y-1.5">
-              <div>
-                <dt className={dt}>{tFooter("emailLabel")}</dt>
-                <dd className={dd}>
-                  <a href={`mailto:${email}`} className="footer-link break-all">
-                    {email}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className={dt}>{tFooter("phoneLabel")}</dt>
-                <dd className={dd}>
-                  <a href={telHref(phone)} dir="ltr" className="footer-link inline-block text-start">
-                    {phone}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className={dt}>{tFooter("hoursLabel")}</dt>
-                <dd className={dd}>{hours}</dd>
-              </div>
-              {entity.pec && (
+              {show("contatti.emailIndirizzo") && (
+                <div>
+                  <dt className={dt}>{tFooter("emailLabel")}</dt>
+                  <dd className={dd}>
+                    <a href={`mailto:${email}`} className="footer-link break-all">
+                      {email}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {show("contatti.telefonoNumero") && (
+                <div>
+                  <dt className={dt}>{tFooter("phoneLabel")}</dt>
+                  <dd className={dd}>
+                    <a href={telHref(phone)} dir="ltr" className="footer-link inline-block text-start">
+                      {phone}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {show("contatti.telefonoOrari") && (
+                <div>
+                  <dt className={dt}>{tFooter("hoursLabel")}</dt>
+                  <dd className={dd}>{hours}</dd>
+                </div>
+              )}
+              {entity.pec && show("ente.pec") && (
                 <div>
                   <dt className={dt}>{tFooter("pecLabel")}</dt>
                   <dd className={dd}>
@@ -159,21 +170,27 @@ export default async function Footer() {
           </nav>
 
           {/* Social */}
+          {(showFacebook || showYoutube) && (
           <section aria-labelledby="footer-social" className="space-y-3">
             <h2 id="footer-social" className={heading}>
               {tFooter("socialTitle")}
             </h2>
             <div className="grid gap-1.5 text-[0.9375rem]">
-              <a href={entity.facebookUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
-                {tFooter("facebook")}
-                {srExternal}
-              </a>
-              <a href={entity.youtubeUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
-                {tFooter("youtube")}
-                {srExternal}
-              </a>
+              {showFacebook && (
+                <a href={entity.facebookUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
+                  {tFooter("facebook")}
+                  {srExternal}
+                </a>
+              )}
+              {showYoutube && (
+                <a href={entity.youtubeUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
+                  {tFooter("youtube")}
+                  {srExternal}
+                </a>
+              )}
             </div>
           </section>
+          )}
         </div>
 
         {/* Barra finale: sempre presente */}

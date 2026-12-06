@@ -19,7 +19,7 @@ import PwaManager from "@/components/pwa/PwaManager";
 import CookieBanner from "@/components/consent/CookieBanner";
 import { EARLY_INSTALL_PROMPT_SCRIPT } from "@/components/pwa/early-install-script";
 import { DOCK_COMPACT_SCRIPT } from "@/components/sidebar/dock-compact-script";
-import { getLegalEntity } from "@/lib/site-content/data";
+import { getHiddenKeys, getLegalEntity } from "@/lib/site-content/data";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -154,8 +154,13 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const messages = await getMessages();
-  const entity = await getLegalEntity();
-  const structuredData = buildStructuredData([entity.facebookUrl, entity.youtubeUrl]);
+  const [entity, hiddenKeys] = await Promise.all([getLegalEntity(), getHiddenKeys()]);
+  const structuredData = buildStructuredData(
+    [
+      hiddenKeys.has("ente.facebookUrl") ? "" : entity.facebookUrl,
+      hiddenKeys.has("ente.youtubeUrl") ? "" : entity.youtubeUrl,
+    ].filter(Boolean)
+  );
   // Nonce della CSP generato in src/proxy.ts: gli script inline qui sotto
   // non sono di Next.js e vanno marcati a mano.
   const nonce = (await headers()).get("x-nonce") ?? undefined;

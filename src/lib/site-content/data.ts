@@ -17,7 +17,7 @@ import { unstable_cache } from "next/cache";
 import { getField } from "./registry";
 import { buildLegalEntity } from "./entity";
 import { LEGAL_ENTITY, type LegalEntity } from "@/lib/legal-entity";
-import type { Overrides } from "./merge";
+import { hiddenKeys, type Overrides } from "./merge";
 
 export const SITE_CONTENT_TAG = "site-content";
 const REVALIDATE_SECONDS = 300;
@@ -62,10 +62,11 @@ function sanitize(raw: unknown): Overrides {
   for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
     if (!getField(key) || !value || typeof value !== "object") continue;
     const v = value as Record<string, unknown>;
-    const entry: { it?: string; ar?: string } = {};
+    const entry: { it?: string; ar?: string; hidden?: boolean } = {};
     if (typeof v.it === "string") entry.it = v.it;
     if (typeof v.ar === "string") entry.ar = v.ar;
-    if (entry.it !== undefined || entry.ar !== undefined) out[key] = entry;
+    if (v.hidden === true && getField(key)?.hideable) entry.hidden = true;
+    if (entry.it !== undefined || entry.ar !== undefined || entry.hidden) out[key] = entry;
   }
   return out;
 }
@@ -93,6 +94,12 @@ export async function getOverridesSafe(
     );
     return { data: {}, fallback: true };
   }
+}
+
+/** Chiavi nascoste dal pannello Personalizzazione (vuoto se il database non risponde). */
+export async function getHiddenKeys(): Promise<ReadonlySet<string>> {
+  const { data } = await getOverridesSafe();
+  return hiddenKeys(data);
 }
 
 /** Dati dell'ente attuali (predefiniti + modifiche): per footer e informativa privacy. */

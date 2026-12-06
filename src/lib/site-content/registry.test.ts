@@ -2,9 +2,22 @@ import { describe, expect, it } from "vitest";
 import { IntlMessageFormat } from "intl-messageformat";
 import it_ from "@/messages/it.json";
 import ar_ from "@/messages/ar.json";
-import { FIELDS, GROUPS, getField, messageDefault } from "./registry";
+import { FIELDS, GROUPS, HIDEABLE_KEYS, getField, messageDefault } from "./registry";
 
 const MESSAGES = { it: it_, ar: ar_ } as const;
+
+describe("campi nascondibili", () => {
+  it("ogni chiave nascondibile esiste nel registro ed è marcata hideable", () => {
+    for (const key of HIDEABLE_KEYS) expect(getField(key)?.hideable, key).toBe(true);
+    expect(FIELDS.filter((f) => f.hideable).length).toBe(HIDEABLE_KEYS.length);
+  });
+
+  it("indirizzo della sede e denominazione dell'ente non si possono nascondere", () => {
+    for (const key of ["common.nomeChiesa", "contatti.indirizzoVia", "contatti.indirizzo2", "ente.mapsUrl"]) {
+      expect(getField(key)?.hideable ?? false, key).toBe(false);
+    }
+  });
+});
 
 describe("registro dei contenuti personalizzabili", () => {
   it("le chiavi sono uniche", () => {

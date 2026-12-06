@@ -28,7 +28,7 @@ export interface SiteContentActor {
 
 export interface SiteContentHistoryEntry {
   key: string;
-  action: "update" | "reset";
+  action: "update" | "reset" | "hide" | "show";
   before: StoredValue | null;
   after: StoredValue | null;
   adminId: string;
@@ -56,12 +56,13 @@ function toStored(doc: Record<string, unknown> | null | undefined): StoredValue 
   const out: StoredValue = {};
   if (typeof doc.it === "string") out.it = doc.it;
   if (typeof doc.ar === "string") out.ar = doc.ar;
-  return out.it !== undefined || out.ar !== undefined ? out : null;
+  if (doc.hidden === true) out.hidden = true;
+  return out.it !== undefined || out.ar !== undefined || out.hidden ? out : null;
 }
 
 /** Tutte le modifiche (lettura pubblica, dietro cache). */
 export async function readAllOverrides(): Promise<Overrides> {
-  const docs = await (await col()).find({}, { projection: { _id: 0, key: 1, it: 1, ar: 1 } }).toArray();
+  const docs = await (await col()).find({}, { projection: { _id: 0, key: 1, it: 1, ar: 1, hidden: 1 } }).toArray();
   const out: Overrides = {};
   for (const d of docs) {
     const stored = toStored(d);
@@ -105,16 +106,48 @@ export async function resetOverride(key: string, actor: SiteContentActor): Promi
   if (!getField(key)) throw new Error("Chiave non ammessa");
   await ensureIndexes();
   const c = await col();
-  const previous = await c.findOne({ key }, { projection: { _id: 0, it: 1, ar: 1 } });
-  if (!previous) return false;
-  await c.deleteOne({ key });
+  const previous = await c.findOne({ key }, { projection: { _id: 0, it: 1, ar: 1, hidden: 1 } });
+  // Solo il testo: se il dato è nascosto, resta nascosto.
+  if (!previous || (typeof previous.it !== "string" && typeof previous.ar !== "string")) return false;
+  if (previous.hidden === true) {
+    await c.updateOne({ key }, { $unset: { it: "", ar: "" }, $set: { updatedAt: new Date(), updatedBy: actor.id } });
+  } else {
+    await c.deleteOne({ key });
+  }
   await appendHistory(key, "reset", toStored(previous), null, actor);
+  return true;
+}
+
+/**
+ * Nasconde o mostra un dato sul sito. Il testo salvato non cambia.
+ * Restituisce false se non c'era nulla da cambiare.
+ */
+export async function setHidden(key: string, hidden: boolean, actor: SiteContentActor): Promise<boolean> {
+  const def = getField(key);
+  if (!def || !def.hideable) throw new Error("Chiave non ammessa");
+  await ensureIndexes();
+  const c = await col();
+  const previous = await c.findOne({ key }, { projection: { _id: 0, it: 1, ar: 1, hidden: 1 } });
+  const wasHidden = previous?.hidden === true;
+  if (wasHidden === hidden) return false;
+  if (hidden) {
+    await c.updateOne(
+      { key },
+      { $set: { hidden: true, key, updatedAt: new Date(), updatedBy: actor.id } },
+      { upsert: true }
+    );
+  } else if (typeof previous?.it === "string" || typeof previous?.ar === "string") {
+    await c.updateOne({ key }, { $unset: { hidden: "" }, $set: { updatedAt: new Date(), updatedBy: actor.id } });
+  } else {
+    await c.deleteOne({ key });
+  }
+  await appendHistory(key, hidden ? "hide" : "show", null, null, actor);
   return true;
 }
 
 async function appendHistory(
   key: string,
-  action: "update" | "reset",
+  action: "update" | "reset" | "hide" | "show",
   before: StoredValue | null,
   after: StoredValue | null,
   actor: SiteContentActor
@@ -143,7 +176,7 @@ export async function listHistory(key: string, limit = 20): Promise<SiteContentH
     .toArray();
   return docs.map((d) => ({
     key: String(d.key),
-    action: d.action === "reset" ? "reset" : "update",
+    action: d.action === "reset" || d.action === "hide" || d.action === "show" ? d.action : "update",
     before: toStored(d.before as Record<string, unknown> | null),
     after: toStored(d.after as Record<string, unknown> | null),
     adminId: String(d.adminId ?? ""),

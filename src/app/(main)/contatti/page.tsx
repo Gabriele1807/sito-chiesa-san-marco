@@ -5,7 +5,7 @@ import { CopticCross } from "@/components/ornament/Ornament";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import ConsentGate from "@/components/consent/ConsentGate";
 import SectionHeading from "@/components/ornament/SectionHeading";
-import { getLegalEntity } from "@/lib/site-content/data";
+import { getHiddenKeys, getLegalEntity } from "@/lib/site-content/data";
 
 export const revalidate = 60;
 
@@ -14,7 +14,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContattiPage() {
-  const [t, entity] = await Promise.all([getTranslations("contatti"), getLegalEntity()]);
+  const [t, entity, hiddenKeys] = await Promise.all([
+    getTranslations("contatti"),
+    getLegalEntity(),
+    getHiddenKeys(),
+  ]);
+  // Voci nascoste da Admin → Personalizzazione: non compaiono.
+  const showEmail = !hiddenKeys.has("contatti.emailIndirizzo");
+  const showFacebook = !hiddenKeys.has("ente.facebookUrl");
+  const priests = (["sacerdote1Nome", "sacerdote2Nome", "sacerdote3Nome"] as const).filter(
+    (k) => !hiddenKeys.has(`contatti.${k}`)
+  );
   // Email e collegamenti si modificano da Admin → Personalizzazione.
   const EMAIL = t("emailIndirizzo");
   const ADDRESS_MAPS_URL = entity.mapsUrl;
@@ -28,6 +38,7 @@ export default async function ContattiPage() {
       <section className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
         <div className="divide-y divide-foreground/10 border-y border-foreground/10">
           {/* Email */}
+          {showEmail && (
           <div className="space-y-3 py-6">
             <h2 className="flex items-center gap-2.5 font-display text-[1.375rem] font-medium">
               <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden />
@@ -40,6 +51,7 @@ export default async function ContattiPage() {
               {t("emailButton")}
             </a>
           </div>
+          )}
 
           {/* Indirizzo */}
           <div className="space-y-3 py-6">
@@ -122,34 +134,25 @@ export default async function ContattiPage() {
       </section>
 
       {/* Sacerdoti */}
-      <section>
-        <SectionHeading title={t("sacerdoteSezione")} className="mb-1" />
-        <ul className="grid divide-y divide-foreground/10 border-b border-foreground/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:rtl:divide-x-reverse">
-              <li className="flex items-center gap-3 py-4 sm:px-5 sm:first:ps-0">
+      {priests.length > 0 && (
+        <section>
+          <SectionHeading title={t("sacerdoteSezione")} className="mb-1" />
+          <ul className="grid divide-y divide-foreground/10 border-b border-foreground/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:rtl:divide-x-reverse">
+            {priests.map((k) => (
+              <li key={k} className="flex items-center gap-3 py-4 sm:px-5 sm:first:ps-0">
                 <CopticCross className="h-5 w-5 shrink-0 text-accent" />
                 <div className="min-w-0">
-                  <h3 className="font-display text-lg leading-tight text-foreground">{t("sacerdote1Nome")}</h3>
+                  <h3 className="font-display text-lg leading-tight text-foreground">{t(k)}</h3>
                   <p className="mt-0.5 text-sm text-foreground/60">{t("sacerdoteRuolo")}</p>
                 </div>
               </li>
-              <li className="flex items-center gap-3 py-4 sm:px-5 sm:first:ps-0">
-                <CopticCross className="h-5 w-5 shrink-0 text-accent" />
-                <div className="min-w-0">
-                  <h3 className="font-display text-lg leading-tight text-foreground">{t("sacerdote2Nome")}</h3>
-                  <p className="mt-0.5 text-sm text-foreground/60">{t("sacerdoteRuolo")}</p>
-                </div>
-              </li>
-              <li className="flex items-center gap-3 py-4 sm:px-5 sm:first:ps-0">
-                <CopticCross className="h-5 w-5 shrink-0 text-accent" />
-                <div className="min-w-0">
-                  <h3 className="font-display text-lg leading-tight text-foreground">{t("sacerdote3Nome")}</h3>
-                  <p className="mt-0.5 text-sm text-foreground/60">{t("sacerdoteRuolo")}</p>
-                </div>
-              </li>
-        </ul>
-      </section>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Social */}
+      {showFacebook && (
       <section>
         <SectionHeading title={t("socialSezione")} className="mb-1" />
         <a
@@ -166,6 +169,7 @@ export default async function ContattiPage() {
           <ExternalLink className="h-4 w-4 shrink-0 text-foreground/60 transition-colors group-hover:text-accent" aria-hidden />
         </a>
       </section>
+      )}
     </div>
   );
 }

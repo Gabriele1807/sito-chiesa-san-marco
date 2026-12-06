@@ -16,6 +16,8 @@ import { validateText } from "./validate";
 export interface StoredValue {
   it?: string;
   ar?: string;
+  /** true: il dato non si mostra sul sito (il testo resta salvato). */
+  hidden?: boolean;
 }
 
 /** chiave del registro → testi modificati. */
@@ -52,6 +54,15 @@ export function applyMessageOverrides<T extends Record<string, unknown>>(
     result = setPathCopy(result, def.source.path.split("."), checked.value);
   }
   return result;
+}
+
+/** Chiavi nascoste dall'amministrazione: solo campi che il registro dichiara nascondibili. */
+export function hiddenKeys(overrides: Overrides): ReadonlySet<string> {
+  const out = new Set<string>();
+  for (const [key, stored] of Object.entries(overrides)) {
+    if (stored && stored.hidden === true && getField(key)?.hideable) out.add(key);
+  }
+  return out;
 }
 
 /** Valore di un dato dell'ente (non è un messaggio): modificato oppure predefinito del codice. */

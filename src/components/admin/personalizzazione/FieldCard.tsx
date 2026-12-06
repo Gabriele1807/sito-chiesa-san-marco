@@ -140,6 +140,30 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
     }
   }
 
+  async function toggleVisibility() {
+    if (saving || readOnly || !field.hideable) return;
+    setSaving(true);
+    setFormError("");
+    try {
+      const res = await adminFetch("/api/admin/personalizzazione", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: field.key, hidden: !field.hidden }),
+      });
+      if (!res.ok) {
+        setFormError(await readError(res, "Operazione non riuscita"));
+        return;
+      }
+      showToast(field.hidden ? "Di nuovo visibile sul sito" : "Nascosto dal sito");
+      setHistory(null);
+      onSaved();
+    } catch {
+      setFormError("Connessione non riuscita. Riprova.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function toggleHistory() {
     const open = !historyOpen;
     setHistoryOpen(open);
@@ -162,7 +186,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
         ? await adminFetch("/api/admin/personalizzazione", {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ key: field.key, ...entry.before }),
+            body: JSON.stringify({ key: field.key, it: entry.before.it, ar: entry.before.ar }),
           })
         : await adminFetch(`/api/admin/personalizzazione?key=${encodeURIComponent(field.key)}`, {
             method: "DELETE",
@@ -188,14 +212,49 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
         </div>
         <span
           className={
-            modified
-              ? "bg-gold/15 text-gold rounded-full px-2.5 py-0.5 text-xs font-semibold"
-              : "bg-foreground/5 text-foreground/70 rounded-full px-2.5 py-0.5 text-xs font-medium"
+            field.hidden
+              ? "bg-danger/10 text-danger rounded-full px-2.5 py-0.5 text-xs font-semibold"
+              : modified
+                ? "bg-gold/15 text-gold rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                : "bg-foreground/5 text-foreground/70 rounded-full px-2.5 py-0.5 text-xs font-medium"
           }
         >
-          {modified ? "Modificato" : "Testo predefinito"}
+          {field.hidden ? "Nascosto" : modified ? "Modificato" : "Testo predefinito"}
         </span>
       </div>
+
+      {field.hideable && (
+        <div className="border-border flex items-center justify-between gap-3 rounded-lg border px-3 py-1">
+          <div className="min-w-0 py-1">
+            <p id={`${uid}-vis`} className="text-foreground text-sm font-medium">
+              Mostra sul sito
+            </p>
+            <p className="text-foreground/70 text-xs">
+              {field.hidden
+                ? "Nascosto: i visitatori non lo vedono. Il testo resta salvato."
+                : "Visibile ai visitatori."}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={!field.hidden}
+            aria-labelledby={`${uid}-vis`}
+            disabled={readOnly || saving}
+            onClick={toggleVisibility}
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <span
+              aria-hidden
+              className={`flex h-6 w-11 items-center rounded-full p-0.5 transition-colors ${field.hidden ? "bg-foreground/25" : "bg-success"}`}
+            >
+              <span
+                className={`block h-5 w-5 rounded-full bg-white shadow transition-transform ${field.hidden ? "" : "translate-x-5"}`}
+              />
+            </span>
+          </button>
+        </div>
+      )}
 
       {readOnly && (
         <p className="text-foreground/70 flex items-center gap-2 text-sm">
@@ -283,11 +342,22 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
               {history.map((h) => (
                 <li key={`${h.at}-${h.action}`} className="border-border rounded-lg border p-3 text-sm">
                   <p className="text-foreground/70 text-xs">
-                    {when(h.at)} · {h.adminUsername} · {h.action === "reset" ? "ripristino del predefinito" : "modifica"}
+                    {when(h.at)} · {h.adminUsername} ·{" "}
+                    {h.action === "reset"
+                      ? "ripristino del predefinito"
+                      : h.action === "hide"
+                        ? "nascosto dal sito"
+                        : h.action === "show"
+                          ? "di nuovo visibile sul sito"
+                          : "modifica"}
                   </p>
-                  <p className="text-foreground/70 mt-1 break-words">Prima: {preview(h.before)}</p>
-                  <p className="text-foreground mt-0.5 break-words">Dopo: {preview(h.after)}</p>
-                  {!readOnly && (
+                  {(h.action === "update" || h.action === "reset") && (
+                    <>
+                      <p className="text-foreground/70 mt-1 break-words">Prima: {preview(h.before)}</p>
+                      <p className="text-foreground mt-0.5 break-words">Dopo: {preview(h.after)}</p>
+                    </>
+                  )}
+                  {!readOnly && (h.action === "update" || h.action === "reset") && (
                     <button
                       type="button"
                       onClick={() => restoreVersion(h)}

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn }));
 
 import { getOverridesSafe, resetOverridesBreaker } from "./data";
+import { hiddenKeys } from "./merge";
 
 const sample = { "contatti.telefonoOrari": { it: "Lun 10:00" } };
 
@@ -14,6 +15,19 @@ describe("getOverridesSafe", () => {
 
   it("restituisce le modifiche lette dal database", async () => {
     expect(await getOverridesSafe(async () => sample)).toEqual({ data: sample, fallback: false });
+  });
+
+  it("conserva lo stato nascosto solo dei campi nascondibili", async () => {
+    const res = await getOverridesSafe(async () => ({
+      "contatti.emailIndirizzo": { hidden: true },
+      "home.heroTitle": { hidden: true },
+      "contatti.telefonoOrari": { it: "Lun 10:00", hidden: true },
+    }));
+    expect(res.data).toEqual({
+      "contatti.emailIndirizzo": { hidden: true },
+      "contatti.telefonoOrari": { it: "Lun 10:00", hidden: true },
+    });
+    expect([...hiddenKeys(res.data)].sort()).toEqual(["contatti.emailIndirizzo", "contatti.telefonoOrari"]);
   });
 
   it("con il database spento usa i testi predefiniti, senza errori", async () => {

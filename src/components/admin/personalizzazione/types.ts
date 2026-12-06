@@ -10,6 +10,9 @@ export interface FieldView {
   bilingual: boolean;
   defaults: { it: string; ar: string };
   override: { it?: string; ar?: string } | null;
+  /** Si può nascondere dal sito con l'interruttore "Mostra sul sito". */
+  hideable: boolean;
+  hidden: boolean;
   canEdit: boolean;
 }
 
@@ -20,7 +23,7 @@ export interface PersonalizzazioneData {
 
 export interface HistoryEntryView {
   key: string;
-  action: "update" | "reset";
+  action: "update" | "reset" | "hide" | "show";
   before: { it?: string; ar?: string } | null;
   after: { it?: string; ar?: string } | null;
   adminUsername: string;

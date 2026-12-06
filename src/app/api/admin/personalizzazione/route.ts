@@ -3,7 +3,9 @@
  *
  * GET     elenco dei gruppi e dei campi con testo predefinito, modifica attuale
  *         e se l'admin che chiede può modificarlo.
- * PUT     { key, it?, ar? } salva la modifica di un campo.
+ * PUT     { key, it?, ar? } salva la modifica di un campo;
+ *         { key, hidden } nasconde o mostra sul sito un dato nascondibile
+ *         (il testo salvato non cambia).
  * DELETE  ?key= ripristina il testo predefinito.
  *
  * Le regole stanno qui, non nella pagina: chiave fuori dal registro → 400,
@@ -16,7 +18,7 @@ import { badRequest, readJson, unauthorized } from "@/lib/admin/calendario-route
 import { requireAdminSession } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/auth/permissions";
 import { logAdminAction } from "@/lib/mongo/audit-log";
-import { readAllOverrides, resetOverride, saveOverride } from "@/lib/mongo/site-content";
+import { readAllOverrides, resetOverride, saveOverride, setHidden } from "@/lib/mongo/site-content";
 import { revalidateSiteContent } from "@/lib/cache/content-revalidate";
 import { FIELDS, GROUPS, getField } from "@/lib/site-content/registry";
 import { canEditField } from "@/lib/site-content/access";
@@ -27,6 +29,15 @@ import ar from "@/messages/ar.json";
 
 function forbidden() {
   return NextResponse.json({ error: "Non hai il permesso di modificare questo contenuto" }, { status: 403 });
+}
+
+/** Solo i testi: lo stato "nascosto" viaggia a parte. */
+function textOverride(stored: { it?: string; ar?: string } | undefined) {
+  if (!stored || (stored.it === undefined && stored.ar === undefined)) return null;
+  const out: { it?: string; ar?: string } = {};
+  if (stored.it !== undefined) out.it = stored.it;
+  if (stored.ar !== undefined) out.ar = stored.ar;
+  return out;
 }
 
 export async function GET() {
@@ -45,7 +56,9 @@ export async function GET() {
         maxLen: f.maxLen,
         bilingual: f.bilingual,
         defaults: defaultsFor(f, { it, ar }),
-        override: overrides[f.key] ?? null,
+        override: textOverride(overrides[f.key]),
+        hideable: f.hideable === true,
+        hidden: f.hideable === true && overrides[f.key]?.hidden === true,
         canEdit: canEditField(admin.ruolo, f),
       })),
     });
@@ -58,11 +71,36 @@ export async function PUT(request: Request) {
   const admin = await requireAdminSession();
   if (!admin || !hasPermission(admin.ruolo, "personalizzazione.read")) return unauthorized();
 
-  const body = (await readJson(request)) as { key?: unknown; it?: unknown; ar?: unknown } | undefined;
+  const body = (await readJson(request)) as
+    | { key?: unknown; it?: unknown; ar?: unknown; hidden?: unknown }
+    | undefined;
   if (!body || typeof body !== "object" || typeof body.key !== "string") return badRequest("Richiesta non valida");
   const def = getField(body.key);
   if (!def) return badRequest("Contenuto non modificabile");
   if (!canEditField(admin.ruolo, def)) return forbidden();
+
+  // Nascondi / mostra: nessun testo nella richiesta.
+  if (body.hidden !== undefined) {
+    if (typeof body.hidden !== "boolean" || body.it !== undefined || body.ar !== undefined) {
+      return badRequest("Richiesta non valida");
+    }
+    if (!def.hideable) return badRequest("Questo contenuto non si può nascondere");
+    try {
+      const changed = await setHidden(def.key, body.hidden, { id: admin.id, username: admin.username });
+      if (changed) {
+        revalidateSiteContent();
+        await logAdminAction(admin, {
+          action: "update",
+          entity: "personalizzazione",
+          entityId: def.key,
+          summary: `"${def.label}" ${body.hidden ? "nascosto dal sito" : "di nuovo visibile sul sito"}`,
+        });
+      }
+      return NextResponse.json({ success: true, hidden: body.hidden });
+    } catch {
+      return NextResponse.json({ error: "Operazione non riuscita" }, { status: 500 });
+    }
+  }
 
   const parsed = validateInput(def, { it: body.it, ar: body.ar });
   if (!parsed.ok) {

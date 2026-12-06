@@ -57,6 +57,11 @@ export interface FieldDef {
   /** false: un solo valore (scritto in italiano) vale per entrambe le lingue. */
   bilingual: boolean;
   source: { kind: "message"; path: string } | { kind: "entity"; field: EntityField };
+  /**
+   * L'amministrazione può nasconderlo dal sito senza cancellarne il testo
+   * (interruttore "Mostra sul sito"). Solo dove le pagine sanno omettere la voce.
+   */
+  hideable?: boolean;
 }
 
 export const GROUPS: readonly FieldGroup[] = [
@@ -139,7 +144,7 @@ function entity(
   };
 }
 
-export const FIELDS: readonly FieldDef[] = [
+const RAW_FIELDS: readonly FieldDef[] = [
   // ── Dati dell'ente (riservato ai superamministratori) ─────────────────
   msg("common.nomeChiesa", "ente", "Denominazione dell'ente", "text", 160),
   msg("contatti.indirizzoVia", "ente", "Sede: via e numero civico", "text", 120),
@@ -217,6 +222,28 @@ export const FIELDS: readonly FieldDef[] = [
   msg("pwa.notifyTitle", "app", "Invito alle notifiche: titolo", "text", 80),
   msg("pwa.notifyBody", "app", "Invito alle notifiche: testo", "textarea", 300),
 ];
+
+/**
+ * Dati che si possono nascondere. Footer, pagina Contatti e dati strutturati
+ * li omettono quando sono nascosti. L'informativa privacy NON li nasconde:
+ * email e identificativi del titolare del trattamento devono restare leggibili.
+ */
+export const HIDEABLE_KEYS: readonly string[] = [
+  "contatti.emailIndirizzo",
+  "contatti.telefonoNumero",
+  "contatti.telefonoOrari",
+  "contatti.sacerdote1Nome",
+  "contatti.sacerdote2Nome",
+  "contatti.sacerdote3Nome",
+  "ente.taxCode",
+  "ente.vatNumber",
+  "ente.pec",
+  "ente.legalRepresentative",
+  "ente.facebookUrl",
+  "ente.youtubeUrl",
+];
+
+export const FIELDS: readonly FieldDef[] = RAW_FIELDS.map((f) => (HIDEABLE_KEYS.includes(f.key) ? { ...f, hideable: true } : f));
 
 const BY_KEY: ReadonlyMap<string, FieldDef> = new Map(FIELDS.map((f) => [f.key, f]));
 

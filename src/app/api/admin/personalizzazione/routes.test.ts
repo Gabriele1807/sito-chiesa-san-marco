@@ -8,6 +8,7 @@ vi.mock("@/lib/mongo/site-content", () => ({
   readAllOverrides: vi.fn(async () => ({ "contatti.telefonoOrari": { it: "Lun 9–10" } })),
   saveOverride: vi.fn(async () => ({ before: null, after: {} })),
   resetOverride: vi.fn(async () => true),
+  setHidden: vi.fn(async () => true),
   listHistory: vi.fn(async () => []),
 }));
 
@@ -79,6 +80,55 @@ describe("API Personalizzazione: accesso", () => {
     const res = await route.PUT(req("PUT", { key: "ente.taxCode", it: "97123450156" }));
     expect(res.status).toBe(200);
     expect(store.saveOverride).toHaveBeenCalledWith("ente.taxCode", { it: "97123450156" }, { id: "s1", username: "capo" });
+  });
+
+  it("un admin può nascondere e rimostrare un dato nascondibile, senza inviare testi", async () => {
+    vi.mocked(requireAdminSession).mockResolvedValue(admin as never);
+    const res = await route.PUT(req("PUT", { key: "contatti.emailIndirizzo", hidden: true }));
+    expect(res.status).toBe(200);
+    expect(store.setHidden).toHaveBeenCalledWith("contatti.emailIndirizzo", true, { id: "a1", username: "marco" });
+    expect(store.saveOverride).not.toHaveBeenCalled();
+    expect(revalidateSiteContent).toHaveBeenCalledTimes(1);
+    expect(logAdminAction).toHaveBeenCalledWith(
+      admin,
+      expect.objectContaining({ entityId: "contatti.emailIndirizzo", summary: expect.stringContaining("nascosto") })
+    );
+    const back = await route.PUT(req("PUT", { key: "contatti.emailIndirizzo", hidden: false }));
+    expect(back.status).toBe(200);
+    expect(store.setHidden).toHaveBeenLastCalledWith("contatti.emailIndirizzo", false, { id: "a1", username: "marco" });
+  });
+
+  it("nascondere un dato che non è nascondibile, o con testi mescolati, è rifiutato (400)", async () => {
+    vi.mocked(requireAdminSession).mockResolvedValue(admin as never);
+    const notHideable = await route.PUT(req("PUT", { key: "home.heroTitle", hidden: true }));
+    const mixed = await route.PUT(req("PUT", { key: "contatti.emailIndirizzo", hidden: true, it: "x@y.it" }));
+    const notBool = await route.PUT(req("PUT", { key: "contatti.emailIndirizzo", hidden: "si" }));
+    expect([notHideable.status, mixed.status, notBool.status]).toEqual([400, 400, 400]);
+    expect(store.setHidden).not.toHaveBeenCalled();
+  });
+
+  it("un admin NON può nascondere i dati dell'ente (403), un superadmin sì", async () => {
+    vi.mocked(requireAdminSession).mockResolvedValue(admin as never);
+    const denied = await route.PUT(req("PUT", { key: "ente.taxCode", hidden: true }));
+    expect(denied.status).toBe(403);
+    expect(store.setHidden).not.toHaveBeenCalled();
+    vi.mocked(requireAdminSession).mockResolvedValue(superadmin as never);
+    const ok = await route.PUT(req("PUT", { key: "ente.taxCode", hidden: true }));
+    expect(ok.status).toBe(200);
+    expect(store.setHidden).toHaveBeenCalledWith("ente.taxCode", true, { id: "s1", username: "capo" });
+  });
+
+  it("GET segnala quali dati sono nascondibili e quali sono nascosti, senza mescolarli ai testi", async () => {
+    vi.mocked(requireAdminSession).mockResolvedValue(admin as never);
+    vi.mocked(store.readAllOverrides).mockResolvedValueOnce({
+      "contatti.emailIndirizzo": { hidden: true },
+      "contatti.telefonoOrari": { it: "Lun 9–10" },
+    });
+    const body = await (await route.GET()).json();
+    const f = (k: string) => body.fields.find((x: { key: string }) => x.key === k);
+    expect(f("contatti.emailIndirizzo")).toMatchObject({ hideable: true, hidden: true, override: null });
+    expect(f("contatti.telefonoOrari")).toMatchObject({ hideable: true, hidden: false, override: { it: "Lun 9–10" } });
+    expect(f("home.heroTitle")).toMatchObject({ hideable: false, hidden: false });
   });
 
   it("GET segnala per ogni campo se chi chiede può modificarlo", async () => {
