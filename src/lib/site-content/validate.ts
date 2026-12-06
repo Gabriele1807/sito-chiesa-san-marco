@@ -24,7 +24,7 @@ const PHONE = /^\+?[0-9][0-9 ()./-]{5,29}$/;
 const CODICE_FISCALE = /^([A-Z0-9]{16}|[0-9]{11})$/;
 const PARTITA_IVA = /^[0-9]{11}$/;
 
-export function validateText(def: FieldDef, raw: unknown): TextResult {
+export function validateText(def: Pick<FieldDef, "type" | "maxLen">, raw: unknown): TextResult {
   if (typeof raw !== "string") return { ok: false, error: "Il valore deve essere un testo." };
 
   let value = def.type === "textarea" ? raw.replace(/\r\n?/g, "\n") : raw;
@@ -81,7 +81,10 @@ export function validateText(def: FieldDef, raw: unknown): TextResult {
  * modifica per quella lingua" (resta il predefinito). Almeno uno dev'esserci.
  * Nei campi non bilingui conta solo l'italiano.
  */
-export function validateInput(def: FieldDef, input: { it?: unknown; ar?: unknown }): InputResult {
+export function validateInput(
+  def: Pick<FieldDef, "type" | "maxLen" | "bilingual">,
+  input: { it?: unknown; ar?: unknown }
+): InputResult {
   const out: { it?: string; ar?: string } = {};
   const langs: Array<"it" | "ar"> = def.bilingual ? ["it", "ar"] : ["it"];
   for (const lang of langs) {

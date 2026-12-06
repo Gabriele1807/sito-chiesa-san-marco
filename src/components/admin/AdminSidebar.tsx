@@ -23,6 +23,7 @@ import {
   Megaphone,
   BarChart3,
   History,
+  PenLine,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/components/auth/AuthContext";
@@ -39,6 +40,7 @@ const links = [
   { href: "/admin/libreria-privata", label: "Libreria Privata", icon: FolderLock },
   { href: "/admin/avvisi", label: "Avvisi e notifiche", icon: Megaphone },
   { href: "/admin/calendario", label: "Calendario liturgico", icon: CalendarRange },
+  { href: "/admin/personalizzazione", label: "Personalizzazione", icon: PenLine },
   { href: "/admin/statistiche", label: "Statistiche", icon: BarChart3 },
 ];
 

@@ -19,6 +19,7 @@ import {
   Megaphone,
   BarChart3,
   History,
+  PenLine,
 } from "lucide-react";
 
 const titleMap: Record<string, { label: string; icon: React.ElementType }> = {
@@ -37,6 +38,7 @@ const titleMap: Record<string, { label: string; icon: React.ElementType }> = {
   "/admin/gestione-permessi": { label: "Gestione Permessi", icon: Lock },
   "/admin/avvisi": { label: "Avvisi e notifiche", icon: Megaphone },
   "/admin/calendario": { label: "Calendario liturgico", icon: CalendarRange },
+  "/admin/personalizzazione": { label: "Personalizzazione", icon: PenLine },
   "/admin/statistiche": { label: "Statistiche", icon: BarChart3 },
   "/admin/registro": { label: "Registro attività", icon: History },
 };
