@@ -29,12 +29,12 @@ const ACTION_LABELS: Record<string, string> = {
 
 const ACTION_STYLES: Record<string, string> = {
   create: "bg-success/10 text-success",
-  update: "bg-gold/10 text-gold",
+  update: "bg-surface-2 text-foreground/80",
   delete: "bg-danger/10 text-danger",
   revoke: "bg-danger/10 text-danger",
   reject: "bg-danger/10 text-danger",
   approve: "bg-success/10 text-success",
-  send: "bg-sage/10 text-sage",
+  send: "bg-gold/10 text-gold",
 };
 
 const ENTITY_LABELS: Record<string, string> = {
@@ -129,15 +129,15 @@ export default function AdminRegistroPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-foreground text-2xl font-bold">Registro attività</h1>
-        <p className="text-foreground/60 mt-1 text-sm">
+        <h1 className="adm-title">Registro attività</h1>
+        <p className="adm-subtitle">
           Chi ha modificato cosa e quando nel pannello admin. Le voci vengono conservate per 12
           mesi.
         </p>
       </div>
 
       <div className="border-border bg-surface grid grid-cols-1 gap-3 rounded-xl border p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <label className="text-foreground/60 space-y-1 text-xs font-semibold uppercase">
+        <label className="text-foreground/60 space-y-1 text-xs font-medium">
           Area
           <select
             value={filters.entity}
@@ -152,7 +152,7 @@ export default function AdminRegistroPage() {
             ))}
           </select>
         </label>
-        <label className="text-foreground/60 space-y-1 text-xs font-semibold uppercase">
+        <label className="text-foreground/60 space-y-1 text-xs font-medium">
           Azione
           <select
             value={filters.action}
@@ -167,7 +167,7 @@ export default function AdminRegistroPage() {
             ))}
           </select>
         </label>
-        <label className="text-foreground/60 space-y-1 text-xs font-semibold uppercase">
+        <label className="text-foreground/60 space-y-1 text-xs font-medium">
           Admin
           <select
             value={filters.admin}
@@ -182,7 +182,7 @@ export default function AdminRegistroPage() {
             ))}
           </select>
         </label>
-        <label className="text-foreground/60 space-y-1 text-xs font-semibold uppercase">
+        <label className="text-foreground/60 space-y-1 text-xs font-medium">
           Dal
           <input
             type="date"
@@ -191,7 +191,7 @@ export default function AdminRegistroPage() {
             className={selectClass}
           />
         </label>
-        <label className="text-foreground/60 space-y-1 text-xs font-semibold uppercase">
+        <label className="text-foreground/60 space-y-1 text-xs font-medium">
           Al
           <input
             type="date"
@@ -220,11 +220,11 @@ export default function AdminRegistroPage() {
         </p>
       ) : loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="text-foreground/40 h-6 w-6 animate-spin" />
+          <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" />
         </div>
       ) : entries.length === 0 ? (
         <div className="border-border bg-surface text-foreground/60 rounded-xl border py-16 text-center text-sm">
-          <History className="text-foreground/30 mx-auto mb-3 h-8 w-8" />
+          <History className="text-foreground/60 mx-auto mb-3 h-8 w-8" />
           {hasFilters
             ? "Nessuna attività con questi filtri."
             : "Nessuna attività registrata finora."}
@@ -238,20 +238,20 @@ export default function AdminRegistroPage() {
                 className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:gap-4"
               >
                 <time
-                  className="text-foreground/50 shrink-0 text-xs tabular-nums sm:w-36"
+                  className="text-foreground/60 shrink-0 text-xs tabular-nums sm:w-36"
                   dateTime={entry.at}
                 >
                   {formatDateTime(entry.at)}
                 </time>
                 <span
-                  className={`inline-flex w-fit shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
+                  className={`inline-flex w-fit shrink-0 rounded-md px-2 py-0.5 text-xs font-medium ${
                     ACTION_STYLES[entry.action] ?? "bg-foreground/5 text-foreground/70"
                   }`}
                 >
                   {ACTION_LABELS[entry.action] ?? entry.action}
                 </span>
                 <span className="text-foreground min-w-0 flex-1 text-sm">
-                  <span className="text-foreground/50">
+                  <span className="text-foreground/60">
                     {ENTITY_LABELS[entry.entity] ?? entry.entity} ·{" "}
                   </span>
                   {entry.summary}

@@ -47,9 +47,9 @@ export default function EventRegistrations({ events }: { events: EventRow[] }) {
           return (
             <li key={e.id} className={e.passato ? "opacity-60" : ""}>
               <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                <span className="text-foreground font-semibold">
+                <span className="text-foreground font-medium">
                   {e.titolo}
-                  <span className="text-foreground/50 ms-2 text-xs font-normal">
+                  <span className="text-foreground/60 ms-2 text-xs font-normal">
                     {formatDate(e.data)}
                     {e.passato ? " · concluso" : ""}
                   </span>
@@ -75,7 +75,7 @@ export default function EventRegistrations({ events }: { events: EventRow[] }) {
                   <span className="flex-1" style={{ backgroundColor: CHART_TRACK }} />
                 </div>
               ) : (
-                <p className="text-foreground/45 text-xs">Nessuna iscrizione</p>
+                <p className="text-foreground/60 text-xs">Nessuna iscrizione</p>
               )}
             </li>
           );

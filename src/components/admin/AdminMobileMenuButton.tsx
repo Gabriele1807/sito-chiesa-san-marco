@@ -25,10 +25,10 @@ export default function AdminMobileMenuButton() {
   return (
     <button
       onClick={handleClick}
-      className="p-2 rounded-lg text-foreground/70 hover:bg-surface-2 transition-colors cursor-pointer lg:hidden"
+      className="adm-btn-icon -ms-2 lg:hidden"
       aria-label="Apri menu admin"
     >
-      <Menu className="w-5 h-5" />
+      <Menu className="size-5" strokeWidth={1.5} aria-hidden="true" />
     </button>
   );
 }

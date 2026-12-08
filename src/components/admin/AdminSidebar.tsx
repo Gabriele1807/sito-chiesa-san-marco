@@ -3,46 +3,31 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  LayoutDashboard,
-  Library,
-  Image as ImageIcon,
-  Clock,
-  CalendarDays,
-  CalendarRange,
-  ClipboardList,
-  BookOpen,
-  Youtube,
-  FolderLock,
-  ArrowLeft,
-  LogOut,
-  Users,
-  UsersRound,
-  Eye,
-  Lock,
-  Megaphone,
-  BarChart3,
-  History,
-  PenLine,
-} from "lucide-react";
+import { ArrowLeft, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/components/auth/AuthContext";
+import {
+  mainNav,
+  visibilityNav,
+  permissionsNav,
+  superAdminNav,
+  type AdminNavItem,
+} from "./admin-nav";
 
-const links = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/libreria", label: "Gestione Libreria", icon: Library },
-  { href: "/admin/icone", label: "Gestione Icone", icon: ImageIcon },
-  { href: "/admin/orari", label: "Gestione Orari", icon: Clock },
-  { href: "/admin/eventi", label: "Gestione Eventi", icon: CalendarDays },
-  { href: "/admin/iscrizioni", label: "Iscrizioni Eventi", icon: ClipboardList },
-  { href: "/admin/preghiere", label: "Gestione Preghiere", icon: BookOpen },
-  { href: "/admin/video-corsi", label: "Video & Corsi", icon: Youtube },
-  { href: "/admin/libreria-privata", label: "Libreria Privata", icon: FolderLock },
-  { href: "/admin/avvisi", label: "Avvisi e notifiche", icon: Megaphone },
-  { href: "/admin/calendario", label: "Calendario liturgico", icon: CalendarRange },
-  { href: "/admin/personalizzazione", label: "Personalizzazione", icon: PenLine },
-  { href: "/admin/statistiche", label: "Statistiche", icon: BarChart3 },
-];
+const rowBase =
+  "relative flex h-8 items-center gap-3 rounded-lg px-3 text-sm transition-colors duration-150";
+const rowIdle =
+  "text-adm-side-text hover:bg-adm-side-raised/60 hover:text-adm-side-bright";
+const rowActive =
+  "bg-adm-side-raised text-adm-side-bright font-medium before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-adm-side-accent";
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mt-5 mb-1.5 px-3 text-xs font-medium text-adm-side-text/80">
+      {children}
+    </p>
+  );
+}
 
 export default function AdminSidebar() {
   const pathname = usePathname();
@@ -85,182 +70,107 @@ export default function AdminSidebar() {
 
   const isSuperAdmin = adminInfo?.ruolo === "superadmin";
 
+  function renderItem(item: AdminNavItem) {
+    const isActive = pathname === item.href;
+    const Icon = item.icon;
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={closeMobile}
+        aria-current={isActive ? "page" : undefined}
+        className={`${rowBase} ${isActive ? rowActive : rowIdle}`}
+      >
+        <Icon className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+        {item.label}
+      </Link>
+    );
+  }
+
   return (
     <>
       {/* Mobile overlay */}
       <div
         id="admin-sidebar-overlay"
-        className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm hidden lg:hidden"
+        className="fixed inset-0 z-40 bg-black/50 hidden lg:hidden"
         onClick={closeMobile}
       />
 
       <aside
         id="admin-mobile-sidebar"
-        className="fixed top-0 left-0 bottom-0 w-[260px] bg-[#0F1A2E] text-white flex flex-col z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out print:hidden"
+        className="adm-side fixed top-0 left-0 bottom-0 z-50 flex w-[260px] -translate-x-full transform flex-col bg-adm-side text-adm-side-bright transition-transform duration-200 ease-out lg:translate-x-0 print:hidden"
       >
-      {/* Header */}
-      <div className="px-5 py-5 border-b border-white/10">
-        <div className="flex items-center gap-2">
+        {/* Intestazione: logo originale e nome del pannello */}
+        <div className="flex h-14 shrink-0 items-center gap-3 border-b border-white/10 px-5">
           <Image
             src="/logo-san-marco.png"
             alt="Logo Chiesa Copta San Marco"
             width={32}
-            height={32}
-            className="rounded-lg"
+            height={31}
           />
-          <div>
-            <p className="text-sm font-bold text-white leading-tight">Pannello Admin</p>
-            <p className="text-[10px] text-gray-400">San Marco – Milano</p>
+          <div className="min-w-0">
+            <p className="text-sm font-medium leading-tight text-adm-side-bright">
+              Pannello admin
+            </p>
+            <p className="text-xs leading-tight text-adm-side-text">San Marco – Milano</p>
           </div>
         </div>
-      </div>
 
-      {/* Links */}
-      <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-        {links.map((link) => {
-          const isActive = pathname === link.href;
-          const Icon = link.icon;
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={closeMobile}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-                isActive
-                  ? "bg-[#B45309]/20 text-[#F59E0B] font-semibold"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <Icon className="w-4.5 h-4.5" />
-              {link.label}
-            </Link>
-          );
-        })}
+        {/* Voci */}
+        <nav aria-label="Navigazione admin" className="adm-side-nav flex-1 space-y-0.5 overflow-y-auto px-3 pt-3 pb-8">
+          {mainNav.map(renderItem)}
 
-        {/* Gestione Sezioni (tutti gli admin) */}
-        <div className="pt-3 pb-1 px-3">
-          <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-            Visibilità
-          </p>
-        </div>
-        <Link
-          href="/admin/gestione-sezioni"
-          onClick={closeMobile}
-          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-            pathname === "/admin/gestione-sezioni"
-              ? "bg-[#B45309]/20 text-[#F59E0B] font-semibold"
-              : "text-gray-400 hover:text-white hover:bg-white/5"
-          }`}
-        >
-          <Eye className="w-4.5 h-4.5" />
-          Gestione Sezioni
-        </Link>
+          <SectionLabel>Visibilità</SectionLabel>
+          {renderItem(visibilityNav)}
+          {isSuperAdmin && renderItem(permissionsNav)}
 
-        {/* Solo superadmin: gestione admin e permessi */}
-        {isSuperAdmin && (
-          <>
-            <Link
-              href="/admin/gestione-permessi"
-              onClick={closeMobile}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-                pathname === "/admin/gestione-permessi"
-                  ? "bg-[#B45309]/20 text-[#F59E0B] font-semibold"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <Lock className="w-4.5 h-4.5" />
-              Gestione Permessi
-            </Link>
+          {isSuperAdmin && (
+            <>
+              <SectionLabel>Amministrazione</SectionLabel>
+              {superAdminNav.map(renderItem)}
+            </>
+          )}
+        </nav>
 
-            <div className="pt-3 pb-1 px-3">
-              <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                Amministrazione
-              </p>
+        {/* Utente e azioni */}
+        <div className="shrink-0 border-t border-white/10 px-3 py-3">
+          {adminInfo && (
+            <div className="mb-2 flex items-center gap-3 px-2 py-1">
+              <div
+                aria-hidden="true"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-adm-side-raised text-xs font-medium text-adm-side-bright"
+              >
+                {adminInfo.nome[0]}
+                {adminInfo.cognome[0]}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-adm-side-bright">
+                  {adminInfo.nome} {adminInfo.cognome}
+                </p>
+                <p className="text-xs text-adm-side-text">
+                  {isSuperAdmin ? "Super admin" : "Admin"}
+                </p>
+              </div>
             </div>
-            <Link
-              href="/admin/utenti"
-              onClick={closeMobile}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-                pathname === "/admin/utenti"
-                  ? "bg-[#B45309]/20 text-[#F59E0B] font-semibold"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <UsersRound className="w-4.5 h-4.5" />
-              Gestione Utenti
-            </Link>
-            <Link
-              href="/admin/gestione-admin"
-              onClick={closeMobile}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-                pathname === "/admin/gestione-admin"
-                  ? "bg-[#B45309]/20 text-[#F59E0B] font-semibold"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <Users className="w-4.5 h-4.5" />
-              Gestione Admin
-            </Link>
-            <Link
-              href="/admin/registro"
-              onClick={closeMobile}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-                pathname === "/admin/registro"
-                  ? "bg-[#B45309]/20 text-[#F59E0B] font-semibold"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <History className="w-4.5 h-4.5" />
-              Registro attività
-            </Link>
-          </>
-        )}
-      </nav>
+          )}
 
-      {/* Bottom: user info + actions */}
-      <div className="px-3 py-4 border-t border-white/10 space-y-3">
-        {/* User info */}
-        {adminInfo && (
-          <div className="flex items-center gap-2.5 px-3 py-2">
-            <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold ${
-                isSuperAdmin ? "bg-[#D97706]" : "bg-sage"
-              }`}
+          <div className="grid grid-cols-2 gap-1">
+            <Link href="/" onClick={closeMobile} aria-label="Torna al sito" className={`${rowBase} ${rowIdle} px-2`}>
+              <ArrowLeft className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              Al sito
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className={`${rowBase} ${rowIdle} cursor-pointer px-2 disabled:opacity-60`}
             >
-              {adminInfo.nome[0]}{adminInfo.cognome[0]}
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-white truncate">
-                {adminInfo.nome} {adminInfo.cognome}
-              </p>
-              <p className="text-[10px] text-gray-400">
-                {isSuperAdmin ? "Super Admin" : "Admin"}
-              </p>
-            </div>
+              <LogOut className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              {loggingOut ? "Uscita…" : "Esci"}
+            </button>
           </div>
-        )}
-
-        <Link
-          href="/"
-          onClick={closeMobile}
-          className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-all"
-        >
-          <ArrowLeft className="w-4.5 h-4.5" />
-          Torna al sito
-        </Link>
-        {/* FIX [14] — Logout separated with divider, red styling distinct from active links */}
-        <div className="border-t border-white/10 mt-2 pt-2">
-          <button
-            onClick={handleLogout}
-            disabled={loggingOut}
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-red-400 hover:text-red-300 hover:bg-red-900/20 transition-all w-full cursor-pointer"
-          >
-            <LogOut className="w-4.5 h-4.5" />
-            {loggingOut ? "Uscita..." : "Logout"}
-          </button>
         </div>
-      </div>
-    </aside>
+      </aside>
     </>
   );
 }

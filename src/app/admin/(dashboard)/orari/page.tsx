@@ -67,7 +67,7 @@ export default function AdminOrariPage() {
         body: JSON.stringify({ giorno: editGiorno, celebrazioni }),
       });
       if (!res.ok) throw new Error("Errore server");
-      showToast("Orari salvati con successo");
+      showToast("Orari salvati");
       setEditGiorno(null);
       fetchData();
     } catch {
@@ -104,7 +104,7 @@ export default function AdminOrariPage() {
     try {
       const res = await adminFetch(`/api/admin/orari?giorno=${encodeURIComponent(deleteTarget)}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Errore server");
-      showToast("Giorno eliminato con successo");
+      showToast("Giorno eliminato");
       setDeleteTarget(null);
       fetchData();
     } catch {
@@ -114,7 +114,7 @@ export default function AdminOrariPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/40" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
 
   const giorniDisponibili = giorniSettimana.filter((g) => !orari.find((o) => o.giorno === g));
 
@@ -122,11 +122,11 @@ export default function AdminOrariPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Gestione Orari</h1>
-          <p className="text-sm text-foreground/60 mt-1">{orari.length} giorni configurati</p>
+          <h1 className="adm-title">Gestione orari</h1>
+          <p className="adm-subtitle">{orari.length} giorni configurati</p>
         </div>
         {giorniDisponibili.length > 0 && (
-          <button onClick={() => setShowAddForm(true)} className="inline-flex items-center gap-2 px-4 py-2 bg-gold text-white text-sm font-semibold rounded-lg hover:bg-gold-light transition-colors">
+          <button onClick={() => setShowAddForm(true)} className="adm-btn adm-btn-primary">
             <Plus className="w-4 h-4" /> Aggiungi giorno
           </button>
         )}
@@ -135,13 +135,13 @@ export default function AdminOrariPage() {
       {showAddForm && (
         <form onSubmit={handleAddDay} className="bg-surface rounded-xl border border-border p-6 flex flex-col sm:flex-row sm:items-end gap-4">
           <div className="flex-1">
-            <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Giorno</label>
+            <label className="adm-label">Giorno</label>
             <select value={newGiorno} onChange={(e) => setNewGiorno(e.target.value)} required className="w-full px-3 py-2 rounded-lg border border-border text-sm">
               <option value="">Seleziona...</option>
               {giorniDisponibili.map((g) => <option key={g} value={g}>{g}</option>)}
             </select>
           </div>
-          <button type="submit" disabled={saving} className="px-4 py-2 bg-gold text-white text-sm font-semibold rounded-lg">{saving ? "..." : "Aggiungi"}</button>
+          <button type="submit" disabled={saving} className="px-4 py-2 bg-gold text-white text-sm font-medium rounded-lg">{saving ? "..." : "Aggiungi"}</button>
           <button type="button" onClick={() => setShowAddForm(false)} className="px-4 py-2 border border-border text-foreground/80 text-sm rounded-lg">Annulla</button>
         </form>
       )}
@@ -150,10 +150,10 @@ export default function AdminOrariPage() {
         {orari.map((orario) => (
           <div key={orario.giorno} className="bg-surface rounded-xl border border-border overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3 bg-background border-b border-border">
-              <h3 className="font-bold text-foreground">{orario.giorno}</h3>
+              <h3 className="font-medium text-foreground">{orario.giorno}</h3>
               <div className="flex gap-1">
-                <button onClick={() => startEdit(orario)} className="p-1.5 text-foreground/40 hover:text-gold transition-colors"><Pencil className="w-4 h-4" /></button>
-                <button onClick={() => setDeleteTarget(orario.giorno)} className="p-1.5 text-foreground/40 hover:text-red-500 transition-colors"><Trash2 className="w-4 h-4" /></button>
+                <button aria-label="Modifica" onClick={() => startEdit(orario)} className="adm-btn-icon"><Pencil className="w-4 h-4" /></button>
+                <button aria-label="Elimina" onClick={() => setDeleteTarget(orario.giorno)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>
               </div>
             </div>
 
@@ -164,7 +164,7 @@ export default function AdminOrariPage() {
                     <input type="text" value={cel.tipo} onChange={(e) => updateCel(idx, "tipo", e.target.value)} placeholder="Tipo celebrazione" className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-border text-sm" />
                     <input type="text" value={cel.orario} onChange={(e) => updateCel(idx, "orario", e.target.value)} placeholder="08:00 – 11:00" className="w-full sm:w-40 px-3 py-2 rounded-lg border border-border text-sm" />
                     <input type="text" value={cel.note || ""} onChange={(e) => updateCel(idx, "note", e.target.value)} placeholder="Note" className="w-full sm:w-48 px-3 py-2 rounded-lg border border-border text-sm" />
-                    <button onClick={() => removeCelebrazione(idx)} className="p-2 text-red-400 hover:text-red-600 self-end sm:self-auto"><Trash2 className="w-4 h-4" /></button>
+                    <button aria-label="Elimina" onClick={() => removeCelebrazione(idx)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>
                   </div>
                 ))}
                 <div className="flex gap-3">
@@ -180,7 +180,7 @@ export default function AdminOrariPage() {
                     <span className="text-sm text-foreground">{cel.tipo}</span>
                     <div className="text-right">
                       <span className="text-sm text-foreground/70">{cel.orario}</span>
-                      {cel.note && <span className="text-xs text-foreground/40 ml-2">({cel.note})</span>}
+                      {cel.note && <span className="text-xs text-foreground/60 ml-2">({cel.note})</span>}
                     </div>
                   </div>
                 ))}

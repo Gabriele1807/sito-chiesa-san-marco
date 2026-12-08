@@ -17,7 +17,7 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
       <AdminSidebar />
 
       {/* Topbar */}
-      <header className="fixed top-0 left-0 lg:left-[260px] right-0 h-14 bg-surface border-b border-border flex items-center px-4 lg:px-6 z-30 gap-3 print:hidden">
+      <header className="fixed top-0 left-0 lg:left-[260px] right-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-surface px-4 lg:px-8 print:hidden">
         <AdminMobileMenuButton />
         <AdminTopbarTitle />
       </header>

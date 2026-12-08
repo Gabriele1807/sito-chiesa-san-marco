@@ -30,7 +30,7 @@ export default function BarList({
                 aria-hidden
               />
             )}
-            <span className="text-foreground text-xs font-semibold tabular-nums">{d.value}</span>
+            <span className="text-foreground text-xs font-medium tabular-nums">{d.value}</span>
           </span>
         </li>
       ))}

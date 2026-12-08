@@ -86,16 +86,16 @@ export default function AdminSectionVisibilityManager({
     <div className="space-y-4">
       {/* Alert */}
       {error && (
-        <div className="flex items-center gap-2 bg-red-500/20 border border-red-500/30 rounded-lg px-4 py-3">
-          <AlertTriangle className="w-4 h-4 text-red-600" />
-          <p className="text-red-700 text-sm">{error}</p>
+        <div className="flex items-center gap-2 bg-danger/20 border border-danger/30 rounded-lg px-4 py-3">
+          <AlertTriangle className="w-4 h-4 text-danger" />
+          <p className="text-danger text-sm">{error}</p>
         </div>
       )}
       
       {success && (
-        <div className="flex items-center gap-2 bg-green-500/20 border border-green-500/30 rounded-lg px-4 py-3">
-          <Check className="w-4 h-4 text-green-600" />
-          <p className="text-green-700 text-sm">{success}</p>
+        <div className="flex items-center gap-2 bg-success/20 border border-success/30 rounded-lg px-4 py-3">
+          <Check className="w-4 h-4 text-success" />
+          <p className="text-success text-sm">{success}</p>
         </div>
       )}
 
@@ -103,7 +103,7 @@ export default function AdminSectionVisibilityManager({
         {sections.map((section) => (
           <div
             key={section.sectionId}
-            className="flex items-center justify-between p-4 bg-surface border border-border rounded-lg hover:shadow-sm transition-shadow"
+            className="flex items-center justify-between p-4 bg-surface border border-border rounded-lg hover: transition-shadow"
           >
             <div>
               <h4 className="font-medium text-foreground">{section.sectionLabel}</h4>
@@ -115,8 +115,8 @@ export default function AdminSectionVisibilityManager({
               disabled={saving === section.sectionId}
               className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                 section.isActive
-                  ? "bg-green-600 focus:ring-green-500"
-                  : "bg-border focus:ring-gray-500"
+                  ? "bg-success focus:ring-success/30"
+                  : "bg-border focus:ring-border"
               } ${
                 saving === section.sectionId ? "opacity-50 cursor-not-allowed" : ""
               }`}

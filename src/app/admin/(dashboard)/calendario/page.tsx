@@ -48,7 +48,7 @@ export default function AdminCalendarioPage() {
   if (!feste || !regole) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="text-foreground/40 h-6 w-6 animate-spin" />
+        <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" />
       </div>
     );
   }
@@ -56,8 +56,8 @@ export default function AdminCalendarioPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-foreground text-2xl font-bold">{t("titolo")}</h1>
-        <p className="text-foreground/60 mt-1 text-sm">{t("sottotitolo")}</p>
+        <h1 className="adm-title">{t("titolo")}</h1>
+        <p className="adm-subtitle">{t("sottotitolo")}</p>
       </div>
 
       {dbError && (
@@ -91,7 +91,7 @@ export default function AdminCalendarioPage() {
               setTab(next);
               document.getElementById(`tab-${next}`)?.focus();
             }}
-            className={`focus-visible:ring-gold -mb-px border-b-2 px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none ${
+            className={`focus-visible:ring-gold -mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
               tab === id
                 ? "border-gold text-foreground"
                 : "text-foreground/60 hover:text-foreground border-transparent"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 
 interface ToastMessage {
   id: number;
@@ -34,18 +35,27 @@ export default function AdminToast() {
   if (messages.length === 0) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100] space-y-2">
-      {messages.map((msg) => (
-        <div
-          key={msg.id}
-          className={`px-4 py-3 rounded-lg shadow-lg text-sm font-medium text-white animate-[fadeInUp_0.3s_ease] ${
-            msg.type === "success" ? "bg-green-600" : "bg-red-600"
-          }`}
-        >
-          {msg.type === "success" ? "✓ " : "✗ "}
-          {msg.text}
-        </div>
-      ))}
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed bottom-6 right-6 z-[100] flex flex-col gap-2"
+    >
+      {messages.map((msg) => {
+        const Icon = msg.type === "success" ? CheckCircle2 : AlertCircle;
+        return (
+          <div
+            key={msg.id}
+            className="flex animate-[fadeInUp_0.3s_ease] items-center gap-2.5 rounded-lg border border-white/10 bg-adm-side px-4 py-3 text-sm font-medium text-adm-side-bright"
+          >
+            <Icon
+              className={`size-4 shrink-0 ${msg.type === "success" ? "text-emerald-400" : "text-red-400"}`}
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            {msg.text}
+          </div>
+        );
+      })}
     </div>
   );
 }

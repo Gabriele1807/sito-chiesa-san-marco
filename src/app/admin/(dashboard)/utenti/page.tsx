@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback } from "react";
 import { adminFetch } from "@/lib/admin/fetch-with-auth-redirect";
 import { passwordPolicyError } from "@/lib/auth/password-rules";
 import {
-  Users,
   Search,
   Pencil,
   Trash2,
@@ -244,7 +243,7 @@ export default function GestioneUtentiPage() {
       });
       const data = await res.json();
       if (data.success) {
-        setPasswordMsg({ ok: true, text: "Password aggiornata con successo" });
+        setPasswordMsg({ ok: true, text: "Password aggiornata" });
         setNewPassword("");
       } else {
         setPasswordMsg({ ok: false, text: data.error || "Errore" });
@@ -401,23 +400,22 @@ export default function GestioneUtentiPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-3">
-            <Users className="w-7 h-7 text-gold-light" />
-            Gestione Utenti
+          <h1 className="adm-title">
+            Gestione utenti
           </h1>
-          <p className="text-sm text-foreground/60 mt-1">{total} utenti registrati</p>
+          <p className="adm-subtitle">{total} utenti registrati</p>
         </div>
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-red-700 text-sm">{error}</div>
+        <div className="bg-danger/10 border border-danger/30 rounded-lg px-4 py-3 text-danger text-sm">{error}</div>
       )}
 
       {/* Filtri */}
       <div className="rounded-xl p-4 -mt-2">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:gap-4">
           <div className="relative lg:max-w-xl flex-1">
-            <Search className="w-4 h-4 text-foreground/40 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-foreground/60 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -430,7 +428,7 @@ export default function GestioneUtentiPage() {
 
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 flex-1">
             <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-foreground/60">
+              <span className="text-xs font-medium text-foreground/60">
                 Ruolo
               </span>
               <select
@@ -447,7 +445,7 @@ export default function GestioneUtentiPage() {
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-foreground/60">
+              <span className="text-xs font-medium text-foreground/60">
                 Richiesta admin
               </span>
               <select
@@ -466,7 +464,7 @@ export default function GestioneUtentiPage() {
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-foreground/60">
+              <span className="text-xs font-medium text-foreground/60">
                 Età da
               </span>
               <select
@@ -485,7 +483,7 @@ export default function GestioneUtentiPage() {
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-foreground/60">
+              <span className="text-xs font-medium text-foreground/60">
                 Età a
               </span>
               <select
@@ -517,18 +515,18 @@ export default function GestioneUtentiPage() {
       </div>
 
       {/* Tabella */}
-      <div className="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">
+      <div className="bg-surface rounded-xl border border-border overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-background border-b border-border">
-                <th className="text-left px-4 py-3 font-semibold text-foreground/80">Utente</th>
-                <th className="text-left px-4 py-3 font-semibold text-foreground/80">Email</th>
-                <th className="text-left px-4 py-3 font-semibold text-foreground/80">Ruolo</th>
-                <th className="text-left px-4 py-3 font-semibold text-foreground/80">Età</th>
-                <th className="text-center px-4 py-3 font-semibold text-foreground/80">Stato</th>
-                <th className="text-center px-4 py-3 font-semibold text-foreground/80">Admin</th>
-                <th className="text-right px-4 py-3 font-semibold text-foreground/80">Azioni</th>
+                <th className="text-left px-4 py-3 font-medium text-foreground/80">Utente</th>
+                <th className="text-left px-4 py-3 font-medium text-foreground/80">Email</th>
+                <th className="text-left px-4 py-3 font-medium text-foreground/80">Ruolo</th>
+                <th className="text-left px-4 py-3 font-medium text-foreground/80">Età</th>
+                <th className="text-center px-4 py-3 font-medium text-foreground/80">Stato</th>
+                <th className="text-center px-4 py-3 font-medium text-foreground/80">Admin</th>
+                <th className="text-right px-4 py-3 font-medium text-foreground/80">Azioni</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -542,14 +540,14 @@ export default function GestioneUtentiPage() {
                   </td>
                   <td className="px-4 py-3 text-foreground/70">{user.email}</td>
                   <td className="px-4 py-3">
-                    <span className="inline-block px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">
+                    <span className="text-sm text-foreground/80">
                       {ROLE_LABELS[user.role] || user.role}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-foreground/70">{AGE_LABELS[user.ageGroup] || user.ageGroup}</td>
                   <td className="px-4 py-3 text-center">
                     <span
-                      className={`inline-block w-2 h-2 rounded-full ${user.attivo ? "bg-green-500" : "bg-red-500"}`}
+                      className={`inline-block w-2 h-2 rounded-full ${user.attivo ? "bg-success" : "bg-danger"}`}
                       title={user.attivo ? "Attivo" : "Disattivato"}
                     />
                   </td>
@@ -557,19 +555,19 @@ export default function GestioneUtentiPage() {
                     <button
                       type="button"
                       onClick={() => openAdminRequestModal(user)}
-                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-colors hover:bg-surface-2"
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors hover:bg-surface-2"
                     >
                       {user.adminRequest === "approved" && (
                         <>
-                          <ShieldCheck className="w-3 h-3 text-green-700" />
-                          <span className="text-green-700">Approvata</span>
+                          <ShieldCheck className="w-3 h-3 text-success" />
+                          <span className="text-success">Approvata</span>
                         </>
                       )}
                       {user.adminRequest === "pending" && (
-                        <span className="text-gold">In attesa</span>
+                        <span className="text-warning">In attesa</span>
                       )}
                       {user.adminRequest === "rejected" && (
-                        <span className="text-red-700">Rifiutata</span>
+                        <span className="text-danger">Rifiutata</span>
                       )}
                       {!user.adminRequest || user.adminRequest === "none" ? (
                         <span className="text-foreground/70">Nessuna</span>
@@ -578,16 +576,16 @@ export default function GestioneUtentiPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1">
-                      <button
+                      <button aria-label="Modifica"
                         onClick={() => openEdit(user)}
-                        className="p-1.5 rounded-lg text-foreground/40 hover:text-accent hover:bg-accent/10 transition-colors"
+                        className="adm-btn-icon"
                         title="Modifica"
                       >
                         <Pencil className="w-4 h-4" />
                       </button>
-                      <button
+                      <button aria-label="Elimina"
                         onClick={() => setConfirmDelete(user._id)}
-                        className="p-1.5 rounded-lg text-foreground/40 hover:text-red-600 hover:bg-red-50 transition-colors"
+                        className="adm-btn-icon is-danger"
                         title="Elimina"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -626,18 +624,18 @@ export default function GestioneUtentiPage() {
               <span>di {total} utenti</span>
             </div>
             <div className="flex items-center gap-1">
-              <button
+              <button aria-label="Pagina precedente"
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
-                className="p-1.5 rounded-lg text-foreground/40 hover:text-foreground/80 hover:bg-surface-2 disabled:opacity-50 transition-colors"
+                className="adm-btn-icon"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <span className="text-sm text-foreground/60">Pagina {page} di {totalPages}</span>
-              <button
+              <button aria-label="Pagina successiva"
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page === totalPages}
-                className="p-1.5 rounded-lg text-foreground/40 hover:text-foreground/80 hover:bg-surface-2 disabled:opacity-50 transition-colors"
+                className="adm-btn-icon"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -650,42 +648,42 @@ export default function GestioneUtentiPage() {
       {editingUser && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/40" onClick={closeEdit} />
-          <div className="relative bg-surface rounded-xl shadow-2xl w-full max-w-lg p-6 overflow-y-auto max-h-[90vh]">
-            <button onClick={closeEdit} className="absolute top-4 right-4 text-foreground/40 hover:text-foreground/80">
+          <div className="relative bg-surface rounded-xl w-full max-w-lg p-6 overflow-y-auto max-h-[90vh]">
+            <button aria-label="Chiudi" onClick={closeEdit} className="absolute top-4 right-4 text-foreground/60 hover:text-foreground/80">
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-foreground mb-1">
+            <h3 className="text-lg font-medium text-foreground mb-1">
               {editingUser.nome} {editingUser.cognome}
             </h3>
-            <p className="text-xs text-foreground/40 mb-5">@{editingUser.username} · {editingUser.email}</p>
+            <p className="text-xs text-foreground/60 mb-5">@{editingUser.username} · {editingUser.email}</p>
 
             {/* â”€â”€ Base fields â”€â”€ */}
             <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/70 mb-1">Nome</label>
+                  <label className="adm-label">Nome</label>
                   <input
                     type="text"
                     value={editForm.nome}
                     onChange={(e) => setEditForm({ ...editForm, nome: e.target.value })}
                     autoComplete="off"
-                    className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-warning/30 focus:border-warning"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/70 mb-1">Cognome</label>
+                  <label className="adm-label">Cognome</label>
                   <input
                     type="text"
                     value={editForm.cognome}
                     onChange={(e) => setEditForm({ ...editForm, cognome: e.target.value })}
                     autoComplete="off"
-                    className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-warning/30 focus:border-warning"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 mb-1">Ruolo nella comunità</label>
+                <label className="adm-label">Ruolo nella comunità</label>
                 <select
                   value={editForm.role}
                     onChange={(e) => setEditForm({
@@ -693,7 +691,7 @@ export default function GestioneUtentiPage() {
                       role: e.target.value,
                       chiesa: e.target.value === "ospite_chiesa" ? editForm.chiesa : "",
                     })}
-                  className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-warning/30 focus:border-warning"
                 >
                   <option value="credente">Credente</option>
                   <option value="madre">Madre</option>
@@ -703,11 +701,11 @@ export default function GestioneUtentiPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-foreground/70 mb-1">Fascia d&apos;età</label>
+                <label className="adm-label">Fascia d&apos;età</label>
                 <select
                   value={editForm.ageGroup}
                   onChange={(e) => setEditForm({ ...editForm, ageGroup: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-warning/30 focus:border-warning"
                 >
                   <option value="0-11">0–11</option>
                   <option value="12-18">12–18</option>
@@ -730,7 +728,7 @@ export default function GestioneUtentiPage() {
 
                 {editForm.role === "ospite_chiesa" && (
                   <div>
-                    <label className="block text-xs font-semibold text-foreground/70 mb-1">Chiesa di provenienza</label>
+                    <label className="adm-label">Chiesa di provenienza</label>
                     <select
                       value={editForm.chiesa}
                       onChange={(e) => setEditForm({ ...editForm, chiesa: e.target.value })}
@@ -756,7 +754,7 @@ export default function GestioneUtentiPage() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex-1 py-2 rounded-lg bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors disabled:opacity-50"
+                  className="flex-1 py-2 rounded-lg bg-gold text-white text-sm font-medium hover:bg-gold-light transition-colors disabled:opacity-50"
                 >
                   {saving ? "Salvataggio..." : "Salva modifiche"}
                 </button>
@@ -771,7 +769,7 @@ export default function GestioneUtentiPage() {
                 <div className="bg-background rounded-xl p-4 space-y-3">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-gold" />
-                    <p className="text-sm font-semibold text-foreground">Accesso Admin</p>
+                    <p className="text-sm font-medium text-foreground">Accesso Admin</p>
                   </div>
 
                   {isUserAdmin(editingUser) ? (
@@ -781,7 +779,7 @@ export default function GestioneUtentiPage() {
                       <button
                         onClick={handleRevoke}
                         disabled={promoting}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm font-medium hover:bg-red-100 transition-colors disabled:opacity-50"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-danger/10 border border-danger/30 text-danger text-sm font-medium hover:bg-danger/10 transition-colors disabled:opacity-50"
                       >
                         <ShieldOff className="w-4 h-4" />
                         {promoting ? "Revoca in corso..." : "Revoca accesso admin"}
@@ -807,7 +805,7 @@ export default function GestioneUtentiPage() {
                         <button
                           onClick={handlePromote}
                           disabled={promoting}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors disabled:opacity-50"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-success text-white text-sm font-medium hover:bg-success transition-colors disabled:opacity-50"
                         >
                           <ShieldCheck className="w-4 h-4" />
                           {promoting ? "..." : "Promuovi"}
@@ -817,7 +815,7 @@ export default function GestioneUtentiPage() {
                   )}
 
                   {promoteMsg && (
-                    <p className={`text-xs font-medium ${promoteMsg.ok ? "text-green-700" : "text-red-600"}`}>
+                    <p className={`text-xs font-medium ${promoteMsg.ok ? "text-success" : "text-danger"}`}>
                       {promoteMsg.text}
                     </p>
                   )}
@@ -827,7 +825,7 @@ export default function GestioneUtentiPage() {
                 <div className="bg-background rounded-xl p-4 space-y-3">
                   <div className="flex items-center gap-2">
                     <KeyRound className="w-4 h-4 text-gold-light" />
-                    <p className="text-sm font-semibold text-foreground">Reset password</p>
+                    <p className="text-sm font-medium text-foreground">Reset password</p>
                   </div>
                   <div className="flex gap-2">
                     {/* Honeypot nascosto per impedire al browser di autofillare il campo ricerca con lo username salvato */}
@@ -843,13 +841,13 @@ export default function GestioneUtentiPage() {
                     <button
                       onClick={handleResetPassword}
                       disabled={savingPassword || !newPassword}
-                      className="px-4 py-2 rounded-lg bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors disabled:opacity-50"
+                      className="px-4 py-2 rounded-lg bg-gold text-white text-sm font-medium hover:bg-gold-light transition-colors disabled:opacity-50"
                     >
                       {savingPassword ? "..." : "Salva"}
                     </button>
                   </div>
                   {passwordMsg && (
-                    <p className={`text-xs font-medium ${passwordMsg.ok ? "text-green-700" : "text-red-600"}`}>
+                    <p className={`text-xs font-medium ${passwordMsg.ok ? "text-success" : "text-danger"}`}>
                       {passwordMsg.text}
                     </p>
                   )}
@@ -864,31 +862,31 @@ export default function GestioneUtentiPage() {
       {requestModalUser && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/40" onClick={() => setRequestModalUser(null)} />
-          <div className="relative bg-surface rounded-xl shadow-2xl w-full max-w-xl p-6 overflow-y-auto max-h-[90vh]">
-            <button onClick={() => setRequestModalUser(null)} className="absolute top-4 right-4 text-foreground/40 hover:text-foreground/80">
+          <div className="relative bg-surface rounded-xl w-full max-w-xl p-6 overflow-y-auto max-h-[90vh]">
+            <button aria-label="Chiudi" onClick={() => setRequestModalUser(null)} className="absolute top-4 right-4 text-foreground/60 hover:text-foreground/80">
               <X className="w-5 h-5" />
             </button>
             <div className="space-y-4">
               <div>
-                <h3 className="text-lg font-bold text-foreground">Gestione richiesta admin</h3>
-                <p className="text-sm text-foreground/60 mt-1">
-                  Valuta la richiesta di <span className="font-semibold text-foreground">{requestModalUser.nome} {requestModalUser.cognome}</span>
+                <h3 className="text-lg font-medium text-foreground">Gestione richiesta admin</h3>
+                <p className="adm-subtitle">
+                  Valuta la richiesta di <span className="font-medium text-foreground">{requestModalUser.nome} {requestModalUser.cognome}</span>
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-lg border border-border bg-background p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-foreground/60">Utente</p>
-                  <p className="mt-1 font-semibold text-foreground">{requestModalUser.nome} {requestModalUser.cognome}</p>
+                  <p className="text-xs font-medium text-foreground/60">Utente</p>
+                  <p className="mt-1 font-medium text-foreground">{requestModalUser.nome} {requestModalUser.cognome}</p>
                   <p className="text-sm text-foreground/70">@{requestModalUser.username}</p>
                 </div>
                 <div className="rounded-lg border border-border bg-background p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-foreground/60">Contatti</p>
-                  <p className="mt-1 font-semibold text-foreground">{requestModalUser.email}</p>
+                  <p className="text-xs font-medium text-foreground/60">Contatti</p>
+                  <p className="mt-1 font-medium text-foreground">{requestModalUser.email}</p>
                   <p className="text-sm text-foreground/70">{ROLE_LABELS[requestModalUser.role] || requestModalUser.role}</p>
                 </div>
               </div>
-              <div className="rounded-lg border border-border bg-amber-50 p-4 text-sm text-amber-900">
-                <p className="font-semibold">Stato attuale</p>
+              <div className="rounded-lg border border-border bg-warning/10 p-4 text-sm text-warning">
+                <p className="font-medium">Stato attuale</p>
                 <p className="mt-1">
                   {requestModalUser.adminRequest === "approved"
                     ? "Richiesta già approvata"
@@ -899,7 +897,7 @@ export default function GestioneUtentiPage() {
                         : "Nessuna richiesta attiva"}
                 </p>
                 {requestModalUser.adminRequestReason && (
-                  <p className="mt-2 text-xs text-amber-800">Motivazione precedente: {requestModalUser.adminRequestReason}</p>
+                  <p className="mt-2 text-xs text-warning">Motivazione precedente: {requestModalUser.adminRequestReason}</p>
                 )}
               </div>
               {requestModalUser.adminRequest === "approved" ? (
@@ -909,7 +907,7 @@ export default function GestioneUtentiPage() {
                     type="button"
                     onClick={() => handleAdminRequest("revoke")}
                     disabled={requestSaving}
-                    className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-lg border border-danger/30 bg-danger/10 px-4 py-2 text-sm font-medium text-danger hover:bg-danger/10 disabled:opacity-50"
                   >
                     <ShieldOff className="w-4 h-4" />
                     {requestSaving ? "Operazione in corso..." : "Revoca accesso admin"}
@@ -918,7 +916,7 @@ export default function GestioneUtentiPage() {
               ) : (
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wide text-foreground/60 mb-1">Ruolo da assegnare</label>
+                    <label className="block text-xs font-medium text-foreground/60 mb-1">Ruolo da assegnare</label>
                     <select
                       value={requestRole}
                       onChange={(e) => setRequestRole(e.target.value as "admin" | "superadmin")}
@@ -933,7 +931,7 @@ export default function GestioneUtentiPage() {
                       type="button"
                       onClick={() => handleAdminRequest("approve")}
                       disabled={requestSaving}
-                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50"
+                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-success px-4 py-2 text-sm font-medium text-white hover:bg-success disabled:opacity-50"
                     >
                       <ShieldCheck className="w-4 h-4" />
                       {requestSaving ? "Salvataggio..." : "Accetta richiesta"}
@@ -942,14 +940,14 @@ export default function GestioneUtentiPage() {
                       type="button"
                       onClick={() => handleAdminRequest("reject")}
                       disabled={requestSaving}
-                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-surface px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-danger/30 bg-surface px-4 py-2 text-sm font-medium text-danger hover:bg-danger/10 disabled:opacity-50"
                     >
                       <ShieldOff className="w-4 h-4" />
                       {requestSaving ? "Salvataggio..." : "Rifiuta richiesta"}
                     </button>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wide text-foreground/60 mb-1">Motivazione del rifiuto (opzionale)</label>
+                    <label className="block text-xs font-medium text-foreground/60 mb-1">Motivazione del rifiuto (opzionale)</label>
                     <textarea
                       value={requestReason}
                       onChange={(e) => setRequestReason(e.target.value)}
@@ -961,7 +959,7 @@ export default function GestioneUtentiPage() {
                 </div>
               )}
               {requestMessage && (
-                <p className={`text-sm font-medium ${requestMessage.ok ? "text-green-700" : "text-red-600"}`}>
+                <p className={`text-sm font-medium ${requestMessage.ok ? "text-success" : "text-danger"}`}>
                   {requestMessage.text}
                 </p>
               )}
@@ -974,9 +972,9 @@ export default function GestioneUtentiPage() {
       {confirmDelete && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/40" onClick={() => setConfirmDelete(null)} />
-          <div className="relative bg-surface rounded-xl shadow-2xl w-full max-w-sm p-6 text-center">
-            <Trash2 className="w-10 h-10 text-red-500 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-foreground mb-2">Conferma eliminazione</h3>
+          <div className="relative bg-surface rounded-xl w-full max-w-sm p-6 text-center">
+            <Trash2 className="w-10 h-10 text-danger mx-auto mb-3" />
+            <h3 className="text-lg font-medium text-foreground mb-2">Conferma eliminazione</h3>
             <p className="text-sm text-foreground/60 mb-4">
               Sei sicuro di voler eliminare questo utente? L&apos;azione è irreversibile.
             </p>
@@ -989,7 +987,7 @@ export default function GestioneUtentiPage() {
               </button>
               <button
                 onClick={() => handleDelete(confirmDelete)}
-                className="flex-1 py-2 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition-colors"
+                className="flex-1 py-2 rounded-lg bg-danger text-white text-sm font-medium hover:bg-danger transition-colors"
               >
                 Elimina
               </button>

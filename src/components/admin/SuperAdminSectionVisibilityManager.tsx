@@ -89,7 +89,7 @@ export default function SuperAdminSectionVisibilityManager({
         setSections((prev) =>
           prev.map((s) => (s.sectionId === sectionId ? data.data : s))
         );
-        setSuccess("Configurazione aggiornata con successo!");
+        setSuccess("Configurazione aggiornata");
         setTimeout(() => setSuccess(""), 3000);
       } else {
         setError(data.error || "Errore nell'aggiornamento");
@@ -117,16 +117,16 @@ export default function SuperAdminSectionVisibilityManager({
     <div className="space-y-6">
       {/* Alert */}
       {error && (
-        <div className="flex items-center gap-2 bg-red-500/20 border border-red-500/30 rounded-lg px-4 py-3">
-          <AlertTriangle className="w-4 h-4 text-red-600" />
-          <p className="text-red-700 text-sm">{error}</p>
+        <div className="flex items-center gap-2 bg-danger/20 border border-danger/30 rounded-lg px-4 py-3">
+          <AlertTriangle className="w-4 h-4 text-danger" />
+          <p className="text-danger text-sm">{error}</p>
         </div>
       )}
       
       {success && (
-        <div className="flex items-center gap-2 bg-green-500/20 border border-green-500/30 rounded-lg px-4 py-3">
-          <Check className="w-4 h-4 text-green-600" />
-          <p className="text-green-700 text-sm">{success}</p>
+        <div className="flex items-center gap-2 bg-success/20 border border-success/30 rounded-lg px-4 py-3">
+          <Check className="w-4 h-4 text-success" />
+          <p className="text-success text-sm">{success}</p>
         </div>
       )}
 
@@ -136,12 +136,12 @@ export default function SuperAdminSectionVisibilityManager({
             {/* Header della sezione */}
             <div className="flex items-start justify-between mb-6">
               <div>
-                <h3 className="text-lg font-semibold text-foreground">{section.sectionLabel}</h3>
+                <h3 className="text-lg font-medium text-foreground">{section.sectionLabel}</h3>
                 <p className="text-sm text-foreground/70 mt-1">ID: {section.sectionId}</p>
               </div>
-              <div className={`px-3 py-1 rounded-full text-xs font-medium ${
+              <div className={`rounded-md px-2 py-0.5 text-xs font-medium ${
                 section.isActive
-                  ? "bg-green-100 text-green-700"
+                  ? "bg-success/10 text-success"
                   : "bg-surface-2 text-foreground/70"
               }`}>
                 {section.isActive ? "Attivo" : "Disattivo"}
@@ -153,9 +153,9 @@ export default function SuperAdminSectionVisibilityManager({
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="text-left py-2 px-3 font-semibold text-foreground/80">Ruolo</th>
+                    <th className="text-left py-2 px-3 font-medium text-foreground/80">Ruolo</th>
                     {ACCESS_OPTIONS.map((opt) => (
-                      <th key={opt.value} className="text-center py-2 px-3 font-semibold text-foreground/80">
+                      <th key={opt.value} className="text-center py-2 px-3 font-medium text-foreground/80">
                         {opt.label}
                       </th>
                     ))}
@@ -175,9 +175,9 @@ export default function SuperAdminSectionVisibilityManager({
                             <button
                               onClick={() => handleAccessChange(section.sectionId, role, opt.value)}
                               disabled={saving === section.sectionId}
-                              className={`inline-flex items-center justify-center w-8 h-8 rounded transition-all ${
+                              className={`inline-flex items-center justify-center w-8 h-8 rounded transition-colors ${
                                 isSelected
-                                  ? "bg-blue-500 text-white shadow-sm"
+                                  ? "bg-gold text-white"
                                   : "bg-surface-2 text-foreground/70 hover:bg-border"
                               } ${
                                 saving === section.sectionId ? "opacity-50 cursor-not-allowed" : ""

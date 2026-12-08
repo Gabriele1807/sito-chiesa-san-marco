@@ -4,7 +4,7 @@ import { getAllSectionVisibilities } from "@/lib/mongo/visibility";
 import type { SectionVisibility } from "@/types";
 
 export const metadata: Metadata = {
-  title: "Gestione Permessi Sezioni | Admin",
+  title: "Gestione permessi sezioni | Admin",
   description: "Gestione avanzata dei permessi di accesso per sezione e ruolo",
 };
 
@@ -21,7 +21,7 @@ export default async function SuperAdminPermissionsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-foreground">Gestione Permessi Sezioni</h1>
+        <h1 className="adm-title">Gestione permessi sezioni</h1>
         <p className="text-foreground/70 mt-2">
           Configura i permessi di accesso per ogni sezione e ruolo. Puoi decidere quale ruolo avrà accesso completo, visualizzerà &quot;Coming Soon&quot; o non avrà accesso.
         </p>

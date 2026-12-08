@@ -4,7 +4,7 @@ import { getAllSectionVisibilities } from "@/lib/mongo/visibility";
 import type { SectionVisibility } from "@/types";
 
 export const metadata: Metadata = {
-  title: "Gestione Sezioni | Admin",
+  title: "Gestione sezioni | Admin",
   description: "Attiva o disattiva le sezioni del sito",
 };
 
@@ -21,7 +21,7 @@ export default async function AdminSectionsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-foreground">Gestione Sezioni</h1>
+        <h1 className="adm-title">Gestione sezioni</h1>
         <p className="text-foreground/70 mt-2">
           Attiva o disattiva le sezioni del sito. Le sezioni disattivate non saranno visibili ai visitatori.
         </p>

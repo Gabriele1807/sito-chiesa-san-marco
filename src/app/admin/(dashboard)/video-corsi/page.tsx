@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { adminFetch } from "@/lib/admin/fetch-with-auth-redirect";
-import { Loader2, Pencil, Plus, Trash2, Youtube } from "lucide-react";
+import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { showToast } from "@/components/admin/AdminToast";
 import ConfirmModal from "@/components/admin/ConfirmModal";
 
@@ -103,7 +103,7 @@ export default function AdminVideoCorsiPage() {
           body: JSON.stringify({ id: editId, ...payload }),
         });
         if (!res.ok) throw new Error("Errore server");
-        showToast("Video modificato con successo");
+        showToast("Video modificato");
       } else {
         const res = await adminFetch("/api/admin/video-corsi", {
           method: "POST",
@@ -111,7 +111,7 @@ export default function AdminVideoCorsiPage() {
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error("Errore server");
-        showToast("Video aggiunto con successo");
+        showToast("Video aggiunto");
       }
       setShowForm(false);
       fetchData();
@@ -128,7 +128,7 @@ export default function AdminVideoCorsiPage() {
     try {
       const res = await adminFetch(`/api/admin/video-corsi?id=${deleteTarget.id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Errore server");
-      showToast("Eliminato con successo");
+      showToast("Eliminato");
       setDeleteTarget(null);
       fetchData();
     } catch {
@@ -141,7 +141,7 @@ export default function AdminVideoCorsiPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-6 h-6 animate-spin text-foreground/40" />
+        <Loader2 className="w-6 h-6 animate-spin text-foreground/60" />
       </div>
     );
   }
@@ -150,8 +150,8 @@ export default function AdminVideoCorsiPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Gestione Video & Corsi</h1>
-          <p className="text-sm text-foreground/60 mt-1">{filteredItems.length} contenuti video</p>
+          <h1 className="adm-title">Gestione video e corsi</h1>
+          <p className="adm-subtitle">{filteredItems.length} contenuti video</p>
         </div>
         <button
           onClick={openAdd}
@@ -186,11 +186,11 @@ export default function AdminVideoCorsiPage() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-surface rounded-xl border border-border p-6 space-y-4">
-          <h3 className="text-lg font-bold text-foreground">{editId ? "Modifica video" : "Nuovo video"}</h3>
+        <form onSubmit={handleSubmit} className="adm-card p-6 space-y-4">
+          <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica video" : "Nuovo video"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Titolo</label>
+              <label className="adm-label">Titolo</label>
               <input
                 type="text"
                 value={form.titolo}
@@ -201,7 +201,7 @@ export default function AdminVideoCorsiPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Categoria</label>
+              <label className="adm-label">Categoria</label>
               <select
                 value={form.categoria}
                 onChange={(e) => setForm({ ...form, categoria: e.target.value })}
@@ -215,35 +215,35 @@ export default function AdminVideoCorsiPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">URL video</label>
+              <label className="adm-label">URL video</label>
               <input
                 type="text"
                 value={form.urlVideo}
                 onChange={(e) => setForm({ ...form, urlVideo: e.target.value })}
                 required
                 placeholder="https://www.youtube.com/watch?v=..."
-                className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold-light"
+                className="adm-input"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Thumbnail (opzionale)</label>
+              <label className="adm-label">Thumbnail (opzionale)</label>
               <input
                 type="text"
                 value={form.thumbnail}
                 onChange={(e) => setForm({ ...form, thumbnail: e.target.value })}
                 placeholder="https://..."
-                className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold-light"
+                className="adm-input"
               />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Descrizione</label>
+            <label className="adm-label">Descrizione</label>
             <textarea
               value={form.descrizione}
               onChange={(e) => setForm({ ...form, descrizione: e.target.value })}
               rows={3}
               placeholder="Descrizione del contenuto video"
-              className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold-light"
+              className="adm-input"
             />
           </div>
           <div className="flex gap-3">
@@ -257,7 +257,7 @@ export default function AdminVideoCorsiPage() {
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2 border border-border text-foreground/80 text-sm rounded-lg hover:bg-background transition-colors"
+              className="adm-btn adm-btn-secondary"
             >
               Annulla
             </button>
@@ -265,27 +265,27 @@ export default function AdminVideoCorsiPage() {
         </form>
       )}
 
-      <div className="bg-surface rounded-xl border border-border overflow-x-auto">
+      <div className="adm-table-wrap">
         <table className="w-full text-sm min-w-[720px]">
           <thead>
             <tr className="bg-surface border-b border-border">
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Titolo</th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Categoria</th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Link</th>
-              <th className="text-right px-4 py-3 font-semibold text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Titolo</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Categoria</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Link</th>
+              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
             </tr>
           </thead>
           <tbody>
-            {paginatedItems.map((item, index) => (
-              <tr key={item.id} className={index % 2 === 0 ? "bg-background" : "bg-surface/50"}>
+            {paginatedItems.map((item) => (
+              <tr key={item.id} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3 font-medium text-foreground">{item.titolo}</td>
                 <td className="px-4 py-3 text-foreground/70">{item.categoria}</td>
                 <td className="px-4 py-3 text-foreground/70 truncate max-w-[240px]">{item.urlVideo}</td>
                 <td className="px-4 py-3 text-right">
-                  <button onClick={() => openEdit(item)} className="p-1.5 text-foreground/40 hover:text-accent transition-colors">
+                  <button aria-label="Modifica" onClick={() => openEdit(item)} className="adm-btn-icon">
                     <Pencil className="w-4 h-4" />
                   </button>
-                  <button onClick={() => setDeleteTarget(item)} className="p-1.5 text-foreground/40 hover:text-red-500 transition-colors ml-1">
+                  <button aria-label="Elimina" onClick={() => setDeleteTarget(item)} className="adm-btn-icon is-danger">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </td>
@@ -293,7 +293,7 @@ export default function AdminVideoCorsiPage() {
             ))}
           </tbody>
         </table>
-        {paginatedItems.length === 0 && <p className="text-center py-8 text-foreground/30 text-sm">{search ? "Nessun video trovato" : "Nessun video presente"}</p>}
+        {paginatedItems.length === 0 && <p className="text-center py-8 text-foreground/60 text-sm">{search ? "Nessun video trovato" : "Nessun video presente"}</p>}
       </div>
       {totalPages > 1 && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 text-sm text-foreground/60 border-t border-border">
@@ -317,10 +317,9 @@ export default function AdminVideoCorsiPage() {
         </div>
       )}
 
-      <div className="flex items-center gap-2 text-xs text-foreground/50">
-        <Youtube className="w-3.5 h-3.5 text-accent" />
+      <p className="adm-meta">
         I contenuti qui modificati vengono pubblicati nella sezione pubblica Preghiere & Testi.
-      </div>
+      </p>
 
       <ConfirmModal
         open={!!deleteTarget}

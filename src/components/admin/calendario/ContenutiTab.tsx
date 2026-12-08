@@ -108,7 +108,7 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
     <div className="space-y-6">
       {/* Ricerca */}
       <form onSubmit={search} className={`${cardClass} space-y-3`} aria-labelledby="cerca-title">
-        <h2 id="cerca-title" className="text-foreground font-bold">
+        <h2 id="cerca-title" className="text-foreground font-medium">
           {t("cerca.titolo")}
         </h2>
         <div role="radiogroup" aria-label={t("cerca.titolo")} className="flex gap-4 text-sm">
@@ -202,7 +202,7 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
 
       {/* Giorno trovato e i suoi tre livelli */}
       <section className={`${cardClass} space-y-4`} aria-live="polite">
-        <h2 className="text-foreground font-bold">
+        <h2 className="text-foreground font-medium">
           {t("giorno", {
             copto: formatCoptic(info.coptic, locale, era),
             gregoriano: formatGregorian(info.gregorian, locale),
@@ -214,7 +214,7 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
             const existing = find(level, keys[level]);
             return (
               <li key={level} className="border-border rounded-lg border p-4">
-                <p className="text-foreground text-sm font-semibold">{t(`livelli.${level}`)}</p>
+                <p className="text-foreground text-sm font-medium">{t(`livelli.${level}`)}</p>
                 <p className="text-foreground/60 mt-1 text-xs">
                   {t(`livelliSpiega.${level}`, { chiave: keys[level] })}
                 </p>
@@ -230,7 +230,7 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
                       {t(existing.stato)}
                     </span>
                   ) : (
-                    <span className="text-foreground/50">{t("nessunContenuto")}</span>
+                    <span className="text-foreground/60">{t("nessunContenuto")}</span>
                   )}
                 </p>
                 <button
@@ -269,16 +269,16 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
 
       {/* Elenco di tutti i contenuti */}
       <section className={cardClass}>
-        <h2 className="text-foreground mb-3 font-bold">{t("tuttiContenuti")}</h2>
+        <h2 className="text-foreground mb-3 font-medium">{t("tuttiContenuti")}</h2>
         {all === null ? (
-          <Loader2 className="text-foreground/40 h-5 w-5 animate-spin" aria-hidden />
+          <Loader2 className="text-foreground/60 h-5 w-5 animate-spin" aria-hidden />
         ) : all.length === 0 ? (
           <p className="text-foreground/60 text-sm">{t("nessunSalvato")}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-foreground/60 text-left text-xs uppercase">
+                <tr className="text-foreground/60 text-left text-xs">
                   <th className="py-2 pe-3">{t("stato")}</th>
                   <th className="py-2 pe-3">{t("colonne.livello")}</th>
                   <th className="py-2 pe-3">{t("colonne.chiave")}</th>

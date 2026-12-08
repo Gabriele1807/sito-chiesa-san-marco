@@ -48,7 +48,7 @@ function RuleCard({ rule, onChange }: { rule: RegolaView; onChange: () => void }
   return (
     <form onSubmit={save} className={`${cardClass} space-y-3`} aria-labelledby={`rule-${rule.id}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 id={`rule-${rule.id}`} className="text-foreground font-bold">
+        <h3 id={`rule-${rule.id}`} className="text-foreground font-medium">
           {t(`nomi.${rule.id}`)}
         </h3>
         <span className={rule.attiva ? "badge-success" : "badge-neutral"}>
@@ -92,7 +92,7 @@ function RuleCard({ rule, onChange }: { rule: RegolaView; onChange: () => void }
             {t("attiva")}
           </label>
           {rule.updatedBy && rule.updatedAt && (
-            <p className="text-foreground/50 text-xs">
+            <p className="text-foreground/60 text-xs">
               {tg("ultimaModifica", {
                 autore: rule.updatedBy,
                 data: new Date(rule.updatedAt).toLocaleString("it-IT"),

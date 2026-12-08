@@ -52,7 +52,7 @@ export default function PersonalizzazioneEditor() {
   if (!data) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="text-foreground/40 h-6 w-6 animate-spin" aria-label="Caricamento" />
+        <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" aria-label="Caricamento" />
       </div>
     );
   }
@@ -77,7 +77,7 @@ export default function PersonalizzazioneEditor() {
               aria-selected={selected}
               aria-controls="panel-personalizzazione"
               onClick={() => setActive(g.id)}
-              className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+              className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 selected
                   ? "border-gold bg-gold/10 text-foreground"
                   : "border-border text-foreground/70 hover:bg-surface-2"
@@ -85,7 +85,7 @@ export default function PersonalizzazioneEditor() {
             >
               {g.label}
               {changed > 0 && (
-                <span className="bg-gold/20 text-gold ml-2 rounded-full px-2 py-0.5 text-xs">{changed}</span>
+                <span className="text-gold ml-2 text-xs font-medium">{changed}</span>
               )}
             </button>
           );
@@ -99,7 +99,7 @@ export default function PersonalizzazioneEditor() {
             href={GROUP_PAGE[group.id] ?? "/"}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gold inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline underline-offset-2"
+            className="text-gold inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-2"
           >
             Vedi sul sito
             <ExternalLink className="h-4 w-4" aria-hidden />

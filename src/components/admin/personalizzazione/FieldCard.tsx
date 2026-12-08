@@ -207,16 +207,16 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
     <form onSubmit={save} noValidate className="border-border bg-surface space-y-4 rounded-xl border p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="text-foreground text-base font-semibold">{field.label}</h3>
+          <h3 className="text-foreground text-base font-medium">{field.label}</h3>
           {field.hint && <p className="text-foreground/70 mt-0.5 text-sm">{field.hint}</p>}
         </div>
         <span
           className={
             field.hidden
-              ? "bg-danger/10 text-danger rounded-full px-2.5 py-0.5 text-xs font-semibold"
+              ? "bg-danger/10 text-danger rounded-md px-2 py-0.5 text-xs font-medium"
               : modified
-                ? "bg-gold/15 text-gold rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                : "bg-foreground/5 text-foreground/70 rounded-full px-2.5 py-0.5 text-xs font-medium"
+                ? "bg-gold/15 text-gold rounded-md px-2 py-0.5 text-xs font-medium"
+                : "bg-foreground/5 text-foreground/70 rounded-md px-2 py-0.5 text-xs font-medium"
           }
         >
           {field.hidden ? "Nascosto" : modified ? "Modificato" : "Testo predefinito"}
@@ -361,7 +361,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
                     <button
                       type="button"
                       onClick={() => restoreVersion(h)}
-                      className="text-gold -mx-1 mt-1 inline-flex min-h-11 items-center px-1 text-sm font-semibold underline underline-offset-2 lg:min-h-8"
+                      className="text-gold -mx-1 mt-1 inline-flex min-h-11 items-center px-1 text-sm font-medium underline underline-offset-2 lg:min-h-8"
                     >
                       Torna alla versione “Prima”
                     </button>

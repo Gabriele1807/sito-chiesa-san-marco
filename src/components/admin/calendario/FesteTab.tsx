@@ -120,7 +120,7 @@ export default function FesteTab({ feste, onChange }: Props) {
             className={`${cardClass} flex flex-wrap items-center justify-between gap-3 py-3`}
           >
             <div>
-              <p className="text-foreground font-semibold">
+              <p className="text-foreground font-medium">
                 {f.giorno} {COPTIC_MONTHS[f.mese - 1]?.translit} · {f.nome.it}
               </p>
               <p className="text-foreground/60 text-xs">
@@ -166,7 +166,7 @@ export default function FesteTab({ feste, onChange }: Props) {
         className={`${cardClass} space-y-4`}
         aria-labelledby="festa-form-title"
       >
-        <h3 id="festa-form-title" className="text-foreground font-bold">
+        <h3 id="festa-form-title" className="text-foreground font-medium">
           {editId ? `${t("modifica")}: ${editId}` : t("feste.nuova")}
         </h3>
         <div className="grid gap-3 sm:grid-cols-[1fr_1fr_100px]">
@@ -183,7 +183,7 @@ export default function FesteTab({ feste, onChange }: Props) {
               aria-describedby="festa-id-hint"
               onChange={(e) => setForm({ ...form, id: e.target.value.toLowerCase() })}
             />
-            <p id="festa-id-hint" className="text-foreground/50 mt-1 text-xs">
+            <p id="festa-id-hint" className="text-foreground/60 mt-1 text-xs">
               {t("feste.idSpiega")}
             </p>
           </div>

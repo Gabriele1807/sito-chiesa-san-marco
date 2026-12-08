@@ -93,7 +93,7 @@ export default function ImpostazioniTab({
         aria-labelledby="loc-title"
       >
         <div>
-          <h2 id="loc-title" className="text-foreground font-bold">
+          <h2 id="loc-title" className="text-foreground font-medium">
             {t("impostazioni.localita")}
           </h2>
           <p className="text-foreground/60 text-sm">{t("impostazioni.localitaSpiega")}</p>
@@ -118,7 +118,7 @@ export default function ImpostazioniTab({
           ))}
         </div>
         {data.updatedBy && data.updatedAt && (
-          <p className="text-foreground/50 text-xs">
+          <p className="text-foreground/60 text-xs">
             {t("ultimaModifica", {
               autore: data.updatedBy,
               data: new Date(data.updatedAt).toLocaleString("it-IT"),
@@ -141,7 +141,7 @@ export default function ImpostazioniTab({
       </form>
 
       <section className={`${cardClass} space-y-3`} aria-labelledby="vis-title">
-        <h2 id="vis-title" className="text-foreground font-bold">
+        <h2 id="vis-title" className="text-foreground font-medium">
           {t("impostazioni.visibilita")}
         </h2>
         <p className="text-foreground/60 text-sm">{t("impostazioni.visibilitaSpiega")}</p>

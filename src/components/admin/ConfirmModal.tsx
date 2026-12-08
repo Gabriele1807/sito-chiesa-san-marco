@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useId } from "react";
+
 interface Props {
   open: boolean;
   title: string;
@@ -22,30 +24,48 @@ export default function ConfirmModal({
   onCancel,
   loading,
   confirmLabel = "Elimina",
-  loadingLabel = "Eliminando...",
+  loadingLabel = "Eliminazione in corso",
   tone = "danger",
 }: Props) {
+  const titleId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape" && !loading) onCancel();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, loading, onCancel]);
+
   if (!open) return null;
 
   return (
     <div className="animate-fade-in fixed inset-0 z-[90] flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-surface animate-scale-in w-full max-w-md rounded-xl p-6 shadow-2xl">
-        <h3 className="text-foreground mb-2 text-lg font-bold">{title}</h3>
-        <p className="text-foreground/70 mb-6 text-sm">{message}</p>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="animate-scale-in w-full max-w-md rounded-xl border border-border bg-surface p-6"
+      >
+        <h3 id={titleId} className="mb-2 text-lg font-medium text-foreground">
+          {title}
+        </h3>
+        <p className="mb-6 text-sm text-foreground/70">{message}</p>
         <div className="flex justify-end gap-3">
           <button
+            type="button"
             onClick={onCancel}
             disabled={loading}
-            className="border-border text-foreground/80 hover:bg-background rounded-lg border px-4 py-2 text-sm transition-colors"
+            className="adm-btn adm-btn-secondary"
           >
             Annulla
           </button>
           <button
+            type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`rounded-lg px-4 py-2 text-sm text-white transition-colors disabled:opacity-50 ${
-              tone === "danger" ? "bg-red-600 hover:bg-red-700" : "bg-gold hover:bg-gold-light"
-            }`}
+            className={`adm-btn ${tone === "danger" ? "adm-btn-danger" : "adm-btn-primary"}`}
           >
             {loading ? loadingLabel : confirmLabel}
           </button>

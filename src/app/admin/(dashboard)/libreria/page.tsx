@@ -73,7 +73,7 @@ export default function AdminLibreriaPage() {
           body: JSON.stringify({ id: editId, ...payload }),
         });
         if (!res.ok) throw new Error("Errore server");
-        showToast("Libro modificato con successo");
+        showToast("Libro modificato");
       } else {
         const res = await adminFetch("/api/admin/libreria", {
           method: "POST",
@@ -81,7 +81,7 @@ export default function AdminLibreriaPage() {
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error("Errore server");
-        showToast("Libro aggiunto con successo");
+        showToast("Libro aggiunto");
       }
       setShowForm(false);
       fetchData();
@@ -98,7 +98,7 @@ export default function AdminLibreriaPage() {
     try {
       const res = await adminFetch(`/api/admin/libreria?id=${deleteTarget.id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Errore server");
-      showToast("Eliminato con successo");
+      showToast("Eliminato");
       setDeleteTarget(null);
       fetchData();
     } catch {
@@ -108,65 +108,65 @@ export default function AdminLibreriaPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/40" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Gestione Libreria</h1>
-          <p className="text-sm text-foreground/60 mt-1">{libri.length} libri/testi sacri</p>
+          <h1 className="adm-title">Gestione libreria</h1>
+          <p className="adm-subtitle">{libri.length} libri/testi sacri</p>
         </div>
-        <button onClick={openAdd} className="inline-flex items-center gap-2 px-4 py-2 bg-gold text-white text-sm font-semibold rounded-lg hover:bg-gold-light transition-colors">
+        <button onClick={openAdd} className="adm-btn adm-btn-primary">
           <Plus className="w-4 h-4" /> Aggiungi libro
         </button>
       </div>
 
       {/* Form */}
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-surface rounded-xl border border-border p-6 space-y-4">
-          <h3 className="text-lg font-bold text-foreground">{editId ? "Modifica libro" : "Nuovo libro"}</h3>
+        <form onSubmit={handleSubmit} className="adm-card p-6 space-y-4">
+          <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica libro" : "Nuovo libro"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Titolo</label>
-              <input type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo del libro" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+              <label className="adm-label">Titolo</label>
+              <input type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo del libro" className="adm-input" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Autore</label>
-              <input type="text" value={form.autore} onChange={(e) => setForm({ ...form, autore: e.target.value })} required placeholder="Autore" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+              <label className="adm-label">Autore</label>
+              <input type="text" value={form.autore} onChange={(e) => setForm({ ...form, autore: e.target.value })} required placeholder="Autore" className="adm-input" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Tipo</label>
-              <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold">
+              <label className="adm-label">Tipo</label>
+              <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
                 {tipi.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Slug</label>
-              <input type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato dal titolo" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+              <label className="adm-label">Slug</label>
+              <input type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato dal titolo" className="adm-input" />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Descrizione</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione breve" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+            <label className="adm-label">Descrizione</label>
+            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione breve" className="adm-input" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">URL PDF</label>
-              <input type="text" value={form.urlPDF} onChange={(e) => setForm({ ...form, urlPDF: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
-              <p className="text-xs text-foreground/40 mt-1">Link Google Drive del PDF</p>
+              <label className="adm-label">URL PDF</label>
+              <input type="text" value={form.urlPDF} onChange={(e) => setForm({ ...form, urlPDF: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <p className="adm-hint">Link Google Drive del PDF</p>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Immagine copertina</label>
-              <input type="text" value={form.copertina} onChange={(e) => setForm({ ...form, copertina: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
-              <p className="text-xs text-foreground/40 mt-1">Link Google Drive dell&apos;immagine</p>
+              <label className="adm-label">Immagine copertina</label>
+              <input type="text" value={form.copertina} onChange={(e) => setForm({ ...form, copertina: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <p className="adm-hint">Link Google Drive dell&apos;immagine</p>
             </div>
           </div>
           <div className="flex gap-3">
-            <button type="submit" disabled={saving} className="px-4 py-2 bg-gold text-white text-sm font-semibold rounded-lg hover:bg-gold-light transition-colors disabled:opacity-50">
+            <button type="submit" disabled={saving} className="adm-btn adm-btn-primary">
               {saving ? "Salvando..." : editId ? "Salva modifiche" : "Aggiungi"}
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 border border-border text-foreground/80 text-sm rounded-lg hover:bg-background transition-colors">
+            <button type="button" onClick={() => setShowForm(false)} className="adm-btn adm-btn-secondary">
               Annulla
             </button>
           </div>
@@ -174,31 +174,31 @@ export default function AdminLibreriaPage() {
       )}
 
       {/* Table */}
-      <div className="bg-surface rounded-xl border border-border overflow-x-auto">
+      <div className="adm-table-wrap">
         <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="bg-background border-b border-border">
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Titolo</th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Tipo</th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Autore</th>
-              <th className="text-right px-4 py-3 font-semibold text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Titolo</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Tipo</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Autore</th>
+              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
             </tr>
           </thead>
           <tbody>
-            {libri.map((libro, i) => (
-              <tr key={libro.id} className={i % 2 === 0 ? "bg-surface" : "bg-background/50"}>
+            {libri.map((libro) => (
+              <tr key={libro.id} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3 font-medium text-foreground">{libro.titolo}</td>
                 <td className="px-4 py-3 text-foreground/70">{libro.tipo}</td>
                 <td className="px-4 py-3 text-foreground/70">{libro.autore}</td>
                 <td className="px-4 py-3 text-right">
-                  <button onClick={() => openEdit(libro)} className="p-1.5 text-foreground/40 hover:text-gold transition-colors"><Pencil className="w-4 h-4" /></button>
-                  <button onClick={() => setDeleteTarget(libro)} className="p-1.5 text-foreground/40 hover:text-red-500 transition-colors ml-1"><Trash2 className="w-4 h-4" /></button>
+                  <button aria-label="Modifica" onClick={() => openEdit(libro)} className="adm-btn-icon"><Pencil className="w-4 h-4" /></button>
+                  <button aria-label="Elimina" onClick={() => setDeleteTarget(libro)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {libri.length === 0 && <p className="text-center py-8 text-foreground/40 text-sm">Nessun libro presente</p>}
+        {libri.length === 0 && <p className="adm-empty border-0">Nessun libro presente</p>}
       </div>
 
       <ConfirmModal

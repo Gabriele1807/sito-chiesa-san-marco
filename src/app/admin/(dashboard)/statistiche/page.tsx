@@ -64,12 +64,12 @@ function Card({
 }) {
   return (
     <section className="border-border bg-surface rounded-xl border p-5">
-      <h2 className="text-foreground font-bold">{title}</h2>
-      {subtitle && <div className="text-foreground/55 mt-0.5 text-xs">{subtitle}</div>}
+      <h2 className="text-foreground font-medium">{title}</h2>
+      {subtitle && <div className="text-foreground/60 mt-0.5 text-xs">{subtitle}</div>}
       <div className="mt-4">{children}</div>
       {table && (
         <details className="mt-4 text-sm">
-          <summary className="text-gold cursor-pointer text-xs font-semibold">
+          <summary className="text-gold cursor-pointer text-xs font-medium">
             Mostra come tabella
           </summary>
           <div className="mt-2 overflow-x-auto">{table}</div>
@@ -85,7 +85,7 @@ function SimpleTable({ head, rows }: { head: string[]; rows: (string | number)[]
       <thead>
         <tr className="border-border text-foreground/60 border-b">
           {head.map((h) => (
-            <th key={h} className="py-1.5 pe-3 font-semibold">
+            <th key={h} className="py-1.5 pe-3 font-medium">
               {h}
             </th>
           ))}
@@ -141,7 +141,7 @@ export default function AdminStatistichePage() {
   if (!stats) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 className="text-foreground/40 h-6 w-6 animate-spin" />
+        <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" />
       </div>
     );
   }
@@ -156,8 +156,8 @@ export default function AdminStatistichePage() {
     <div className={`space-y-6 transition-opacity ${refreshing ? "opacity-60" : ""}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-foreground text-2xl font-bold">Statistiche</h1>
-          <p className="text-foreground/60 mt-1 text-sm">
+          <h1 className="adm-title">Statistiche</h1>
+          <p className="adm-subtitle">
             Solo numeri aggregati, nessun dato personale. Aggiornate al{" "}
             {new Date(stats.generatedAt).toLocaleString("it-IT", {
               day: "numeric",
@@ -239,7 +239,7 @@ export default function AdminStatistichePage() {
           {eventi.dettaglio.length ? (
             <EventRegistrations events={eventi.dettaglio} />
           ) : (
-            <p className="text-foreground/55 text-sm">Nessun evento recente o in programma.</p>
+            <p className="text-foreground/60 text-sm">Nessun evento recente o in programma.</p>
           )}
         </Card>
 

@@ -91,17 +91,16 @@ function statusOf(avviso: Avviso, now: number): { label: string; className: stri
   if (!avviso.pubblicato)
     return { label: "Bozza", className: "bg-foreground/5 text-foreground/60" };
   if (avviso.scadenza && new Date(avviso.scadenza).getTime() <= now) {
-    return { label: "Scaduto", className: "bg-foreground/5 text-foreground/50" };
+    return { label: "Scaduto", className: "bg-foreground/5 text-foreground/60" };
   }
   if (avviso.inizio && new Date(avviso.inizio).getTime() > now) {
-    return { label: `Dal ${formatDate(avviso.inizio)}`, className: "bg-sage/10 text-sage" };
+    return { label: `Dal ${formatDate(avviso.inizio)}`, className: "bg-warning/10 text-warning" };
   }
   return { label: "Visibile", className: "bg-success/10 text-success" };
 }
 
-const inputClass =
-  "w-full rounded-lg border border-border px-3 py-2 text-sm focus:border-gold focus:outline-none bg-surface";
-const labelClass = "mb-1 block text-xs font-semibold uppercase text-foreground/70";
+const inputClass = "adm-input";
+const labelClass = "adm-label";
 
 export default function AdminAvvisiPage() {
   const [avvisi, setAvvisi] = useState<Avviso[]>([]);
@@ -232,7 +231,7 @@ export default function AdminAvvisiPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="text-foreground/40 h-6 w-6 animate-spin" />
+        <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" />
       </div>
     );
   }
@@ -243,22 +242,22 @@ export default function AdminAvvisiPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-foreground text-2xl font-bold">Avvisi e notifiche</h1>
-          <p className="text-foreground/60 mt-1 text-sm">
+          <h1 className="adm-title">Avvisi e notifiche</h1>
+          <p className="adm-subtitle">
             Comunicazioni brevi per la comunità: variazioni di orario, chiusure, appuntamenti.
             Spariscono da sole alla scadenza.
           </p>
         </div>
         <button
           onClick={openCreate}
-          className="bg-gold hover:bg-gold-light inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors"
+          className="bg-gold hover:bg-gold-light inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors"
         >
           <Plus className="h-4 w-4" /> Nuovo avviso
         </button>
       </div>
 
       <div className="border-border bg-surface flex flex-wrap items-start gap-3 rounded-xl border px-4 py-3 text-sm">
-        <BellRing className={`h-4 w-4 ${push.configured ? "text-gold" : "text-foreground/30"}`} />
+        <BellRing className={`h-4 w-4 ${push.configured ? "text-gold" : "text-foreground/60"}`} />
         {push.configured ? (
           <span className="text-foreground/70">
             Notifiche push attive:{" "}
@@ -269,7 +268,7 @@ export default function AdminAvvisiPage() {
           </span>
         ) : (
           <div className="text-foreground/70 min-w-0 flex-1 space-y-1">
-            <p className="text-foreground font-semibold">Notifiche push non attive</p>
+            <p className="text-foreground font-medium">Notifiche push non attive</p>
             {push.problems && push.problems.length > 0 ? (
               <ul className="list-disc space-y-1 ps-5">
                 {push.problems.map((problem) => (
@@ -282,7 +281,7 @@ export default function AdminAvvisiPage() {
                 VAPID_SUBJECT (vedi PROJECT_CONTEXT.md).
               </p>
             )}
-            <p className="text-foreground/55 text-xs">
+            <p className="text-foreground/60 text-xs">
               Dopo aver corretto le variabili su Vercel serve un nuovo deploy (Redeploy).
             </p>
           </div>
@@ -294,7 +293,7 @@ export default function AdminAvvisiPage() {
           onSubmit={handleSubmit}
           className="border-border bg-surface space-y-4 rounded-xl border p-6"
         >
-          <h3 className="text-foreground text-lg font-bold">
+          <h3 className="text-foreground text-lg font-medium">
             {editId ? "Modifica avviso" : "Nuovo avviso"}
           </h3>
 
@@ -326,7 +325,7 @@ export default function AdminAvvisiPage() {
               </select>
             </div>
           </div>
-          {livelloHint && <p className="text-foreground/50 -mt-2 text-xs">{livelloHint}</p>}
+          {livelloHint && <p className="text-foreground/60 -mt-2 text-xs">{livelloHint}</p>}
 
           <div>
             <label className={labelClass}>Messaggio *</label>
@@ -344,7 +343,7 @@ export default function AdminAvvisiPage() {
             <button
               type="button"
               onClick={() => setShowArabic((v) => !v)}
-              className="text-gold inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+              className="text-gold inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
             >
               <Languages className="h-4 w-4" />
               {showArabic ? "Nascondi traduzione araba" : "Aggiungi traduzione araba (opzionale)"}
@@ -367,7 +366,7 @@ export default function AdminAvvisiPage() {
                   placeholder="الرسالة"
                   className={inputClass}
                 />
-                <p className="text-foreground/50 text-xs" dir="ltr">
+                <p className="text-foreground/60 text-xs" dir="ltr">
                   Senza traduzione, chi usa il sito in arabo vede il testo italiano.
                 </p>
               </div>
@@ -410,7 +409,7 @@ export default function AdminAvvisiPage() {
               type="checkbox"
               checked={form.pubblicato}
               onChange={(e) => setForm({ ...form, pubblicato: e.target.checked })}
-              className="h-4 w-4 accent-[#B45309]"
+              className="h-4 w-4 accent-gold"
             />
             Pubblicato (togli la spunta per salvarlo come bozza)
           </label>
@@ -421,7 +420,7 @@ export default function AdminAvvisiPage() {
             <button
               type="submit"
               disabled={saving}
-              className="bg-gold hover:bg-gold-light rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-50"
+              className="bg-gold hover:bg-gold-light rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50"
             >
               {saving ? "Salvataggio..." : editId ? "Salva modifiche" : "Pubblica avviso"}
             </button>
@@ -438,7 +437,7 @@ export default function AdminAvvisiPage() {
 
       {avvisi.length === 0 ? (
         <div className="border-border bg-surface text-foreground/60 rounded-xl border py-16 text-center text-sm">
-          <Megaphone className="text-foreground/30 mx-auto mb-3 h-8 w-8" />
+          <Megaphone className="text-foreground/60 mx-auto mb-3 h-8 w-8" />
           Nessun avviso. Creane uno per comunicare variazioni o appuntamenti.
         </div>
       ) : (
@@ -451,33 +450,33 @@ export default function AdminAvvisiPage() {
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${status.className}`}
+                        className={`rounded-md px-2 py-0.5 text-xs font-medium ${status.className}`}
                       >
                         {status.label}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                        className={`rounded-md px-2 py-0.5 text-xs font-medium ${
                           avviso.livello === "urgente"
                             ? "bg-danger/10 text-danger"
                             : avviso.livello === "importante"
-                              ? "bg-gold/10 text-gold"
+                              ? "bg-warning/10 text-warning"
                               : "bg-foreground/5 text-foreground/60"
                         }`}
                       >
                         {LIVELLI.find((l) => l.value === avviso.livello)?.label}
                       </span>
                       {(avviso.titoloAr || avviso.messaggioAr) && (
-                        <span className="bg-foreground/5 text-foreground/60 rounded-full px-2 py-0.5 text-xs">
+                        <span className="text-foreground/60 text-xs">
                           IT + AR
                         </span>
                       )}
                       {avviso.scadenza && (
-                        <span className="text-foreground/50 text-xs">
+                        <span className="text-foreground/60 text-xs">
                           scade {formatDate(avviso.scadenza)}
                         </span>
                       )}
                     </div>
-                    <p className="text-foreground font-semibold">{avviso.titolo}</p>
+                    <p className="text-foreground font-medium">{avviso.titolo}</p>
                     <p className="text-foreground/70 line-clamp-2 text-sm whitespace-pre-line">
                       {avviso.messaggio}
                     </p>
@@ -504,16 +503,16 @@ export default function AdminAvvisiPage() {
                         <Eye className="h-4 w-4" />
                       )}
                     </button>
-                    <button
+                    <button aria-label="Modifica"
                       onClick={() => openEdit(avviso)}
-                      className="text-foreground/60 hover:bg-background hover:text-foreground rounded-lg p-2"
+                      className="adm-btn-icon"
                       title="Modifica"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
-                    <button
+                    <button aria-label="Elimina"
                       onClick={() => setDeleteTarget(avviso)}
-                      className="text-danger/70 hover:bg-danger/10 hover:text-danger rounded-lg p-2"
+                      className="adm-btn-icon is-danger"
                       title="Elimina"
                     >
                       <Trash2 className="h-4 w-4" />

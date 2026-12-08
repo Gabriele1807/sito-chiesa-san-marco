@@ -158,11 +158,11 @@ export default function ContentEditor({
     <form onSubmit={save} className={`${cardClass} space-y-5`} aria-labelledby="editor-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 id="editor-title" className="text-foreground text-lg font-bold">
+          <h3 id="editor-title" className="text-foreground text-lg font-medium">
             {t(`livelli.${level}`)} · <code className="text-gold">{contentKey}</code>
           </h3>
           {existing && (
-            <p className="text-foreground/50 text-xs">
+            <p className="text-foreground/60 text-xs">
               {t("ultimaModifica", {
                 autore: existing.updatedBy,
                 data: new Date(existing.updatedAt).toLocaleString("it-IT"),
@@ -197,7 +197,7 @@ export default function ContentEditor({
 
       {FIELDS.map((f) => (
         <fieldset key={f} className="space-y-2">
-          <legend className="text-foreground text-sm font-semibold">{tl(f)}</legend>
+          <legend className="text-foreground text-sm font-medium">{tl(f)}</legend>
           <div className="grid gap-3 lg:grid-cols-2">
             <div>
               <label htmlFor={`f-${f}-it`} className={labelClass}>
@@ -266,7 +266,7 @@ export default function ContentEditor({
       </div>
 
       {preview && (
-        <section aria-label={t("anteprima")} className="bg-background space-y-4 rounded-xl p-4">
+        <section aria-label={t("anteprima")} className="public-preview space-y-4 rounded-xl p-4">
           <p className="text-foreground/60 text-xs">{t("anteprimaSpiega")}</p>
           {info && <DayCard info={info} />}
           <DayReadings bundle={bundle} />

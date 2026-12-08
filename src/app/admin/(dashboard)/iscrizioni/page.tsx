@@ -104,16 +104,16 @@ const REGISTRATION_FILTERS: Array<{
   {
     key: "paid",
     label: "Pagati",
-    activeClassName: "border-green-300 bg-green-50",
-    inactiveClassName: "border-border bg-surface hover:border-green-300",
-    countClassName: "text-green-700",
+    activeClassName: "border-success/30 bg-success/10",
+    inactiveClassName: "border-border bg-surface hover:border-success/30",
+    countClassName: "text-success",
   },
   {
     key: "unpaid",
     label: "Da saldare",
-    activeClassName: "border-amber-300 bg-amber-50",
-    inactiveClassName: "border-border bg-surface hover:border-amber-300",
-    countClassName: "text-gold",
+    activeClassName: "border-warning/30 bg-warning/10",
+    inactiveClassName: "border-border bg-surface hover:border-warning/30",
+    countClassName: "text-warning",
   },
   {
     key: "chiesa",
@@ -459,18 +459,18 @@ export default function AdminIscrizioniPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Iscrizioni Eventi</h1>
-          <p className="text-sm text-foreground/60 mt-1">
+          <h1 className="adm-title">Iscrizioni eventi</h1>
+          <p className="adm-subtitle">
             Seleziona un evento per vedere la lista delle persone iscritte.
           </p>
         </div>
 
         {loadingEventi ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-6 h-6 animate-spin text-foreground/40" />
+            <Loader2 className="w-6 h-6 animate-spin text-foreground/60" />
           </div>
         ) : eventi.length === 0 ? (
-          <div className="bg-surface rounded-xl border border-border p-10 text-center text-foreground/40">
+          <div className="bg-surface rounded-xl border border-border p-10 text-center text-foreground/60">
             <Inbox className="w-8 h-8 mx-auto mb-2" />
             Nessun evento presente
           </div>
@@ -483,9 +483,9 @@ export default function AdminIscrizioniPage() {
                 <button
                   key={ev.id ?? `evento-${index}`}
                   onClick={() => openEvento(ev.id)}
-                  className="text-left bg-surface rounded-xl border border-border p-5 hover:border-gold hover:shadow-sm transition-all"
+                  className="text-left bg-surface rounded-xl border border-border p-5 hover:border-gold hover: transition-colors"
                 >
-                  <h3 className="font-bold text-foreground">{ev.titolo}</h3>
+                  <h3 className="font-medium text-foreground">{ev.titolo}</h3>
                   <div className="flex flex-wrap gap-3 mt-2 text-xs text-foreground/60">
                     <span className="flex items-center gap-1">
                       <CalendarDays className="w-3.5 h-3.5" />
@@ -497,14 +497,14 @@ export default function AdminIscrizioniPage() {
                     </span>
                   </div>
                   <div className="mt-3 flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/10 text-gold text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/70">
                       <Users className="w-3.5 h-3.5" />
                       {ev.iscritti} iscritti
                     </span>
                     {limitato && (
                       <span
-                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${
-                          rimasti === 0 ? "bg-red-50 text-red-600" : "bg-green-50 text-green-700"
+                        className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${
+                          rimasti === 0 ? "bg-danger/10 text-danger" : "bg-success/10 text-success"
                         }`}
                       >
                         {rimasti === 0 ? "Posti esauriti" : `${rimasti} posti rimasti`}
@@ -532,14 +532,14 @@ export default function AdminIscrizioniPage() {
 
       {loadingDettaglio ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 animate-spin text-foreground/40" />
+          <Loader2 className="w-6 h-6 animate-spin text-foreground/60" />
         </div>
       ) : (
         <>
           {/* Intestazione evento + statistiche */}
           <div className="flex items-start justify-between flex-wrap gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{evento?.titolo}</h1>
+              <h1 className="adm-title">{evento?.titolo}</h1>
               <div className="flex flex-wrap gap-3 mt-1 text-sm text-foreground/60">
                 <span className="flex items-center gap-1">
                   <CalendarDays className="w-3.5 h-3.5" />
@@ -551,8 +551,8 @@ export default function AdminIscrizioniPage() {
                 </span>
               </div>
               {evento?.referente && (
-                <div className="mt-3 inline-flex max-w-xl rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-                  <span className="font-semibold">Referente pagamenti:</span>
+                <div className="mt-3 inline-flex max-w-xl rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning">
+                  <span className="font-medium">Referente pagamenti:</span>
                   <span className="ml-2">{evento.referente}</span>
                 </div>
               )}
@@ -561,7 +561,7 @@ export default function AdminIscrizioniPage() {
               <button
                 onClick={() => exportFile()}
                 disabled={iscrizioni.length === 0 || exporting !== null}
-                className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 text-white text-sm font-semibold rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-danger text-white text-sm font-medium rounded-lg hover:bg-danger transition-colors disabled:opacity-50"
               >
                 {exporting === "pdf" ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />} PDF
               </button>
@@ -571,8 +571,8 @@ export default function AdminIscrizioniPage() {
           {/* Indicatori */}
           <div className="flex flex-wrap gap-3">
             <div className="bg-surface rounded-xl border border-border px-5 py-3">
-              <p className="text-xs text-foreground/60 uppercase tracking-wide">Iscritti</p>
-              <p className="text-2xl font-bold text-foreground">{summary.totali}</p>
+              <p className="text-xs text-foreground/60">Iscritti</p>
+              <p className="adm-title">{summary.totali}</p>
             </div>
             {REGISTRATION_FILTERS.filter((filter) => {
               if (filter.key === "chiesa" || filter.key === "luogo") {
@@ -590,8 +590,8 @@ export default function AdminIscrizioniPage() {
                     isActive ? filter.activeClassName : filter.inactiveClassName
                   }`}
                 >
-                  <p className="text-xs uppercase tracking-wide text-foreground/60">{filter.label}</p>
-                  <p className={`text-2xl font-bold ${filter.countClassName}`}>{filterCardCounts[filter.key]}</p>
+                  <p className="text-xs text-foreground/60">{filter.label}</p>
+                  <p className={`text-2xl font-medium ${filter.countClassName}`}>{filterCardCounts[filter.key]}</p>
                 </button>
               );
             })}
@@ -600,7 +600,7 @@ export default function AdminIscrizioniPage() {
           {/* Ricerca e filtri */}
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div className="relative max-w-sm flex-1">
-              <Search className="w-4 h-4 text-foreground/40 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-foreground/60 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
@@ -610,7 +610,7 @@ export default function AdminIscrizioniPage() {
               />
             </div>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-              <label className="flex flex-col text-xs font-semibold uppercase tracking-wide text-foreground/60">
+              <label className="flex flex-col text-xs font-medium text-foreground/60">
                 <span className="mb-1">Ordina per</span>
                 <select
                   value={sortBy}
@@ -638,20 +638,20 @@ export default function AdminIscrizioniPage() {
           </div>
 
           {/* Tabella iscritti */}
-          <div className="bg-surface rounded-xl border border-border overflow-x-auto">
+          <div className="adm-table-wrap">
             <table className="w-full text-sm min-w-[900px]">
               <thead>
                 <tr className="bg-background border-b border-border">
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">#</th>
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">Tipo</th>
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">Partecipante</th>
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">Padre</th>
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">Punto raccolta</th>
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">Contatti</th>
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">Note</th>
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">Pagamento</th>
-                  <th className="text-left px-4 py-3 font-semibold text-foreground/70">Iscritto il</th>
-                  <th className="text-right px-4 py-3 font-semibold text-foreground/70">Azioni</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">#</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">Tipo</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">Partecipante</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">Padre</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">Punto raccolta</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">Contatti</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">Note</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">Pagamento</th>
+                  <th className="text-left px-4 py-3 font-medium text-foreground/70">Iscritto il</th>
+                  <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -661,19 +661,19 @@ export default function AdminIscrizioniPage() {
                     const isFamily = familyCounts[fk] > 1;
                     return (
                       <tr key={i._id} className="hover:bg-background transition-colors">
-                        <td className="px-4 py-3 text-foreground/40">{(page - 1) * limit + idx + 1}</td>
+                        <td className="px-4 py-3 text-foreground/60">{(page - 1) * limit + idx + 1}</td>
                         <td className="px-4 py-3">
                           <div className="flex flex-col gap-1">
-                            <span className={`inline-block px-2 py-1 text-[10px] font-semibold rounded-full w-fit ${
-                              i.registrationType === "family" ? "bg-blue-100 text-blue-700" :
-                              i.registrationType === "other" ? "bg-amber-100 text-gold" :
+                            <span className={`inline-block w-fit rounded-md px-2 py-0.5 text-xs font-medium ${
+                              i.registrationType === "family" ? "bg-gold/10 text-gold" :
+                              i.registrationType === "other" ? "bg-warning/10 text-warning" :
                               "bg-surface-2 text-foreground/80"
                             }`}>
                               {i.registrationType === "family" ? "Famiglia" :
                                i.registrationType === "other" ? "Altro" : "Individuale"}
                             </span>
                             {i.registrationType === "family" && i.familyMembers && i.familyMembers.length > 0 && (
-                              <div className="text-[10px] text-foreground/70 space-y-0.5">
+                              <div className="text-xs text-foreground/70 space-y-0.5">
                                 {i.familyMembers.map((member, idx) => (
                                   <div key={idx} className="text-foreground/60">
                                     <span className="font-medium text-foreground/70">{member.role}:</span> {member.fullName}
@@ -694,7 +694,7 @@ export default function AdminIscrizioniPage() {
                             {isFamily && (
                               <span
                                 title="Stessa famiglia di altre iscrizioni"
-                                className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-600 text-[10px] font-semibold"
+                                className="px-1.5 py-0.5 rounded bg-gold/10 text-gold text-xs font-medium"
                               >
                                 famiglia ×{familyCounts[fk]}
                               </span>
@@ -718,12 +718,12 @@ export default function AdminIscrizioniPage() {
                         <td className="px-4 py-3 text-foreground/70">
                           <div className="flex flex-col gap-0.5">
                             <span className="flex items-center gap-1.5">
-                              <Phone className="w-3 h-3 text-foreground/40" />
+                              <Phone className="w-3 h-3 text-foreground/60" />
                               {i.telefono}
                             </span>
                             {i.email && (
                               <span className="flex items-center gap-1.5 text-foreground/60">
-                                <Mail className="w-3 h-3 text-foreground/40" />
+                                <Mail className="w-3 h-3 text-foreground/60" />
                                 {i.email}
                               </span>
                             )}
@@ -741,20 +741,20 @@ export default function AdminIscrizioniPage() {
                                 onChange={() => handlePaymentToggle(i)}
                                 disabled={paymentSavingId === i._id}
                                 aria-label={`Segna pagamento per ${i.nome} ${i.cognome}`}
-                                className="h-4 w-4 rounded border-border text-green-600 focus:ring-2 focus:ring-green-500 disabled:cursor-not-allowed disabled:opacity-60"
+                                className="h-4 w-4 rounded border-border text-success focus:ring-2 focus:ring-success/30 disabled:cursor-not-allowed disabled:opacity-60"
                               />
-                              <span className={i.ha_pagato ? "text-green-700" : "text-gold"}>
+                              <span className={i.ha_pagato ? "text-success" : "text-warning"}>
                                 {i.ha_pagato ? "Pagato" : "Da saldare"}
                               </span>
                             </label>
-                            <div className="min-h-[16px] text-[11px]">
+                            <div className="min-h-[16px] text-xs">
                               {paymentSavingId === i._id ? (
                                 <span className="inline-flex items-center gap-1 text-foreground/60">
                                   <Loader2 className="h-3 w-3 animate-spin" />
                                   Salvataggio...
                                 </span>
                               ) : paymentSavedId === i._id ? (
-                                <span className="inline-flex items-center gap-1 text-green-600">
+                                <span className="inline-flex items-center gap-1 text-success">
                                   <CheckCircle2 className="h-3 w-3" />
                                   Salvato
                                 </span>
@@ -765,16 +765,16 @@ export default function AdminIscrizioniPage() {
                         <td className="px-4 py-3 text-foreground/60 whitespace-nowrap">{formatDate(i.createdAt)}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex justify-end gap-1">
-                            <button
+                            <button aria-label="Modifica"
                               onClick={() => openEdit(i)}
-                              className="p-1.5 text-foreground/40 hover:text-gold transition-colors"
+                              className="adm-btn-icon"
                               title="Modifica iscrizione"
                             >
                               <Pencil className="w-4 h-4" />
                             </button>
-                            <button
+                            <button aria-label="Elimina"
                               onClick={() => setDeleteTarget(i)}
-                              className="p-1.5 text-foreground/40 hover:text-red-500 transition-colors"
+                              className="adm-btn-icon is-danger"
                               title="Elimina iscrizione"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -815,18 +815,18 @@ export default function AdminIscrizioniPage() {
                   <span>di {filtered.length}</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button
+                  <button aria-label="Pagina precedente"
                     onClick={() => setPage(Math.max(1, page - 1))}
                     disabled={page === 1}
-                    className="p-1.5 rounded-lg text-foreground/40 hover:text-foreground/80 hover:bg-surface-2 disabled:opacity-50 transition-colors"
+                    className="adm-btn-icon"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <span className="text-sm text-foreground/60">Pagina {page} di {totalPages}</span>
-                  <button
+                  <button aria-label="Pagina successiva"
                     onClick={() => setPage(Math.min(totalPages, page + 1))}
                     disabled={page === totalPages}
-                    className="p-1.5 rounded-lg text-foreground/40 hover:text-foreground/80 hover:bg-surface-2 disabled:opacity-50 transition-colors"
+                    className="adm-btn-icon"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -839,30 +839,30 @@ export default function AdminIscrizioniPage() {
 
       {/* Modal Modifica */}
       {editTarget && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-surface rounded-2xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto animate-scale-in">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4 animate-fade-in">
+          <div className="bg-surface rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto animate-scale-in">
             <div className="flex items-center justify-between p-6 border-b border-border sticky top-0 bg-surface z-10">
-              <h3 className="text-lg font-bold text-foreground">Modifica Iscrizione</h3>
-              <button
+              <h3 className="text-lg font-medium text-foreground">Modifica Iscrizione</h3>
+              <button aria-label="Chiudi"
                 onClick={() => setEditTarget(null)}
-                className="p-1 rounded-lg hover:bg-surface-2 transition-colors"
+                className="adm-btn-icon"
               >
                 <X className="w-5 h-5 text-foreground/60" />
               </button>
             </div>
             <div className="p-6 space-y-4">
               {editTarget?.registrationType === "family" && (
-                <div className="rounded-xl bg-blue-50 border border-blue-200 p-3">
-                  <p className="text-sm text-blue-800">
-                    <span className="font-semibold">Iscrizione famigliare</span>
+                <div className="rounded-xl bg-gold/10 border border-gold/30 p-3">
+                  <p className="text-sm text-gold">
+                    <span className="font-medium">Iscrizione famigliare</span>
                     <br />
                     <span className="text-xs">I dati dei familiari non possono essere modificati da qui</span>
                   </p>
                 </div>
               )}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/60 uppercase mb-1">Nome</label>
+                  <label className="adm-label">Nome</label>
                   <input
                     type="text"
                     value={editForm.nome || ""}
@@ -872,7 +872,7 @@ export default function AdminIscrizioniPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/60 uppercase mb-1">Cognome</label>
+                  <label className="adm-label">Cognome</label>
                   <input
                     type="text"
                     value={editForm.cognome || ""}
@@ -882,9 +882,9 @@ export default function AdminIscrizioniPage() {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/60 uppercase mb-1">Nome Padre</label>
+                  <label className="adm-label">Nome Padre</label>
                   <input
                     type="text"
                     value={editForm.padreNome || ""}
@@ -894,7 +894,7 @@ export default function AdminIscrizioniPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-foreground/60 uppercase mb-1">Cognome Padre</label>
+                  <label className="adm-label">Cognome Padre</label>
                   <input
                     type="text"
                     value={editForm.padreCognome || ""}
@@ -905,7 +905,7 @@ export default function AdminIscrizioniPage() {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-foreground/60 uppercase mb-1">Telefono</label>
+                <label className="adm-label">Telefono</label>
                 <input
                   type="text"
                   value={editForm.telefono || ""}
@@ -914,7 +914,7 @@ export default function AdminIscrizioniPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-foreground/60 uppercase mb-1">Email</label>
+                <label className="adm-label">Email</label>
                 <input
                   type="email"
                   value={editForm.email || ""}
@@ -923,7 +923,7 @@ export default function AdminIscrizioniPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-foreground/60 uppercase mb-1">Note</label>
+                <label className="adm-label">Note</label>
                 <textarea
                   value={editForm.note || ""}
                   onChange={(e) => setEditForm({ ...editForm, note: e.target.value })}
@@ -936,24 +936,24 @@ export default function AdminIscrizioniPage() {
                   type="checkbox"
                   checked={!!editForm.ha_pagato}
                   onChange={(e) => setEditForm({ ...editForm, ha_pagato: e.target.checked })}
-                  className="h-4 w-4 rounded border-border text-green-600 focus:ring-green-500"
+                  className="h-4 w-4 rounded border-border text-success focus:ring-success/30"
                 />
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Pagamento ricevuto</p>
+                  <p className="text-sm font-medium text-foreground">Pagamento ricevuto</p>
                   <p className="text-xs text-foreground/60">Aggiorna lo stato economico dell&apos;iscrizione.</p>
                 </div>
               </label>
               <div className="pt-4 flex gap-3">
                 <button
                   onClick={() => setEditTarget(null)}
-                  className="flex-1 px-4 py-2 border border-border text-foreground/70 rounded-lg text-sm font-semibold hover:bg-background transition-colors"
+                  className="flex-1 px-4 py-2 border border-border text-foreground/70 rounded-lg text-sm font-medium hover:bg-background transition-colors"
                 >
                   Annulla
                 </button>
                 <button
                   onClick={handleUpdate}
                   disabled={saving}
-                  className="flex-1 px-4 py-2 bg-gold text-white rounded-lg text-sm font-semibold hover:bg-gold-dark transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-1 px-4 py-2 bg-gold text-white rounded-lg text-sm font-medium hover:bg-gold-light transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   Salva Modifiche
@@ -965,16 +965,16 @@ export default function AdminIscrizioniPage() {
       )}
 
       {showPdfExportModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-surface rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4 animate-fade-in">
+          <div className="bg-surface rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
             <div className="flex items-center justify-between p-6 border-b border-border sticky top-0 bg-surface z-10">
               <div>
-                <h3 className="text-lg font-bold text-foreground">Esporta PDF</h3>
-                <p className="text-sm text-foreground/60 mt-1">Scegli quali colonne includere nel PDF prima di scaricarlo.</p>
+                <h3 className="text-lg font-medium text-foreground">Esporta PDF</h3>
+                <p className="adm-subtitle">Scegli quali colonne includere nel PDF prima di scaricarlo.</p>
               </div>
-              <button
+              <button aria-label="Chiudi"
                 onClick={() => setShowPdfExportModal(false)}
-                className="p-1 rounded-lg hover:bg-surface-2 transition-colors"
+                className="adm-btn-icon"
               >
                 <X className="w-5 h-5 text-foreground/60" />
               </button>
@@ -1003,7 +1003,7 @@ export default function AdminIscrizioniPage() {
               </div>
               <div className="flex items-center justify-between gap-4 rounded-xl border border-border bg-background px-4 py-3">
                 <p className="text-sm text-foreground/70">
-                  Colonne selezionate: <span className="font-semibold text-foreground">{selectedPdfColumns.length}</span>
+                  Colonne selezionate: <span className="font-medium text-foreground">{selectedPdfColumns.length}</span>
                 </p>
                 <div className="flex gap-2">
                   <button
@@ -1026,7 +1026,7 @@ export default function AdminIscrizioniPage() {
                 <button
                   type="button"
                   onClick={() => setShowPdfExportModal(false)}
-                  className="flex-1 px-4 py-2 border border-border text-foreground/70 rounded-lg text-sm font-semibold hover:bg-background transition-colors"
+                  className="flex-1 px-4 py-2 border border-border text-foreground/70 rounded-lg text-sm font-medium hover:bg-background transition-colors"
                 >
                   Annulla
                 </button>
@@ -1034,7 +1034,7 @@ export default function AdminIscrizioniPage() {
                   type="button"
                   onClick={confirmPdfExport}
                   disabled={selectedPdfColumns.length === 0 || exporting !== null}
-                  className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-semibold hover:bg-red-700 transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2"
+                  className="flex-1 px-4 py-2 bg-danger text-white rounded-lg text-sm font-medium hover:bg-danger transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2"
                 >
                   {exporting === "pdf" ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
                   Scarica PDF

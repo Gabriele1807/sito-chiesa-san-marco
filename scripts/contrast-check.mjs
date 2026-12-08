@@ -104,6 +104,39 @@ for (const [bg, alpha] of [["surface-alt", 0.6], ["background", 0.6], ["surface"
   console.log(`${ok ? "ok  " : "FAIL"} foreground/${Math.round(alpha * 100)} su ${bg.padEnd(12)} prima ${fmt(before)} → ora ${fmt(now)}`);
 }
 
+// Area admin: `.admin-shell` ridefinisce i token solo al suo interno. Qui si
+// controllano le coppie con i valori admin (token del sito + override).
+const adminBlock = css.match(/^\.admin-shell\s*\{([\s\S]*?)^\}/m)?.[1];
+if (!adminBlock) throw new Error("Blocco .admin-shell non trovato in globals.css");
+const adminTok = { ...tokens };
+for (const [, name, hex] of adminBlock.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) {
+  adminTok[name] = hex.toUpperCase();
+}
+console.log("\nArea admin (.admin-shell)");
+const ADMIN_BG = ["background", "surface", "surface-alt", "surface-2"];
+const adminChecks = [];
+const addAdmin = (fg, alphas, bgs, min, use) => {
+  for (const a of alphas) for (const bg of bgs) adminChecks.push({ fg, alpha: a, bg, min, use });
+};
+addAdmin("foreground", [1, 0.8, 0.7, 0.6], ADMIN_BG, 4.5, "testo admin");
+addAdmin("gold", [1], ADMIN_BG, 4.5, "accento come testo/link");
+addAdmin("white", [1], ["gold", "gold-light"], 4.5, "bottone primario");
+addAdmin("danger", [1], ADMIN_BG, 4.5, "errori");
+addAdmin("success", [1], ADMIN_BG, 4.5, "conferme");
+addAdmin("warning", [1], ADMIN_BG, 4.5, "avvisi");
+addAdmin("white", [1], ["danger"], 4.5, "bottone di eliminazione");
+addAdmin("adm-side-text", [1], ["adm-side", "adm-side-raised"], 4.5, "voci della sidebar");
+addAdmin("adm-side-bright", [1], ["adm-side", "adm-side-raised"], 4.5, "voce attiva della sidebar");
+addAdmin("adm-side-accent", [1], ["adm-side"], 3, "indicatore e focus sulla sidebar");
+for (const c of adminChecks) {
+  const get = (n) => { const v = adminTok[n]; if (!v) throw new Error(`Token --color-${n} mancante`); return v; };
+  const r = ratio(get(c.fg), get(c.bg), c.alpha);
+  const ok = r >= c.min;
+  if (!ok) failed++;
+  const fg = c.alpha < 1 ? `${c.fg}/${Math.round(c.alpha * 100)}` : c.fg;
+  console.log(`${ok ? "ok  " : "FAIL"} ${fmt(r)}:1 ≥ ${c.min}  ${fg.padEnd(16)} su ${c.bg.padEnd(16)} ${c.use}`);
+}
+
 // Solo informativo: filetti e ornamenti, e le opacità storiche sotto il 60%
 // (placeholder e voci disabilitate, che WCAG non obbliga a contrastare).
 console.log("\nSolo riportati (non testo / disabilitati)");

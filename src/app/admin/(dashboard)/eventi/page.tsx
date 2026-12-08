@@ -162,14 +162,14 @@ export default function AdminEventiPage() {
           body: JSON.stringify({ id: editId, ...payload }),
         });
         if (!res.ok) throw new Error("Errore server");
-        showToast("Evento modificato con successo");
+        showToast("Evento modificato");
       } else {
         const res = await adminFetch("/api/admin/eventi", {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error("Errore server");
-        showToast("Evento aggiunto con successo");
+        showToast("Evento aggiunto");
       }
       setShowForm(false);
       fetchData();
@@ -186,7 +186,7 @@ export default function AdminEventiPage() {
     try {
       const res = await adminFetch(`/api/admin/eventi?id=${deleteTarget.id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Errore server");
-      showToast("Eliminato con successo");
+      showToast("Eliminato");
       setDeleteTarget(null);
       fetchData();
     } catch {
@@ -196,58 +196,58 @@ export default function AdminEventiPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/40" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Gestione Eventi</h1>
-          <p className="text-sm text-foreground/60 mt-1">{eventi.length} eventi</p>
+          <h1 className="adm-title">Gestione eventi</h1>
+          <p className="adm-subtitle">{eventi.length} eventi</p>
         </div>
-        <button onClick={openAdd} className="inline-flex items-center gap-2 px-4 py-2 bg-gold text-white text-sm font-semibold rounded-lg hover:bg-gold-light transition-colors">
+        <button onClick={openAdd} className="adm-btn adm-btn-primary">
           <Plus className="w-4 h-4" /> Aggiungi evento
         </button>
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-surface rounded-xl border border-border p-6 space-y-4">
-          <h3 className="text-lg font-bold text-foreground">{editId ? "Modifica evento" : "Nuovo evento"}</h3>
+        <form onSubmit={handleSubmit} className="adm-card p-6 space-y-4">
+          <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica evento" : "Nuovo evento"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Titolo</label>
-              <input type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo evento" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+              <label className="adm-label">Titolo</label>
+              <input type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo evento" className="adm-input" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Luogo</label>
-              <input type="text" value={form.luogo} onChange={(e) => setForm({ ...form, luogo: e.target.value })} required placeholder="Chiesa di San Marco, Milano" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+              <label className="adm-label">Luogo</label>
+              <input type="text" value={form.luogo} onChange={(e) => setForm({ ...form, luogo: e.target.value })} required placeholder="Chiesa di San Marco, Milano" className="adm-input" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Referente pagamenti</label>
-              <input type="text" value={form.referente ?? ""} onChange={(e) => setForm({ ...form, referente: e.target.value })} placeholder="Nome e cognome del referente" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
-              <p className="text-xs text-foreground/40 mt-1">Nome e cognome della persona a cui consegnare i pagamenti dell&apos;evento</p>
+              <label className="adm-label">Referente pagamenti</label>
+              <input type="text" value={form.referente ?? ""} onChange={(e) => setForm({ ...form, referente: e.target.value })} placeholder="Nome e cognome del referente" className="adm-input" />
+              <p className="adm-hint">Nome e cognome della persona a cui consegnare i pagamenti dell&apos;evento</p>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Data inizio</label>
-              <input type="datetime-local" value={form.data} onChange={(e) => setForm({ ...form, data: e.target.value })} required className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+              <label className="adm-label">Data inizio</label>
+              <input type="datetime-local" value={form.data} onChange={(e) => setForm({ ...form, data: e.target.value })} required className="adm-input" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Data fine (opzionale)</label>
-              <input type="datetime-local" value={form.dataFine} onChange={(e) => setForm({ ...form, dataFine: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+              <label className="adm-label">Data fine (opzionale)</label>
+              <input type="datetime-local" value={form.dataFine} onChange={(e) => setForm({ ...form, dataFine: e.target.value })} className="adm-input" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Posti disponibili</label>
-              <input type="number" value={form.postiDisponibili ?? ""} onChange={(e) => setForm({ ...form, postiDisponibili: e.target.value ? Number(e.target.value) : undefined })} placeholder="Illimitati" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+              <label className="adm-label">Posti disponibili</label>
+              <input type="number" value={form.postiDisponibili ?? ""} onChange={(e) => setForm({ ...form, postiDisponibili: e.target.value ? Number(e.target.value) : undefined })} placeholder="Illimitati" className="adm-input" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Immagine (URL)</label>
-              <input type="text" value={form.immagine} onChange={(e) => setForm({ ...form, immagine: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
-              <p className="text-xs text-foreground/40 mt-1">Link Google Drive dell&apos;immagine</p>
+              <label className="adm-label">Immagine (URL)</label>
+              <input type="text" value={form.immagine} onChange={(e) => setForm({ ...form, immagine: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <p className="adm-hint">Link Google Drive dell&apos;immagine</p>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Scadenza pagamento</label>
-              <input type="datetime-local" value={form.paymentDeadline ?? ""} onChange={(e) => setForm({ ...form, paymentDeadline: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
-              <p className="text-xs text-foreground/40 mt-1">Mostra un banner pubblico con la scadenza del pagamento.</p>
+              <label className="adm-label">Scadenza pagamento</label>
+              <input type="datetime-local" value={form.paymentDeadline ?? ""} onChange={(e) => setForm({ ...form, paymentDeadline: e.target.value })} className="adm-input" />
+              <p className="adm-hint">Mostra un banner pubblico con la scadenza del pagamento.</p>
             </div>
           </div>
           <div className="rounded-lg border border-border bg-background p-4">
@@ -275,13 +275,13 @@ export default function AdminEventiPage() {
           <div className="rounded-xl border border-border bg-surface p-4 space-y-4">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div>
-                <h4 className="text-sm font-semibold text-foreground">Punti di raccolta</h4>
+                <h4 className="text-sm font-medium text-foreground">Punti di raccolta</h4>
                 <p className="text-xs text-foreground/60">Ogni punto richiede nome e orario nel formato HH:mm.</p>
               </div>
               <button
                 type="button"
                 onClick={addRaccoglimentoPoint}
-                className="inline-flex items-center gap-1 rounded-lg border border-gold/30 bg-gold/10 px-3 py-2 text-xs font-semibold text-gold"
+                className="inline-flex items-center gap-1 rounded-lg border border-gold/30 bg-gold/10 px-3 py-2 text-xs font-medium text-gold"
               >
                 <Plus className="w-3.5 h-3.5" /> Aggiungi punto di raccolta
               </button>
@@ -291,31 +291,31 @@ export default function AdminEventiPage() {
                 <div key={index} className="rounded-lg border border-border p-3">
                   <div className="flex items-start gap-3">
                       <div className="flex-1 min-w-0">
-                      <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Nome punto</label>
+                      <label className="adm-label">Nome punto</label>
                       <input
                         type="text"
                         value={point.label}
                         onChange={(e) => updateRaccoglimentoPoint(index, "label", e.target.value)}
                         placeholder="Es. Davanti alla chiesa"
-                        className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold"
+                        className="adm-input"
                         // If label matches one of the defaults, admin should only set time
                         disabled={point.label === "Davanti alla chiesa" || point.label === "Davanti al luogo dell'evento"}
                       />
                     </div>
                     <div className="w-36 shrink-0">
-                      <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Orario di raccolta</label>
+                      <label className="adm-label">Orario di raccolta</label>
                       <input
                         type="time"
                         value={point.orario}
                         onChange={(e) => updateRaccoglimentoPoint(index, "orario", e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold"
+                        className="adm-input"
                       />
                     </div>
                     {!(point.label === "Davanti alla chiesa" || point.label === "Davanti al luogo dell'evento") && (
                       <button
                         type="button"
                         onClick={() => removeRaccoglimentoPoint(index)}
-                        className="mt-6 inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-lg"
+                        className="mt-6 inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-danger hover:bg-danger/10 rounded-lg"
                       >
                         <Trash2 className="w-3.5 h-3.5" /> Rimuovi
                       </button>
@@ -324,51 +324,51 @@ export default function AdminEventiPage() {
                 </div>
               ))}
             </div>
-            {formError && <p className="text-sm text-red-600">{formError}</p>}
+            {formError && <p className="text-sm text-danger">{formError}</p>}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-foreground/70 uppercase mb-1">Descrizione</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione dell'evento" className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold" />
+            <label className="adm-label">Descrizione</label>
+            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione dell'evento" className="adm-input" />
           </div>
           <div className="flex gap-3">
-            <button type="submit" disabled={saving} className="px-4 py-2 bg-gold text-white text-sm font-semibold rounded-lg hover:bg-gold-light transition-colors disabled:opacity-50">
+            <button type="submit" disabled={saving} className="adm-btn adm-btn-primary">
               {saving ? "Salvando..." : editId ? "Salva modifiche" : "Aggiungi"}
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 border border-border text-foreground/80 text-sm rounded-lg hover:bg-background transition-colors">Annulla</button>
+            <button type="button" onClick={() => setShowForm(false)} className="adm-btn adm-btn-secondary">Annulla</button>
           </div>
         </form>
       )}
 
-      <div className="bg-surface rounded-xl border border-border overflow-x-auto">
+      <div className="adm-table-wrap">
         <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="bg-background border-b border-border">
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Titolo</th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Data</th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Luogo</th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Referente</th>
-              <th className="text-left px-4 py-3 font-semibold text-foreground/70">Posti</th>
-              <th className="text-right px-4 py-3 font-semibold text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Titolo</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Data</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Luogo</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Referente</th>
+              <th className="text-left px-4 py-3 font-medium text-foreground/70">Posti</th>
+              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
             </tr>
           </thead>
           <tbody>
             {eventi.map((ev, i) => (
-              <tr key={ev.id ?? ev.slug ?? `evento-${i}`} className={i % 2 === 0 ? "bg-surface" : "bg-background/50"}>
+              <tr key={ev.id ?? ev.slug ?? `evento-${i}`} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3 font-medium text-foreground">{ev.titolo}</td>
                 <td className="px-4 py-3 text-foreground/70">{new Date(ev.data).toLocaleDateString("it-IT")}</td>
                 <td className="px-4 py-3 text-foreground/70">{ev.luogo}</td>
                 <td className="px-4 py-3 text-foreground/70">{ev.referente || "—"}</td>
                 <td className="px-4 py-3 text-foreground/70">{ev.postiDisponibili ?? "—"}</td>
                 <td className="px-4 py-3 text-right">
-                  <button onClick={() => openEdit(ev)} className="p-1.5 text-foreground/40 hover:text-gold transition-colors"><Pencil className="w-4 h-4" /></button>
-                  <button onClick={() => setDeleteTarget(ev)} className="p-1.5 text-foreground/40 hover:text-red-500 transition-colors ml-1"><Trash2 className="w-4 h-4" /></button>
+                  <button aria-label="Modifica" onClick={() => openEdit(ev)} className="adm-btn-icon"><Pencil className="w-4 h-4" /></button>
+                  <button aria-label="Elimina" onClick={() => setDeleteTarget(ev)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {eventi.length === 0 && <p className="text-center py-8 text-foreground/40 text-sm">Nessun evento presente</p>}
+        {eventi.length === 0 && <p className="adm-empty border-0">Nessun evento presente</p>}
       </div>
 
       <ConfirmModal

@@ -131,10 +131,10 @@ Una palette da libro stampato su carta calda: una carta, una tela, un inchiostro
 - **Beige chiaro** (`#E4C59E`): il filetto (`border`) di tutto il sito: righe, divisori, doppio filetto della copertina.
 
 ### Neutral
-- **Carta** (`#F8F2E9`): fondo delle pagine. **Pagina** (`#FDFAF5`) per i pannelli e la voce attiva del dock. **Carta velata** (`#F4ECE1`) e **carta in ombra** (`#EBDFCC`) per gli hover e i fondi tenui; la carta velata è anche il fondo dell'area admin.
+- **Carta** (`#F8F2E9`): fondo delle pagine. **Pagina** (`#FDFAF5`) per i pannelli e la voce attiva del dock. **Carta velata** (`#F4ECE1`) e **carta in ombra** (`#EBDFCC`) per gli hover e i fondi tenui.
 - **Inchiostro** (`#18120F`): testo e titoli. È il marrone scuro della palette portato più in profondità, perché il testo secondario (`ink/60`, usato in tutto il sito, admin e calendario compresi) resti sopra 4,5:1 su ogni carta.
 - **Inchiostro morbido** (`#3B322C`): il marrone scuro della palette, per hover e stati intermedi.
-- **Ocra** (`#8C6D2F`): solo focus ring sul sito pubblico (≥3,3:1 su ogni fondo) e bottoni dell'area admin, che restano invariati.
+- **Ocra** (`#8C6D2F`): solo focus ring sul sito pubblico (≥3,3:1 su ogni fondo). L'area admin ha un suo accento (vedi «Area admin»).
 
 ### Named Rules
 **The Rubric Rule.** Il bordeaux è una funzione, non un colore d'accento. Se un elemento bordeaux non è una rubrica, una festa, un'azione o la voce attiva, deve essere inchiostro.
@@ -213,6 +213,21 @@ Il titolo è all'inizio della riga e la rubrica bordeaux alla fine, sulla stessa
 
 ### Copertina con il logo (componente distintivo)
 La hero della home usa `public/logo-san-marco.png` invariato (`next/image`, `priority`, rapporto 996/978) accanto al titolo, sulla carta: il disco bianco del logo si posa sul beige senza cornici aggiunte. Nessuna grana, cornice dorata, animazione d'ingresso o ombra. Il footer riprende lo stesso logo a 72px.
+
+## Area admin
+
+L'admin (`/admin`) è uno strumento di lavoro da desktop e ha un carattere suo, distinto dal libro liturgico del sito: grafite e carta neutra, con un solo accento. Non va riportata alla palette pubblica.
+
+**Come è fatta.** `src/app/admin/layout.tsx` avvolge tutto in `.admin-shell`, che in `globals.css` ridefinisce i token condivisi solo al suo interno (`background`, `surface`, `border`, `foreground`, `gold`, `danger`...). Le utility esistenti (`bg-surface`, `bg-gold`, `text-foreground/60`) cambiano aspetto in admin senza toccare le pagine pubbliche. Fuori da `.admin-shell` nulla cambia. Non cambiare i valori nel blocco `@theme` per ritoccare l'admin.
+
+- **Superfici:** canvas `#F5F5F3`, pannelli `#FFFFFF`, tenue `#EDEDEA`, filetto `#DCDCD7`, inchiostro `#131417`. Testo secondario mai sotto `foreground/60` (4,6:1).
+- **Accento:** blu inchiostro `#24508A` (bottoni primari, link, focus, grafici), hover `#1B3E6E`. Nei token si chiama ancora `gold`/`gold-light` per non riscrivere ogni pagina. Il rosso `danger` (`#B42318`) è per errori e azioni distruttive; verde e ambra sono solo stati.
+- **Sidebar:** grafite `#17181B` (`adm-side`), voci `#A5A7AD`, voce attiva su `#232428` con filetto azzurro `#8DB1E3` sul bordo iniziale. Il logo si usa com'è, senza arrotondamenti.
+- **Forma:** raggio 8px per i controlli, 12px per i pannelli, nessuna ombra, nessuna sfocatura. Tabelle a righe divise da filetti, senza zebra.
+- **Testo:** frase normale, mai maiuscolo spaziato; pesi 400 e 500; cifre tabulari. Nessun punto esclamativo, nessun «con successo». Stati e conteggi sono testo semplice o un badge `rounded-md`, mai una pillola.
+- **Classi condivise** (in `globals.css`): `.adm-title`, `.adm-subtitle`, `.adm-card`, `.adm-btn` con `-primary`/`-secondary`/`-ghost`/`-danger`, `.adm-btn-icon` (sempre con `aria-label`), `.adm-label`, `.adm-input`, `.adm-hint`, `.adm-table-wrap`, `.adm-empty`, `.adm-meta`. Le voci del menu e i titoli stanno in `src/components/admin/admin-nav.ts`.
+- **Contrasto:** `npm run check:contrast` controlla anche le coppie dell'admin (blocco «Area admin (.admin-shell)»).
+- L'admin resta sempre da sinistra a destra, anche con la lingua araba.
 
 ## Do's and Don'ts
 

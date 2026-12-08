@@ -111,7 +111,7 @@ export default function ColumnChart({
                   x={cx}
                   y={yTop - 5}
                   textAnchor="middle"
-                  className="fill-foreground text-[14px] font-semibold"
+                  className="fill-foreground text-[14px] font-medium"
                 >
                   {d.value}
                 </text>
@@ -130,13 +130,13 @@ export default function ColumnChart({
       </svg>
       {active !== null && (
         <div
-          className="border-border bg-surface pointer-events-none absolute top-0 rounded-lg border px-3 py-2 text-xs shadow-md"
+          className="border-border bg-surface pointer-events-none absolute top-0 rounded-lg border px-3 py-2 text-xs"
           style={{
             left: `${((LEFT + band * active + band / 2) / width) * 100}%`,
             transform: "translateX(-50%)",
           }}
         >
-          <p className="text-foreground text-sm font-semibold">
+          <p className="text-foreground text-sm font-medium">
             {data[active].value} {unit}
           </p>
           <p className="text-foreground/60">{data[active].fullLabel}</p>

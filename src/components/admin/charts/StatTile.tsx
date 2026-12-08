@@ -5,23 +5,20 @@ export default function StatTile({
   label,
   value,
   detail,
-  icon: Icon,
 }: {
   label: string;
   value: number | string;
   detail?: string;
-  icon: LucideIcon;
+  /** Non più mostrata: i riquadri sono numeri. Resta per non toccare i chiamanti. */
+  icon?: LucideIcon;
 }) {
   return (
     <div className="border-border bg-surface rounded-xl border p-4">
-      <div className="text-foreground/60 flex items-center gap-2 text-xs font-semibold">
-        <Icon className="text-gold h-4 w-4" aria-hidden />
-        {label}
-      </div>
-      <p className="text-foreground mt-2 text-3xl font-semibold">
+      <p className="text-foreground/60 text-sm">{label}</p>
+      <p className="text-foreground mt-2 text-3xl font-medium">
         {typeof value === "number" ? value.toLocaleString("it-IT") : value}
       </p>
-      {detail && <p className="text-foreground/55 mt-1 text-xs">{detail}</p>}
+      {detail && <p className="text-foreground/60 mt-1 text-xs">{detail}</p>}
     </div>
   );
 }

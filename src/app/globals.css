@@ -41,9 +41,9 @@
   --color-gilt: #AF8260;
   --color-gilt-soft: #E4C59E;
 
-  /* Alias storici rimappati sul nuovo mondo. gold/gold-light restano l'ocra
-     di prima: l'admin li usa per bottoni pieni con testo bianco e il sito
-     pubblico solo per i focus ring. */
+  /* Alias storici rimappati sul nuovo mondo. gold/gold-light sono l'ocra
+     del sito pubblico (solo focus ring). Nell'area admin li ridefinisce
+     `.admin-shell`: lì sono il blu inchiostro dell'accento. */
   --color-sidebar: #F1E6D6;
   --color-sidebar-hover: #EBDDC9;
   --color-burgundy: #803D3B;
@@ -57,6 +57,14 @@
   --color-warning: #8F6210;
 
   --radius-page: 2px;
+
+  /* Sidebar dell'area admin: grafite neutra. Nomi nuovi (adm-*), quindi non
+     toccano nulla del sito pubblico. Vedi il blocco «Area admin» più sotto. */
+  --color-adm-side: #17181B;
+  --color-adm-side-raised: #232428;
+  --color-adm-side-text: #A5A7AD;
+  --color-adm-side-bright: #F2F2F0;
+  --color-adm-side-accent: #8DB1E3;
 }
 
 /* I font arrivano da next/font come variabili su <body>: inline, così le
@@ -380,6 +388,217 @@ a {
 
   .icon-box-circle {
     @apply flex shrink-0 items-center justify-center rounded-full border border-border text-accent;
+  }
+}
+
+/* ====== Area admin ======
+ * L'admin ha un suo carattere, distinto dal sito pubblico: grafite e carta
+ * neutra, con un solo accento, il blu inchiostro della penna (#24508A).
+ * Il sito pubblico resta bordeaux e carta beige.
+ *
+ * Come funziona: `.admin-shell` (wrapper di src/app/admin/layout.tsx)
+ * ridefinisce i token condivisi SOLO al suo interno, quindi le utility
+ * esistenti (bg-surface, border-border, bg-gold, text-foreground/60...) cambiano
+ * aspetto in admin senza toccare le pagine pubbliche. Fuori da .admin-shell
+ * nulla cambia.
+ *
+ * Nomi storici: `gold` e `gold-light` in admin sono l'accento blu e la sua
+ * variante più scura per hover e premuto (nome mantenuto per non riscrivere
+ * ogni pagina). Contrasti verificati da scripts/contrast-check.mjs.
+ */
+.admin-shell {
+  --color-background: #F5F5F3;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F5F5F3;
+  --color-surface-2: #EDEDEA;
+  --color-border: #DCDCD7;
+  --color-foreground: #131417;
+  --color-primary: #131417;
+  --color-primary-hover: #34363B;
+  --color-gold: #24508A;
+  --color-gold-light: #1B3E6E;
+  --color-danger: #B42318;
+  --color-accent: #24508A;
+  --color-accent-hover: #1B3E6E;
+  --color-accent-light: #24508A;
+
+  background: var(--color-background);
+  color: var(--color-foreground);
+  caret-color: var(--color-gold);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.admin-shell,
+.admin-shell * {
+  scrollbar-color: #C6C6C0 transparent;
+}
+/* Menu laterale: niente scrollbar con le frecce; una dissolvenza in fondo
+   segnala che la lista continua. */
+.admin-shell .adm-side-nav {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+}
+.admin-shell .adm-side-nav::-webkit-scrollbar {
+  display: none;
+}
+.admin-shell ::selection {
+  background: var(--color-gold);
+  color: #fff;
+}
+.admin-shell ::-webkit-scrollbar-thumb {
+  background: #C6C6C0;
+  border-color: var(--color-background);
+}
+.admin-shell ::-webkit-scrollbar-thumb:hover {
+  background: #9A9A94;
+}
+/* Anello di focus: nel layer base, così `focus:outline-none` + `focus:ring-*`
+   dei campi (layer utilities) lo sostituisce invece di sommarsi. */
+@layer base {
+  .admin-shell :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  /* Sulla sidebar scura l'anello di focus è l'azzurro chiaro */
+  .admin-shell .adm-side :focus-visible {
+    outline-color: var(--color-adm-side-accent);
+  }
+}
+
+/* Componenti pubblici mostrati in anteprima dentro l'admin (es. il giorno del
+   calendario): ripristinano i valori del sito pubblico, così l'anteprima è
+   fedele e non si tinge del blu dell'admin. */
+.admin-shell .public-preview {
+  --color-background: #F8F2E9;
+  --color-surface: #FDFAF5;
+  --color-surface-alt: #F4ECE1;
+  --color-surface-2: #EBDFCC;
+  --color-border: #E4C59E;
+  --color-foreground: #18120F;
+  --color-primary: #18120F;
+  --color-primary-hover: #3B322C;
+  --color-gold: #8C6D2F;
+  --color-gold-light: #A88647;
+  --color-danger: #9B1B3A;
+  --color-accent: #803D3B;
+  --color-accent-hover: #6C3331;
+  --color-accent-light: #96504D;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  caret-color: var(--color-accent);
+  font-variant-numeric: lining-nums;
+}
+
+@layer components {
+  /* Titolo di pagina e riga di contesto */
+  .adm-title {
+    @apply text-2xl font-medium text-foreground;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .adm-subtitle {
+    @apply mt-1 text-sm text-foreground/60;
+  }
+
+  /* Pannello: filetto e carta bianca, nessuna ombra */
+  .adm-card {
+    @apply rounded-xl border border-border bg-surface;
+  }
+  .adm-card-link {
+    @apply rounded-xl border border-border bg-surface transition-colors duration-150 hover:border-foreground/30 hover:bg-surface-alt;
+  }
+
+  /* Bottoni: un solo raggio, stati colore e pressione */
+  .adm-btn {
+    @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-3.5 py-1.5 text-sm font-medium whitespace-nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+  }
+  .adm-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .adm-btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .adm-btn-primary {
+    @apply bg-gold text-white hover:bg-gold-light;
+  }
+  .adm-btn-secondary {
+    @apply border-foreground/20 bg-surface text-foreground hover:border-foreground/35 hover:bg-surface-2;
+  }
+  .adm-btn-ghost {
+    @apply text-foreground/70 hover:bg-surface-2 hover:text-foreground;
+  }
+  .adm-btn-danger {
+    @apply bg-danger text-white hover:brightness-90;
+  }
+  .adm-btn-danger-quiet {
+    @apply text-danger hover:bg-danger/10;
+  }
+  /* Pulsante con sola icona: sempre con aria-label */
+  .adm-btn-icon {
+    @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-foreground/60 hover:bg-surface-2 hover:text-foreground;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .adm-btn-icon + .adm-btn-icon {
+    margin-inline-start: 4px;
+  }
+  .adm-btn-icon.is-danger {
+    @apply hover:bg-danger/10 hover:text-danger;
+  }
+  @media (pointer: coarse) {
+    .adm-btn,
+    .adm-btn-icon {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  /* Campi */
+  .adm-label {
+    @apply mb-1.5 block text-sm font-medium text-foreground/80;
+  }
+  .adm-input {
+    @apply w-full rounded-lg border border-foreground/20 bg-surface px-3 py-2 text-sm text-foreground placeholder:text-foreground/60 hover:border-foreground/35 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-foreground/60;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .adm-hint {
+    @apply mt-1 text-xs text-foreground/60;
+  }
+  .adm-error {
+    @apply text-sm text-danger;
+  }
+
+  /* Tabelle: intestazione su fondo tenue, righe divise da filetti, nessuna zebra */
+  .adm-table-wrap {
+    @apply overflow-x-auto rounded-xl border border-border bg-surface;
+  }
+  .adm-table {
+    @apply w-full text-sm;
+  }
+  .adm-table thead tr {
+    @apply border-b border-border bg-surface-alt;
+  }
+  .adm-table th {
+    @apply px-4 py-3 text-left font-medium text-foreground/70;
+  }
+  .adm-table tbody tr {
+    @apply border-b border-border transition-colors duration-150 last:border-b-0 hover:bg-surface-alt;
+  }
+  .adm-table td {
+    @apply px-4 py-3 text-foreground/80;
+  }
+  .adm-table td:first-child {
+    @apply font-medium text-foreground;
+  }
+
+  /* Stato vuoto: testo e filetto tratteggiato, nessuna illustrazione */
+  .adm-empty {
+    @apply rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-foreground/60;
+  }
+
+  /* Metadati: testo semplice, mai in pillole */
+  .adm-meta {
+    @apply text-xs text-foreground/60;
   }
 }
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import { AlertTriangle } from "lucide-react";
 
 export default function AdminLoginPage() {
@@ -57,79 +58,86 @@ export default function AdminLoginPage() {
 
   return (
     <div className="w-full max-w-sm">
-      <div className="text-center mb-8">
-        <div className="w-16 h-16 rounded-2xl bg-gold flex items-center justify-center mx-auto mb-4">
-          <span className="text-white text-2xl font-bold">☦</span>
-        </div>
-        <h1 className="text-2xl font-bold text-white">Pannello Admin</h1>
-        <p className="text-gray-400 text-sm mt-1">Chiesa di San Marco – Milano</p>
+      <div className="mb-8 flex flex-col items-center text-center">
+        <Image
+          src="/logo-san-marco.png"
+          alt="Logo Chiesa Copta San Marco"
+          width={64}
+          height={63}
+          priority
+        />
+        <h1 className="adm-title mt-4">Pannello admin</h1>
+        <p className="adm-subtitle">Chiesa di San Marco – Milano</p>
       </div>
 
-      {/* Session expired banner */}
+      {/* Sessione scaduta */}
       {sessionExpired && (
-        <div className="flex items-center gap-2 bg-gold/20 border border-gold/30 rounded-xl px-4 py-3 mb-4">
-          <AlertTriangle className="w-4 h-4 text-gold/80 shrink-0" />
-          <p className="text-gold/90 text-sm">
+        <div
+          role="status"
+          className="mb-4 flex items-center gap-2 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3"
+        >
+          <AlertTriangle className="size-4 shrink-0 text-warning" strokeWidth={1.5} aria-hidden="true" />
+          <p className="text-sm text-foreground">
             La sessione è scaduta. Effettua nuovamente l&apos;accesso.
           </p>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10 space-y-4">
+      <form onSubmit={handleSubmit} className="adm-card space-y-4 p-6">
         <div>
-          <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">
-            Username
+          <label htmlFor="username" className="adm-label">
+            Nome utente
           </label>
           <input
+            id="username"
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="admin"
+            autoComplete="username"
             required
-            className="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
+            className="adm-input"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">
+          <label htmlFor="password" className="adm-label">
             Password
           </label>
           <input
+            id="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
+            autoComplete="current-password"
             required
-            className="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
+            className="adm-input"
           />
         </div>
 
-        {/* Remember me */}
         <div className="flex items-center gap-2">
           <input
             type="checkbox"
             id="rememberMe"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            className="w-4 h-4 rounded border-white/20 bg-white/10 text-gold focus:ring-gold focus:ring-offset-0"
+            className="size-4 rounded border-foreground/30 accent-gold"
           />
-          <label htmlFor="rememberMe" className="text-sm text-gray-400 select-none cursor-pointer">
+          <label htmlFor="rememberMe" className="cursor-pointer text-sm text-foreground/70 select-none">
             Ricordami per 7 giorni
           </label>
         </div>
 
         {error && (
-          <div className="bg-red-500/20 border border-red-500/30 rounded-lg px-3 py-2 text-red-300 text-sm">
+          <div
+            role="alert"
+            className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger"
+          >
             {error}
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full py-2.5 rounded-lg bg-gold text-white font-semibold text-sm hover:bg-gold-light transition-colors disabled:opacity-50"
-        >
-          {loading ? "Accesso in corso..." : "Accedi"}
+        <button type="submit" disabled={loading} className="adm-btn adm-btn-primary w-full">
+          {loading ? "Accesso in corso" : "Accedi"}
         </button>
       </form>
     </div>
