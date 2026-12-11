@@ -34,6 +34,10 @@ import { resolveLocation } from "./locations";
 import { useDayContent } from "./useDayContent";
 import DayCard from "./DayCard";
 import DayReadings from "./DayReadings";
+import KatamerosReadings from "./KatamerosReadings";
+import { useKatameros } from "./useKatameros";
+import { selectKatameros } from "@/lib/katameros/select";
+import { ruleValue } from "@/lib/calendario/rules";
 import LocationPanel from "./LocationPanel";
 import CalendarConverter from "./CalendarConverter";
 import { formatTime, parseDateInput, parseTimeInput, toDateInput, toTimeInput } from "./format";
@@ -129,6 +133,18 @@ export default function CalendarioCopto({
 
   const keys = info ? contentKeysFor(info, config) : null;
   const { bundle, loading } = useDayContent(keys);
+
+  // Katameros: letture del giorno liturgico mostrato (live o scelto a mano).
+  // Se la data del Natale è impostata nelle regole del calendario vale quella.
+  const katamerosDay = useMemo(() => {
+    if (!info) return null;
+    const isNativity = ruleValue(config.rules, "natale")
+      ? info.feasts.some((f) => f.id === "natale")
+      : undefined;
+    return selectKatameros(info.jdn, { isNativity });
+  }, [info, config.rules]);
+  const katameros = useKatameros(katamerosDay?.setId ?? null);
+  const hasKatameros = Boolean(katameros.data?.sections.length);
 
   // --- Azioni ---
   function setManualFrom(instantMs: number, timeZone: string) {
@@ -306,7 +322,11 @@ export default function CalendarioCopto({
         >
           {t("letture.titolo")}
         </h2>
-        <DayReadings bundle={bundle} loading={Boolean(keys) && loading} />
+        <KatamerosReadings day={katamerosDay} data={katameros.data} loading={katameros.loading} />
+        {/* Contenuti inseriti dall'admin (Sinassario, note, letture aggiunte a mano) */}
+        {!(hasKatameros && !bundle?.available) && (
+          <DayReadings bundle={bundle} loading={Boolean(keys) && loading} />
+        )}
       </section>
 
       {info && (
