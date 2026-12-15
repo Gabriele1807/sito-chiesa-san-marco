@@ -3,6 +3,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 const SITE_NAME = "Chiesa Copta Ortodossa di San Marco – Milano";
 
+/** Immagine di anteprima (Open Graph / social) usata da tutte le pagine. */
+const OG_IMAGE = { url: "/icons/icon-512.png", width: 512, height: 512, alt: SITE_NAME };
+
 function siteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL || "https://sito-chiesa-san-marco.vercel.app";
 }
@@ -42,11 +45,13 @@ export async function buildPageMetadata(
       siteName: SITE_NAME,
       locale: locale === "ar" ? "ar_EG" : "it_IT",
       type: "website",
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary",
       title,
       description,
+      images: [OG_IMAGE.url],
     },
   };
 }
@@ -76,8 +81,9 @@ export async function buildDetailMetadata(
       siteName: SITE_NAME,
       locale: locale === "ar" ? "ar_EG" : "it_IT",
       type: "article",
+      images: [OG_IMAGE],
     },
-    twitter: { card: "summary", title, description: desc },
+    twitter: { card: "summary", title, description: desc, images: [OG_IMAGE.url] },
   };
 }
 

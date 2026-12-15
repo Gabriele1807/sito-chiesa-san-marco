@@ -19,7 +19,6 @@ import PwaManager from "@/components/pwa/PwaManager";
 import CookieBanner from "@/components/consent/CookieBanner";
 import { EARLY_INSTALL_PROMPT_SCRIPT } from "@/components/pwa/early-install-script";
 import { DOCK_COMPACT_SCRIPT } from "@/components/sidebar/dock-compact-script";
-import { getHiddenKeys, getLegalEntity } from "@/lib/site-content/data";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -128,25 +127,6 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-// JSON-LD (schema.org) per la scheda locale/religiosa: aiuta i motori di
-// ricerca a mostrare indirizzo e orari nella ricerca senza dover fare
-// scraping del testo della pagina.
-const buildStructuredData = (sameAs: string[]) => ({
-  "@context": "https://schema.org",
-  "@type": "PlaceOfWorship",
-  name: SITE_NAME,
-  url: SITE_URL,
-  image: `${SITE_URL}/logo-san-marco.png`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Via Senato, 4",
-    addressLocality: "Milano",
-    postalCode: "20121",
-    addressCountry: "IT",
-  },
-  sameAs,
-});
-
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -154,13 +134,6 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const messages = await getMessages();
-  const [entity, hiddenKeys] = await Promise.all([getLegalEntity(), getHiddenKeys()]);
-  const structuredData = buildStructuredData(
-    [
-      hiddenKeys.has("ente.facebookUrl") ? "" : entity.facebookUrl,
-      hiddenKeys.has("ente.youtubeUrl") ? "" : entity.youtubeUrl,
-    ].filter(Boolean)
-  );
   // Nonce della CSP generato in src/proxy.ts: gli script inline qui sotto
   // non sono di Next.js e vanno marcati a mano.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
@@ -173,11 +146,6 @@ export default async function RootLayout({
       >
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: DOCK_COMPACT_SCRIPT }} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: EARLY_INSTALL_PROMPT_SCRIPT }} />
-        <script
-          nonce={nonce}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
         <NextIntlClientProvider messages={messages}>
           <AuthProvider>
             {children}

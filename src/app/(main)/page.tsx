@@ -11,8 +11,9 @@ import NextCelebrationCard from "@/components/NextCelebrationCard";
 import CalendarioHomeCard from "@/components/calendario/CalendarioHomeCard";
 import OrariTable from "@/components/OrariTable";
 import YouTubeLiveSection from "@/components/YouTubeLiveSection";
-import { getLegalEntity } from "@/lib/site-content/data";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { getHiddenKeys, getLegalEntity } from "@/lib/site-content/data";
+import { buildPageMetadata, siteUrl, SITE_NAME } from "@/lib/seo/metadata";
+import { buildChurchJsonLd } from "@/lib/seo/church-jsonld";
 import { CopticCross } from "@/components/ornament/Ornament";
 import SectionHeading from "@/components/ornament/SectionHeading";
 
@@ -23,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [t, tOrari, tCommon, locale, preghiere, eventi, orari, entity] = await Promise.all([
+  const [t, tOrari, tCommon, locale, preghiere, eventi, orari, entity, hiddenKeys] = await Promise.all([
     getTranslations("home"),
     getTranslations("orari"),
     getTranslations("common"),
@@ -32,7 +33,16 @@ export default async function HomePage() {
     getEventi(),
     getOrari(),
     getLegalEntity(),
+    getHiddenKeys(),
   ]);
+
+  const churchJsonLd = buildChurchJsonLd({
+    siteUrl: siteUrl(),
+    name: SITE_NAME,
+    entity,
+    orari,
+    hiddenKeys,
+  });
 
   const now = new Date();
   // "Prossimi eventi": solo quelli non ancora finiti, dal più vicino.
@@ -53,6 +63,12 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-0">
+      {/* Dati strutturati schema.org (Church): non è uno script eseguibile,
+          quindi la CSP non richiede il nonce. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(churchJsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* ZONA 1 - COPERTINA: il logo della chiesa, così com'è, accanto al
           titolo. Nessun effetto: la gerarchia è logo, titolo, azione. */}
       <section aria-labelledby="home-title" className="pb-10 sm:pb-12">
