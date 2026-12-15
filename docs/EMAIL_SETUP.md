@@ -4,8 +4,10 @@ Guida per attivare l'invio email in locale e su Vercel. Riguarda solo le **crede
 
 Due provider, un compito ciascuno:
 
-- **Resend** → email di autenticazione/sicurezza. Oggi l'unico flusso realmente attivo è il reset password.
-- **Brevo** → email eventi/comunicazioni (conferma iscrizione, promemoria, newsletter). Il modulo è predisposto (`src/lib/email/brevo.ts` e i template in `src/lib/email/templates/`) ma **non è ancora collegato** a nessun flusso reale di prenotazione/evento — configuralo solo se stai lavorando su quella parte.
+- **Resend** → email di autenticazione/sicurezza: reset password e link di verifica email (registrazione, cambio email, "Reinvia verifica"). Mittente: `EMAIL_FROM_AUTH`.
+- **Brevo** → email eventi: conferma di iscrizione (`/api/eventi/iscrizione`) e promemoria del giorno prima (cron `/api/cron/event-reminders`, richiede `CRON_SECRET`). Mittente: `EMAIL_FROM_EVENTS`. Brevo è usato solo se `BREVO_API_KEY` **ed** `EMAIL_FROM_EVENTS` sono entrambe impostate, altrimenti queste email passano da Resend. La newsletter non è attiva.
+
+**Dove cercare l'indirizzo del destinatario:** reset password e verifica leggono l'email dall'utente su MongoDB. Un admin ha anche un record su Supabase `admin_users` collegato per username: l'email deve essere uguale nei due archivi (`/api/auth/update-profile` li tiene allineati; un salvataggio del profilo ripara un account rimasto sfasato). Se "Password dimenticata" non invia nulla e Resend non mostra richieste, verifica che l'email esista su MongoDB.
 
 Variabili coinvolte:
 

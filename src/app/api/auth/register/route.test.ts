@@ -26,10 +26,12 @@ vi.mock("@/lib/mongo/users", () => ({
   findUserByEmail: vi.fn(async () => null),
 }));
 vi.mock("@/lib/auth/username", () => ({ isUsernameTaken: vi.fn(async () => false) }));
+vi.mock("@/lib/auth/email-unique", () => ({ isAdminEmailTaken: vi.fn(async () => false) }));
 
 import { POST } from "./route";
 import { createUser } from "@/lib/mongo/users";
 import { isUsernameTaken } from "@/lib/auth/username";
+import { isAdminEmailTaken } from "@/lib/auth/email-unique";
 
 const validBody = {
   email: "mario@example.com",
@@ -66,6 +68,18 @@ describe("POST /api/auth/register — unicità username", () => {
     const res = await POST(mockRequest(validBody));
     expect(res.status).toBe(409);
     expect((await res.json()).error).toBe("Username già in uso");
+    expect(createUser).not.toHaveBeenCalled();
+  });
+});
+
+describe("POST /api/auth/register — unicità email", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("refuses an email already used by an admin (Supabase), not only by a MongoDB user", async () => {
+    (isAdminEmailTaken as ReturnType<typeof vi.fn>).mockResolvedValueOnce(true);
+    const res = await POST(mockRequest(validBody));
+    expect(res.status).toBe(409);
+    expect((await res.json()).error).toBe("Email già registrata");
     expect(createUser).not.toHaveBeenCalled();
   });
 });

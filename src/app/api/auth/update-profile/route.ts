@@ -3,6 +3,7 @@ import { startEmailVerification, localeFromRequest } from "@/lib/auth/email-veri
 import { cookies } from "next/headers";
 import { validateUserSession } from "@/lib/mongo/sessions";
 import {
+  findUserByEmail,
   findUserByIdFull,
   updateUser,
   updateUserEmail,
@@ -21,6 +22,7 @@ import {
   USERNAME_INVALID_ERROR,
   USERNAME_TAKEN_ERROR,
 } from "@/lib/auth/username";
+import { EMAIL_REGEX, isAdminEmailTaken, normalizeEmail } from "@/lib/auth/email-unique";
 
 const VALID_ROLES: UserRole[] = ["credente", "madre", "padre", "ospite_chiesa"];
 const VALID_AGE_GROUPS: AgeGroup[] = ["0-11", "12-18", "19-29", "30-45", "46-65", "65+"];
@@ -77,19 +79,28 @@ export async function POST(request: Request) {
       const mongoUser = await findUserByUsername(currentAdmin.username);
 
       // Validation
+      // L'email vive in due archivi (admin su Supabase, utente collegato su
+      // MongoDB) e reset password / verifica cercano solo su MongoDB: vanno
+      // tenuti allineati. Scriviamo dove l'email differisce, quindi un
+      // salvataggio ripara anche un account rimasto sfasato.
+      let newEmail: string | undefined;
+      let adminEmailNeedsWrite = false;
+      let mongoEmailNeedsSync = false;
       if (email !== undefined) {
-        if (typeof email !== "string" || !email.includes("@") || email.length > 254) {
+        newEmail = typeof email === "string" ? normalizeEmail(email) : "";
+        if (!EMAIL_REGEX.test(newEmail) || newEmail.length > 254) {
           return NextResponse.json({ success: false, error: "Email non valida" }, { status: 400 });
         }
-        // Check email uniqueness
-        if (email !== currentAdmin.email) {
-          const { data: existing } = await supabaseAdmin
-            .from("admin_users")
-            .select("id")
-            .eq("email", email)
-            .neq("id", adminUserId)
-            .maybeSingle();
-          if (existing) {
+        adminEmailNeedsWrite = newEmail !== currentAdmin.email;
+        mongoEmailNeedsSync = Boolean(mongoUser) && newEmail !== mongoUser?.email;
+
+        // Unicità su entrambi gli archivi, prima di qualunque scrittura.
+        if (adminEmailNeedsWrite && (await isAdminEmailTaken(newEmail, adminUserId))) {
+          return NextResponse.json({ success: false, error: "Email già in uso da un altro account" }, { status: 409 });
+        }
+        if (mongoEmailNeedsSync) {
+          const other = await findUserByEmail(newEmail);
+          if (other && other._id !== mongoUser?._id) {
             return NextResponse.json({ success: false, error: "Email già in uso da un altro account" }, { status: 409 });
           }
         }
@@ -119,7 +130,7 @@ export async function POST(request: Request) {
       const adminUpdate: Record<string, string> = {};
       if (nome !== undefined && typeof nome === "string" && nome.trim()) adminUpdate.nome = nome.trim();
       if (cognome !== undefined && typeof cognome === "string" && cognome.trim()) adminUpdate.cognome = cognome.trim();
-      if (email !== undefined && typeof email === "string") adminUpdate.email = email.trim();
+      if (adminEmailNeedsWrite && newEmail) adminUpdate.email = newEmail;
       if (newAdminUsername) adminUpdate.username = newAdminUsername;
 
       if (requestSuperAdmin === true && currentAdmin.ruolo === "admin" && mongoUser) {
@@ -129,7 +140,7 @@ export async function POST(request: Request) {
         }
       }
 
-      if (Object.keys(adminUpdate).length === 0) {
+      if (Object.keys(adminUpdate).length === 0 && !mongoEmailNeedsSync) {
         return NextResponse.json({
           success: true,
           admin: {
@@ -142,16 +153,43 @@ export async function POST(request: Request) {
         });
       }
 
-      const { data: updated, error: updateError } = await supabaseAdmin
-        .from("admin_users")
-        .update(adminUpdate)
-        .eq("id", adminUserId)
-        .select("id, username, nome, cognome, ruolo")
-        .single();
+      let updated: { id: string; username: string; nome: string; cognome: string; ruolo: string };
+      if (Object.keys(adminUpdate).length > 0) {
+        const { data, error: updateError } = await supabaseAdmin
+          .from("admin_users")
+          .update(adminUpdate)
+          .eq("id", adminUserId)
+          .select("id, username, nome, cognome, ruolo")
+          .single();
 
-      if (updateError || !updated) {
-        console.error("Errore aggiornamento admin:", updateError);
-        return NextResponse.json({ success: false, error: "Errore durante il salvataggio" }, { status: 500 });
+        if (updateError || !data) {
+          console.error("Errore aggiornamento admin:", updateError);
+          return NextResponse.json({ success: false, error: "Errore durante il salvataggio" }, { status: 500 });
+        }
+        updated = data;
+      } else {
+        // Solo l'utente collegato era sfasato: nulla da scrivere su Supabase.
+        const { id, username: adminUsername, nome: adminNome, cognome: adminCognome, ruolo } = currentAdmin;
+        updated = { id, username: adminUsername, nome: adminNome, cognome: adminCognome, ruolo };
+      }
+
+      // Stessa email sull'utente MongoDB collegato: è l'archivio in cui
+      // reset password e verifica cercano l'indirizzo. Il nuovo indirizzo
+      // non è verificato: parte il link di conferma, come per gli utenti.
+      if (mongoEmailNeedsSync && mongoUser && newEmail) {
+        const synced = await updateUserEmail(mongoUser._id, newEmail);
+        if (!synced.success) {
+          console.error("[update-profile] email dell'utente collegato all'admin non aggiornata:", synced.error);
+        } else {
+          const mongoUserId = mongoUser._id;
+          const targetEmail = newEmail;
+          after(() =>
+            startEmailVerification(mongoUserId, targetEmail, localeFromRequest(request)).then(
+              () => undefined,
+              (err) => console.error("[update-profile] link di verifica non inviato", err instanceof Error ? err.message : err)
+            )
+          );
+        }
       }
 
       // Admin e utente MongoDB sono collegati tramite username: rinominiamo
@@ -193,9 +231,9 @@ export async function POST(request: Request) {
     // Stessa normalizzazione di register/login/forgot-password: un'email
     // salvata con maiuscole o spazi non verrebbe più trovata da quei flussi
     // (lookup esatto), e l'unicità sarebbe aggirabile cambiando le maiuscole.
-    const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : rawEmail;
+    const email = typeof rawEmail === "string" ? normalizeEmail(rawEmail) : rawEmail;
     if (email !== undefined) {
-      if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      if (typeof email !== "string" || !EMAIL_REGEX.test(email) || email.length > 254) {
         return NextResponse.json({ success: false, error: "Email non valida" }, { status: 400 });
       }
     }
@@ -246,9 +284,30 @@ export async function POST(request: Request) {
 
     // ── Apply email change (with uniqueness check) ──────────────
     if (email !== undefined && email !== currentUser.email) {
+      // Un utente promosso admin ha un record gemello su Supabase (stesso
+      // username): l'email va controllata anche tra gli admin e tenuta uguale.
+      const emailLinkedAdminId =
+        currentUser.adminRequest === "approved"
+          ? await findLinkedAdminId(currentUser.username)
+          : null;
+      if (await isAdminEmailTaken(email, emailLinkedAdminId)) {
+        return NextResponse.json(
+          { success: false, error: "Email già in uso da un altro account" },
+          { status: 409 }
+        );
+      }
       const result = await updateUserEmail(userId, email);
       if (!result.success) {
         return NextResponse.json({ success: false, error: result.error }, { status: 409 });
+      }
+      if (emailLinkedAdminId) {
+        const { error: adminEmailError } = await supabaseAdmin
+          .from("admin_users")
+          .update({ email })
+          .eq("id", emailLinkedAdminId);
+        if (adminEmailError) {
+          console.error("[update-profile] email admin collegato non aggiornata:", adminEmailError.message);
+        }
       }
       // Il nuovo indirizzo non è verificato: parte subito il link di conferma.
       after(() =>

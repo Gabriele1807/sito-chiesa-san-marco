@@ -4,6 +4,7 @@ import { hashPassword } from "@/lib/auth/password";
 import { validatePasswordRules } from "@/lib/auth/password-rules";
 import { createUser, findUserByEmail } from "@/lib/mongo/users";
 import { isUsernameTaken } from "@/lib/auth/username";
+import { isAdminEmailTaken } from "@/lib/auth/email-unique";
 import { getClientIp, isIpRateLimited, recordIpRequest } from "@/lib/auth/rate-limit";
 import { consumeActionLimit, LIMITS } from "@/lib/auth/action-limit";
 import { VALID_ROLES, VALID_AGE_GROUPS } from "@/lib/auth/registration-constants";
@@ -88,7 +89,10 @@ export async function POST(request: Request) {
     }
 
     // --- Controlla duplicati ---
-    const existingEmail = await findUserByEmail(email.toLowerCase().trim());
+    // Email già presente tra gli utenti (MongoDB) o tra gli admin (Supabase).
+    const existingEmail =
+      (await findUserByEmail(email.toLowerCase().trim())) ||
+      (await isAdminEmailTaken(email));
     if (existingEmail) {
       return NextResponse.json(
         { success: false, error: "Email già registrata" },

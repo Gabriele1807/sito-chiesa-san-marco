@@ -13,6 +13,7 @@ vi.mock("@/lib/auth/email-verification", () => ({
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 vi.mock("@/lib/mongo/sessions", () => ({ validateUserSession: vi.fn() }));
 vi.mock("@/lib/mongo/users", () => ({
+  findUserByEmail: vi.fn(async () => null),
   findUserByIdFull: vi.fn(),
   updateUser: vi.fn(),
   updateUserEmail: vi.fn(async () => ({ success: true })),
@@ -48,6 +49,10 @@ vi.mock("@/lib/supabase/server", () => ({
   },
 }));
 vi.mock("@/lib/auth/session", () => ({ validateSession: vi.fn() }));
+vi.mock("@/lib/auth/email-unique", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/auth/email-unique")>("@/lib/auth/email-unique");
+  return { ...actual, isAdminEmailTaken: vi.fn(async () => false) };
+});
 vi.mock("@/lib/auth/username", async () => {
   const actual = await vi.importActual<typeof import("@/lib/auth/username")>("@/lib/auth/username");
   return { ...actual, isUsernameTaken: vi.fn(async () => false), findLinkedAdminId: vi.fn() };
@@ -57,6 +62,7 @@ import { POST } from "./route";
 import { cookies } from "next/headers";
 import { validateUserSession } from "@/lib/mongo/sessions";
 import {
+  findUserByEmail,
   findUserByIdFull,
   findUserByUsername,
   updateUserEmail,
@@ -64,6 +70,7 @@ import {
 } from "@/lib/mongo/users";
 import { validateSession } from "@/lib/auth/session";
 import { isUsernameTaken, findLinkedAdminId } from "@/lib/auth/username";
+import { isAdminEmailTaken } from "@/lib/auth/email-unique";
 
 function mockRequest(body: unknown) {
   return new Request("http://localhost/api/auth/update-profile", {
@@ -106,6 +113,34 @@ describe("POST /api/auth/update-profile (utente normale)", () => {
     const res = await POST(mockRequest({ email: "mario@" }));
     expect(res.status).toBe(400);
     expect(updateUserEmail).not.toHaveBeenCalled();
+  });
+
+  it("refuses a new email already used by an admin, before writing anything", async () => {
+    (isAdminEmailTaken as ReturnType<typeof vi.fn>).mockResolvedValueOnce(true);
+
+    const res = await POST(mockRequest({ email: "admin@example.com" }));
+
+    expect(res.status).toBe(409);
+    expect(updateUserEmail).not.toHaveBeenCalled();
+    expect(afterCallbacks).toHaveLength(0);
+  });
+
+  it("keeps the linked admin's email equal when a promoted admin changes it from the user session", async () => {
+    (findUserByIdFull as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+      _id: "u1",
+      email: "mario@example.com",
+      username: "mario",
+      attivo: true,
+      adminRequest: "approved",
+    });
+    (findLinkedAdminId as ReturnType<typeof vi.fn>).mockResolvedValueOnce("a1");
+
+    const res = await POST(mockRequest({ email: "Nuova@Example.com" }));
+
+    expect(res.status).toBe(200);
+    expect(isAdminEmailTaken).toHaveBeenCalledWith("nuova@example.com", "a1");
+    expect(updateUserEmail).toHaveBeenCalledWith("u1", "nuova@example.com");
+    expect(supabaseUpdate).toHaveBeenCalledWith({ email: "nuova@example.com" });
   });
 
   it("renames the user when the new username is free", async () => {
@@ -186,5 +221,82 @@ describe("POST /api/auth/update-profile (admin)", () => {
     expect(res.status).toBe(409);
     expect(supabaseUpdate).not.toHaveBeenCalled();
     expect(updateUserUsername).not.toHaveBeenCalled();
+  });
+
+  it("writes the new email to the linked MongoDB user too and sends the verification link", async () => {
+    (findUserByUsername as ReturnType<typeof vi.fn>).mockResolvedValue({
+      _id: "u1",
+      username: "admin.old",
+      email: "admin@example.com",
+    });
+
+    const res = await POST(mockRequest({ email: "  Nuova.Mail@Example.COM " }));
+
+    expect(res.status).toBe(200);
+    expect(supabaseUpdate).toHaveBeenCalledWith(expect.objectContaining({ email: "nuova.mail@example.com" }));
+    expect(updateUserEmail).toHaveBeenCalledWith("u1", "nuova.mail@example.com");
+    await Promise.all(afterCallbacks.splice(0).map((fn) => fn()));
+    expect(startEmailVerification).toHaveBeenCalledWith("u1", "nuova.mail@example.com", "it");
+  });
+
+  it("repairs an account left out of sync: same admin email, outdated MongoDB email", async () => {
+    (findUserByUsername as ReturnType<typeof vi.fn>).mockResolvedValue({
+      _id: "u1",
+      username: "admin.old",
+      email: "vecchia@example.com",
+    });
+
+    const res = await POST(mockRequest({ email: "admin@example.com" }));
+
+    expect(res.status).toBe(200);
+    expect(supabaseUpdate).not.toHaveBeenCalled();
+    expect(updateUserEmail).toHaveBeenCalledWith("u1", "admin@example.com");
+    await Promise.all(afterCallbacks.splice(0).map((fn) => fn()));
+    expect(startEmailVerification).toHaveBeenCalledWith("u1", "admin@example.com", "it");
+  });
+
+  it("does nothing on the email when both stores already match", async () => {
+    (findUserByUsername as ReturnType<typeof vi.fn>).mockResolvedValue({
+      _id: "u1",
+      username: "admin.old",
+      email: "admin@example.com",
+    });
+
+    const res = await POST(mockRequest({ email: "ADMIN@example.com" }));
+
+    expect(res.status).toBe(200);
+    expect(updateUserEmail).not.toHaveBeenCalled();
+    expect(afterCallbacks).toHaveLength(0);
+  });
+
+  it("refuses an email used by another admin, before writing anything", async () => {
+    (isAdminEmailTaken as ReturnType<typeof vi.fn>).mockResolvedValueOnce(true);
+
+    const res = await POST(mockRequest({ email: "altro@example.com" }));
+
+    expect(res.status).toBe(409);
+    expect(supabaseUpdate).not.toHaveBeenCalled();
+    expect(updateUserEmail).not.toHaveBeenCalled();
+  });
+
+  it("refuses an email used by a different MongoDB user, before writing anything", async () => {
+    (findUserByUsername as ReturnType<typeof vi.fn>).mockResolvedValue({
+      _id: "u1",
+      username: "admin.old",
+      email: "admin@example.com",
+    });
+    (findUserByEmail as ReturnType<typeof vi.fn>).mockResolvedValueOnce({ _id: "u2", email: "altro@example.com" });
+
+    const res = await POST(mockRequest({ email: "altro@example.com" }));
+
+    expect(res.status).toBe(409);
+    expect(supabaseUpdate).not.toHaveBeenCalled();
+    expect(updateUserEmail).not.toHaveBeenCalled();
+  });
+
+  it("rejects a malformed admin email", async () => {
+    const res = await POST(mockRequest({ email: "admin@" }));
+    expect(res.status).toBe(400);
+    expect(supabaseUpdate).not.toHaveBeenCalled();
   });
 });
