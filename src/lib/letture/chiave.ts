@@ -17,7 +17,7 @@
 
 import { copticToJdn, jdnToCoptic } from "../calendario/coptic";
 import { easterJdnForCopticYear } from "../calendario/easter";
-import { jdnToGregorian, weekdayOfJdn } from "../calendario/jdn";
+import { weekdayOfJdn } from "../calendario/jdn";
 
 export const MOTIVI = [
   "festa-domenica",
@@ -53,11 +53,10 @@ const con = (chiave: string, altra?: string, motivo?: Motivo): ChiaveLetture =>
     ? { chiave, alternativa: { chiave: altra, motivo } }
     : { chiave };
 
-/** Natale si celebra il 7 gennaio: 29 Kiahk, oppure 28 Kiahk dopo un anno copto bisestile. */
+/** Natale: 29 Kiahk, oppure 28 Kiahk dopo un anno copto bisestile (il 7 gennaio, fino al 2100). */
 export function nataleJdn(annoCopto: number): number {
   const k29 = copticToJdn(annoCopto, 4, 29);
-  const g = jdnToGregorian(k29);
-  return g.month === 1 && g.day === 8 ? k29 - 1 : k29;
+  return annoCopto % 4 === 0 ? k29 - 1 : k29;
 }
 
 /** Letture proprie del giorno, senza tenere conto delle vigilie anticipate. */
@@ -66,6 +65,8 @@ function domenicale(mese: number, giorno: number, vigiliaDomenica: boolean, tutD
   const a = annuale(mese, giorno);
   if (mese === 13) return con(domenica(13, 1));
   if (mese === 1 && giorno === 1) return con(a, domenica(1, 1), "festa-domenica");
+  // Circoncisione e Cana: un controllo legge invece la domenica
+  if (a === "A05-06" || a === "A05-12") return con(a, domenica(mese, n), "festa-domenica");
   if (FESTE_SULLA_DOMENICA.has(a)) return con(a);
   // Festa della Croce (17-19 Tut)
   if (mese === 1 && giorno >= 17 && giorno <= 19) {

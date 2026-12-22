@@ -25,15 +25,30 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 /** «Oggi» è il giorno civile della chiesa, qualunque sia il fuso del visitatore. */
 const FUSO = "Europe/Rome";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return buildPageMetadata("letture", "titolo", "sottotitolo", "/letture");
+interface Props {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function LetturePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}) {
+/** La data nel titolo distingue le schede e fa annunciare il cambio di giorno ai lettori di schermo. */
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const [base, t, locale, params] = await Promise.all([
+    buildPageMetadata("letture", "titolo", "sottotitolo", "/letture"),
+    getTranslations("letture"),
+    getLocale(),
+    searchParams,
+  ]);
+  const { jdn } = giornoRichiesto(params.data);
+  return { ...base, title: `${t("titolo")}: ${formatGregorian(jdnToGregorian(jdn), locale, true)}` };
+}
+
+function giornoRichiesto(data: string | string[] | undefined) {
+  const oggi = localJdn(new Date().getTime(), FUSO);
+  const richiesto = parseDateParam(data);
+  const [anno, mese, giornoMese] = (richiesto ?? isoKeyOfJdn(oggi)).split("-").map(Number);
+  return { oggi, richiesto, jdn: gregorianToJdn(anno, mese, giornoMese) };
+}
+
+export default async function LetturePage({ searchParams }: Props) {
   await connection();
   const [t, tCal, locale, params, { data: config }] = await Promise.all([
     getTranslations("letture"),
@@ -43,11 +58,7 @@ export default async function LetturePage({
     getCalendarConfigSafe(),
   ]);
 
-  const oggi = localJdn(new Date().getTime(), FUSO);
-  const richiesto = parseDateParam(params.data);
-  const [anno, mese, giornoMese] = (richiesto ?? isoKeyOfJdn(oggi)).split("-").map(Number);
-  const jdn = gregorianToJdn(anno, mese, giornoMese);
-
+  const { oggi, richiesto, jdn } = giornoRichiesto(params.data);
   const info = resolveLiturgicalDay(jdn, config);
   const giorno = letturePerGiorno(jdn);
   const domani = letturePerGiorno(jdn + 1);
@@ -86,6 +97,8 @@ export default async function LetturePage({
         ? t("seraSpiega")
         : undefined;
 
+  // Ai limiti del calendario (anni 1 e 9999) il giorno accanto non ha un indirizzo valido.
+  const esiste = (j: number) => Boolean(parseDateParam(isoKeyOfJdn(j)));
   const freccia =
     "text-foreground/80 hover:bg-surface-2 hover:text-foreground inline-flex min-h-11 items-center gap-1.5 px-2 text-[0.9375rem] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold";
 
@@ -95,7 +108,6 @@ export default async function LetturePage({
       title={t("titolo")}
       timeoutMs={CALENDARIO_TIMEOUT_MS}
     >
-      {!richiesto && <CambioGiorno iso={isoKeyOfJdn(oggi)} timeZone={FUSO} />}
       <CorpoTesto />
       <SchermoAcceso />
       <div className="mx-auto max-w-3xl">
@@ -120,10 +132,12 @@ export default async function LetturePage({
           aria-label={t("giornoLabel")}
           className="border-border mt-5 flex flex-wrap items-center justify-between border-y"
         >
-          <Link href={href(jdn - 1)} className={`${freccia} -ms-2`}>
-            <ChevronLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
-            {t("giornoPrima")}
-          </Link>
+          {esiste(jdn - 1) && (
+            <Link href={href(jdn - 1)} className={`${freccia} -ms-2`}>
+              <ChevronLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
+              {t("giornoPrima")}
+            </Link>
+          )}
           <Link
             href={`/calendario?data=${isoKeyOfJdn(jdn)}`}
             className={`${freccia} text-accent max-sm:order-last max-sm:border-border max-sm:w-full max-sm:justify-center max-sm:border-t`}
@@ -131,11 +145,14 @@ export default async function LetturePage({
             <CalendarRange className="h-4 w-4" aria-hidden />
             {t("scegliGiorno")}
           </Link>
-          <Link href={href(jdn + 1)} className={`${freccia} -me-2`}>
-            {t("giornoDopo")}
-            <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
-          </Link>
+          {esiste(jdn + 1) && (
+            <Link href={href(jdn + 1)} className={`${freccia} -me-2`}>
+              {t("giornoDopo")}
+              <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
+            </Link>
+          )}
         </nav>
+        {!richiesto && <CambioGiorno iso={isoKeyOfJdn(oggi)} timeZone={FUSO} />}
         {jdn !== oggi && (
           <p className="pt-3">
             <Link href="/letture" className="btn-link inline-flex min-h-11 items-center">
@@ -184,15 +201,14 @@ export default async function LetturePage({
                 <SezioneLetture key={s.id} sezione={s} quando={quando(s.nome)} />
               ))}
 
-              {vespriDomani && (
+              {vespriDomani && esiste(jdn + 1) && (
                 <p className="border-border text-foreground/80 mt-12 border-t pt-5 text-[0.9375rem]">
                   {t("vespriStasera")}{" "}
                   <Link href={`${href(jdn + 1)}#vespri`} className="btn-link">
-                    {t("vespriVai", { data: data(jdn + 1, false) })}
+                    {t("vespriVai", { data: data(jdn + 1) })}
                   </Link>
                 </p>
               )}
-
             </div>
             {giorno.alternativa && (
               <section
@@ -200,13 +216,15 @@ export default async function LetturePage({
                 aria-labelledby="altra-serie-t"
                 className="border-border mt-14 scroll-mt-20 border-t pt-6"
               >
-                <p className="rubric">{t("verifica.titolo")}</p>
-                <h2
-                  id="altra-serie-t"
-                  className="font-display text-foreground mt-1 text-[1.625rem] leading-tight font-medium sm:text-[2rem]"
-                >
-                  {t("verifica.altraSerie")}
-                </h2>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h2
+                    id="altra-serie-t"
+                    className="font-display text-foreground text-[1.625rem] leading-tight font-medium sm:text-[2rem]"
+                  >
+                    {t("verifica.altraSerie")}
+                  </h2>
+                  <p className="rubric">{t("verifica.titolo")}</p>
+                </div>
                 <p className="text-foreground/75 mt-1 text-[0.9375rem]">
                   {t("verifica.altraSerieSpiega")}
                 </p>

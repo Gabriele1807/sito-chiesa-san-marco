@@ -151,8 +151,18 @@ body {
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Con la barra di lettura in basso, il fuoco da tastiera non ci finisce sotto */
+html:has(#letture-testo) {
+  scroll-padding-bottom: 7.5rem;
 }
 
 [data-locale="ar"] body {

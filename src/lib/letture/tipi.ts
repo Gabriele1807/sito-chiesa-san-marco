@@ -51,6 +51,8 @@ export interface Salmo {
   parti: ParteSalmo[];
   /** Presente se il taglio non è certo; la nota può essere vuota. */
   dubbio?: { nota: string };
+  /** Il taglio è certo, ma il testo liturgico (dal greco) dice qualcosa di diverso. */
+  nota?: string;
 }
 
 export interface Lettura {

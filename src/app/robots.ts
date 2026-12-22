@@ -9,6 +9,8 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/admin",
         "/api",
+        // Ogni giorno rimanda al precedente e al successivo: senza limite i crawler non finirebbero
+        "/letture?data=",
         "/profilo",
         "/iscrizioni",
         "/forgot-password",

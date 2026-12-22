@@ -80,28 +80,41 @@ export function useNomeRiferimento() {
 function NoteLettura({ lettura }: { lettura: Lettura }) {
   const t = useTranslations("letture");
   const locale = useLocale();
+  const cap = locale === "ar" ? ":" : ",";
   const righe: string[] = [];
   if (lettura.salmo) {
-    const greci = lettura.salmo.parti.filter((p) => p.greco !== p.numero).map((p) => p.greco);
+    const greci = [
+      ...new Set(lettura.salmo.parti.filter((p) => p.greco !== p.numero).map((p) => p.greco)),
+    ];
     if (greci.length === 1) righe.push(t("salmoGreco", { n: greci[0] }));
     if (greci.length > 1) {
-      righe.push(t("salmiGreci", { n: new Intl.ListFormat(locale).format(greci.map(String)) }));
+      righe.push(t("salmiGreci", { tot: greci.length, n: new Intl.ListFormat(locale).format(greci.map(String)) }));
     }
+    const conCapitolo = lettura.salmo.parti.length > 1;
     const parziali = lettura.salmo.parti.flatMap((p) =>
-      p.parziali.map((v) => (lettura.salmo!.parti.length > 1 ? `${p.numero},${v}` : String(v)))
+      p.parziali.map((v) => (conCapitolo ? `${p.numero}${cap}${v}` : String(v)))
     );
     if (parziali.length) {
-      const elenco = new Intl.ListFormat(locale).format(parziali);
+      // «38,22; 22,8»: la virgola è già dentro il riferimento.
+      const elenco = conCapitolo
+        ? parziali.join(locale === "ar" ? "؛ " : "; ")
+        : new Intl.ListFormat(locale).format(parziali);
       righe.push(t("parziali", { n: parziali.length, elenco }));
     }
   }
   for (const n of lettura.brano?.note ?? []) {
-    righe.push(t(`note.${n.tipo}`, { v: `${n.c},${n.v}`, in: `${n.c},${n.in ?? ""}` }));
+    righe.push(t(`note.${n.tipo}`, { v: `${n.c}${cap}${n.v}`, in: `${n.c}${cap}${n.in ?? ""}` }));
   }
-  if (!righe.length) return null;
+  const nota = lettura.salmo?.nota;
+  if (!righe.length && !nota) return null;
   return (
     <p className="text-foreground/70 mt-3 text-sm leading-relaxed">
       {righe.map((r) => (r.endsWith(".") ? r : `${r}.`)).join(" ")}
+      {nota && (
+        <span lang="it" dir="ltr" className="mt-1 block">
+          {nota}
+        </span>
+      )}
     </p>
   );
 }
@@ -115,16 +128,15 @@ function Verifica({ lettura }: { lettura: Lettura }) {
     <details className="group border-border mt-4 border-y py-1 text-[0.9375rem]">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <span className="rubric">{t("titolo")}</span>
-        {altra ? (
-          <span className="text-foreground/75 text-end text-sm">
+        {altra && (
+          <span className="text-foreground/75 ms-auto text-end text-sm">
             {t("altra")}: <bdi>{nome(altra.rif)}</bdi>
             {numerazioneFonte(altra.rif, altra.salmo) && ` (${t("numerazioneFonte")})`}
           </span>
-        ) : (
-          <span aria-hidden className="text-accent text-lg leading-none group-open:rotate-45">
-            +
-          </span>
         )}
+        <span aria-hidden className="text-accent text-lg leading-none group-open:rotate-45">
+          +
+        </span>
       </summary>
       <div className="text-foreground/80 space-y-3 pb-3 leading-relaxed">
         {altra && <p>{t("riferimento")}</p>}
@@ -170,14 +182,22 @@ export default function TestoLettura({
 }) {
   const t = useTranslations("letture.tipiEstesi");
   const nome = useNomeRiferimento();
+  const arabo = useLocale() === "ar";
   const Titolo = livello === 3 ? "h3" : "h4";
-  // Niente capolettera se il testo si apre con il trattino di un dialogo.
+  // Niente capolettera in arabo (lo stile non c'è e sparirebbe il primo numero) o se il testo si apre con il trattino di un dialogo.
   const versetti = lettura.brano?.versetti ?? [];
-  const lunga = versetti.length >= 6 && !versetti[0].testo.startsWith("-");
+  const lunga = !arabo && versetti.length >= 6 && !versetti[0].testo.startsWith("-");
   return (
-    <article id={lettura.id} data-lettura className="max-w-[calc(var(--letture-corpo,1.1875rem)*30)] scroll-mt-20 pt-6">
+    <article
+      id={lettura.id}
+      aria-labelledby={`${lettura.id}-t`}
+      data-lettura
+      className="max-w-[calc(var(--letture-corpo,1.1875rem)*30)] scroll-mt-20 pt-6"
+    >
       <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-        <Titolo className="rubric text-[1.0625rem]">{t(lettura.tipo)}</Titolo>
+        <Titolo id={`${lettura.id}-t`} className="rubric text-[1.0625rem]">
+          {t(lettura.tipo)}
+        </Titolo>
         <p className="text-foreground/80 text-[0.9375rem]">
           <bdi>{nome(riferimentoLettura(lettura))}</bdi>
         </p>

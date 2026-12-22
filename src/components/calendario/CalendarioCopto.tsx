@@ -310,7 +310,7 @@ export default function CalendarioCopto({
         {info && (
           <LettureCalendario
             iso={info.keys.iso}
-            data={formatGregorian(info.gregorian, locale, false)}
+            data={formatGregorian(info.gregorian, locale, true)}
           />
         )}
         {/* Sinassario, note e testi inseriti dall'admin, quando ci sono. */}

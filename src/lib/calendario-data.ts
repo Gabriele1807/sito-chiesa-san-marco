@@ -3,7 +3,7 @@
  *
  * Il calendario funziona anche senza database: se MongoDB è lento o
  * irraggiungibile si usano la configurazione predefinita del codice e
- * nessun contenuto ("Letture del giorno in arrivo"), senza errori.
+ * nessun contenuto, senza errori.
  *
  * ⚠️ Solo lato server.
  */

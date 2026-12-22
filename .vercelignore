@@ -2,6 +2,7 @@
 
 # Segreti locali
 .env*
+*.pem
 
 # Bibbia di Gerusalemme: protetta da diritto d'autore, i testi usati sono in src/data/letture
 /*.pdf

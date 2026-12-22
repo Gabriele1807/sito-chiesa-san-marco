@@ -54,7 +54,7 @@ export interface DayContentBundle {
   fixed: DayContent | null;
   movable: DayContent | null;
   seasonal: DayContent | null;
-  /** false = "Letture del giorno in arrivo" */
+  /** false = nessun contenuto per il giorno */
   available: boolean;
 }
 

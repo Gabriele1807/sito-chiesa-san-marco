@@ -50,7 +50,7 @@ lettura si cambia la voce in `giorni.json` o in `salmi.json`; poi si eseguono i 
   Il sito fa lo stesso, lo scrive accanto al titolo e in fondo rimanda ai Vespri di stasera.
 - **Settimana Santa**: le ore della vigilia stanno sotto il giorno civile nella cui sera si
   pregano, come nella fonte, con l'indicazione «vigilia di…».
-- **Natale**: letture del 29 Kiahk sempre il 7 gennaio. Quando il 7 gennaio è il 28 Kiahk, le
+- **Natale**: letture del 29 Kiahk il 7 gennaio (dal 2101 l'8, come nel calendario copto). Quando il 7 gennaio è il 28 Kiahk, le
   stesse letture valgono anche l'8. La pagina nomina la festa anche se la regola `natale` del
   calendario è disattivata.
 - **Fonti discordi**: si mostra per prima la versione sostenuta da più fonti, e la lettura è «da
@@ -62,7 +62,9 @@ lettura si cambia la voce in `giorni.json` o in `salmi.json`; poi si eseguono i 
 - **Numerazione dei Salmi**: il PDF usa quella ebraica; il numero greco dei libri copti è
   indicato sotto ogni Salmo. La corrispondenza è in `salmoGreco` (`riferimenti.ts`).
 - **Versetti parziali**: ogni riga è un pezzo esatto del PDF, scelto confrontando le parole lette
-  nella fonte. Se il taglio non è certo la lettura è «da verificare» con il motivo.
+  nella fonte. Se il taglio non è certo la lettura è «da verificare» con il motivo. Se il taglio
+  è certo ma il testo liturgico, dal greco, dice altro (o una versione della fonte aggiunge una
+  frase), sotto il Salmo c'è una nota (`nota` in `salmi.json`) e la lettura non è «da verificare».
 - **Profezie e Apocalisse**: solo riferimenti, con la numerazione della fonte. Lo stesso vale per
   un Salmo discordante di cui non c'è il testo: accanto è scritto «numerazione della fonte».
 
@@ -77,6 +79,11 @@ seconda serie), Natale, e una settimana di spostamento della Cinquantina nel 202
   dimensioni del testo (ricordate sul dispositivo) e schermo sempre acceso.
 - Altro giorno: collegamento a `/calendario`, che elenca le letture del giorno scelto e riporta
   a `/letture?data=AAAA-MM-GG`. Nessun secondo calendario.
+- La lettura corrente della barra è quella arrivata in cima, o quella scelta dalla barra finché
+  non si scorre. La dimensione salvata è applicata da uno script nel layout, prima del testo.
+- A mezzanotte la pagina di oggi non cambia sotto gli occhi di chi legge: compare un avviso. Si
+  aggiorna da sola solo se riaperta dopo almeno un'ora, e sempre dopo conferma del server.
+- I motori di ricerca vedono `/letture` ma non i singoli giorni (`robots.ts`): sarebbero milioni.
 - La visibilità è quella della sezione `calendario`.
 - Con l'interfaccia in arabo i testi biblici restano in italiano (`lang="it"`, `dir="ltr"`).
 
@@ -86,18 +93,36 @@ Un secondo controllo, fatto da un agente diverso con un'estrazione propria dal P
 confrontato tutti i 6634 versetti del Nuovo Testamento e tutte le 2348 righe dei Salmi.
 Differenze trovate e corrette: un «17» in coda a Matteo 16,28, i trattini di dialogo di
 Romani 3,1-7 (stampati prima del numero del versetto, ora all'inizio del versetto) e un a
-capo in Galati 4,12. Nei Salmi nessuna. Il senso è stato letto su circa 100 tagli su 578.
+capo in Galati 4,12. Nei Salmi nessuna.
 
-Tagli fedeli alla fonte che in italiano suonano sospesi, da rileggere con un sacerdote:
+Il 22 dicembre 2026 tre agenti hanno riletto il senso di tutti i tagli dei Salmi accanto alle
+parole lette in inglese, arabo e copto: nessun versetto sbagliato e nessun ordine sbagliato.
+Da quella rilettura vengono 34 note, due nuovi dubbi (Salmo 89,30.37 e 96,11-13) e due motivi di
+dubbio riscritti. Il Salmo 89,30.37 segue ora l'ordine di copto e arabo, non quello inglese. Il
+taglio della Liturgia di Pasqua (118,24-25.27) è confermato dal libro della Risurrezione: il copto
+legge anche la prima frase del versetto 27, che nella versione inglese manca. I tagli fedeli alla fonte che in
+italiano suonano sospesi hanno ora la nota sul sito; restano da rileggere con un sacerdote:
 Salmo 12,5; 48,3; 86,13; 90,1-2; 105,8; 105,27; 106,21.
 
 Profezie il cui riferimento, dato con la numerazione della fonte, supera i versetti del PDF:
-Proverbi 10,17-33 e 1,20-33; Gioele 3,9-21 e 2,28-32; Malachia 4,1-6; Siracide 1,20-30; Giona 1,1-17.
+Proverbi 1,20-33; Gioele 3,9-21 e 2,28-32; Malachia 4,1-6; Siracide 1,20-30; Giona 1,1-17.
 
 Le profezie della Grande Quaresima sono state confrontate con Katameros: le divergenze sono sul
 sito come «da verificare». Due refusi della fonte corretti: Daniele 1,1-42 in 14,1-42 (`E-30`) e
-1 Re 5,1-27 in 2 Re 5,1-27 (`E-19`). Quelle del giorno `E-17` vengono solo da Katameros. Le
-profezie della Settimana Santa e del digiuno di Giona hanno invece **solo** la fonte principale.
+1 Re 5,1-27 in 2 Re 5,1-27 (`E-19`). Quelle del giorno `E-17` vengono solo da Katameros.
+
+Il 22 dicembre 2026 tutti i riferimenti sono stati confrontati di nuovo con le tre fonti (640
+date, 5806 letture) e la scelta del giorno con un secondo calcolo su 8039 date fino al 2045:
+nessun errore di calendario. Sono state confrontate anche le profezie della Settimana Santa
+(Katameros e i libri della Pascha di St. Bishoy) e di Giona, che prima avevano solo la fonte
+principale: le divergenze sono sul sito, tranne quelle di sola numerazione (Katameros usa a
+tratti i capitoli ebraici: Giona 2,8; Geremia 9,6-10; Ezechiele 21,33-37). Le epistole di prima, terza e undicesima ora del Venerdì
+Santo ci sono solo in St-Takla e sono segnate così. I cantici della notte del Sabato hanno in più,
+nel solo libro di St. Bishoy, la preghiera di Manasse, quella di Azaria e la storia di Susanna.
+Le esequie comuni della Domenica delle Palme leggono anche Salmo 65,5c: verificato sul libro del rito.
+
+In quattro Salmi si segue il testo letto, che contraddice il riferimento stampato o l'altra fonte:
+`A03-12` e `A10-12` (Vespri), `A12-26` (Mattutino) e `S10-3` (Vespri).
 
 ## Correzioni ai refusi della fonte
 
@@ -117,12 +142,16 @@ Chiavi come in `giorni.json`; i Salmi hanno qui la numerazione inglese delle fon
 | `A13-04` | Salmo dei Vespri | PSA 68:65;68:3 | PSA 68:35;68:3 |
 | `E+26` | Paolina | ROM 3:37;3:31 | ROM 3:27-31 |
 | `E-32` | Paolina | EPH 4:17-33 | EPH 4:17-32 |
+| `E-1` | Cantici | DAN 3:24-30 | DAN 3:91-97 (stesso testo, numerazione del PDF) |
+| `E-12` | Profezie | PRO 10:17-33 | PRO 10:17-32 |
 | `S01-1` | Salmo della Liturgia | PSA 31:26;31:19 | PSA 31:23;31:19 |
+| `S02-2` | Cattolica | JAS 3:13,4,6 | JAS 3:13-4:6 |
 | `S02-3` | Salmo della Liturgia | PSA 70:6-7 | PSA 71:7-8 |
 | `S03-1` | Salmo della Liturgia | PSA 64:11-12 | PSA 65:10-11 |
 | `S03-3` | Paolina | 1TH 1:1-12 | 2TH 1:1-12 |
 | `S03-3` | Salmo della Liturgia | PSA 65:14-15 | PSA 86:15-16 |
 | `S04-3` | Paolina | ROM 4:4-28 | ROM 4:4-24 |
+| `S10-3` | Vangelo dei Vespri | MAT 7:7,12 | MAT 7:7-12 |
 
 Letture mancanti nelle pagine di St-Takla, prese dai due controlli, che concordano salvo dove il sito indica «da verificare»:
 
@@ -135,5 +164,5 @@ Letture mancanti nelle pagine di St-Takla, prese dai due controlli, che concorda
 - `S10-1`: Vangelo dei Vespri MAT 17:1-13; Vangelo del Mattutino MAT 28:1-20; Paolina ROM 15:13-29; Cattolica 1PE 1:1-9; Atti ACT 12:25-13:12; Vangelo LUK 11:1-13; Salmo dei Vespri PSA 9:10; Salmo del Mattutino PSA 67:1-2; Salmo della Liturgia PSA 143:10;143:8
 - `A07-10`: Vangelo dei Vespri JHN 8:28-42; Vangelo del Mattutino JHN 12:26-36; Paolina 1CO 1:17-31; Cattolica 1PE 2:11-25; Atti ACT 10:34-43; Vangelo JHN 10:22-38; Salmo dei Vespri PSA 4:6-8; Salmo del Mattutino PSA 60:4-5; Salmo della Liturgia PSA 65:1-2
 - `A07-02`: Vangelo dei Vespri MAT 10:34-42; Vangelo del Mattutino LUK 6:17-23; Paolina HEB 7:18-8:13; Cattolica 3JN 1:1-15; Atti ACT 15:36-16:5; Vangelo JHN 16:20-33; Salmo dei Vespri PSA 89:19-21; Salmo del Mattutino PSA 132:9-10;132:17-18; Salmo della Liturgia PSA 99:6-7
-- `A09-16`: Vangelo dei Vespri JHN 15:7-16; Vangelo del Mattutino JHN 1:1-17; Paolina ROM 10:4-18; Cattolica 1JN 1:1-2:6; Atti ACT 3:1-16; Vangelo JHN 21:15-21; Salmo dei Vespri PSA 19:1;19:4; Salmo del Mattutino PSA 45:1-2; Salmo della Liturgia PSA 139:17-18
+- `A09-16`: Vangelo dei Vespri JHN 15:7-16; Vangelo del Mattutino JHN 1:1-17; Paolina ROM 10:4-18; Cattolica 1JN 1:1-2:6; Atti ACT 3:1-16; Vangelo JHN 21:15-25; Salmo dei Vespri PSA 19:1;19:4; Salmo del Mattutino PSA 45:1-2; Salmo della Liturgia PSA 139:17-18
 - `S12-5`: Vangelo dei Vespri MAT 14:15-21; Vangelo del Mattutino MRK 6:35-44; Paolina 1CO 14:18-25; Cattolica JAS 5:1-8; Atti ACT 24:1-9; Vangelo LUK 9:12-17; Salmo dei Vespri PSA 93:3-4; Salmo del Mattutino PSA 97:11-12; Salmo della Liturgia PSA 143:4;143:1-2

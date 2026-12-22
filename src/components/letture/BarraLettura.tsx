@@ -20,6 +20,10 @@ export interface VoceBarra {
 
 type Pannello = "indice" | "testo" | null;
 
+/** Una lettura è «corrente» quando il suo inizio arriva dove la porta un collegamento `#`. */
+const arrivata = (el: HTMLElement) =>
+  el.getBoundingClientRect().top <= parseFloat(getComputedStyle(el).scrollMarginTop) + 8;
+
 /**
  * Il segnalibro: mentre si legge resta in fondo allo schermo, a portata di
  * pollice (sopra il dock su telefono). Dice quale lettura si sta seguendo,
@@ -27,9 +31,13 @@ type Pannello = "indice" | "testo" | null;
  */
 export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; areaId: string }) {
   const t = useTranslations("letture.barra");
+  const tLetture = useTranslations("letture");
   const [corrente, setCorrente] = useState(0);
   const [visibile, setVisibile] = useState(false);
   const [pannello, setPannello] = useState<Pannello>(null);
+  // Lettura scelta dalla barra: vale finché il lettore non scorre da sé. Serve a fine
+  // pagina, dove le ultime letture non possono arrivare in cima.
+  const bersaglio = useRef<number | null>(null);
   const barraRef = useRef<HTMLDivElement>(null);
   const indiceRef = useRef<HTMLButtonElement>(null);
   const testoRef = useRef<HTMLButtonElement>(null);
@@ -42,22 +50,31 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
       const area = document.getElementById(areaId)?.getBoundingClientRect();
       if (!area) return;
       const h = window.innerHeight;
-      setVisibile(area.top < h * 0.6 && area.bottom > h * 0.5);
+      const inVista = area.top < h * 0.6 && area.bottom > Math.min(h * 0.5, 160);
+      setVisibile(inVista);
+      if (!inVista) setPannello(null);
+      if (bersaglio.current !== null) return setCorrente(bersaglio.current);
       let n = 0;
       voci.forEach((v, i) => {
         const el = document.getElementById(v.id);
-        if (el && el.getBoundingClientRect().top <= h * 0.35) n = i;
+        if (el && arrivata(el)) n = i;
       });
       setCorrente(n);
     };
     const pianifica = () => {
       if (!inAttesa) inAttesa = requestAnimationFrame(aggiorna);
     };
+    const libera = () => {
+      bersaglio.current = null;
+    };
+    const gesti = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
     pianifica();
+    gesti.forEach((g) => window.addEventListener(g, libera, { passive: true }));
     window.addEventListener("scroll", pianifica, { passive: true });
     window.addEventListener("resize", pianifica);
     return () => {
       cancelAnimationFrame(inAttesa);
+      gesti.forEach((g) => window.removeEventListener(g, libera));
       window.removeEventListener("scroll", pianifica);
       window.removeEventListener("resize", pianifica);
     };
@@ -88,8 +105,10 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
       const el = voce && document.getElementById(voce.id);
       if (!el) return;
       setPannello(null);
+      bersaglio.current = i;
+      setCorrente(i);
       const ridotto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ behavior: ridotto ? "auto" : "smooth", block: "start" });
+      el.scrollIntoView({ behavior: ridotto ? "instant" : "smooth", block: "start" });
       // Il fuoco segue la lettura, per tastiera e lettori di schermo.
       el.setAttribute("tabindex", "-1");
       el.focus({ preventScroll: true });
@@ -106,41 +125,11 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
     <div
       ref={barraRef}
       inert={!visibile}
-      className={`border-gilt/40 binding fixed end-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-30 border-t transition-opacity duration-200 motion-reduce:transition-none max-lg:start-0 lg:bottom-0 lg:start-(--dock-width) ${
+      className={`border-gilt/40 binding fixed end-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-30 flex flex-col-reverse border-t transition-opacity duration-200 motion-reduce:transition-none print:hidden max-lg:start-0 lg:bottom-0 lg:start-(--dock-width) ${
         visibile ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
-      {pannello === "indice" && (
-        <nav
-          id="letture-indice-barra"
-          aria-label={t("apri")}
-          className="border-gilt/30 bg-surface max-h-[55vh] overflow-y-auto overscroll-contain border-b"
-        >
-          <ol className="divide-border mx-auto max-w-3xl divide-y px-3 sm:px-6">
-            {voci.map((v, i) => (
-              <li key={v.id}>
-                <a
-                  href={`#${v.id}`}
-                  aria-current={i === corrente ? "true" : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    vai(i);
-                  }}
-                  className="aria-[current]:text-accent text-foreground hover:text-accent flex min-h-11 items-baseline justify-between gap-4 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
-                >
-                  <span className="font-medium">{v.nome}</span>
-                  <span className="text-foreground/70 min-w-0 truncate text-end text-sm">
-                    <bdi>{v.riferimento}</bdi>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
-      {pannello === "testo" && <PannelloTesto />}
-
-      <div className="mx-auto flex max-w-3xl items-stretch">
+      <div className="mx-auto flex w-full max-w-3xl items-stretch">
         <button
           type="button"
           className={bottone}
@@ -187,6 +176,37 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
           </span>
         </button>
       </div>
+
+      {/* Dopo i bottoni per la tastiera, sopra di loro sullo schermo. */}
+      {pannello === "indice" && (
+        <nav
+          id="letture-indice-barra"
+          aria-label={tLetture("indice")}
+          className="border-gilt/30 bg-surface max-h-[55vh] overflow-y-auto overscroll-contain border-b"
+        >
+          <ol className="divide-border mx-auto max-w-3xl divide-y px-3 sm:px-6">
+            {voci.map((v, i) => (
+              <li key={v.id}>
+                <a
+                  href={`#${v.id}`}
+                  aria-current={i === corrente ? "true" : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    vai(i);
+                  }}
+                  className="aria-[current]:text-accent forced-colors:aria-[current]:underline text-foreground hover:text-accent flex min-h-11 items-baseline justify-between gap-4 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
+                >
+                  <span className="font-medium">{v.nome}</span>
+                  <span className="text-foreground/70 min-w-0 truncate text-end text-sm">
+                    <bdi>{v.riferimento}</bdi>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {pannello === "testo" && <PannelloTesto />}
     </div>
   );
 }
@@ -196,7 +216,7 @@ function PannelloTesto() {
   const corpo = useCorpo();
   const { attivo, disponibile, cambia } = useSchermoAcceso();
   const passo =
-    "btn-secondary min-h-11 min-w-11 px-0 disabled:opacity-40 inline-flex items-center justify-center";
+    "btn-secondary min-h-11 min-w-11 px-0 aria-disabled:opacity-40 inline-flex items-center justify-center";
   return (
     <div
       id="letture-testo-barra"
@@ -210,8 +230,8 @@ function PannelloTesto() {
             type="button"
             className={passo}
             aria-label={t("piccolo")}
-            disabled={corpo === 0}
-            onClick={() => salvaCorpo(corpo - 1)}
+            aria-disabled={corpo === 0}
+            onClick={() => corpo > 0 && cambiaCorpo(corpo - 1)}
           >
             <Minus className="h-4 w-4" aria-hidden />
           </button>
@@ -222,8 +242,8 @@ function PannelloTesto() {
             type="button"
             className={passo}
             aria-label={t("grande")}
-            disabled={corpo === CORPI.length - 1}
-            onClick={() => salvaCorpo(corpo + 1)}
+            aria-disabled={corpo === CORPI.length - 1}
+            onClick={() => corpo < CORPI.length - 1 && cambiaCorpo(corpo + 1)}
           >
             <Plus className="h-4 w-4" aria-hidden />
           </button>
@@ -248,7 +268,25 @@ function useCorpo() {
   return useSyncExternalStore(ascoltaCorpo, leggiCorpo, () => CORPO_PREDEFINITO);
 }
 
-/** Applica la dimensione salvata appena la pagina è pronta, anche a barra nascosta. */
+/** Cambia la dimensione tenendo in cima allo schermo le parole che si stavano leggendo. */
+function cambiaCorpo(n: number) {
+  const RIGA = 100;
+  const el = [...document.querySelectorAll<HTMLElement>("#letture-testo p, #letture-testo header")]
+    .filter((x) => x.getBoundingClientRect().top <= RIGA)
+    .at(-1);
+  const prima = el?.getBoundingClientRect();
+  salvaCorpo(n);
+  if (!el || !prima) return;
+  const dopo = el.getBoundingClientRect();
+  const letto = Math.min(1, (RIGA - prima.top) / (prima.height || 1));
+  const oltre = Math.max(0, RIGA - prima.bottom);
+  window.scrollBy({ top: dopo.top + letto * dopo.height + oltre - RIGA, behavior: "instant" });
+}
+
+/**
+ * Applica la dimensione salvata arrivando da un'altra pagina del sito. Al primo
+ * caricamento ci pensa CORPO_SCRIPT, prima che il testo appaia.
+ */
 export function CorpoTesto() {
   useLayoutEffect(() => applicaCorpo(leggiCorpo()), []);
   return null;
@@ -262,7 +300,10 @@ const avvisa = () => inAscolto.forEach((f) => f());
 
 async function bloccaSchermo() {
   try {
-    blocco = await navigator.wakeLock.request("screen");
+    const nuovo = await navigator.wakeLock.request("screen");
+    // Nel frattempo può essere stato tolto il segno, o essere già arrivato un altro blocco.
+    if (!richiesto || (blocco && !blocco.released)) return void nuovo.release();
+    blocco = nuovo;
   } catch {
     richiesto = false; // batteria scarica o permesso negato
   }

@@ -164,5 +164,54 @@ describe("versioni discordanti", () => {
     const daniele = tutte.filter((r) => r.libro === "DAN").flatMap((r) => r.intervalli);
     expect(daniele).toContainEqual([14, 1, 14, 42]);
     expect(daniele).not.toContainEqual([1, 1, 1, 42]);
+    const re = tutte.filter((r) => r.libro === "2KI").flatMap((r) => r.intervalli);
+    expect(re).toContainEqual([5, 1, 5, 27]);
+  });
+
+  it("ogni versione alternativa è davvero diversa e i versetti assenti sono annotati", () => {
+    const sbagliate: string[] = [];
+    for (const g of giorni)
+      for (const x of [...g.sezioni, ...(g.alternativa?.sezioni ?? [])])
+        for (const l of x.letture) {
+          const qui = JSON.stringify(riferimentoLettura(l));
+          if (l.altra && JSON.stringify(l.altra.rif) === qui) sbagliate.push(`${g.chiave} ${l.id}`);
+          for (const b of [l.brano, l.altra?.brano]) {
+            if (!b) continue;
+            // I versetti sono in ordine, senza buchi non dichiarati
+            for (let i = 1; i < b.versetti.length; i++) {
+              const [p, q] = [b.versetti[i - 1], b.versetti[i]];
+              const dichiarato = b.note.some((n) => n.c === q.c && n.v > p.v && n.v < q.v);
+              const stacco = b.rif.intervalli.some(([c, v]) => c === q.c && v === q.v);
+              if (p.c === q.c && q.v !== p.v + 1 && !dichiarato && !stacco)
+                sbagliate.push(`${g.chiave} ${l.id} ${q.c}:${q.v}`);
+            }
+          }
+        }
+    expect([...new Set(sbagliate)]).toEqual([]);
+  });
+
+  it("le ore della Settimana Santa seguono la versione di più fonti e mostrano l'altra", () => {
+    const ora = di(2027, 4, 27).sezioni.find((s) => s.id === "mercoledi-ora6")!;
+    const numeri = (r: Parameters<typeof numeriRiferimento>[0]) => numeriRiferimento(r, "it");
+    expect(ora.profezie.map(numeri)).toEqual(["13,9; 16,9-13"]);
+    expect(ora.profezieAltre!.map(numeri)).toEqual(["13,9-14", "16,9-13"]);
+    const venerdi = di(2027, 4, 30).sezioni[0].letture[0];
+    expect(venerdi.unaFonte).toBe(true);
+  });
+
+  it("il Salmo 89 dei Vespri segue l'ordine di copto e arabo", () => {
+    const salmo = letture.find((l) => l.salmo?.parti[0].numero === 89 && l.salmo.parti[0].righe[0].v === 30);
+    expect(testoSalmo(salmo!)).toEqual([
+      "Stabilirò per sempre la sua discendenza,",
+      "il suo trono davanti a me quanto il sole,",
+      "In eterno durerà la sua discendenza,",
+      "il suo trono come i giorni del cielo.",
+    ]);
+  });
+
+  it("una nota sul testo greco non rende la lettura da verificare", () => {
+    const conNota = letture.filter((l) => l.salmo?.nota && !l.altra && !l.salmo.dubbio);
+    expect(conNota.length).toBeGreaterThan(0);
+    for (const l of conNota) expect(daVerificare(l)).toBe(false);
   });
 });

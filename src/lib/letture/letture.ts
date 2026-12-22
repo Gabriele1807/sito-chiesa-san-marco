@@ -46,6 +46,7 @@ interface SezioneDati {
 interface SalmoDati {
   p: { n: number; v: [number, string][]; parziali: number[] }[];
   dubbio?: string;
+  nota?: string;
 }
 
 const GIORNI = giorniJson as unknown as Record<string, SezioneDati[]>;
@@ -88,6 +89,7 @@ function salmo(id: string): Salmo {
       parziali: parte.parziali,
     })),
     ...(dati.dubbio !== undefined ? { dubbio: { nota: dati.dubbio } } : {}),
+    ...(dati.nota ? { nota: dati.nota } : {}),
   };
 }
 

@@ -38,7 +38,10 @@ export default function LettureCalendario({ iso, data }: { iso: string; data: st
         setRicevuto({ iso, indice });
       })
       .catch(() => {});
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      setRicevuto((r) => (r?.indice ? r : null));
+    };
   }, [iso]);
 
   const indice = ricevuto?.iso === iso ? ricevuto.indice : cache.get(iso);

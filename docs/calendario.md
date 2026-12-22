@@ -192,7 +192,7 @@ Connessione ed helper sono quelli della repo (`getDb()` in `src/lib/mongo/client
 - **Letture pubbliche**: solo `stato: "pubblicato"`, senza campi di audit, tre
   chiavi per richiesta, cache di 5 minuti (tag `calendario`, invalidata a ogni
   scrittura admin). Se il database non risponde entro 1,5 s si usano la
-  configurazione predefinita e "Letture del giorno in arrivo": la data resta corretta.
+  configurazione predefinita, senza i contenuti dell'admin: la data resta corretta.
 - **Scritture**: solo con sessione admin e permesso `calendario.write`
   (`src/lib/auth/permissions.ts`). Ogni scrittura finisce nel registro attività.
 

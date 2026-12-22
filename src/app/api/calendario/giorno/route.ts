@@ -3,7 +3,7 @@
  *
  * Restituisce SOLO i contenuti pubblicati delle tre chiavi richieste (mai
  * l'intero archivio). Se il database non risponde: 200 con
- * `available: false`, così la pagina mostra "Letture del giorno in arrivo".
+ * `available: false`, così la pagina non mostra il riquadro.
  */
 
 import { NextResponse } from "next/server";
