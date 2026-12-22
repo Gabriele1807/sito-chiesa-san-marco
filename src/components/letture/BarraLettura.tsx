@@ -1,0 +1,313 @@
+"use client";
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useTranslations } from "next-intl";
+import { ChevronDown, ChevronUp, Minus, Plus } from "lucide-react";
+import {
+  CORPI,
+  CORPO_PREDEFINITO,
+  applicaCorpo,
+  ascoltaCorpo,
+  leggiCorpo,
+  salvaCorpo,
+} from "./preferenze";
+
+export interface VoceBarra {
+  id: string;
+  nome: string;
+  riferimento: string;
+}
+
+type Pannello = "indice" | "testo" | null;
+
+/**
+ * Il segnalibro: mentre si legge resta in fondo allo schermo, a portata di
+ * pollice (sopra il dock su telefono). Dice quale lettura si sta seguendo,
+ * porta alla precedente o alla successiva, apre l'indice e regola il testo.
+ */
+export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; areaId: string }) {
+  const t = useTranslations("letture.barra");
+  const [corrente, setCorrente] = useState(0);
+  const [visibile, setVisibile] = useState(false);
+  const [pannello, setPannello] = useState<Pannello>(null);
+  const barraRef = useRef<HTMLDivElement>(null);
+  const indiceRef = useRef<HTMLButtonElement>(null);
+  const testoRef = useRef<HTMLButtonElement>(null);
+
+  // --- Lettura corrente e visibilità ---
+  useEffect(() => {
+    let inAttesa = 0;
+    const aggiorna = () => {
+      inAttesa = 0;
+      const area = document.getElementById(areaId)?.getBoundingClientRect();
+      if (!area) return;
+      const h = window.innerHeight;
+      setVisibile(area.top < h * 0.6 && area.bottom > h * 0.5);
+      let n = 0;
+      voci.forEach((v, i) => {
+        const el = document.getElementById(v.id);
+        if (el && el.getBoundingClientRect().top <= h * 0.35) n = i;
+      });
+      setCorrente(n);
+    };
+    const pianifica = () => {
+      if (!inAttesa) inAttesa = requestAnimationFrame(aggiorna);
+    };
+    pianifica();
+    window.addEventListener("scroll", pianifica, { passive: true });
+    window.addEventListener("resize", pianifica);
+    return () => {
+      cancelAnimationFrame(inAttesa);
+      window.removeEventListener("scroll", pianifica);
+      window.removeEventListener("resize", pianifica);
+    };
+  }, [voci, areaId]);
+
+  // --- Pannelli: Esc e tocco fuori li chiudono ---
+  useEffect(() => {
+    if (!pannello) return;
+    const tasto = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setPannello(null);
+      (pannello === "indice" ? indiceRef : testoRef).current?.focus();
+    };
+    const fuori = (e: PointerEvent) => {
+      if (!barraRef.current?.contains(e.target as Node)) setPannello(null);
+    };
+    document.addEventListener("keydown", tasto);
+    document.addEventListener("pointerdown", fuori);
+    return () => {
+      document.removeEventListener("keydown", tasto);
+      document.removeEventListener("pointerdown", fuori);
+    };
+  }, [pannello]);
+
+  const vai = useCallback(
+    (i: number) => {
+      const voce = voci[i];
+      const el = voce && document.getElementById(voce.id);
+      if (!el) return;
+      setPannello(null);
+      const ridotto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: ridotto ? "auto" : "smooth", block: "start" });
+      // Il fuoco segue la lettura, per tastiera e lettori di schermo.
+      el.setAttribute("tabindex", "-1");
+      el.focus({ preventScroll: true });
+    },
+    [voci]
+  );
+
+  const voce = voci[corrente];
+  if (!voce) return null;
+  const bottone =
+    "inline-flex h-12 min-w-12 items-center justify-center text-foreground/80 hover:bg-binding-hover hover:text-foreground disabled:text-foreground/30 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold";
+
+  return (
+    <div
+      ref={barraRef}
+      inert={!visibile}
+      className={`border-gilt/40 binding fixed end-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-30 border-t transition-opacity duration-200 motion-reduce:transition-none max-lg:start-0 lg:bottom-0 lg:start-(--dock-width) ${
+        visibile ? "opacity-100" : "pointer-events-none opacity-0"
+      }`}
+    >
+      {pannello === "indice" && (
+        <nav
+          id="letture-indice-barra"
+          aria-label={t("apri")}
+          className="border-gilt/30 bg-surface max-h-[55vh] overflow-y-auto overscroll-contain border-b"
+        >
+          <ol className="divide-border mx-auto max-w-3xl divide-y px-3 sm:px-6">
+            {voci.map((v, i) => (
+              <li key={v.id}>
+                <a
+                  href={`#${v.id}`}
+                  aria-current={i === corrente ? "true" : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    vai(i);
+                  }}
+                  className="aria-[current]:text-accent text-foreground hover:text-accent flex min-h-11 items-baseline justify-between gap-4 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
+                >
+                  <span className="font-medium">{v.nome}</span>
+                  <span className="text-foreground/70 min-w-0 truncate text-end text-sm">
+                    <bdi>{v.riferimento}</bdi>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {pannello === "testo" && <PannelloTesto />}
+
+      <div className="mx-auto flex max-w-3xl items-stretch">
+        <button
+          type="button"
+          className={bottone}
+          aria-label={t("precedente")}
+          disabled={corrente === 0}
+          onClick={() => vai(corrente - 1)}
+        >
+          <ChevronUp className="h-5 w-5" aria-hidden />
+        </button>
+        <button
+          ref={indiceRef}
+          type="button"
+          aria-expanded={pannello === "indice"}
+          aria-controls="letture-indice-barra"
+          aria-label={`${t("apri")}: ${voce.nome}, ${t("posizione", { n: corrente + 1, tot: voci.length })}`}
+          onClick={() => setPannello((p) => (p === "indice" ? null : "indice"))}
+          className={`${bottone} min-w-0 flex-1 gap-2 px-2`}
+        >
+          <span className="text-foreground truncate font-medium">{voce.nome}</span>
+          <span className="text-foreground/70 shrink-0 text-sm tabular-nums">
+            {t("posizione", { n: corrente + 1, tot: voci.length })}
+          </span>
+        </button>
+        <button
+          type="button"
+          className={bottone}
+          aria-label={t("successiva")}
+          disabled={corrente === voci.length - 1}
+          onClick={() => vai(corrente + 1)}
+        >
+          <ChevronDown className="h-5 w-5" aria-hidden />
+        </button>
+        <button
+          ref={testoRef}
+          type="button"
+          aria-expanded={pannello === "testo"}
+          aria-controls="letture-testo-barra"
+          aria-label={t("testoLabel")}
+          onClick={() => setPannello((p) => (p === "testo" ? null : "testo"))}
+          className={`${bottone} border-gilt/30 border-s px-3 font-display text-lg`}
+        >
+          <span aria-hidden>
+            A<span className="text-sm">a</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function PannelloTesto() {
+  const t = useTranslations("letture.barra");
+  const corpo = useCorpo();
+  const { attivo, disponibile, cambia } = useSchermoAcceso();
+  const passo =
+    "btn-secondary min-h-11 min-w-11 px-0 disabled:opacity-40 inline-flex items-center justify-center";
+  return (
+    <div
+      id="letture-testo-barra"
+      role="group"
+      aria-label={t("testoLabel")}
+      className="border-gilt/30 bg-surface border-b"
+    >
+      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-3 sm:px-6">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            className={passo}
+            aria-label={t("piccolo")}
+            disabled={corpo === 0}
+            onClick={() => salvaCorpo(corpo - 1)}
+          >
+            <Minus className="h-4 w-4" aria-hidden />
+          </button>
+          <span className="text-foreground/75 text-sm tabular-nums" aria-live="polite">
+            {t("dimensione", { n: corpo + 1, tot: CORPI.length })}
+          </span>
+          <button
+            type="button"
+            className={passo}
+            aria-label={t("grande")}
+            disabled={corpo === CORPI.length - 1}
+            onClick={() => salvaCorpo(corpo + 1)}
+          >
+            <Plus className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
+        {disponibile && (
+          <label className="text-foreground flex min-h-11 cursor-pointer items-center gap-2.5 text-[0.9375rem]">
+            <input
+              type="checkbox"
+              checked={attivo}
+              onChange={(e) => cambia(e.target.checked)}
+              className="accent-accent h-5 w-5"
+            />
+            {t("schermo")}
+          </label>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function useCorpo() {
+  return useSyncExternalStore(ascoltaCorpo, leggiCorpo, () => CORPO_PREDEFINITO);
+}
+
+/** Applica la dimensione salvata appena la pagina è pronta, anche a barra nascosta. */
+export function CorpoTesto() {
+  useLayoutEffect(() => applicaCorpo(leggiCorpo()), []);
+  return null;
+}
+
+// Il blocco dello schermo sta fuori dal componente: chiudere il pannello non lo toglie.
+let blocco: WakeLockSentinel | null = null;
+let richiesto = false;
+const inAscolto = new Set<() => void>();
+const avvisa = () => inAscolto.forEach((f) => f());
+
+async function bloccaSchermo() {
+  try {
+    blocco = await navigator.wakeLock.request("screen");
+  } catch {
+    richiesto = false; // batteria scarica o permesso negato
+  }
+  avvisa();
+}
+
+function useSchermoAcceso() {
+  const attivo = useSyncExternalStore(
+    (f) => {
+      inAscolto.add(f);
+      return () => void inAscolto.delete(f);
+    },
+    () => richiesto,
+    () => false
+  );
+  const disponibile = useSyncExternalStore(
+    () => () => undefined,
+    () => "wakeLock" in navigator,
+    () => false
+  );
+  const cambia = (si: boolean) => {
+    richiesto = si;
+    avvisa();
+    if (si) void bloccaSchermo();
+    else {
+      void blocco?.release();
+      blocco = null;
+    }
+  };
+  return { attivo, disponibile, cambia };
+}
+
+/** Rilascia lo schermo uscendo dalle letture e lo riprende tornando alla scheda. */
+export function SchermoAcceso() {
+  useEffect(() => {
+    const torna = () => {
+      if (richiesto && document.visibilityState === "visible") void bloccaSchermo();
+    };
+    document.addEventListener("visibilitychange", torna);
+    return () => {
+      document.removeEventListener("visibilitychange", torna);
+      richiesto = false;
+      void blocco?.release();
+      blocco = null;
+    };
+  }, []);
+  return null;
+}

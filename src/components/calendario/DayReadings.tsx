@@ -48,12 +48,17 @@ function sectionsOf(bundle: DayContentBundle, locale: string, label: (k: string)
 export default function DayReadings({
   bundle,
   loading,
+  hideWhenEmpty = false,
 }: {
   bundle: DayContentBundle | null;
   loading?: boolean;
+  /** Senza contenuti non mostra nulla: le letture del giorno sono già nell'elenco del Katamares. */
+  hideWhenEmpty?: boolean;
 }) {
   const t = useTranslations("calendario.letture");
   const locale = useLocale();
+
+  if (hideWhenEmpty && (loading || !bundle?.available)) return null;
 
   if (loading) {
     return (
@@ -67,6 +72,7 @@ export default function DayReadings({
   const sections = bundle?.available ? sectionsOf(bundle, locale, (k) => t(k)) : [];
 
   if (sections.length === 0) {
+    if (hideWhenEmpty) return null;
     return (
       <div className="empty-state border-t-0">
         <BookOpen className="text-accent/70 mx-auto mb-3 h-7 w-7" aria-hidden />

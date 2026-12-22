@@ -1,0 +1,191 @@
+import { Fragment } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { numeriRiferimento, riferimentoLettura } from "@/lib/letture/riferimenti";
+import { daVerificare, numerazioneFonte, type Brano, type Lettura, type Riferimento, type Salmo } from "@/lib/letture/tipi";
+
+/**
+ * Il testo biblico è sempre in italiano (Bibbia di Gerusalemme), anche con
+ * l'interfaccia in arabo: `lang` e `dir` lo dichiarano a lettori di schermo
+ * e browser. La dimensione è scelta dal lettore (variabile `--letture-corpo`).
+ */
+const TESTO =
+  "font-(family-name:--font-display) text-[length:var(--letture-corpo,1.1875rem)] leading-[1.7] text-foreground hyphens-auto";
+
+function Numero({ children }: { children: string | number }) {
+  // Nascosto ai lettori di schermo: letti in mezzo alla frase disturbano l'ascolto.
+  return (
+    <span
+      aria-hidden
+      className="text-accent me-[0.25em] align-[0.35em] font-sans text-[0.62em] leading-none tabular-nums select-none"
+    >
+      {children}
+    </span>
+  );
+}
+
+function TestoBrano({ brano, capolettera }: { brano: Brano; capolettera?: boolean }) {
+  // Un paragrafo per capitolo, così il cambio di capitolo si vede.
+  const capitoli = new Map<number, Brano["versetti"]>();
+  for (const v of brano.versetti) capitoli.set(v.c, [...(capitoli.get(v.c) ?? []), v]);
+  const piuCapitoli = capitoli.size > 1;
+
+  return (
+    <div lang="it" dir="ltr" className={TESTO}>
+      {[...capitoli].map(([c, versetti], i) => (
+        <p key={c} className={`${i > 0 ? "mt-4" : ""} ${capolettera && i === 0 ? "initial" : ""}`}>
+          {versetti.map(({ v, testo }, j) => (
+            <Fragment key={v}>
+              {/* Il capolettera dev'essere la prima lettera del paragrafo. */}
+              {!(capolettera && i === 0 && j === 0) && (
+                <Numero>{piuCapitoli && j === 0 ? `${c},${v}` : v}</Numero>
+              )}
+              {testo.split("\n").map((riga, k) => (
+                <Fragment key={k}>
+                  {k > 0 && <br />}
+                  {riga}
+                </Fragment>
+              ))}{" "}
+            </Fragment>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function TestoSalmo({ salmo }: { salmo: Salmo }) {
+  return (
+    <div lang="it" dir="ltr" className={`${TESTO} space-y-3`}>
+      {salmo.parti.map((parte, i) => (
+        <p key={i}>
+          {parte.righe.map(({ v, testo }, j) => (
+            <span key={j} className="grid grid-cols-[1.6em_1fr]">
+              <span>{parte.righe[j - 1]?.v !== v && <Numero>{v}</Numero>}</span>
+              <span className="ps-[1em] -indent-[1em]">{testo} </span>
+            </span>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+export function useNomeRiferimento() {
+  const t = useTranslations("letture.libri");
+  const locale = useLocale();
+  return (rif: Riferimento) => `${t(rif.libro)} ${numeriRiferimento(rif, locale)}`;
+}
+
+/** Avvertenze sul testo: numerazione, versetti letti in parte, versetti assenti nel PDF. */
+function NoteLettura({ lettura }: { lettura: Lettura }) {
+  const t = useTranslations("letture");
+  const locale = useLocale();
+  const righe: string[] = [];
+  if (lettura.salmo) {
+    const greci = lettura.salmo.parti.filter((p) => p.greco !== p.numero).map((p) => p.greco);
+    if (greci.length === 1) righe.push(t("salmoGreco", { n: greci[0] }));
+    if (greci.length > 1) {
+      righe.push(t("salmiGreci", { n: new Intl.ListFormat(locale).format(greci.map(String)) }));
+    }
+    const parziali = lettura.salmo.parti.flatMap((p) =>
+      p.parziali.map((v) => (lettura.salmo!.parti.length > 1 ? `${p.numero},${v}` : String(v)))
+    );
+    if (parziali.length) {
+      const elenco = new Intl.ListFormat(locale).format(parziali);
+      righe.push(t("parziali", { n: parziali.length, elenco }));
+    }
+  }
+  for (const n of lettura.brano?.note ?? []) {
+    righe.push(t(`note.${n.tipo}`, { v: `${n.c},${n.v}`, in: `${n.c},${n.in ?? ""}` }));
+  }
+  if (!righe.length) return null;
+  return (
+    <p className="text-foreground/70 mt-3 text-sm leading-relaxed">
+      {righe.map((r) => (r.endsWith(".") ? r : `${r}.`)).join(" ")}
+    </p>
+  );
+}
+
+function Verifica({ lettura }: { lettura: Lettura }) {
+  const t = useTranslations("letture.verifica");
+  const nome = useNomeRiferimento();
+  if (!daVerificare(lettura)) return null;
+  const { altra, salmo, unaFonte, soloRif } = lettura;
+  return (
+    <details className="group border-border mt-4 border-y py-1 text-[0.9375rem]">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+        <span className="rubric">{t("titolo")}</span>
+        {altra ? (
+          <span className="text-foreground/75 text-end text-sm">
+            {t("altra")}: <bdi>{nome(altra.rif)}</bdi>
+            {numerazioneFonte(altra.rif, altra.salmo) && ` (${t("numerazioneFonte")})`}
+          </span>
+        ) : (
+          <span aria-hidden className="text-accent text-lg leading-none group-open:rotate-45">
+            +
+          </span>
+        )}
+      </summary>
+      <div className="text-foreground/80 space-y-3 pb-3 leading-relaxed">
+        {altra && <p>{t("riferimento")}</p>}
+        {unaFonte && <p>{t("unaFonte")}</p>}
+        {soloRif && (
+          <p>
+            {t("soloRif")}
+            {numerazioneFonte(soloRif) && ` (${t("numerazioneFonte")})`}
+          </p>
+        )}
+        {salmo?.dubbio && (
+          <p>
+            {t("taglio")}{" "}
+            {salmo.dubbio.nota && (
+              <span lang="it" dir="ltr">
+                {salmo.dubbio.nota}
+              </span>
+            )}
+          </p>
+        )}
+        {altra && (altra.brano || altra.salmo) && (
+          <div className="border-border border-t pt-3">
+            <p className="text-foreground mb-2 font-medium">
+              <bdi>{nome(altra.rif)}</bdi>
+            </p>
+            {altra.brano && <TestoBrano brano={altra.brano} />}
+            {altra.salmo && <TestoSalmo salmo={altra.salmo} />}
+          </div>
+        )}
+        {altra && !altra.brano && !altra.salmo && <p>{t("soloRif")}</p>}
+      </div>
+    </details>
+  );
+}
+
+/** Una lettura: nome e riferimento sulla stessa riga, poi il testo. */
+export default function TestoLettura({
+  lettura,
+  livello = 3,
+}: {
+  lettura: Lettura;
+  livello?: 3 | 4;
+}) {
+  const t = useTranslations("letture.tipiEstesi");
+  const nome = useNomeRiferimento();
+  const Titolo = livello === 3 ? "h3" : "h4";
+  // Niente capolettera se il testo si apre con il trattino di un dialogo.
+  const versetti = lettura.brano?.versetti ?? [];
+  const lunga = versetti.length >= 6 && !versetti[0].testo.startsWith("-");
+  return (
+    <article id={lettura.id} data-lettura className="max-w-[calc(var(--letture-corpo,1.1875rem)*30)] scroll-mt-20 pt-6">
+      <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+        <Titolo className="rubric text-[1.0625rem]">{t(lettura.tipo)}</Titolo>
+        <p className="text-foreground/80 text-[0.9375rem]">
+          <bdi>{nome(riferimentoLettura(lettura))}</bdi>
+        </p>
+      </header>
+      {lettura.salmo && <TestoSalmo salmo={lettura.salmo} />}
+      {lettura.brano && <TestoBrano brano={lettura.brano} capolettera={lunga} />}
+      <NoteLettura lettura={lettura} />
+      <Verifica lettura={lettura} />
+    </article>
+  );
+}

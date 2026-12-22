@@ -120,20 +120,21 @@ Gli id contengono i vecchi nomi (`koiak`, `nasi`) apposta: sono salvati nel DB.
 - Scrittura copta dei nomi dei mesi (campo `coptic` vuoto).
 - Regole incerte da decidere: data del Natale, 6 Nassi, concomitanze, digiuno mercoledì/venerdì (da implementare).
 - Natale come festa fissa: ancora TODO (28/29 Kiahk).
-- Inserimento dei contenuti reali (Sinassario, letture) dal pannello admin.
+- Inserimento dei contenuti reali (Sinassario) dal pannello admin.
 - Il ruolo "prete" manca nei valori predefiniti di visibilità delle altre sezioni (problema preesistente).
 - Dal confronto degli algoritmi (decisione aperta, vedi `docs/confronto-algoritmi.md`):
   Pasqua errata per anni astronomici negativi (`%` di JS, irraggiungibile dalla UI);
   opzione Natale `7-gennaio` che dal 2100 non coincide più col 29 Kiahk (`29-koiak` resta valida).
 - Revisione dei testi arabi nuovi (`calendario.home`, `calendario.festeAnno`).
-- Prossima fase prevista: letture del giorno basate sulle chiavi sopra.
+- Letture del giorno: fatte, vedi `docs/letture.md`; restano le voci di `docs/letture-da-verificare.md`.
 
 ## Regole per ogni prompt di modifica
 - Lavorare su `feat/calendario-copto`, scrivere prima i test, commit separati con messaggi chiari; push/merge su `main` solo se richiesto.
 - Non modificare né rimuovere funzionalità esistenti del sito; file condivisi (menu, router) toccati in modo minimo.
 - Seguire stile e convenzioni della repo; testi utente in `it.json` e `ar.json`.
 - Niente dati liturgici inventati: se un dato non è certo resta vuoto o diventa una regola con TODO.
-- Non copiare testi delle letture nella repo e non leggere siti esterni a runtime.
+- Non leggere siti esterni a runtime. I testi delle letture nella repo sono solo quelli di
+  `src/data/letture/`, presi dal PDF della Bibbia di Gerusalemme su richiesta (dicembre 2026).
 - Non cambiare numeri dei mesi, chiavi dei giorni né id salvati nel DB; se servono migrazioni, proporle prima di eseguirle.
 - Il calcolo delle date resta indipendente dal database.
 - Alla fine: test, typecheck, lint, e aggiornare `docs/calendario.md` e questo file.

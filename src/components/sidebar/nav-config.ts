@@ -3,6 +3,7 @@ import {
   Home,
   Clock,
   BookOpen,
+  BookOpenText,
   Image as ImageIcon,
   Library,
   CalendarDays,
@@ -72,6 +73,16 @@ export const primarySection: SidebarSection = {
       subKey: "subCalendario",
       icon: CalendarRange,
       href: "/calendario",
+      sectionId: "calendario",
+    },
+    {
+      id: "letture",
+      type: "primary-nav",
+      labelKey: "letture",
+      subKey: "subLetture",
+      icon: BookOpenText,
+      href: "/letture",
+      // Stessa visibilità del calendario, da cui si sceglie il giorno.
       sectionId: "calendario",
     },
     {

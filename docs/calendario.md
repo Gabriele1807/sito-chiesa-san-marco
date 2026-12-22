@@ -229,6 +229,10 @@ Per importazioni in blocco si può scrivere direttamente in `calendario_contenut
 rispettando lo schema sopra (una riga per `livello` + `chiave`). Conviene però
 passare da `validateContenuto` e `upsertContenuto`.
 
+Le letture bibliche del giorno non vanno inserite qui: vengono dal Katamares
+(`docs/letture.md`) e il calendario le elenca da solo. I contenuti dell'admin
+(Sinassario, note, testi aggiuntivi) compaiono sotto quell'elenco, quando ci sono.
+
 ## 6. Impostare una regola incerta
 
 1. **Admin → Calendario liturgico → Regole**.

@@ -1,0 +1,45 @@
+# Con questo file la CLI di Vercel non legge .gitignore: le esclusioni vanno ripetute qui.
+
+# Segreti locali
+.env*
+
+# Bibbia di Gerusalemme: protetta da diritto d'autore, i testi usati sono in src/data/letture
+/*.pdf
+
+# Materiale di lavoro, non serve alla build
+/docs/
+/graphify-out/
+/note/
+/ds-bundle/
+/e2e/
+/test-results/
+/playwright-report/
+/blob-report/
+/.agents/
+/.claude/
+/.dbg/
+/.design-sync/
+/.ds-sync/
+/.impeccable/
+/.mcp.json
+/.remember/
+
+/AGENTS.md
+/CLAUDE.md
+/env.setup-istruzioni.md
+/debug-*.md
+/test-mongo*
+/tmp/
+/translation-audit-report*.json
+
+# File generati
+/next-env.d.ts
+node_modules
+/.next/
+/.next-test/
+/out/
+/build/
+/dist/
+/coverage/
+*.log
+*.tsbuildinfo

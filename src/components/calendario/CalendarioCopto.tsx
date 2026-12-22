@@ -34,9 +34,10 @@ import { resolveLocation } from "./locations";
 import { useDayContent } from "./useDayContent";
 import DayCard from "./DayCard";
 import DayReadings from "./DayReadings";
+import LettureCalendario from "./LettureCalendario";
 import LocationPanel from "./LocationPanel";
 import CalendarConverter from "./CalendarConverter";
-import { formatTime, parseDateInput, parseTimeInput, toDateInput, toTimeInput } from "./format";
+import { formatGregorian, formatTime, parseDateInput, parseTimeInput, toDateInput, toTimeInput } from "./format";
 
 type Mode = "live" | "manual";
 
@@ -306,7 +307,14 @@ export default function CalendarioCopto({
         >
           {t("letture.titolo")}
         </h2>
-        <DayReadings bundle={bundle} loading={Boolean(keys) && loading} />
+        {info && (
+          <LettureCalendario
+            iso={info.keys.iso}
+            data={formatGregorian(info.gregorian, locale, false)}
+          />
+        )}
+        {/* Sinassario, note e testi inseriti dall'admin, quando ci sono. */}
+        <DayReadings bundle={bundle} loading={Boolean(keys) && loading} hideWhenEmpty />
       </section>
 
       {info && (

@@ -154,6 +154,9 @@ export default async function Footer() {
               <Link href="/calendario" className="footer-link">
                 {tNav("calendario")}
               </Link>
+              <Link href="/letture" className="footer-link">
+                {tNav("letture")}
+              </Link>
               <Link href="/preghiere" className="footer-link">
                 {tNav("preghiere")}
               </Link>

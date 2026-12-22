@@ -15,6 +15,7 @@ const PUBLIC_PATHS = [
   "/contatti",
   "/eventi",
   "/calendario",
+  "/letture",
   "/icone",
   "/libreria",
   "/preghiere",

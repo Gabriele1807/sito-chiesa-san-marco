@@ -64,3 +64,6 @@ env.setup-istruzioni.md
 
 # Grafo del codice (graphify): file generati, si rigenerano con `graphify update .`
 /graphify-out/
+
+# Bibbia di Gerusalemme: fonte dei testi, protetta da diritto d'autore
+/*.pdf
