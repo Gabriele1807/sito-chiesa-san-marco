@@ -92,23 +92,29 @@ test.describe("Letture del giorno", () => {
     expect(await alto()).toBeLessThan(140);
   });
 
-  test("a mezzanotte avvisa senza togliere il testo, e solo se lo conferma il server", async ({ page }) => {
-    const domani = new Date(Date.now() + 24 * 3600_000);
-    await page.clock.install({ time: domani });
-    let data = new Date().toUTCString();
-    await page.route("**/api/letture?*", (route) => route.fulfill({ status: 200, headers: { date: data } }));
-    await page.goto("/letture");
-    const titolo = await page.title();
-    const avviso = page.getByRole("button", { name: "Leggi le letture di oggi" });
-    const provata = () => page.waitForRequest(/api\/letture/);
-    // Orologio del dispositivo avanti di un giorno: il server dice che non è vero
-    await Promise.all([provata(), page.clock.runFor(61_000)]);
-    await expect(avviso).toHaveCount(0);
-    data = domani.toUTCString();
-    await Promise.all([provata(), page.clock.runFor(16 * 60_000)]);
-    await expect(avviso).toBeVisible();
-    expect(await page.title()).toBe(titolo);
-  });
+  for (const [lingua, bottone] of [
+    ["it", "Leggi le letture di oggi"],
+    ["ar", "اقرأ قراءات اليوم"],
+  ]) {
+    test(`a mezzanotte avvisa senza togliere il testo, e solo se lo conferma il server (${lingua})`, async ({ page, context, baseURL }) => {
+      await context.addCookies([{ name: "locale", value: lingua, url: baseURL! }]);
+      const domani = new Date(Date.now() + 24 * 3600_000);
+      await page.clock.install({ time: domani });
+      let data = new Date().toUTCString();
+      await page.route("**/api/letture?*", (route) => route.fulfill({ status: 200, headers: { date: data } }));
+      await page.goto("/letture");
+      const titolo = await page.title();
+      const avviso = page.getByRole("button", { name: bottone });
+      const provata = () => page.waitForRequest(/api\/letture/);
+      // Orologio del dispositivo avanti di un giorno: il server dice che non è vero
+      await Promise.all([provata(), page.clock.runFor(61_000)]);
+      await expect(avviso).toHaveCount(0);
+      data = domani.toUTCString();
+      await Promise.all([provata(), page.clock.runFor(16 * 60_000)]);
+      await expect(avviso).toBeVisible();
+      expect(await page.title()).toBe(titolo);
+    });
+  }
 
   test("il calendario elenca le letture del giorno scelto e porta al testo", async ({ page }) => {
     await page.goto("/calendario?data=2027-05-02");

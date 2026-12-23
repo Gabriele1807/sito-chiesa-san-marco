@@ -112,9 +112,9 @@ sezioni sono gli stessi; cambiano testo e numeri dei versetti.
 - Una versione alternativa presa da un altro libro ha la propria introduzione.
 - Nella Settimana Santa si usano le stesse formule. I libri della Pascha hanno un invito
   diverso al Vangelo («اللهم تراءف علينا وارحمنا…»): da decidere con un sacerdote.
-- Origine delle formule arabe. St-Takla: invito e annuncio del Vangelo, chiusura del Cathilicon.
-  St. Bishoy: annuncio del Salmo, introduzioni e altre chiusure. Katameros API: «مبارك الآتي»,
-  l'unica con «Signore degli eserciti». La chiusura araba del Poles («la grazia di Dio Padre sia
+- Origine delle formule arabe. St-Takla: invito e annuncio del Vangelo, chiusure di Cathilicon ed
+  Ebraksis. St. Bishoy: annuncio del Salmo, Alleluia, le tre introduzioni e la chiusura del Poles.
+  Katameros API: «مبارك الآتي», l'unica con «Signore degli eserciti». La chiusura araba del Poles («la grazia di Dio Padre sia
   con tutti voi») è quella dei libri e non traduce parola per parola quella italiana.
 
 ## Pagina
