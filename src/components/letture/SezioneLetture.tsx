@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { separatore } from "@/lib/cifre";
 import type { Sezione } from "@/lib/letture/tipi";
 import TestoLettura, { useNomeRiferimento } from "./TestoLettura";
 
@@ -15,6 +16,7 @@ export default function SezioneLetture({
 }) {
   const t = useTranslations("letture");
   const nome = useNomeRiferimento();
+  const sep = separatore(useLocale());
   const Titolo = livello === 2 ? "h2" : "h3";
   return (
     <section id={sezione.id} aria-labelledby={`${sezione.id}-t`} className="scroll-mt-20 pt-10">
@@ -37,7 +39,7 @@ export default function SezioneLetture({
             {sezione.nome !== "profezie" && <span className="rubric me-2">{t("profezie")}</span>}
             {sezione.profezie.map((rif, i) => (
               <span key={i}>
-                {i > 0 && " · "}
+                {i > 0 && sep}
                 <bdi className="whitespace-nowrap">{nome(rif)}</bdi>
               </span>
             ))}
@@ -49,7 +51,7 @@ export default function SezioneLetture({
               {sezione.profezieUnaFonte && t("verifica.unaFonte")}
               {sezione.profezieAltre && (
                 <>
-                  {t("verifica.altra")}: <bdi>{sezione.profezieAltre.map(nome).join(" · ")}</bdi>
+                  {t("verifica.altra")}: <bdi>{sezione.profezieAltre.map(nome).join(sep)}</bdi>
                 </>
               )}
             </p>

@@ -107,7 +107,8 @@ test("il nonce cambia a ogni richiesta e tutti gli script lo hanno", async ({ re
   expect(na).not.toBe(nb);
 
   const html = await a.text();
-  const scripts = html.match(/<script\b[^>]*>/g) ?? [];
+  // I dati JSON-LD per i motori di ricerca non sono codice: la CSP non li blocca.
+  const scripts = (html.match(/<script\b[^>]*>/g) ?? []).filter((s) => !s.includes("application/ld+json"));
   expect(scripts.length).toBeGreaterThan(0);
   for (const tag of scripts) expect(tag).toContain(`nonce="${na}"`);
 });

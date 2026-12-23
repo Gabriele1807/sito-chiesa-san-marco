@@ -20,6 +20,7 @@ import CookieBanner from "@/components/consent/CookieBanner";
 import { EARLY_INSTALL_PROMPT_SCRIPT } from "@/components/pwa/early-install-script";
 import { CORPO_SCRIPT } from "@/components/letture/preferenze";
 import { DOCK_COMPACT_SCRIPT } from "@/components/sidebar/dock-compact-script";
+import { STORAGE_SHIM_SCRIPT } from "@/lib/storage-shim-script";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -145,6 +146,7 @@ export default async function RootLayout({
         className={`${bodyFont.variable} ${displayFont.variable} ${rubricFont.variable} ${arabicFont.variable} ${arabicDisplayFont.variable} ${copticFont.variable} force-motion antialiased`}
         suppressHydrationWarning
       >
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: STORAGE_SHIM_SCRIPT }} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: DOCK_COMPACT_SCRIPT }} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: CORPO_SCRIPT }} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: EARLY_INSTALL_PROMPT_SCRIPT }} />

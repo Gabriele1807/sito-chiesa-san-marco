@@ -6,6 +6,7 @@ import { RuleCross } from "@/components/ornament/Ornament";
 import type { LiturgicalDayInfo } from "@/lib/calendario/resolver";
 import type { DayState } from "@/lib/calendario/service";
 import { jdnToGregorian } from "@/lib/calendario/jdn";
+import { cifre, separatore } from "@/lib/cifre";
 import type { NextFeast } from "@/lib/calendario/next-feast";
 import { monthLabel } from "./format";
 import {
@@ -44,19 +45,22 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
   const feastLine = nextFeast
     ? nextFeast.daysAway === 0
       ? t("festaOggi", { festa: localized(nextFeast.name, locale) || nextFeast.id })
-      : t("festaTra", {
-          n: nextFeast.daysAway,
-          festa: localized(nextFeast.name, locale) || nextFeast.id,
-          data: formatGregorian(nextFeast.start.gregorian, locale, false),
-        })
+      : cifre(
+          t("festaTra", {
+            n: nextFeast.daysAway,
+            festa: localized(nextFeast.name, locale) || nextFeast.id,
+            data: formatGregorian(nextFeast.start.gregorian, locale, false),
+          }),
+          locale
+        )
     : null;
 
   const easterToday = info.daysFromEaster === 0;
   const easterLine = easterToday
     ? t("pasquaOggi")
     : info.daysFromEaster < 0
-      ? t("pasquaTra", { n: -info.daysFromEaster, data: easterDate })
-      : t("pasquaDa", { n: info.daysFromEaster, data: easterDate });
+      ? cifre(t("pasquaTra", { n: -info.daysFromEaster, data: easterDate }), locale)
+      : cifre(t("pasquaDa", { n: info.daysFromEaster, data: easterDate }), locale);
   // Niente doppione "Oggi è Pasqua" quando la festa del conto è la Pasqua di oggi.
   const showEasterLine =
     nextFeast === undefined ||
@@ -84,7 +88,9 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
             {formatCoptic(info.coptic, locale, era)}
           </h2>
           <p className="font-display text-foreground text-xl">
-            {weekdayName(info.weekday, locale)} · {formatGregorian(info.gregorian, locale, false)}
+            {weekdayName(info.weekday, locale) +
+              separatore(locale) +
+              formatGregorian(info.gregorian, locale, false)}
           </p>
           <p className="text-foreground/65 max-w-[62ch] text-[0.9375rem] leading-relaxed">
             {bounds

@@ -16,9 +16,18 @@ const RIPROVA = 15 * MINUTO;
  * viene riaperta dopo un'ora o più. Se a mezzanotte qualcuno sta leggendo (le
  * ore della Settimana Santa si pregano di notte) il testo resta dov'è e compare
  * un avviso. Il giorno lo conferma il server: l'orologio del telefono può essere
- * sbagliato e senza rete la pagina aperta non va persa.
+ * sbagliato e senza rete la pagina aperta non va persa. Con la data nell'indirizzo
+ * (`fisso`) il giorno è stato scelto: c'è l'avviso, ma la pagina non cambia da sola.
  */
-export default function CambioGiorno({ iso, timeZone }: { iso: string; timeZone: string }) {
+export default function CambioGiorno({
+  iso,
+  timeZone,
+  fisso,
+}: {
+  iso: string;
+  timeZone: string;
+  fisso: boolean;
+}) {
   const t = useTranslations("letture");
   const router = useRouter();
   const [nuovo, setNuovo] = useState<{ da: string } | null>(null);
@@ -37,7 +46,7 @@ export default function CambioGiorno({ iso, timeZone }: { iso: string; timeZone:
         const res = await fetch(`/api/letture?data=${iso}`, { method: "HEAD", cache: "no-store" });
         const ora = Date.parse(res.headers.get("date") ?? "");
         if (!attivo || !res.ok || Number.isNaN(ora) || giornoDi(ora) === iso) return;
-        if (assente) router.refresh();
+        if (assente && !fisso) router.refresh();
         else setNuovo({ da: iso });
       } catch {
         // senza rete resta la pagina aperta
@@ -57,7 +66,7 @@ export default function CambioGiorno({ iso, timeZone }: { iso: string; timeZone:
       document.removeEventListener("visibilitychange", visibilita);
       clearInterval(timer);
     };
-  }, [iso, timeZone, router]);
+  }, [iso, timeZone, fisso, router]);
 
   return (
     <div role="status">
@@ -67,7 +76,7 @@ export default function CambioGiorno({ iso, timeZone }: { iso: string; timeZone:
           <button
             type="button"
             className="btn-link inline-flex min-h-11 items-center"
-            onClick={() => router.refresh()}
+            onClick={() => (fisso ? router.push("/letture") : router.refresh())}
           >
             {t("nuovoGiornoVai")}
           </button>

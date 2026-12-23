@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
+import { cifre, cifreOccidentali } from "@/lib/cifre";
 import { LocateFixed, MapPin, Sunset } from "lucide-react";
 import type { DayState, Location, ManualSunset } from "@/lib/calendario/service";
 import { updateCalendarPrefs, type StoredLocation } from "./prefs";
@@ -86,8 +87,8 @@ export default function LocationPanel({
 
   function applyCustom(e: React.FormEvent) {
     e.preventDefault();
-    const lat = Number(custom.lat.replace(",", "."));
-    const lon = Number(custom.lon.replace(",", "."));
+    const lat = Number(cifreOccidentali(custom.lat).replace(",", "."));
+    const lon = Number(cifreOccidentali(custom.lon).replace(",", "."));
     if (!custom.lat || !custom.lon || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) {
       setCustomError(true);
       return;
@@ -104,7 +105,7 @@ export default function LocationPanel({
       : state.sunset.source === "fallback"
         ? t("tramontoRipiego", { ora: formatTime(state.sunset.at, state.timeZone, locale) })
         : t("localitaInUso", {
-            nome: location.name,
+            nome: cifre(location.name, locale),
             ora: formatTime(state.sunset.at, state.timeZone, locale),
           })
     : null;
@@ -124,7 +125,7 @@ export default function LocationPanel({
       </h2>
       <p className="text-foreground mt-1 flex items-center gap-2 text-base font-medium">
         <MapPin className="text-accent h-4 w-4 shrink-0" aria-hidden />
-        <span>{sunsetText ?? location.name}</span>
+        <span>{sunsetText ?? cifre(location.name, locale)}</span>
       </p>
       {state && (
         <p className="text-foreground/60 mt-0.5 text-sm">
@@ -163,7 +164,7 @@ export default function LocationPanel({
                     {t(`citta.${p.id}`)}
                   </option>
                 ))}
-                {selectValue === "__other" && <option value="__other">{location.name}</option>}
+                {selectValue === "__other" && <option value="__other">{cifre(location.name, locale)}</option>}
               </select>
             </div>
             <button

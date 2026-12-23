@@ -85,6 +85,8 @@ seconda serie), Natale, e una settimana di spostamento della Cinquantina nel 202
 La lingua dei testi è quella dell'interfaccia: `letturePerGiorno(jdn, "ar")`. Giorni, ordine e
 sezioni sono gli stessi; cambiano testo e numeri dei versetti.
 
+- **Cifre**: in arabo tutte ٠-٩, in italiano tutte 0-9 (`src/lib/cifre.ts`). I riferimenti arabi si
+  leggono da destra a sinistra, «٢٤: ٤٢-٤٧»; il separatore è «|» perché «·» sembra uno zero arabo.
 - **Numerazione**: con il testo arabo i riferimenti seguono la Van Dyck. Nei Salmi il titolo non
   conta come versetto, quindi il numero può essere uno o due in meno dell'italiano. Atti 2 finisce
   al versetto 47 e 3 Giovanni al 14. Sotto ogni Salmo resta il numero dei libri copti.
@@ -119,10 +121,10 @@ sezioni sono gli stessi; cambiano testo e numeri dei versetti.
 
 ## Pagina
 
-- Un indice con i riferimenti in cima; i testi di seguito. Ogni lettura è un `<details>` aperto
-  all'arrivo: la riga con nome e riferimento la chiude e la riapre. Indice, barra e collegamenti `#`
-  riaprono la lettura a cui portano; cambiando giorno sono tutte aperte. In stampa una lettura
-  chiusa resta chiusa.
+- Un indice con i riferimenti in cima; i testi di seguito. Ogni lettura è un `<details>` chiuso
+  all'arrivo: la riga con nome e riferimento lo apre e lo chiude. Indice, barra e collegamenti `#`
+  riaprono la lettura a cui portano; cambiando giorno sono tutte chiuse. In stampa sono tutte
+  aperte.
 - Barra in basso, sopra il dock su telefono: lettura precedente e successiva, indice, sei
   dimensioni del testo (ricordate sul dispositivo) e schermo sempre acceso.
 - Altro giorno: collegamento a `/calendario`, che elenca le letture del giorno scelto e riporta
@@ -176,6 +178,30 @@ Il 23 dicembre 2026 il testo arabo è stato confrontato con la pagina araba di S
 alcune feste) non hanno il testo in quella pagina: lì il controllo è solo sui riferimenti. I Salmi arabi sono stati confrontati lettera per lettera con una seconda estrazione dallo stesso libro e,
 per il senso, con l'italiano. Italiano ricontrollato sul PDF: 6634 versetti e 2348 righe di Salmi.
 Un errore trovato: ai Vespri del 10 Tuba il ritornello letto è Salmo 42,12, non 42,6 (stesse parole).
+
+Controllo approfondito (dicembre 2026): corretti u097 (Salmo 24,7.10 e non 24,9-10), sei Salmi arabi
+(46,11 mancava al posto di un versetto ripetuto) e Matteo 18,24.
+
+Settimana Santa, dal Sabato di Lazzaro a Pasqua, confrontata sezione per sezione con St-Takla, con i
+libri di St. Bishoy (anche il testo dei Salmi, 82 letture) e con Katameros. Corretti:
+
+- Domenica delle Palme: Salmo e Vangelo del Mattutino vengono dopo le 12 stazioni della processione,
+  non prima; nel testo arabo del Salmo 29 della processione c'era una frase in più.
+- Pasqua: la Paolina principale è 1 Corinzi 15,23-50 (due fonti), quella fino al 49 è l'alternativa.
+- Terza ora della vigilia del lunedì: aggiunta la versione di St. Bishoy, Sofonia 1,14–2,3.
+- Tolte come alternative le divergenze di sola numerazione (Siracide in `E-6` ed `E-3`) e Matteo
+  5,3-13 (`E-1`): il libro scrive 13 nel titolo ma il testo si ferma al 12.
+
+Da decidere con un sacerdote:
+
+- Domenica delle Palme: il libro del rito nomina anche un «primo Vangelo» letto in fretta prima della
+  processione, senza dire quale.
+- Salmo 135,19-20 in arabo (`u554`): manca la frase sulla casa di Levi, assente anche nel libro.
+- Salmi 91,14 (`u391`) e 40,11 (`u190`) in arabo: forme dubbie stampate così nel libro.
+- Divergenze tra fonti non segnalate sul sito perché sono sviste di una fonte sola: 6 gennaio 2028 e
+  2032 (la tabella di St-Takla mette la vigilia di Natale dopo Natale; la regola delle altre fonti è
+  leggere il 28 Kiahk) e Isaia 1,26-31 nelle profezie di `E-54` (Katameros salta la fine del capitolo,
+  St. Bishoy la stampa intera).
 
 ## Correzioni ai refusi della fonte
 

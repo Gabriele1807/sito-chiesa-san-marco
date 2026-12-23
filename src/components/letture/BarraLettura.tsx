@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { cifre } from "@/lib/cifre";
 import { ChevronDown, ChevronUp, Minus, Plus } from "lucide-react";
 import {
   CORPI,
@@ -39,6 +40,7 @@ function apriLetture(id: string) {
 export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; areaId: string }) {
   const t = useTranslations("letture.barra");
   const tLetture = useTranslations("letture");
+  const locale = useLocale();
   const [corrente, setCorrente] = useState(0);
   const [visibile, setVisibile] = useState(false);
   const [pannello, setPannello] = useState<Pannello>(null);
@@ -71,7 +73,9 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
     const pianifica = () => {
       if (!inAttesa) inAttesa = requestAnimationFrame(aggiorna);
     };
-    const libera = () => {
+    const libera = (e: Event) => {
+      // Toccando più volte «successiva» lo scorrimento è ancora in corso: vale il bersaglio.
+      if (e.type === "pointerdown" && barraRef.current?.contains(e.target as Node)) return;
       bersaglio.current = null;
     };
     const gesti = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
@@ -94,9 +98,21 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
       if (a) apriLetture(a.hash.slice(1));
     };
     const indirizzo = () => apriLetture(location.hash.slice(1));
+    // Le letture arrivano chiuse: si apre quella indicata dall'indirizzo, e in stampa tutte.
+    let chiuse: HTMLDetailsElement[] = [];
+    const stampa = () => {
+      chiuse = [...document.querySelectorAll<HTMLDetailsElement>("[data-lettura] details:not([open])")];
+      chiuse.forEach((d) => (d.open = true));
+    };
+    const stampato = () => chiuse.forEach((d) => (d.open = false));
+    indirizzo();
     document.addEventListener("click", clic);
     window.addEventListener("hashchange", indirizzo);
+    window.addEventListener("beforeprint", stampa);
+    window.addEventListener("afterprint", stampato);
     return () => {
+      window.removeEventListener("beforeprint", stampa);
+      window.removeEventListener("afterprint", stampato);
       document.removeEventListener("click", clic);
       window.removeEventListener("hashchange", indirizzo);
     };
@@ -141,6 +157,7 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
 
   const voce = voci[corrente];
   if (!voce) return null;
+  const posizione = cifre(t("posizione", { n: corrente + 1, tot: voci.length }), locale);
   const bottone =
     "inline-flex h-12 min-w-12 items-center justify-center text-foreground/80 hover:bg-binding-hover hover:text-foreground disabled:text-foreground/30 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold";
 
@@ -167,13 +184,13 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
           type="button"
           aria-expanded={pannello === "indice"}
           aria-controls="letture-indice-barra"
-          aria-label={`${t("apri")}: ${voce.nome}, ${t("posizione", { n: corrente + 1, tot: voci.length })}`}
+          aria-label={`${t("apri")}: ${voce.nome}, ${posizione}`}
           onClick={() => setPannello((p) => (p === "indice" ? null : "indice"))}
           className={`${bottone} min-w-0 flex-1 gap-2 px-2`}
         >
           <span className="text-foreground truncate font-medium">{voce.nome}</span>
           <span className="text-foreground/70 shrink-0 text-sm tabular-nums">
-            {t("posizione", { n: corrente + 1, tot: voci.length })}
+            {posizione}
           </span>
         </button>
         <button
@@ -236,6 +253,7 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
 
 function PannelloTesto() {
   const t = useTranslations("letture.barra");
+  const locale = useLocale();
   const corpo = useCorpo();
   const { attivo, disponibile, cambia } = useSchermoAcceso();
   const passo =
@@ -259,7 +277,7 @@ function PannelloTesto() {
             <Minus className="h-4 w-4" aria-hidden />
           </button>
           <span className="text-foreground/75 text-sm tabular-nums" aria-live="polite">
-            {t("dimensione", { n: corpo + 1, tot: CORPI.length })}
+            {cifre(t("dimensione", { n: corpo + 1, tot: CORPI.length }), locale)}
           </span>
           <button
             type="button"
@@ -294,7 +312,7 @@ function useCorpo() {
 /** Cambia la dimensione tenendo in cima allo schermo le parole che si stavano leggendo. */
 function cambiaCorpo(n: number) {
   const RIGA = 100;
-  const el = [...document.querySelectorAll<HTMLElement>("#letture-testo p, #letture-testo summary")]
+  const el = [...document.querySelectorAll<HTMLElement>("#letture-area p, #letture-area summary")]
     // Il testo delle letture chiuse non ha posizione.
     .filter((x) => x.checkVisibility?.() !== false)
     .filter((x) => x.getBoundingClientRect().top <= RIGA)

@@ -2,7 +2,8 @@ import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import { formuleLettura, numeroLettera, type Formula } from "@/lib/letture/formule";
-import { numeriRiferimento, riferimentoLettura } from "@/lib/letture/riferimenti";
+import { cifre } from "@/lib/cifre";
+import { capitoloVersetto, numeriRiferimento, riferimentoLettura } from "@/lib/letture/riferimenti";
 import {
   daVerificare,
   numerazioneFonte,
@@ -53,7 +54,9 @@ function TestoBrano({ brano, capolettera }: { brano: Brano; capolettera?: boolea
             <Fragment key={v}>
               {/* Il capolettera dev'essere la prima lettera del paragrafo. */}
               {!(capolettera && i === 0 && j === 0) && (
-                <Numero>{piuCapitoli && j === 0 ? `${c}${lingua === "ar" ? ":" : ","}${v}` : v}</Numero>
+                <Numero>
+                  {piuCapitoli && j === 0 ? capitoloVersetto(c, v, lingua) : cifre(v, lingua)}
+                </Numero>
               )}
               {testo.split("\n").map((riga, k) => (
                 <Fragment key={k}>
@@ -113,28 +116,32 @@ function TestoFormula({ formula, dopo }: { formula: Formula; dopo?: boolean }) {
 function NoteLettura({ lettura }: { lettura: Lettura }) {
   const t = useTranslations("letture");
   const locale = useLocale();
-  const cap = locale === "ar" ? ":" : ",";
+  const elenca = (n: (number | string)[]) =>
+    new Intl.ListFormat(locale).format(n.map((x) => cifre(x, locale)));
   const righe: string[] = [];
   if (lettura.salmo) {
     const { greci } = lettura.salmo;
-    if (greci.length === 1) righe.push(t("salmoGreco", { n: greci[0] }));
+    if (greci.length === 1) righe.push(t("salmoGreco", { n: cifre(greci[0], locale) }));
     if (greci.length > 1) {
-      righe.push(t("salmiGreci", { tot: greci.length, n: new Intl.ListFormat(locale).format(greci.map(String)) }));
+      righe.push(t("salmiGreci", { tot: greci.length, n: elenca(greci) }));
     }
     const conCapitolo = lettura.salmo.parti.length > 1;
     const parziali = lettura.salmo.parti.flatMap((p) =>
-      p.parziali.map((v) => (conCapitolo ? `${p.numero}${cap}${v}` : String(v)))
+      p.parziali.map((v) => (conCapitolo ? capitoloVersetto(p.numero, v, locale) : String(v)))
     );
     if (parziali.length) {
       // «38,22; 22,8»: la virgola è già dentro il riferimento.
       const elenco = conCapitolo
         ? parziali.join(locale === "ar" ? "؛ " : "; ")
-        : new Intl.ListFormat(locale).format(parziali);
+        : elenca(parziali);
       righe.push(t("parziali", { n: parziali.length, elenco }));
     }
   }
   for (const n of lettura.brano?.note ?? []) {
-    righe.push(t(`note.${n.tipo}`, { v: `${n.c}${cap}${n.v}`, in: `${n.c}${cap}${n.in ?? ""}` }));
+    righe.push(t(`note.${n.tipo}`, {
+        v: capitoloVersetto(n.c, n.v, locale),
+        in: capitoloVersetto(n.c, n.in ?? "", locale),
+      }));
   }
   const nota = lettura.salmo?.nota;
   if (!righe.length && !nota) return null;
@@ -157,7 +164,7 @@ function Verifica({ lettura }: { lettura: Lettura }) {
   const { altra, salmo, unaFonte, soloRif } = lettura;
   return (
     <details className="group border-border mt-5 border-y py-1 text-[0.9375rem]">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+      <summary className="[-webkit-tap-highlight-color:transparent] flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <span className="rubric">{t("titolo")}</span>
         {altra && (
           <span className="text-foreground/75 ms-auto text-end text-sm">
@@ -211,7 +218,7 @@ function Verifica({ lettura }: { lettura: Lettura }) {
 
 /**
  * Una lettura: nome, riferimento e freccia sulla stessa riga; sotto, il testo con
- * le sue formule. È aperta all'arrivo e si chiude toccando la riga.
+ * le sue formule. È chiusa all'arrivo e si apre toccando la riga.
  */
 export default function TestoLettura({
   lettura,
@@ -235,8 +242,8 @@ export default function TestoLettura({
       data-lettura
       className="max-w-[calc(var(--letture-corpo,1.1875rem)*30)] scroll-mt-20 pt-4"
     >
-      <details open className="group/lettura">
-        <summary className="hover:bg-surface-2 flex min-h-12 cursor-pointer list-none items-center gap-3 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+      <details className="group/lettura">
+        <summary className="[-webkit-tap-highlight-color:transparent] flex min-h-12 cursor-pointer list-none items-center gap-3 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
           <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
             <Titolo id={`${lettura.id}-t`} className="rubric text-[1.0625rem]">
               {t(`tipiEstesi.${lettura.tipo}`)}

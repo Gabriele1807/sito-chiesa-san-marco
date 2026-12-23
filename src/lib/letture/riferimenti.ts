@@ -1,5 +1,6 @@
 /** Lettura e scrittura dei riferimenti biblici. Funzioni pure. */
 
+import { cifre } from "@/lib/cifre";
 import type { Intervallo, Lettura, ParteSalmo, Riferimento } from "./tipi";
 
 /**
@@ -40,13 +41,23 @@ export function numeriGreci(rif: Riferimento): number[] {
   return [...new Set(greci)];
 }
 
-/** Segni di punteggiatura dei riferimenti: «24,42-47» in italiano, «24: 42-47» in arabo. */
+/**
+ * Segni di punteggiatura dei riferimenti: «24,42-47» in italiano, «٢٤: ٤٢-٤٧» in
+ * arabo. L'arabo si legge tutto da destra a sinistra, numeri compresi, come nei
+ * libri: ogni gruppo è isolato in quella direzione (caratteri RLI e PDI). Lo spazio
+ * dopo i due punti ci vuole: senza, il browser prende «٢٤:٤٢» per un numero solo e
+ * lo mostra da sinistra a destra.
+ */
 function segni(locale: string) {
-  // In una riga araba «14:3-9» verrebbe mostrato «9-14:3»: ogni gruppo di numeri
-  // resta isolato da sinistra a destra (caratteri LRI e PDI).
   return locale === "ar"
-    ? { cap: ":", salto: "، ", gruppo: "؛ ", fine: "…", apri: "\u2066", chiudi: "\u2069" }
+    ? { cap: ":\u00a0", salto: "، ", gruppo: "؛ ", fine: "…", apri: "\u2067", chiudi: "\u2069" }
     : { cap: ",", salto: ".", gruppo: "; ", fine: "ss", apri: "", chiudi: "" };
+}
+
+/** Un solo versetto con il suo capitolo: «24,42», «٢٤: ٤٢». */
+export function capitoloVersetto(c: number, v: number | string, locale: string): string {
+  const s = segni(locale);
+  return cifre(`${s.apri}${c}${s.cap}${v}${s.chiudi}`, locale);
 }
 
 /** Capitoli e versetti senza il nome del libro: «24,42-47», «12,25–13,12». */
@@ -67,7 +78,7 @@ export function numeriRiferimento(rif: Riferimento, locale: string): string {
     else testo += `${testo ? `${s.chiudi}${s.gruppo}` : ""}${s.apri}${c}${s.cap}${v}${coda}`;
     capitolo = c2;
   }
-  return testo + s.chiudi;
+  return cifre(testo + s.chiudi, locale);
 }
 
 /** Riferimento di un Salmo: i versetti nell'ordine in cui si leggono. */

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { separatore } from "@/lib/cifre";
 import { numeriRiferimento } from "@/lib/letture/riferimenti";
 import type { VoceIndice } from "@/lib/letture/indice";
 
@@ -23,6 +24,7 @@ export default function LettureCalendario({ iso, data }: { iso: string; data: st
   const t = useTranslations("letture");
   const locale = useLocale();
   const [ricevuto, setRicevuto] = useState<{ chiave: string; indice: Indice | null } | null>(null);
+  const sep = separatore(locale);
   const chiave = `data=${iso}&lingua=${locale}`;
 
   useEffect(() => {
@@ -69,15 +71,15 @@ export default function LettureCalendario({ iso, data }: { iso: string; data: st
               >
                 <span className="font-medium">
                   {t(`${v.gruppo}.${v.nome}`)}
-                  {v.vigiliaDi && ` · ${t(`vigilie.${v.vigiliaDi}`)}`}
+                  {v.vigiliaDi && `${sep}${t(`vigilie.${v.vigiliaDi}`)}`}
                 </span>
                 <span className="text-foreground/75 text-[0.9375rem]">
                   <bdi>
                     {v.riferimenti
                       .map((r) => `${t(`libri.${r.libro}`)} ${numeriRiferimento(r, locale)}`)
-                      .join(" · ")}
+                      .join(sep)}
                   </bdi>
-                  {v.daVerificare && <span className="text-accent"> · {t("verificaBreve")}</span>}
+                  {v.daVerificare && <span className="text-accent">{sep + t("verificaBreve")}</span>}
                 </span>
               </Link>
             </li>

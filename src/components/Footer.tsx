@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { cifre } from "@/lib/cifre";
 import HashLink from "./HashLink";
 import InstallAppButton from "./pwa/InstallAppButton";
 import ManageCookiesButton from "./consent/ManageCookiesButton";
@@ -49,7 +50,7 @@ export default async function Footer() {
 
   const showFacebook = show("ente.facebookUrl");
   const showYoutube = show("ente.youtubeUrl");
-  const year = new Date().getFullYear();
+  const year = cifre(new Date().getFullYear(), await getLocale());
   const srExternal = <span className="sr-only"> {tFooter("externalLink")}</span>;
 
   return (

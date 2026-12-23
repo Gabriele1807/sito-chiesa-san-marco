@@ -26,9 +26,11 @@ describe("riferimenti", () => {
     expect(it_("ACT 12:25-13:12")).toBe("12,25–13,12");
     expect(it_("PSA 73:23-24;73:28;9:14")).toBe("73,23-24.28; 9,14");
     expect(it_("EXO 8:20-end")).toBe("8,20ss");
-    expect(numeriRiferimento(leggiRiferimento("MAT 24:42-24:47"), "ar")).toBe("\u206624:42-47\u2069");
+    expect(numeriRiferimento(leggiRiferimento("MAT 24:42-24:47"), "ar")).toBe(
+      "\u2067٢٤:\u00a0٤٢-٤٧\u2069"
+    );
     expect(numeriRiferimento(leggiRiferimento("ISA 53:7-53:12;12:2-13:10"), "ar")).toBe(
-      "\u206653:7-12\u2069؛ \u206612:2–13:10\u2069"
+      "\u2067٥٣:\u00a0٧-١٢\u2069؛ \u2067١٢:\u00a0٢–١٣:\u00a0١٠\u2069"
     );
     expect(() => leggiRiferimento("MAT ventiquattro")).toThrow();
   });
@@ -85,7 +87,8 @@ describe("letturePerGiorno", () => {
     const pasqua = di(2027, 5, 2).sezioni.find((s) => s.nome === "liturgia")!;
     const paolina = pasqua.letture[0];
     expect(daVerificare(paolina)).toBe(true);
-    expect(paolina.altra!.brano!.versetti.length).toBe(paolina.brano!.versetti.length + 1);
+    // La versione di due fonti su tre (fino al versetto 50) è quella principale
+    expect(paolina.brano!.versetti.length).toBe(paolina.altra!.brano!.versetti.length + 1);
     const croce = di(2026, 9, 27);
     expect(croce.alternativa?.motivo).toBe("festa-domenica");
     expect(croce.alternativa?.sezioni[0].id).toBe("altra-vespri");

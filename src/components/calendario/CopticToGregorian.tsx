@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 import { copticToJdn, isValidCopticDate } from "@/lib/calendario/coptic";
 import { jdnToGregorian, type YMD } from "@/lib/calendario/jdn";
 import { COPTIC_MONTHS } from "@/lib/calendario/months";
-import { formatCoptic, formatGregorian, monthLabel } from "./format";
+import { cifre, cifreOccidentali, separatore } from "@/lib/cifre";
+import { formatCoptic, formatGregorian, formatNumber, monthLabel } from "./format";
 
 interface Props {
   initialYear: number;
@@ -51,9 +52,12 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
             id={`${id}-y`}
             className="input-field"
             inputMode="numeric"
-            value={form.year}
+            value={cifre(form.year, locale)}
             onChange={(e) =>
-              setForm({ ...form, year: e.target.value.replace(/\D/g, "").slice(0, 4) })
+              setForm({
+                ...form,
+                year: cifreOccidentali(e.target.value).replace(/\D/g, "").slice(0, 4),
+              })
             }
           />
         </div>
@@ -72,7 +76,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
           >
             {COPTIC_MONTHS.map((m) => (
               <option key={m.number} value={m.number}>
-                {m.number} · {monthLabel(m.number, locale)}
+                {formatNumber(m.number, locale) + separatore(locale) + monthLabel(m.number, locale)}
               </option>
             ))}
           </select>
@@ -88,9 +92,12 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
             id={`${id}-d`}
             className="input-field"
             inputMode="numeric"
-            value={form.day}
+            value={cifre(form.day, locale)}
             onChange={(e) =>
-              setForm({ ...form, day: e.target.value.replace(/\D/g, "").slice(0, 2) })
+              setForm({
+                ...form,
+                day: cifreOccidentali(e.target.value).replace(/\D/g, "").slice(0, 2),
+              })
             }
           />
         </div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { separatore } from "@/lib/cifre";
 import { ChevronLeft, ChevronRight, CalendarCheck, Loader2, AlertCircle } from "lucide-react";
 import type { PublicCalendarConfig } from "@/lib/mongo/calendario";
 import type { CalendarConfig } from "@/lib/calendario/resolver";
@@ -185,11 +186,11 @@ export default function FesteAnno({
             <span className="text-foreground font-semibold">
               {formatNumber(cal.year, locale)} {era}
             </span>
-            {" · "}
+            {separatore(locale)}
             {t("festeAnno.intervallo", { inizio: fmtShort(cal.start), fine: fmtShort(cal.end) })}
             {cal.isLeapYear && (
               <>
-                {" · "}
+                {separatore(locale)}
                 {t("annoBisestile")}
               </>
             )}
@@ -253,11 +254,11 @@ export default function FesteAnno({
                         </span>
                         <span className="text-foreground/65 mt-1 block text-sm leading-relaxed">
                           {single
-                            ? `${fmtLong(e.start)} · ${fmtCoptic(e.start)}`
+                            ? `${fmtLong(e.start)}${separatore(locale)}${fmtCoptic(e.start)}`
                             : `${t("festeAnno.intervallo", {
                                 inizio: fmtShort(e.start),
                                 fine: fmtShort(e.end),
-                              })} · ${fmtCoptic(e.start)} – ${fmtCoptic(e.end)}`}
+                              })}${separatore(locale)}${fmtCoptic(e.start)} – ${fmtCoptic(e.end)}`}
                         </span>
                         {e.uncertain.length > 0 && (
                           <span className="text-foreground/70 mt-1 flex items-center gap-1 text-sm">
@@ -302,7 +303,7 @@ export default function FesteAnno({
                           className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                         >
                           <span className="text-foreground font-semibold">
-                            {fmtCoptic(p.day)} · {fmtLong(p.day)}
+                            {fmtCoptic(p.day) + separatore(locale) + fmtLong(p.day)}
                           </span>
                           <span className="text-foreground/65 block text-sm">
                             {t("festeAnno.nasi6Pending")}

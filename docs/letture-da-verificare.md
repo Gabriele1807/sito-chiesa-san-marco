@@ -1,7 +1,7 @@
 # Letture da verificare
 
 File generato da `npx tsx scripts/letture/elenco-verifiche.ts`: non modificarlo a mano.
-Le regole di confronto sono in `docs/letture.md`. Totale: 205 letture.
+Le regole di confronto sono in `docs/letture.md`. Totale: 213 letture.
 
 ## Giorni con due serie intere di letture
 
@@ -47,6 +47,15 @@ domenica del mese, la domenica 29, le domeniche di Kiahk e di Tut e le vigilie.
 | 2 Kiahk | Liturgia | Salmo | Salmo 92,13-14 | altra versione: Salmo 34,20; 68,4 |
 | 3 Kiahk | Liturgia | Salmo | Salmo 45,13-15 | taglio del Salmo incerto: Copto e arabo dicono solo «adorna in vari modi»: di 15a si legge «in preziosi ricami» ma non «È presentata al re» (che è nell'inglese), e il frammento resta staccato. |
 | 8 Kiahk | Liturgia | Atti | Atti 12,25–13,12 | altra versione: Atti 12,1–13,12 |
+| 13 Kiahk | Vespri | Salmo | Salmo 9,12.15 | altra versione: Salmo 112,6-7.9 |
+| 13 Kiahk | Vespri | Vangelo | Marco 14,3-9 | altra versione: Matteo 24,42-47 |
+| 13 Kiahk | Mattutino | Salmo | Salmo 102,20-22 | altra versione: Salmo 92,11.15-16 |
+| 13 Kiahk | Mattutino | Vangelo | Marco 12,41-44 | altra versione: Luca 19,11-19 |
+| 13 Kiahk | Liturgia | Paolina | Romani 1,1-17 | altra versione: Ebrei 11,32–12,2 |
+| 13 Kiahk | Liturgia | Cattolica | Giacomo 1,1-18 | altra versione: Giacomo 5,9-20 |
+| 13 Kiahk | Liturgia | Atti | Atti 7,2-7 | altra versione: Atti 18,24–19,6 |
+| 13 Kiahk | Liturgia | Salmo | Salmo 102,14.17-18 | altra versione: Salmo 92,13-14 |
+| 13 Kiahk | Liturgia | Vangelo | Luca 1,1-25 | altra versione: Luca 12,32-44 |
 | 14 Kiahk | Vespri | Salmo | Salmo 4,7-9 | taglio del Salmo incerto: Nella lettura non c'è il paragone: «hai dato gioia al mio cuore», senza «più»; 8b non si legge. |
 | 28 Kiahk | Vespri | Salmo | Salmo 50,2-3.23 | taglio del Salmo incerto: Si legge un'unica frase, «Dio verrà manifestamente», che in italiano è divisa fra «Dio rifulge» (2b) e «Viene il nostro Dio» (3a). |
 | 29 Kiahk | Liturgia | Atti | Atti 13,26-33 | altra versione: Atti 13,26-32 |
@@ -118,7 +127,7 @@ domenica del mese, la domenica 29, le domeniche di Kiahk e di Tut e le vigilie.
 | Pasqua -44 giorni | Profezie | Profezie | Deuteronomio 8,1–9,4, 1 Samuele 17,16-54; 18,6-9, Isaia 7,1-14, Giobbe 11,1-20 | altra versione: 1 Samuele 17,1–18,4 |
 | Pasqua -43 giorni | Mattutino | Salmo | Salmo 25,7-8.11 | taglio del Salmo incerto: «Buono e retto è il Signore» (8a) si legge in arabo ed inglese ma manca nel copto consultato. |
 | Pasqua -42 giorni | Liturgia | Salmo | Salmo 27,8-9 | taglio del Salmo incerto: La frase iniziale «Ho cercato il tuo volto» non ha corrispondente proprio: l'italiano ha solo «Cercate il suo volto» (8a, non incluso). |
-| Pasqua -40 giorni | Profezie | Profezie | Proverbi 2,1-15, Isaia 10,12-21, Giosuè 7,1-26 | altra versione: Isaia 10,12-20 |
+| Pasqua -40 giorni | Profezie | Profezie | Proverbi 2,1-15, Isaia 10,12-21, Giosuè 7,1-26 | altra versione: Proverbi 2,1-15, Isaia 10,12-20 |
 | Pasqua -39 giorni | Profezie | Profezie | Esodo 4,19–6,13, Gioele 2,21-26, Isaia 9,9–10,4, Giobbe 12,1–14,22 | altra versione: Esodo 4,19ss; 6,1-13, Giobbe 12,1–14,21 |
 | Pasqua -36 giorni | Liturgia | Salmo | Salmo 27,6-8 | altra versione: Salmo 27,7-8 |
 | Pasqua -36 giorni, altra serie | Vespri | Salmo | Salmo 4,7-9 | taglio del Salmo incerto: Nella lettura non c'è il paragone: «hai dato gioia al mio cuore», senza «più»; 8b non si legge. |
@@ -140,9 +149,8 @@ domenica del mese, la domenica 29, le domeniche di Kiahk e di Tut e le vigilie.
 | Pasqua -7 giorni | Processione delle Palme | Salmo | Salmo 19,4-5 | taglio del Salmo incerto: Manca il copto; arabo e inglese cominciano a metà frase («di cui non si oda il suono»), che in italiano resta sospesa senza 4a, non letta. |
 | Pasqua -7 giorni | Esequie comuni | Paolina | 1 Corinzi 15,1-23 | altra versione: 1 Corinzi 15,1-27 |
 | Pasqua -7 giorni | Esequie comuni | Salmo | Salmo 65,5-6 | taglio del Salmo incerto: Il testo liturgico chiude con «santo è il tuo tempio, mirabile nella giustizia»: nella Bibbia di Gerusalemme la frase corrispondente (v. 6a) prosegue con parole che non si leggono. |
+| Pasqua -7 giorni | Ora terza (Vigilia del Lunedì Santo) | Profezie | Sofonia 1,14–2,2 | altra versione: Sofonia 1,14–2,3 |
 | Pasqua -7 giorni | Ora sesta (Vigilia del Lunedì Santo) | Salmo | Salmo 29,1-2 | taglio del Salmo incerto: La frase letta «portate al Signore giovani arieti» (solo greco) non ha corrispondente nell'italiano; inoltre copto e arabo «nel suo santo atrio», italiano «in santi ornamenti». |
-| Pasqua -6 giorni | Ora prima | Profezie | Genesi 1,1–2,3, Isaia 5,1-9, Siracide 1,1-19 | altra versione: Siracide 1,1-24 |
-| Pasqua -6 giorni | Ora undicesima | Profezie | Isaia 50,1-3, Siracide 1,20-30 | altra versione: Siracide 1,25-40 |
 | Pasqua -6 giorni | Ora prima (Vigilia del Martedì Santo) | Salmo | Salmo 62,8.3 | altra versione: Salmo 62,6-7 (numerazione della fonte) |
 | Pasqua -6 giorni | Ora sesta (Vigilia del Martedì Santo) | Salmo | Salmo 91,2-3 | taglio del Salmo incerto: Copto e arabo hanno un solo nome («mio rifugio»), inglese anche «mia fortezza»: preso solo «Mio rifugio»; inoltre il copto legge «da una parola che turba» dove l'italiano ha «dalla peste che distrugge». |
 | Pasqua -6 giorni | Ora nona (Vigilia del Martedì Santo) | Salmo | Salmo 33,10-11 | taglio del Salmo incerto: La frase letta in copto e arabo «e respinge il consiglio dei prìncipi» (solo greco, assente anche in inglese) non ha corrispondente nell'italiano. |
@@ -158,7 +166,7 @@ domenica del mese, la domenica 29, le domeniche di Kiahk e di Tut e le vigilie.
 | Pasqua -4 giorni | Ora undicesima (Vigilia del Giovedì Santo) | Profezie | Geremia 8,4-9 | altra versione: Geremia 8,4-10 |
 | Pasqua -4 giorni | Ora undicesima (Vigilia del Giovedì Santo) | Salmo | Salmo 62,8.3 | altra versione: Salmo 62,6-7 (numerazione della fonte) |
 | Pasqua -3 giorni | Ora prima | Profezie | Esodo 17,8-16; 15,23–16,3, Isaia 58,1-11, Ezechiele 18,20-32 | altra versione: Esodo 17,8-16; 15,22–16,3, Isaia 58,1-9 |
-| Pasqua -3 giorni | Ora terza | Profezie | Esodo 32,30–33,5, Siracide 24,1-11, Proverbi 30,2-6 | altra versione: Siracide 24,1-15, Zaccaria 9,11-14 |
+| Pasqua -3 giorni | Ora terza | Profezie | Esodo 32,30–33,5, Siracide 24,1-11, Proverbi 30,2-6 | altra versione: Zaccaria 9,11-14 |
 | Pasqua -3 giorni | Ora nona | Profezie | Genesi 22,1-19, Isaia 61,1-7, Genesi 14,17-20, Giobbe 27,2–28,13 | altra versione: Isaia 61,1-6, Giobbe 27,1–28,13 |
 | Pasqua -3 giorni | Lavanda dei piedi | Profezie | Genesi 18,1-23, Proverbi 9,1-11, Esodo 14,1–15,27, Giosuè 1,1-18; 3,1-17, Isaia 4,2-5; 55,1–56,1, Ezechiele 36,25-29; 47,1-9 | altra versione: Isaia 4,2-4; 55,1–56,1 |
 | Pasqua -3 giorni | Ora undicesima | Profezie | Isaia 52,13–53,12; 19,19-25, Zaccaria 12,11–14,3.6-9 | altra versione: Zaccaria 12,11–14,4.6-9 |
@@ -173,10 +181,9 @@ domenica del mese, la domenica 29, le domeniche di Kiahk e di Tut e le vigilie.
 | Pasqua -2 giorni | Ora undicesima | Paolina | Galati 3,1-6 | una sola fonte |
 | Pasqua -2 giorni | Ora dodicesima | Vangelo | Giovanni 19,38-42 | altra versione: Giovanni 19,38-41 |
 | Pasqua -1 giorni | Ora prima | Salmo | Salmo 88,5-6; 44,24.26-27; 126,2-3 | taglio del Salmo incerto: «Come gli uccisi stesi nel sepolcro» è solo nella versione inglese; copto e arabo non lo leggono. |
-| Pasqua -1 giorni | Ora sesta | Vangelo | Matteo 5,3-12 | altra versione: Matteo 5,3-13 |
 | Pasqua -1 giorni | Liturgia | Salmo | Salmo 68,1 | una sola fonte; solo riferimento, testo mancante |
 | Pasqua -1 giorni | Liturgia | Vangelo | Luca 24,1-12 | una sola fonte |
-| Pasqua | Liturgia | Paolina | 1 Corinzi 15,23-49 | altra versione: 1 Corinzi 15,23-50 |
+| Pasqua | Liturgia | Paolina | 1 Corinzi 15,23-50 | altra versione: 1 Corinzi 15,23-49 |
 | Pasqua | Liturgia | Atti | Atti 2,22-35 | altra versione: Atti 2,22-28 |
 | Pasqua +3 giorni | Mattutino | Vangelo | Giovanni 1,9-14 | altra versione: Giovanni 1,9-15 |
 | Pasqua +6 giorni | Mattutino | Salmo | Salmo 77,3 | taglio del Salmo incerto: «Nel giorno dell'angoscia» è nell'arabo e nell'inglese ma manca nel copto. |
@@ -218,4 +225,5 @@ domenica del mese, la domenica 29, le domeniche di Kiahk e di Tut e le vigilie.
 | 3ª domenica di Mesra | Liturgia | Salmo | Salmo 28,2.7.6 | altra versione: Salmo 20,2.6 (numerazione della fonte) |
 | 4ª domenica di Mesra | Liturgia | Cattolica | Giacomo 4,7–5,5 | altra versione: Giacomo 4,7–5,8 |
 | 1ª domenica di Nassi | Mattutino | Salmo | Salmo 102,13.24-25 | taglio del Salmo incerto: Copto e arabo dicono «fammi conoscere la brevità dei miei giorni» (greco) dove l'italiano ha «ha abbreviato i miei giorni. Io dico: Mio Dio»: 25a è incerta, perché corrisponde solo come diversa lettura delle stesse parole ebraiche. |
+| 5ª domenica del mese | Liturgia | Atti | Atti 18,9-21 | altra versione: Atti 18,9-12 |
 | 5ª domenica del mese | Vespri | Salmo | Salmo 93,3-4 | taglio del Salmo incerto: Copto e arabo aggiungono «dalla voce di molte acque» (assente in inglese), che nell'italiano sta dentro un paragone («più potente delle voci di grandi acque»): presa solo la parte letta. |

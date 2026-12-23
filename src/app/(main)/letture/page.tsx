@@ -2,13 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarRange, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarRange } from "lucide-react";
 import SectionHeading from "@/components/ornament/SectionHeading";
 import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import BarraLettura, { CorpoTesto, SchermoAcceso } from "@/components/letture/BarraLettura";
 import CambioGiorno from "@/components/letture/CambioGiorno";
+import IconaGiorno from "@/components/letture/IconaGiorno";
+import TitoloScheda from "@/components/letture/TitoloScheda";
 import SezioneLetture from "@/components/letture/SezioneLetture";
-import { formatCoptic, formatGregorian, localized, monthLabel } from "@/components/calendario/format";
+import {
+  formatCoptic,
+  formatGregorian,
+  formatNumber,
+  localized,
+  monthLabel,
+} from "@/components/calendario/format";
+import { separatore } from "@/lib/cifre";
 import { getCalendarConfigSafe, CALENDARIO_TIMEOUT_MS } from "@/lib/calendario-data";
 import { gregorianToJdn, isoKeyOfJdn, jdnToGregorian } from "@/lib/calendario/jdn";
 import { parseDateParam } from "@/lib/calendario/params";
@@ -63,7 +72,9 @@ export default async function LetturePage({ searchParams }: Props) {
   const giorno = letturePerGiorno(jdn, locale === "ar" ? "ar" : "it");
   const domani = letturePerGiorno(jdn + 1);
   const data = (j: number, conGiorno = true) => formatGregorian(jdnToGregorian(j), locale, conGiorno);
-  const href = (j: number) => (j === oggi ? "/letture" : `/letture?data=${isoKeyOfJdn(j)}`);
+  // Sempre con la data: in una scheda lasciata aperta oltre mezzanotte «/letture»
+  // porterebbe a un altro giorno.
+  const href = (j: number) => `/letture?data=${isoKeyOfJdn(j)}`;
 
   // Feste, domenica del mese e tempo liturgico, come nel calendario.
   // Il Natale nel calendario dipende da una regola dell'admin: qui le letture
@@ -75,20 +86,30 @@ export default async function LetturePage({ searchParams }: Props) {
   const titoli = [
     ...feste,
     ...(info.sundayOfMonth !== null
-      ? [tCal("domenicaDelMese", { n: info.sundayOfMonth, mese: monthLabel(info.coptic.month, locale) })]
+      ? [tCal("domenicaDelMese", {
+            n: formatNumber(info.sundayOfMonth, locale),
+            mese: monthLabel(info.coptic.month, locale),
+          })]
       : []),
     ...(info.season ? [tCal(`stagioni.${info.season}`)] : []),
   ];
 
-  const indice = giorno ? indiceLetture(giorno.sezioni) : [];
-  const voci = indice.map((v) => ({
+  const sep = separatore(locale);
+  const voce = (v: ReturnType<typeof indiceLetture>[number]) => ({
     id: v.id,
-    nome: t(`${v.gruppo}.${v.nome}`) + (v.vigiliaDi ? ` · ${t(`vigilie.${v.vigiliaDi}`)}` : ""),
+    nome: t(`${v.gruppo}.${v.nome}`) + (v.vigiliaDi ? `${sep}${t(`vigilie.${v.vigiliaDi}`)}` : ""),
     riferimento: v.riferimenti
       .map((r) => `${t(`libri.${r.libro}`)} ${numeriRiferimento(r, locale)}`)
-      .join(" · "),
+      .join(separatore(locale)),
     daVerificare: v.daVerificare,
-  }));
+  });
+  const voci = giorno ? indiceLetture(giorno.sezioni).map(voce) : [];
+  // La barra segue anche la seconda serie, detta per nome.
+  const vociAltre = giorno?.alternativa
+    ? indiceLetture(giorno.alternativa.sezioni)
+        .map(voce)
+        .map((v) => ({ ...v, nome: `${v.nome}${sep}${t("barra.altraSerie")}` }))
+    : [];
   const vespriDomani = domani?.sezioni.some((s) => s.id === "vespri");
   const quando = (nome: string) =>
     nome === "vespri"
@@ -109,6 +130,7 @@ export default async function LetturePage({ searchParams }: Props) {
       timeoutMs={CALENDARIO_TIMEOUT_MS}
     >
       <CorpoTesto />
+      <TitoloScheda titolo={`${t("titolo")}: ${data(jdn)}`} />
       <SchermoAcceso />
       <div className="mx-auto max-w-3xl">
         <SectionHeading as="h1" title={t("titolo")} rubric={t("rubrica")} />
@@ -122,7 +144,7 @@ export default async function LetturePage({ searchParams }: Props) {
           </p>
           {titoli.length > 0 && (
             <p className={`mt-1 ${feste.length ? "text-accent font-medium" : "text-foreground/75"}`}>
-              {titoli.join(" · ")}
+              {titoli.join(separatore(locale))}
             </p>
           )}
         </div>
@@ -133,7 +155,7 @@ export default async function LetturePage({ searchParams }: Props) {
         >
           {esiste(jdn - 1) && (
             <Link href={href(jdn - 1)} className={`${freccia} -ms-2`}>
-              <ChevronLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
+              <IconaGiorno verso="prima" />
               {t("giornoPrima")}
             </Link>
           )}
@@ -147,11 +169,13 @@ export default async function LetturePage({ searchParams }: Props) {
           {esiste(jdn + 1) && (
             <Link href={href(jdn + 1)} className={`${freccia} -me-2`}>
               {t("giornoDopo")}
-              <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
+              <IconaGiorno verso="dopo" />
             </Link>
           )}
         </nav>
-        {!richiesto && <CambioGiorno iso={isoKeyOfJdn(oggi)} timeZone={FUSO} />}
+        {jdn === oggi && (
+          <CambioGiorno iso={isoKeyOfJdn(oggi)} timeZone={FUSO} fisso={Boolean(richiesto)} />
+        )}
         {jdn !== oggi && (
           <p className="pt-3">
             <Link href="/letture" className="btn-link inline-flex min-h-11 items-center">
@@ -187,7 +211,7 @@ export default async function LetturePage({ searchParams }: Props) {
                       <span className="font-medium">{v.nome}</span>
                       <span className="text-foreground/75 text-[0.9375rem]">
                         <bdi>{v.riferimento}</bdi>
-                        {v.daVerificare && <span className="text-accent"> · {t("verificaBreve")}</span>}
+                        {v.daVerificare && <span className="text-accent">{sep + t("verificaBreve")}</span>}
                       </span>
                     </a>
                   </li>
@@ -195,7 +219,8 @@ export default async function LetturePage({ searchParams }: Props) {
               </ol>
             </nav>
 
-            {/* `key`: cambiando giorno le letture chiuse tornano aperte. */}
+            <div id="letture-area">
+            {/* `key`: cambiando giorno le letture tornano chiuse. */}
             <div id="letture-testo" key={jdn}>
               {giorno.sezioni.map((s) => (
                 <SezioneLetture key={s.id} sezione={s} quando={quando(s.nome)} />
@@ -234,10 +259,13 @@ export default async function LetturePage({ searchParams }: Props) {
                 ))}
               </section>
             )}
+            </div>
             <p className="text-foreground/70 mt-10 text-sm">{t("fonti")}</p>
+            {/* `key`: a ogni giorno la barra riparte e apre la lettura indicata dall'indirizzo. */}
             <BarraLettura
-              areaId="letture-testo"
-              voci={voci.map(({ id, nome, riferimento }) => ({ id, nome, riferimento }))}
+              key={jdn}
+              areaId="letture-area"
+              voci={[...voci, ...vociAltre].map(({ id, nome, riferimento }) => ({ id, nome, riferimento }))}
             />
           </>
         )}
