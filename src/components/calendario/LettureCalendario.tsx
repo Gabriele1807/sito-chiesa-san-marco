@@ -11,6 +11,7 @@ interface Indice {
   dueSerie: boolean;
 }
 
+/** Per lingua e giorno: i versetti della traduzione araba possono avere numeri diversi. */
 const cache = new Map<string, Indice>();
 
 /**
@@ -21,12 +22,13 @@ const cache = new Map<string, Indice>();
 export default function LettureCalendario({ iso, data }: { iso: string; data: string }) {
   const t = useTranslations("letture");
   const locale = useLocale();
-  const [ricevuto, setRicevuto] = useState<{ iso: string; indice: Indice | null } | null>(null);
+  const [ricevuto, setRicevuto] = useState<{ chiave: string; indice: Indice | null } | null>(null);
+  const chiave = `data=${iso}&lingua=${locale}`;
 
   useEffect(() => {
-    if (cache.has(iso)) return;
+    if (cache.has(chiave)) return;
     const controller = new AbortController();
-    fetch(`/api/letture?data=${iso}`, { signal: controller.signal })
+    fetch(`/api/letture?${chiave}`, { signal: controller.signal })
       .then((res) => (res.ok ? (res.json() as Promise<Indice>) : null))
       .catch((err: unknown) => {
         if ((err as Error)?.name === "AbortError") throw err;
@@ -34,17 +36,17 @@ export default function LettureCalendario({ iso, data }: { iso: string; data: st
       })
       .then((indice) => {
         // Un errore di rete non resta in memoria: tornando al giorno si riprova.
-        if (indice) cache.set(iso, indice);
-        setRicevuto({ iso, indice });
+        if (indice) cache.set(chiave, indice);
+        setRicevuto({ chiave, indice });
       })
       .catch(() => {});
     return () => {
       controller.abort();
       setRicevuto((r) => (r?.indice ? r : null));
     };
-  }, [iso]);
+  }, [chiave]);
 
-  const indice = ricevuto?.iso === iso ? ricevuto.indice : cache.get(iso);
+  const indice = ricevuto?.chiave === chiave ? ricevuto.indice : cache.get(chiave);
   const href = `/letture?data=${iso}`;
 
   return (

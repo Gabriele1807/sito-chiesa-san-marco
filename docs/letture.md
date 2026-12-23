@@ -10,16 +10,21 @@ A runtime non si consulta nessun sito esterno: tutto è in `src/data/letture/`.
 
 | Cosa | Fonte | Uso |
 |---|---|---|
-| Testi italiani | PDF «La Sacra Bibbia di Gerusalemme» (EDB, Bologna 1991) | Unica fonte dei testi, copiati senza modifiche |
+| Testi italiani | PDF «La Sacra Bibbia di Gerusalemme» (EDB, Bologna 1991) | Unica fonte dei testi italiani, copiati senza modifiche |
+| Nuovo Testamento in arabo | Traduzione Van Dyck vocalizzata, dal database del progetto Katameros API | Testo di pubblico dominio, copiato; è lo stesso della pagina araba di St-Takla.org |
+| Salmi in arabo | Katamares in PDF della chiesa St. Bishoy (Canada) | Testo liturgico letto in chiesa, copiato |
+| Formule in italiano | Fornite dal committente | Copiate senza modifiche |
+| Formule in arabo | St. Bishoy, St-Takla.org e Katameros API | Copiate, vedi «Formule» |
 | Riferimenti, fonte principale | Letture quotidiane di St-Takla.org | Solo libro, capitolo, versetti e struttura |
 | Riferimenti, primo controllo | Katameros API | Solo riferimenti. Licenza MIT, © 2022 katameros |
-| Riferimenti, secondo controllo, e parti lette dei Salmi | Katamares in PDF della chiesa St. Bishoy (Canada) | Solo confronto, nessun testo copiato |
+| Riferimenti, secondo controllo, e parti lette dei Salmi | Katamares in PDF della chiesa St. Bishoy (Canada) | Confronto; da qui vengono anche i Salmi in arabo |
 | Casi dubbi | «Katameros of the Days» (Ottawa) | Solo confronto, nessun testo copiato |
 
 **Diritti d'autore.** Il PDF dichiara i diritti riservati. Nel repository ci sono i
 testi delle letture (6634 versetti del Nuovo Testamento e i tagli dei Salmi), quindi
 prima della pubblicazione serve l'autorizzazione dell'editore. Il PDF è escluso da git
-(`.gitignore`) e dal deploy (`.vercelignore`).
+(`.gitignore`) e dal deploy (`.vercelignore`). I Salmi in arabo vengono dai libri di una
+parrocchia, che non indicano una licenza: conviene chiedere anche a loro il permesso.
 
 ## Struttura
 
@@ -27,9 +32,12 @@ prima della pubblicazione serve l'autorizzazione dell'editore. Il PDF è escluso
 |---|---|
 | `src/data/letture/giorni.json` | Letture per chiave del giorno |
 | `src/data/letture/salmi.json` | Tagli dei Salmi, riga per riga, con versetti parziali e dubbi |
+| `src/data/letture/salmi-ar.json` | Per ogni taglio: riferimento (numerazione Van Dyck) e testo arabo |
+| `src/data/letture/nuovo-testamento-ar.json` | Nuovo Testamento in arabo, solo i versetti letti |
 | `src/data/letture/nuovo-testamento.json`, `note-versetti.json` | Testo e particolarità del PDF |
 | `src/lib/letture/chiave.ts` | Dal giorno (JDN) alla chiave, con l'eventuale serie alternativa |
 | `src/lib/letture/letture.ts` | Letture complete di un giorno (solo server) |
+| `src/lib/letture/formule.ts` | Quale formula apre e chiude ogni lettura; i testi sono in `letture.formule` dei messaggi |
 | `src/lib/letture/riferimenti.ts`, `indice.ts`, `tipi.ts` | Funzioni pure e tipi, usabili nel browser |
 | `src/app/(main)/letture/page.tsx`, `src/components/letture/` | Pagina, testo, barra di lettura |
 | `src/app/api/letture` | Indice dei riferimenti di un giorno, usato dal calendario |
@@ -72,9 +80,49 @@ Rispetto a St-Takla, su 638 date confrontate 572 coincidono con la serie princip
 sono spiegate: errori di tabella della fonte, precedenza tra festa e domenica (mostrata come
 seconda serie), Natale, e una settimana di spostamento della Cinquantina nel 2028, 2029 e 2033.
 
+## Arabo
+
+La lingua dei testi è quella dell'interfaccia: `letturePerGiorno(jdn, "ar")`. Giorni, ordine e
+sezioni sono gli stessi; cambiano testo e numeri dei versetti.
+
+- **Numerazione**: con il testo arabo i riferimenti seguono la Van Dyck. Nei Salmi il titolo non
+  conta come versetto, quindi il numero può essere uno o due in meno dell'italiano. Atti 2 finisce
+  al versetto 47 e 3 Giovanni al 14. Sotto ogni Salmo resta il numero dei libri copti.
+- **Salmi**: il testo è quello liturgico (dal greco), non quello della Van Dyck. Perciò i dubbi sul
+  taglio dell'italiano (`dubbio`, `nota`) in arabo non compaiono; le divergenze tra fonti sì.
+- **Pulizia dei Salmi**: l'estrazione dal PDF spezzava parole e accenti. I 578 tagli sono stati
+  riletti uno per uno, ricomposti e corretti nei refusi evidenti del libro (`استقظت`, `موأزر`,
+  hamza mancanti, «على» per «عليَّ»). Se lo stesso taglio compare più volte con varianti, è
+  scelta la più frequente. L'Alleluia finale è tolto perché è nella formula.
+- **Van Dyck**: tolte dal database le note finali delle lettere e una nota inglese in Marco 16,9;
+  corretti Luca 3,14, Luca 19,43 e Atti 7,6.
+- Restano solo riferimenti, come in italiano, le profezie e i due Salmi senza taglio certo.
+
+## Formule
+
+| Lettura | Prima | Dopo |
+|---|---|---|
+| Salmo | Invito, evangelista del Vangelo che segue, annuncio del Salmo | Alleluia |
+| Vangelo | «Sia benedetto Colui che viene…» | |
+| Paolina, Cattolica, Atti | Introduzione con autore, destinatari e numero della lettera | Chiusura propria |
+
+- Il numero della lettera compare solo per i libri che ne hanno più di una.
+- Quando dopo un solo Salmo si leggono più Vangeli (Venerdì Santo, Domenica delle Palme) il Salmo
+  annuncia il primo; ognuno dei successivi ha il solo annuncio del suo evangelista.
+- Una versione alternativa presa da un altro libro ha la propria introduzione.
+- Nella Settimana Santa si usano le stesse formule. I libri della Pascha hanno un invito
+  diverso al Vangelo («اللهم تراءف علينا وارحمنا…»): da decidere con un sacerdote.
+- Origine delle formule arabe. St-Takla: invito e annuncio del Vangelo, chiusura del Cathilicon.
+  St. Bishoy: annuncio del Salmo, introduzioni e altre chiusure. Katameros API: «مبارك الآتي»,
+  l'unica con «Signore degli eserciti». La chiusura araba del Poles («la grazia di Dio Padre sia
+  con tutti voi») è quella dei libri e non traduce parola per parola quella italiana.
+
 ## Pagina
 
-- Un indice con i riferimenti in cima; i testi di seguito, senza schede da aprire.
+- Un indice con i riferimenti in cima; i testi di seguito. Ogni lettura è un `<details>` aperto
+  all'arrivo: la riga con nome e riferimento la chiude e la riapre. Indice, barra e collegamenti `#`
+  riaprono la lettura a cui portano; cambiando giorno sono tutte aperte. In stampa una lettura
+  chiusa resta chiusa.
 - Barra in basso, sopra il dock su telefono: lettura precedente e successiva, indice, sei
   dimensioni del testo (ricordate sul dispositivo) e schermo sempre acceso.
 - Altro giorno: collegamento a `/calendario`, che elenca le letture del giorno scelto e riporta
@@ -85,7 +133,6 @@ seconda serie), Natale, e una settimana di spostamento della Cinquantina nel 202
   aggiorna da sola solo se riaperta dopo almeno un'ora, e sempre dopo conferma del server.
 - I motori di ricerca vedono `/letture` ma non i singoli giorni (`robots.ts`): sarebbero milioni.
 - La visibilità è quella della sezione `calendario`.
-- Con l'interfaccia in arabo i testi biblici restano in italiano (`lang="it"`, `dir="ltr"`).
 
 ## Controlli sui testi
 
@@ -123,6 +170,12 @@ Le esequie comuni della Domenica delle Palme leggono anche Salmo 65,5c: verifica
 
 In quattro Salmi si segue il testo letto, che contraddice il riferimento stampato o l'altra fonte:
 `A03-12` e `A10-12` (Vespri), `A12-26` (Mattutino) e `S10-3` (Vespri).
+
+Il 23 dicembre 2026 il testo arabo è stato confrontato con la pagina araba di St-Takla: 644 date su
+658, 43.210 versetti (contando le ripetizioni). Le altre 14 (Pasqua, Palme, giorni della Pascha,
+alcune feste) non hanno il testo in quella pagina: lì il controllo è solo sui riferimenti. I Salmi arabi sono stati confrontati lettera per lettera con una seconda estrazione dallo stesso libro e,
+per il senso, con l'italiano. Italiano ricontrollato sul PDF: 6634 versetti e 2348 righe di Salmi.
+Un errore trovato: ai Vespri del 10 Tuba il ritornello letto è Salmo 42,12, non 42,6 (stesse parole).
 
 ## Correzioni ai refusi della fonte
 

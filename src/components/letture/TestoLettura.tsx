@@ -1,15 +1,30 @@
 import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { ChevronDown } from "lucide-react";
+import { formuleLettura, numeroLettera, type Formula } from "@/lib/letture/formule";
 import { numeriRiferimento, riferimentoLettura } from "@/lib/letture/riferimenti";
-import { daVerificare, numerazioneFonte, type Brano, type Lettura, type Riferimento, type Salmo } from "@/lib/letture/tipi";
+import {
+  daVerificare,
+  numerazioneFonte,
+  type Brano,
+  type Lettura,
+  type Lingua,
+  type Riferimento,
+  type Salmo,
+} from "@/lib/letture/tipi";
 
 /**
- * Il testo biblico è sempre in italiano (Bibbia di Gerusalemme), anche con
- * l'interfaccia in arabo: `lang` e `dir` lo dichiarano a lettori di schermo
- * e browser. La dimensione è scelta dal lettore (variabile `--letture-corpo`).
+ * Il testo segue la lingua dell'interfaccia: Bibbia di Gerusalemme in italiano,
+ * Katamares e Van Dyck in arabo. L'arabo è vocalizzato: vuole un corpo più grande e
+ * righe più distanti. La dimensione è scelta dal lettore (variabile `--letture-corpo`).
  */
-const TESTO =
-  "font-(family-name:--font-display) text-[length:var(--letture-corpo,1.1875rem)] leading-[1.7] text-foreground hyphens-auto";
+const TESTO = "text-foreground";
+const CARATTERE = {
+  it: "font-(family-name:--font-display) text-[length:var(--letture-corpo,1.1875rem)] leading-[1.7] hyphens-auto",
+  ar: "font-(family-name:--font-arabic-display) text-[length:calc(var(--letture-corpo,1.1875rem)*1.15)] leading-[2.05]",
+};
+
+const useLingua = (): Lingua => (useLocale() === "ar" ? "ar" : "it");
 
 function Numero({ children }: { children: string | number }) {
   // Nascosto ai lettori di schermo: letti in mezzo alla frase disturbano l'ascolto.
@@ -24,20 +39,21 @@ function Numero({ children }: { children: string | number }) {
 }
 
 function TestoBrano({ brano, capolettera }: { brano: Brano; capolettera?: boolean }) {
+  const lingua = useLingua();
   // Un paragrafo per capitolo, così il cambio di capitolo si vede.
   const capitoli = new Map<number, Brano["versetti"]>();
   for (const v of brano.versetti) capitoli.set(v.c, [...(capitoli.get(v.c) ?? []), v]);
   const piuCapitoli = capitoli.size > 1;
 
   return (
-    <div lang="it" dir="ltr" className={TESTO}>
+    <div className={`${TESTO} ${CARATTERE[lingua]}`}>
       {[...capitoli].map(([c, versetti], i) => (
         <p key={c} className={`${i > 0 ? "mt-4" : ""} ${capolettera && i === 0 ? "initial" : ""}`}>
           {versetti.map(({ v, testo }, j) => (
             <Fragment key={v}>
               {/* Il capolettera dev'essere la prima lettera del paragrafo. */}
               {!(capolettera && i === 0 && j === 0) && (
-                <Numero>{piuCapitoli && j === 0 ? `${c},${v}` : v}</Numero>
+                <Numero>{piuCapitoli && j === 0 ? `${c}${lingua === "ar" ? ":" : ","}${v}` : v}</Numero>
               )}
               {testo.split("\n").map((riga, k) => (
                 <Fragment key={k}>
@@ -54,8 +70,10 @@ function TestoBrano({ brano, capolettera }: { brano: Brano; capolettera?: boolea
 }
 
 function TestoSalmo({ salmo }: { salmo: Salmo }) {
+  const classe = `${TESTO} ${CARATTERE[useLingua()]}`;
+  if (salmo.testo) return <p className={classe}>{salmo.testo}</p>;
   return (
-    <div lang="it" dir="ltr" className={`${TESTO} space-y-3`}>
+    <div className={`${classe} space-y-3`}>
       {salmo.parti.map((parte, i) => (
         <p key={i}>
           {parte.righe.map(({ v, testo }, j) => (
@@ -76,6 +94,21 @@ export function useNomeRiferimento() {
   return (rif: Riferimento) => `${t(rif.libro)} ${numeriRiferimento(rif, locale)}`;
 }
 
+/** Formula recitata prima o dopo la lettura: distinta dal testo biblico, con la stessa dimensione. */
+function TestoFormula({ formula, dopo }: { formula: Formula; dopo?: boolean }) {
+  const t = useTranslations("letture.formule");
+  const lingua = useLingua();
+  const { chiave, libro } = formula;
+  return (
+    <p
+      data-formula
+      className={`text-accent whitespace-pre-line ${CARATTERE[lingua]} ${dopo ? "mt-4" : "mb-4"}`}
+    >
+      {t(chiave, { nome: libro ? t(`nomi.${libro}`) : "", numero: numeroLettera(libro ?? "") })}
+    </p>
+  );
+}
+
 /** Avvertenze sul testo: numerazione, versetti letti in parte, versetti assenti nel PDF. */
 function NoteLettura({ lettura }: { lettura: Lettura }) {
   const t = useTranslations("letture");
@@ -83,9 +116,7 @@ function NoteLettura({ lettura }: { lettura: Lettura }) {
   const cap = locale === "ar" ? ":" : ",";
   const righe: string[] = [];
   if (lettura.salmo) {
-    const greci = [
-      ...new Set(lettura.salmo.parti.filter((p) => p.greco !== p.numero).map((p) => p.greco)),
-    ];
+    const { greci } = lettura.salmo;
     if (greci.length === 1) righe.push(t("salmoGreco", { n: greci[0] }));
     if (greci.length > 1) {
       righe.push(t("salmiGreci", { tot: greci.length, n: new Intl.ListFormat(locale).format(greci.map(String)) }));
@@ -125,7 +156,7 @@ function Verifica({ lettura }: { lettura: Lettura }) {
   if (!daVerificare(lettura)) return null;
   const { altra, salmo, unaFonte, soloRif } = lettura;
   return (
-    <details className="group border-border mt-4 border-y py-1 text-[0.9375rem]">
+    <details className="group border-border mt-5 border-y py-1 text-[0.9375rem]">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <span className="rubric">{t("titolo")}</span>
         {altra && (
@@ -162,6 +193,12 @@ function Verifica({ lettura }: { lettura: Lettura }) {
             <p className="text-foreground mb-2 font-medium">
               <bdi>{nome(altra.rif)}</bdi>
             </p>
+            {/* Se cambia il libro cambia anche l'annuncio. */}
+            {altra.brano && altra.rif.libro !== riferimentoLettura(lettura).libro && (
+              <TestoFormula
+                formula={formuleLettura({ id: lettura.id, tipo: lettura.tipo, brano: altra.brano }).prima}
+              />
+            )}
             {altra.brano && <TestoBrano brano={altra.brano} />}
             {altra.salmo && <TestoSalmo salmo={altra.salmo} />}
           </div>
@@ -172,7 +209,10 @@ function Verifica({ lettura }: { lettura: Lettura }) {
   );
 }
 
-/** Una lettura: nome e riferimento sulla stessa riga, poi il testo. */
+/**
+ * Una lettura: nome, riferimento e freccia sulla stessa riga; sotto, il testo con
+ * le sue formule. È aperta all'arrivo e si chiude toccando la riga.
+ */
 export default function TestoLettura({
   lettura,
   livello = 3,
@@ -180,32 +220,48 @@ export default function TestoLettura({
   lettura: Lettura;
   livello?: 3 | 4;
 }) {
-  const t = useTranslations("letture.tipiEstesi");
+  const t = useTranslations("letture");
   const nome = useNomeRiferimento();
-  const arabo = useLocale() === "ar";
+  const lingua = useLingua();
   const Titolo = livello === 3 ? "h3" : "h4";
   // Niente capolettera in arabo (lo stile non c'è e sparirebbe il primo numero) o se il testo si apre con il trattino di un dialogo.
   const versetti = lettura.brano?.versetti ?? [];
-  const lunga = !arabo && versetti.length >= 6 && !versetti[0].testo.startsWith("-");
+  const lunga = lingua === "it" && versetti.length >= 6 && !versetti[0].testo.startsWith("-");
+  const { prima, dopo } = formuleLettura(lettura);
   return (
     <article
       id={lettura.id}
       aria-labelledby={`${lettura.id}-t`}
       data-lettura
-      className="max-w-[calc(var(--letture-corpo,1.1875rem)*30)] scroll-mt-20 pt-6"
+      className="max-w-[calc(var(--letture-corpo,1.1875rem)*30)] scroll-mt-20 pt-4"
     >
-      <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-        <Titolo id={`${lettura.id}-t`} className="rubric text-[1.0625rem]">
-          {t(lettura.tipo)}
-        </Titolo>
-        <p className="text-foreground/80 text-[0.9375rem]">
-          <bdi>{nome(riferimentoLettura(lettura))}</bdi>
-        </p>
-      </header>
-      {lettura.salmo && <TestoSalmo salmo={lettura.salmo} />}
-      {lettura.brano && <TestoBrano brano={lettura.brano} capolettera={lunga} />}
-      <NoteLettura lettura={lettura} />
-      <Verifica lettura={lettura} />
+      <details open className="group/lettura">
+        <summary className="hover:bg-surface-2 flex min-h-12 cursor-pointer list-none items-center gap-3 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+            <Titolo id={`${lettura.id}-t`} className="rubric text-[1.0625rem]">
+              {t(`tipiEstesi.${lettura.tipo}`)}
+            </Titolo>
+            <span className="text-foreground/80 text-[0.9375rem]">
+              <bdi>{nome(riferimentoLettura(lettura))}</bdi>
+            </span>
+          </span>
+          <ChevronDown
+            className="text-accent h-5 w-5 shrink-0 transition-transform duration-200 group-open/lettura:rotate-180 motion-reduce:transition-none"
+            aria-hidden
+          />
+        </summary>
+        <div className="pt-2">
+          <TestoFormula formula={prima} />
+          {lettura.salmo && <TestoSalmo salmo={lettura.salmo} />}
+          {lettura.brano && <TestoBrano brano={lettura.brano} capolettera={lunga} />}
+          {lettura.soloRif && (
+            <p className="text-foreground/75 text-[0.9375rem]">{t("verifica.soloRif")}</p>
+          )}
+          {dopo && <TestoFormula formula={dopo} dopo />}
+          <NoteLettura lettura={lettura} />
+          <Verifica lettura={lettura} />
+        </div>
+      </details>
     </article>
   );
 }

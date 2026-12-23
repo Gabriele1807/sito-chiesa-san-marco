@@ -1123,8 +1123,8 @@
       "salmo": "Salmo",
       "vangelo": "Vangelo",
       "paolina": "Lettera di san Paolo (Poles)",
-      "cattolica": "Lettera cattolica (Catholicon)",
-      "atti": "Atti degli Apostoli (Epraksis)"
+      "cattolica": "Lettera cattolica (Cathilicon)",
+      "atti": "Atti degli Apostoli (Ebraksis)"
     },
     "vigilie": {
       "lunedi": "Vigilia del Lunedì Santo",
@@ -1145,6 +1145,45 @@
       "omesso": "Il versetto {v} non è nel testo della Bibbia di Gerusalemme.",
       "unito": "Il versetto {v} è stampato senza numero, in coda al versetto {in}.",
       "lacuna": "Nel PDF della Bibbia di Gerusalemme manca una parte del versetto {v}."
+    },
+    "formule": {
+      "salmo": "Alzatevi in piedi con timore davanti al Signore ed ascoltate devotamente il santo vangelo. Una sacra parte del vangelo secondo il nostro santo maestro {nome} l’evangelista, che la sua benedizione sia su tutti noi. Amen.\nDai salmi del nostro maestro e profeta, Re Davide, che la sua benedizione sia su tutti noi. Amen.",
+      "salmoFine": "Alleluia",
+      "vangelo": "Sia benedetto Colui che viene nel nome del Signore degli eserciti, nostro Signore, nostro Dio, nostro Salvatore e nostro Re, Gesù Cristo, Figlio del Dio Vivente, sia a Lui l’eterna gloria per l’eterno. Amen.",
+      "vangeloSeguente": "Una sacra parte del vangelo secondo il nostro santo maestro {nome} l’evangelista, che la sua benedizione sia su tutti noi. Amen.",
+      "paolina": "Il Poles, dalla {numero, select, 1 {prima lettera} 2 {seconda lettera} other {lettera}} del nostro santo maestro Paolo {nome}, che la sua benedizione sia su tutti noi. Amen.",
+      "paolinaFine": "Che la grazia e la pace di Dio Padre siano con tutti noi. Amen.",
+      "cattolica": "Il Cathilicon, dalla {numero, select, 1 {prima lettera} 2 {seconda lettera} 3 {terza lettera} other {lettera}} del nostro santo maestro {nome}, che la sua benedizione sia con tutti noi. Amen.",
+      "cattolicaFine": "Non amate né il mondo né le cose del mondo, perché il mondo passa con la sua concupiscenza, ma chi fa la volontà di Dio rimane in eterno. Amen.",
+      "atti": "L’Ebraksis, dagli atti dei nostri santi padri apostoli, che la loro santa benedizione sia con tutti noi. Amen.",
+      "attiFine": "Che la Parola del Signore accresca, si moltiplichi e si affermi nella santa Chiesa di Dio. Amen.",
+      "nomi": {
+        "MAT": "Matteo",
+        "MRK": "Marco",
+        "LUK": "Luca",
+        "JHN": "Giovanni",
+        "ROM": "ai Romani",
+        "1CO": "ai Corinzi",
+        "2CO": "ai Corinzi",
+        "GAL": "ai Galati",
+        "EPH": "agli Efesini",
+        "PHP": "ai Filippesi",
+        "COL": "ai Colossesi",
+        "1TH": "ai Tessalonicesi",
+        "2TH": "ai Tessalonicesi",
+        "1TI": "a Timoteo",
+        "2TI": "a Timoteo",
+        "TIT": "a Tito",
+        "PHM": "a Filemone",
+        "HEB": "agli Ebrei",
+        "JAS": "Giacomo",
+        "1PE": "Pietro",
+        "2PE": "Pietro",
+        "1JN": "Giovanni",
+        "2JN": "Giovanni",
+        "3JN": "Giovanni",
+        "JUD": "Giuda"
+      }
     },
     "verifica": {
       "titolo": "Da verificare",
@@ -1181,7 +1220,6 @@
       "schermo": "Tieni acceso lo schermo"
     },
     "nonDisponibili": "Le letture di questo giorno non sono disponibili.",
-    "testoItaliano": "I testi biblici sono in italiano.",
     "fonti": "Testo: La Bibbia di Gerusalemme. Riferimenti: St-Takla.org, confrontati con altre fonti copte.",
     "calendario": {
       "apri": "Leggi le letture di {data}",

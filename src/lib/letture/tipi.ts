@@ -2,6 +2,9 @@
 
 import type { Motivo } from "./chiave";
 
+/** Lingua dei testi biblici: italiano (Bibbia di Gerusalemme) o arabo (Katamares e Van Dyck). */
+export type Lingua = "it" | "ar";
+
 export type TipoLettura = "salmo" | "vangelo" | "paolina" | "cattolica" | "atti";
 
 /** Intervallo di versetti: [capitolo, versetto, capitolo finale, versetto finale]. */
@@ -39,8 +42,6 @@ export interface Brano {
 export interface ParteSalmo {
   /** Numero ebraico, quello stampato nella Bibbia di Gerusalemme. */
   numero: number;
-  /** Numero greco, usato dai libri liturgici copti. */
-  greco: number;
   /** Righe lette, nell'ordine della liturgia. */
   righe: { v: number; testo: string }[];
   /** Versetti di cui si legge solo una parte. */
@@ -48,7 +49,14 @@ export interface ParteSalmo {
 }
 
 export interface Salmo {
+  /** Versetti letti, nell'ordine della liturgia. */
+  rif: Riferimento;
+  /** Numeri greci dei Salmi letti, se diversi da quelli del riferimento. */
+  greci: number[];
+  /** Italiano: il testo riga per riga. Vuoto in arabo. */
   parti: ParteSalmo[];
+  /** Arabo: il testo liturgico del Katamares, tutto di seguito. */
+  testo?: string;
   /** Presente se il taglio non è certo; la nota può essere vuota. */
   dubbio?: { nota: string };
   /** Il taglio è certo, ma il testo liturgico (dal greco) dice qualcosa di diverso. */
@@ -62,6 +70,10 @@ export interface Lettura {
   brano?: Brano;
   /** Solo il riferimento della fonte: il testo non è ricavabile con certezza. */
   soloRif?: Riferimento;
+  /** Salmo: libro del Vangelo che segue, annunciato insieme al Salmo. */
+  annuncia?: string;
+  /** Vangelo: si legge subito dopo il Salmo (nella Settimana Santa ne possono seguire altri). */
+  dopoSalmo?: true;
   /** Riportata soltanto dalla fonte principale. */
   unaFonte?: boolean;
   /**

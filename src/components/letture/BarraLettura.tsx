@@ -24,6 +24,13 @@ type Pannello = "indice" | "testo" | null;
 const arrivata = (el: HTMLElement) =>
   el.getBoundingClientRect().top <= parseFloat(getComputedStyle(el).scrollMarginTop) + 8;
 
+/** Apre le letture chiuse di un'ancora: una sola lettura, o tutte quelle di una sezione. */
+function apriLetture(id: string) {
+  const el = document.getElementById(id);
+  const letture = el?.matches("[data-lettura]") ? [el] : (el?.querySelectorAll("[data-lettura]") ?? []);
+  for (const l of letture) l.querySelector("details")?.setAttribute("open", "");
+}
+
 /**
  * Il segnalibro: mentre si legge resta in fondo allo schermo, a portata di
  * pollice (sopra il dock su telefono). Dice quale lettura si sta seguendo,
@@ -80,6 +87,21 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
     };
   }, [voci, areaId]);
 
+  // --- I collegamenti a una lettura chiusa la aprono (indice, altra serie, tasto indietro) ---
+  useEffect(() => {
+    const clic = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');
+      if (a) apriLetture(a.hash.slice(1));
+    };
+    const indirizzo = () => apriLetture(location.hash.slice(1));
+    document.addEventListener("click", clic);
+    window.addEventListener("hashchange", indirizzo);
+    return () => {
+      document.removeEventListener("click", clic);
+      window.removeEventListener("hashchange", indirizzo);
+    };
+  }, []);
+
   // --- Pannelli: Esc e tocco fuori li chiudono ---
   useEffect(() => {
     if (!pannello) return;
@@ -107,6 +129,7 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
       setPannello(null);
       bersaglio.current = i;
       setCorrente(i);
+      apriLetture(voce.id);
       const ridotto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       el.scrollIntoView({ behavior: ridotto ? "instant" : "smooth", block: "start" });
       // Il fuoco segue la lettura, per tastiera e lettori di schermo.
@@ -271,7 +294,9 @@ function useCorpo() {
 /** Cambia la dimensione tenendo in cima allo schermo le parole che si stavano leggendo. */
 function cambiaCorpo(n: number) {
   const RIGA = 100;
-  const el = [...document.querySelectorAll<HTMLElement>("#letture-testo p, #letture-testo header")]
+  const el = [...document.querySelectorAll<HTMLElement>("#letture-testo p, #letture-testo summary")]
+    // Il testo delle letture chiuse non ha posizione.
+    .filter((x) => x.checkVisibility?.() !== false)
     .filter((x) => x.getBoundingClientRect().top <= RIGA)
     .at(-1);
   const prima = el?.getBoundingClientRect();

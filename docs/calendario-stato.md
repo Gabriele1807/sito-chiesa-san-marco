@@ -134,7 +134,8 @@ Gli id contengono i vecchi nomi (`koiak`, `nasi`) apposta: sono salvati nel DB.
 - Seguire stile e convenzioni della repo; testi utente in `it.json` e `ar.json`.
 - Niente dati liturgici inventati: se un dato non è certo resta vuoto o diventa una regola con TODO.
 - Non leggere siti esterni a runtime. I testi delle letture nella repo sono solo quelli di
-  `src/data/letture/`, presi dal PDF della Bibbia di Gerusalemme su richiesta (dicembre 2026).
+  `src/data/letture/`, presi su richiesta (dicembre 2026): in italiano dal PDF della Bibbia di Gerusalemme, in arabo da
+  Van Dyck e dal Katamares di St. Bishoy (fonti in `docs/letture.md`).
 - Non cambiare numeri dei mesi, chiavi dei giorni né id salvati nel DB; se servono migrazioni, proporle prima di eseguirle.
 - Il calcolo delle date resta indipendente dal database.
 - Alla fine: test, typecheck, lint, e aggiornare `docs/calendario.md` e questo file.

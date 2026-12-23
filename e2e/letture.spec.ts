@@ -25,7 +25,7 @@ test.describe("Letture del giorno", () => {
     test(`${nome}: letture proprie`, async ({ page }) => {
       await page.goto(`/letture?data=${data}`);
       for (const rif of attesi) {
-        await expect(page.locator("[data-lettura] header", { hasText: rif })).toHaveCount(1);
+        await expect(page.locator("[data-lettura] summary", { hasText: rif })).toHaveCount(1);
       }
       await expect(page.locator("main")).toContainText(nome);
       expect(await page.locator("[data-lettura]").count()).toBeGreaterThan(5);
@@ -39,7 +39,7 @@ test.describe("Letture del giorno", () => {
     await page.getByRole("button", { name: "Lettura successiva" }).click();
     await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toMatch(/^liturgia/);
 
-    const testo = page.locator("#liturgia-1 p").nth(1);
+    const testo = page.locator("#liturgia-1 p:not([data-formula])").first();
     const prima = await testo.evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
     await page.locator("[aria-controls=letture-testo-barra]").click();
     await page.locator("#letture-testo-barra button").nth(1).click();
@@ -123,5 +123,81 @@ test.describe("Letture del giorno", () => {
     await page.locator('a[href="#altra-serie"]').click();
     await expect(page.locator("#altra-serie h2")).toBeInViewport();
     await expect(page.locator("#altra-vespri [data-lettura]").first()).toBeVisible();
+  });
+
+  test("ogni lettura si chiude e si apre con la freccia, anche da tastiera", async ({ page }) => {
+    await page.goto("/letture?data=2026-12-22");
+    await page.locator("[aria-labelledby=cookie-banner-title] button").first().click();
+    const letture = page.locator("[data-lettura]");
+    const quante = await letture.count();
+    expect(quante).toBe(9);
+    await expect(page.locator("[data-lettura] > details[open]")).toHaveCount(quante);
+
+    const riga = page.locator("#liturgia-5 > details > summary");
+    const testo = page.locator("#liturgia-5 p[data-formula]");
+    await riga.click();
+    await expect(testo).toBeHidden();
+    await expect(riga).toContainText("Luca 1,1-25");
+    await riga.focus();
+    await page.keyboard.press("Enter");
+    await expect(testo).toBeVisible();
+
+    // L'indice e la barra riaprono la lettura chiusa a cui portano
+    await riga.click();
+    await expect(testo).toBeHidden();
+    await page.locator('nav a[href="#liturgia-5"]').first().click();
+    await expect(testo).toBeVisible();
+    await page.locator("#liturgia-4 > details > summary").click();
+    await page.locator("#liturgia-3").evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+    await expect(page.locator("[aria-controls=letture-indice-barra]")).toContainText("Atti");
+    await page.getByRole("button", { name: "Lettura successiva" }).click();
+    await expect(page.locator("#liturgia-4 p[data-formula]").first()).toBeVisible();
+
+    // Un altro giorno riparte con tutte le letture aperte
+    await riga.click();
+    await page.getByRole("link", { name: "Giorno prima" }).click();
+    await expect(page).toHaveURL(/data=2026-12-21/);
+    await expect(page.locator("[data-lettura] > details:not([open])")).toHaveCount(0);
+  });
+
+  test("le formule aprono e chiudono ogni lettura, compilate per il giorno", async ({ page }) => {
+    await page.goto("/letture?data=2026-12-22");
+    const formule = (id: string) => page.locator(`#${id} p[data-formula]`);
+    await expect(formule("liturgia-1").first()).toContainText("Il Poles, dalla lettera del nostro santo maestro Paolo ai Romani,");
+    await expect(formule("liturgia-1").last()).toHaveText("Che la grazia e la pace di Dio Padre siano con tutti noi. Amen.");
+    await expect(formule("liturgia-2").first()).toContainText("Il Cathilicon, dalla lettera del nostro santo maestro Giacomo,");
+    await expect(formule("liturgia-3").first()).toContainText("L’Ebraksis");
+    await expect(formule("liturgia-4").first()).toContainText("santo maestro Luca l’evangelista");
+    await expect(formule("liturgia-4").last()).toHaveText("Alleluia");
+    await expect(formule("liturgia-5")).toHaveCount(1);
+    await expect(formule("liturgia-5")).toContainText("Sia benedetto Colui che viene");
+    // Venerdì Santo: ogni Vangelo dopo il primo annuncia il suo evangelista
+    await page.goto("/letture?data=2027-04-30");
+    await expect(page.locator("#ora3 p[data-formula]", { hasText: "santo maestro Giovanni l’evangelista" })).toHaveCount(1);
+  });
+
+  test("in arabo testi, formule e riferimenti sono arabi e da destra a sinistra", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "locale", value: "ar", url: baseURL! }]);
+    await page.goto("/letture?data=2026-12-22");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    const vangelo = page.locator("#liturgia-5");
+    await expect(vangelo.locator("summary").first()).toContainText("لوقا");
+    await expect(vangelo.locator("p[data-formula]")).toContainText("مبارك الآتي باسم الرب");
+    const testo = vangelo.locator("p:not([data-formula])").first();
+    await expect(testo).toContainText("كَثِيرُونَ");
+    expect(await testo.evaluate((e) => getComputedStyle(e).direction)).toBe("rtl");
+    await expect(page.locator("#letture-testo [lang=it]")).toHaveCount(0);
+    // Nessuna parola italiana nelle letture
+    expect(await page.locator("#letture-testo").innerText()).not.toMatch(/[a-z]{3,}/i);
+    // La freccia sta all'inizio opposto del titolo, cioè a sinistra
+    const riga = vangelo.locator("summary").first();
+    const [freccia, titolo] = await Promise.all([
+      riga.locator("svg").evaluate((e) => e.getBoundingClientRect().left),
+      riga.locator("h3").evaluate((e) => e.getBoundingClientRect().left),
+    ]);
+    expect(freccia).toBeLessThan(titolo);
+
+    await page.goto("/calendario?data=2026-12-22");
+    await expect(page.locator('a[href="/letture?data=2026-12-22#liturgia-5"]')).toContainText("لوقا");
   });
 });

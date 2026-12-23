@@ -1,6 +1,6 @@
 /** Lettura e scrittura dei riferimenti biblici. Funzioni pure. */
 
-import type { Intervallo, Lettura, Riferimento, Salmo } from "./tipi";
+import type { Intervallo, Lettura, ParteSalmo, Riferimento } from "./tipi";
 
 /**
  * "MAT 24:42-24:47,25:1-25:5" (dati), "PSA 73:23-24;73:28" o
@@ -34,6 +34,12 @@ export function salmoGreco(ebraico: number, primoVersetto: number): number {
   return ebraico - 1;
 }
 
+/** Numeri greci dei Salmi di un riferimento, solo dove differiscono da quelli ebraici. */
+export function numeriGreci(rif: Riferimento): number[] {
+  const greci = rif.intervalli.flatMap(([n, v]) => (salmoGreco(n, v) === n ? [] : [salmoGreco(n, v)]));
+  return [...new Set(greci)];
+}
+
 /** Segni di punteggiatura dei riferimenti: «24,42-47» in italiano, «24: 42-47» in arabo. */
 function segni(locale: string) {
   // In una riga araba «14:3-9» verrebbe mostrato «9-14:3»: ogni gruppo di numeri
@@ -65,9 +71,9 @@ export function numeriRiferimento(rif: Riferimento, locale: string): string {
 }
 
 /** Riferimento di un Salmo: i versetti nell'ordine in cui si leggono. */
-export function riferimentoSalmo(salmo: Salmo): Riferimento {
+export function riferimentoSalmo(parti: ParteSalmo[]): Riferimento {
   const intervalli: Intervallo[] = [];
-  for (const { numero, righe } of salmo.parti) {
+  for (const { numero, righe } of parti) {
     for (const { v } of righe) {
       const ultimo = intervalli.at(-1);
       if (ultimo && ultimo[0] === numero && (v === ultimo[3] || v === ultimo[3] + 1)) ultimo[3] = v;
@@ -79,6 +85,5 @@ export function riferimentoSalmo(salmo: Salmo): Riferimento {
 
 /** Riferimento di una lettura, qualunque sia il suo contenuto. */
 export function riferimentoLettura(lettura: Lettura): Riferimento {
-  if (lettura.salmo) return riferimentoSalmo(lettura.salmo);
-  return (lettura.brano?.rif ?? lettura.soloRif)!;
+  return (lettura.salmo?.rif ?? lettura.brano?.rif ?? lettura.soloRif)!;
 }

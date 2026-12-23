@@ -61,7 +61,7 @@ export default function MobileDock() {
   return (
     <nav
       aria-label={tSidebar("navigazione")}
-      className="binding fixed right-0 bottom-0 left-0 z-40 border-t border-gilt/30 pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="binding fixed right-0 bottom-0 left-0 z-40 border-t border-gilt/30 pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
     >
       {/* Altezza esatta (--dock-bottom-height, bordo incluso): il drawer e il
           padding del contenuto la usano per finire proprio sopra il dock. */}

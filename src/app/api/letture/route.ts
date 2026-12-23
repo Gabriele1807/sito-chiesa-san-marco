@@ -1,5 +1,5 @@
 /**
- * API pubblica: GET /api/letture?data=AAAA-MM-GG
+ * API pubblica: GET /api/letture?data=AAAA-MM-GG&lingua=it|ar
  *
  * Indice delle letture di un giorno (solo riferimenti, nessun testo): serve
  * alla pagina del calendario, che cambia giorno nel browser. Dati salvati nel
@@ -16,7 +16,9 @@ import { CALENDARIO_SECTION_ID } from "@/lib/mongo/calendario";
 import { getSectionAccess } from "@/lib/section-access";
 
 export async function GET(request: Request) {
-  const data = parseDateParam(new URL(request.url).searchParams.get("data") ?? undefined);
+  const { searchParams } = new URL(request.url);
+  const data = parseDateParam(searchParams.get("data") ?? undefined);
+  const lingua = searchParams.get("lingua") === "ar" ? "ar" : "it";
   if (!data) return NextResponse.json({ error: "Data non valida" }, { status: 400 });
 
   // Stessa visibilità della pagina (in caso di errore: accesso consentito).
@@ -29,7 +31,7 @@ export async function GET(request: Request) {
   }
 
   const [y, m, d] = data.split("-").map(Number);
-  const giorno = letturePerGiorno(gregorianToJdn(y, m, d));
+  const giorno = letturePerGiorno(gregorianToJdn(y, m, d), lingua);
   return NextResponse.json(
     { voci: giorno ? indiceLetture(giorno.sezioni) : [], dueSerie: Boolean(giorno?.alternativa) },
     // La risposta dipende dal ruolo (visibilità): cache solo nel browser.

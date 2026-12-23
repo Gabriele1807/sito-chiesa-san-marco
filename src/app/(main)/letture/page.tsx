@@ -60,7 +60,7 @@ export default async function LetturePage({ searchParams }: Props) {
 
   const { oggi, richiesto, jdn } = giornoRichiesto(params.data);
   const info = resolveLiturgicalDay(jdn, config);
-  const giorno = letturePerGiorno(jdn);
+  const giorno = letturePerGiorno(jdn, locale === "ar" ? "ar" : "it");
   const domani = letturePerGiorno(jdn + 1);
   const data = (j: number, conGiorno = true) => formatGregorian(jdnToGregorian(j), locale, conGiorno);
   const href = (j: number) => (j === oggi ? "/letture" : `/letture?data=${isoKeyOfJdn(j)}`);
@@ -125,7 +125,6 @@ export default async function LetturePage({ searchParams }: Props) {
               {titoli.join(" · ")}
             </p>
           )}
-          {locale === "ar" && <p className="text-foreground/70 mt-2 text-sm">{t("testoItaliano")}</p>}
         </div>
 
         <nav
@@ -196,7 +195,8 @@ export default async function LetturePage({ searchParams }: Props) {
               </ol>
             </nav>
 
-            <div id="letture-testo">
+            {/* `key`: cambiando giorno le letture chiuse tornano aperte. */}
+            <div id="letture-testo" key={jdn}>
               {giorno.sezioni.map((s) => (
                 <SezioneLetture key={s.id} sezione={s} quando={quando(s.nome)} />
               ))}
@@ -212,6 +212,7 @@ export default async function LetturePage({ searchParams }: Props) {
             </div>
             {giorno.alternativa && (
               <section
+                key={`altra-${jdn}`}
                 id="altra-serie"
                 aria-labelledby="altra-serie-t"
                 className="border-border mt-14 scroll-mt-20 border-t pt-6"

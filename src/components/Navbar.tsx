@@ -69,7 +69,7 @@ export default function Navbar({ locale }: Props) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-foreground/12 bg-background transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+      className={`fixed top-0 left-0 right-0 z-50 print:hidden border-b border-foreground/12 bg-background transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3 pointer-events-none"
       } ${isAtTop ? "" : "shadow-[0_6px_18px_-14px_rgba(26,21,18,0.45)]"}`}
     >

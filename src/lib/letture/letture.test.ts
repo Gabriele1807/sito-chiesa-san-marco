@@ -1,4 +1,7 @@
 import testo from "@/data/letture/nuovo-testamento.json";
+import testoAr from "@/data/letture/nuovo-testamento-ar.json";
+import salmiAr from "@/data/letture/salmi-ar.json";
+import salmi from "@/data/letture/salmi.json";
 import { describe, expect, it } from "vitest";
 import giorni from "@/data/letture/giorni.json";
 import { gregorianToJdn } from "../calendario/jdn";
@@ -156,7 +159,7 @@ describe("versioni discordanti", () => {
   it("il riferimento dell'altro Salmo ha i numeri dei versetti mostrati", () => {
     const altri = letture.flatMap((l) => (l.altra?.salmo ? [l.altra] : []));
     expect(altri.length).toBeGreaterThan(0);
-    for (const { rif, salmo } of altri) expect(rif).toEqual(riferimentoSalmo(salmo!));
+    for (const { rif, salmo } of altri) expect(rif).toEqual(riferimentoSalmo(salmo!.parti));
   });
 
   it("le profezie hanno solo riferimenti di Daniele e dei Re che esistono", () => {
@@ -213,5 +216,59 @@ describe("versioni discordanti", () => {
     const conNota = letture.filter((l) => l.salmo?.nota && !l.altra && !l.salmo.dubbio);
     expect(conNota.length).toBeGreaterThan(0);
     for (const l of conNota) expect(daVerificare(l)).toBe(false);
+  });
+});
+
+describe("letture in arabo", () => {
+  const da = gregorianToJdn(2024, 1, 1);
+  const date = Array.from({ length: 366 * 12 }, (_, i) => da + i);
+
+  it("hanno lo stesso ordine e gli stessi libri dell'italiano, con testo arabo ovunque", () => {
+    const errori: string[] = [];
+    for (const j of date) {
+      const [it_, ar] = [letturePerGiorno(j)!, letturePerGiorno(j, "ar")!];
+      const tutte = (g: typeof ar) =>
+        [...g.sezioni, ...(g.alternativa?.sezioni ?? [])].flatMap((s) => s.letture);
+      const forma = (g: typeof ar) =>
+        tutte(g).map((l) => `${l.id} ${l.tipo} ${riferimentoLettura(l).libro} ${l.annuncia ?? ""}`);
+      if (forma(it_).join() !== forma(ar).join()) errori.push(`${ar.chiave} forma`);
+      for (const l of tutte(ar)) {
+        const righe = l.salmo ? [l.salmo.testo!] : (l.brano?.versetti.map((v) => v.testo) ?? []);
+        const arabo = righe.length > 0 && righe.every((r) => /\p{Script=Arabic}/u.test(r) && !/[A-Za-z\d]/.test(r));
+        if (!arabo && !l.soloRif) errori.push(`${ar.chiave} ${l.id}`);
+        if (l.brano?.note.length || l.salmo?.nota || l.salmo?.dubbio) errori.push(`${ar.chiave} ${l.id} nota`);
+        // Il riferimento finisce davvero all'ultimo versetto mostrato
+        const fine = l.brano?.versetti.at(-1);
+        const [, , c, v] = l.brano?.rif.intervalli.at(-1) ?? [];
+        if (fine && (fine.c !== c || fine.v !== v)) errori.push(`${ar.chiave} ${l.id} fine`);
+        if (l.altra && JSON.stringify(l.altra.rif) === JSON.stringify(riferimentoLettura(l)))
+          errori.push(`${ar.chiave} ${l.id} versioni uguali`);
+      }
+    }
+    expect([...new Set(errori)]).toEqual([]);
+  });
+
+  it("ogni taglio dei Salmi ha il testo arabo, dello stesso Salmo dell'italiano", () => {
+    const it_ = salmi as unknown as Record<string, { p: { n: number }[] }>;
+    const ar = salmiAr as unknown as Record<string, [string, string]>;
+    // Tutti e soli i tagli usati nei giorni
+    const usati = new Set(JSON.stringify(giorni).match(/(?<="s":")u\d+/g));
+    expect(Object.keys(ar).sort()).toEqual([...usati].sort());
+    for (const [id, [rif]] of Object.entries(ar)) {
+      const numeri = new Set(leggiRiferimento(rif).intervalli.map(([n]) => n));
+      expect([id, ...numeri]).toEqual([id, ...new Set(it_[id].p.map((p) => p.n))]);
+    }
+  });
+
+  it("numera i versetti come la Van Dyck, non come il PDF italiano", () => {
+    // Salmo 51: il PDF conta il titolo come versetti 1 e 2
+    const lettura = (lingua: "it" | "ar") =>
+      date.flatMap((j) => letturePerGiorno(j, lingua)!.sezioni.flatMap((s) => s.letture));
+    const cinquantuno = (l: Lettura) => l.salmo?.rif.intervalli[0][0] === 51;
+    const [a, b] = [lettura("it").find(cinquantuno)!, lettura("ar").find(cinquantuno)!];
+    expect(a.salmo!.rif.intervalli[0][1] - b.salmo!.rif.intervalli[0][1]).toBe(2);
+    const libri = testoAr as unknown as Record<string, Record<string, [number, string][]>>;
+    expect(libri.ACT["2"].at(-1)![0]).toBe(47);
+    expect(libri["3JN"]["1"].at(-1)![0]).toBe(14);
   });
 });
