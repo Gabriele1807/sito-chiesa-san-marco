@@ -101,16 +101,27 @@ test.describe("Letture del giorno", () => {
       const domani = new Date(Date.now() + 24 * 3600_000);
       await page.clock.install({ time: domani });
       let data = new Date().toUTCString();
-      await page.route("**/api/letture?*", (route) => route.fulfill({ status: 200, headers: { date: data } }));
+      let richieste = 0;
+      await page.route("**/api/letture?*", (route) => {
+        richieste++;
+        return route.fulfill({ status: 200, headers: { date: data } });
+      });
       await page.goto("/letture");
       const titolo = await page.title();
       const avviso = page.getByRole("button", { name: bottone });
-      const provata = () => page.waitForRequest(/api\/letture/);
+      // Il timer parte solo a pagina attiva: si avanza finché non chiede conferma al server
+      const avanza = async (ms: number) => {
+        const prima = richieste;
+        await expect(async () => {
+          await page.clock.runFor(ms);
+          expect(richieste).toBeGreaterThan(prima);
+        }).toPass({ timeout: 10_000 });
+      };
       // Orologio del dispositivo avanti di un giorno: il server dice che non è vero
-      await Promise.all([provata(), page.clock.runFor(61_000)]);
+      await avanza(61_000);
       await expect(avviso).toHaveCount(0);
       data = domani.toUTCString();
-      await Promise.all([provata(), page.clock.runFor(16 * 60_000)]);
+      await avanza(16 * 60_000);
       await expect(avviso).toBeVisible();
       expect(await page.title()).toBe(titolo);
     });
