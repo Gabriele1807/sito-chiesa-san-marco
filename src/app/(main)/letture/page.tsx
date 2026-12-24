@@ -121,7 +121,7 @@ export default async function LetturePage({ searchParams }: Props) {
   // Ai limiti del calendario (anni 1 e 9999) il giorno accanto non ha un indirizzo valido.
   const esiste = (j: number) => Boolean(parseDateParam(isoKeyOfJdn(j)));
   const freccia =
-    "text-foreground/80 hover:bg-surface-2 hover:text-foreground inline-flex min-h-11 items-center gap-1.5 px-2 text-[0.9375rem] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold";
+    "text-foreground hover:bg-surface-2 hover:text-foreground inline-flex min-h-11 items-center gap-1.5 px-2 text-base focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold";
 
   return (
     <SectionVisibilityGate
@@ -135,15 +135,15 @@ export default async function LetturePage({ searchParams }: Props) {
       <div className="mx-auto max-w-3xl">
         <SectionHeading as="h1" title={t("titolo")} rubric={t("rubrica")} />
 
-        <div className="pt-6">
-          <p className="font-display text-foreground text-[1.625rem] leading-tight font-medium first-letter:uppercase sm:text-[2rem]">
+        <div className="pt-6 text-center">
+          <p className="font-display text-foreground text-[1.625rem] leading-tight first-letter:uppercase rtl:leading-normal sm:text-[1.75rem]">
             {data(jdn)}
           </p>
-          <p className="text-foreground/75 mt-1">
+          <p className="text-muted mt-1">
             {formatCoptic(info.coptic, locale, tCal("annoMartiri"))}
           </p>
           {titoli.length > 0 && (
-            <p className={`mt-1 ${feste.length ? "text-accent font-medium" : "text-foreground/75"}`}>
+            <p className={`mt-1 ${feste.length ? "text-accent font-medium" : "text-muted"}`}>
               {titoli.join(separatore(locale))}
             </p>
           )}
@@ -191,7 +191,7 @@ export default async function LetturePage({ searchParams }: Props) {
             {giorno.alternativa && (
               <div className="border-border mt-6 border-b pb-5">
                 <p className="rubric">{t("verifica.titolo")}</p>
-                <p className="text-foreground/80 mt-1 max-w-[60ch] text-[0.9375rem] leading-relaxed">
+                <p className="text-foreground mt-1 max-w-[60ch] text-base leading-relaxed">
                   {t("verifica.giorno")}. {t(`motivi.${giorno.alternativa.motivo}`)}{" "}
                   <a href="#altra-serie" className="btn-link">
                     {t("verifica.giornoVai")}
@@ -206,10 +206,10 @@ export default async function LetturePage({ searchParams }: Props) {
                   <li key={v.id}>
                     <a
                       href={`#${v.id}`}
-                      className="text-foreground hover:text-accent flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
+                      className="text-foreground hover:text-accent flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 py-2.5 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold"
                     >
                       <span className="font-medium">{v.nome}</span>
-                      <span className="text-foreground/75 text-[0.9375rem]">
+                      <span className="text-muted text-base">
                         <bdi>{v.riferimento}</bdi>
                         {v.daVerificare && <span className="text-accent">{sep + t("verificaBreve")}</span>}
                       </span>
@@ -227,7 +227,7 @@ export default async function LetturePage({ searchParams }: Props) {
               ))}
 
               {vespriDomani && esiste(jdn + 1) && (
-                <p className="border-border text-foreground/80 mt-12 border-t pt-5 text-[0.9375rem]">
+                <p className="border-border text-foreground mt-12 border-t pt-5 text-base">
                   {t("vespriStasera")}{" "}
                   <Link href={`${href(jdn + 1)}#vespri`} className="btn-link">
                     {t("vespriVai", { data: data(jdn + 1) })}
@@ -251,7 +251,7 @@ export default async function LetturePage({ searchParams }: Props) {
                   </h2>
                   <p className="rubric">{t("verifica.titolo")}</p>
                 </div>
-                <p className="text-foreground/75 mt-1 text-[0.9375rem]">
+                <p className="text-muted mt-1 text-base">
                   {t("verifica.altraSerieSpiega")}
                 </p>
                 {giorno.alternativa.sezioni.map((s) => (
@@ -260,7 +260,7 @@ export default async function LetturePage({ searchParams }: Props) {
               </section>
             )}
             </div>
-            <p className="text-foreground/70 mt-10 text-sm">{t("fonti")}</p>
+            <p className="text-muted mt-10 text-sm">{t("fonti")}</p>
             {/* `key`: a ogni giorno la barra riparte e apre la lettura indicata dall'indirizzo. */}
             <BarraLettura
               key={jdn}

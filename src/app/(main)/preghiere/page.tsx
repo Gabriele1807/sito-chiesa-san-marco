@@ -44,12 +44,12 @@ export default async function PreghierePage() {
 
       <section className="space-y-5">
         <h2 className="sr-only">{t("sezionePreghiereTitolo")}</h2>
-        <div className="divide-y divide-foreground/10 border-y border-foreground/15">
+        <div className="divide-y divide-border border-y border-border">
           {preghiere.map((preghiera) => {
             return (
             <article
               key={preghiera.id}
-              className="py-5 sm:px-2"
+              className="py-5"
             >
               <div className="flex items-start gap-3 sm:gap-4">
                 <CopticCross className="mt-1.5 h-4 w-4 shrink-0 text-accent" />
@@ -57,14 +57,12 @@ export default async function PreghierePage() {
                   {/* Su telefono il pulsante PDF va sotto al titolo: affiancato lo schiacciava in una colonna di poche lettere. */}
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
                     <div className="min-w-0">
-                      <span className="rubric text-sm">
-                        {localizeCategoria(preghiera.categoria)}
-                      </span>
-                      <h3 className="mt-0.5 font-display text-[1.375rem] leading-snug text-foreground">
+                      <h3 className="font-display text-[1.375rem] leading-snug text-foreground rtl:leading-normal">
                         {preghiera.titolo}
                       </h3>
+                      <p className="rubric">{localizeCategoria(preghiera.categoria)}</p>
                       {preghiera.descrizione ? (
-                        <p className="mt-1 text-[0.9375rem] text-foreground/65">{preghiera.descrizione}</p>
+                        <p className="mt-1 text-base text-muted">{preghiera.descrizione}</p>
                       ) : null}
                     </div>
 

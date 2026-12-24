@@ -33,12 +33,12 @@ export default function ComingSoonPage({ title, description, children }: ComingS
           <h1 className="font-display text-3xl sm:text-4xl text-foreground">
             {title}
           </h1>
-          <p className="text-foreground/60 text-lg max-w-md mx-auto">
+          <p className="text-muted text-lg max-w-md mx-auto">
             {description || t("comingSoonDescription")}
           </p>
         </div>
 
-        <div className="flex items-center justify-center gap-2 text-sm text-foreground/60 pt-4">
+        <div className="flex items-center justify-center gap-2 text-sm text-muted pt-4">
           <Lock className="w-4 h-4" />
           <span>{t("adminOnly")}</span>
         </div>

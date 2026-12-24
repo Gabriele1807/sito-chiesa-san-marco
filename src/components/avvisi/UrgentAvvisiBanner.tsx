@@ -61,12 +61,12 @@ export default function UrgentAvvisiBanner({ avvisi }: { avvisi: UrgentAvviso[] 
         <div
           key={avviso.key}
           role="alert"
-          className="border-danger/30 bg-danger/[0.07] flex items-start gap-3 rounded-[2px] border px-4 py-3 text-sm"
+          className="border-danger/30 bg-danger/[0.07] flex items-start gap-3 rounded-command border px-4 py-3 text-sm"
         >
           <AlertTriangle className="text-danger mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <div className="min-w-0 flex-1">
             <p className="font-display text-foreground text-lg leading-snug">{avviso.titolo}</p>
-            <p className="text-foreground/75 line-clamp-3 whitespace-pre-line">
+            <p className="text-muted line-clamp-3 whitespace-pre-line">
               {avviso.messaggio}
             </p>
             {avviso.link && (
@@ -81,7 +81,7 @@ export default function UrgentAvvisiBanner({ avvisi }: { avvisi: UrgentAvviso[] 
           <button
             type="button"
             onClick={() => dismiss(avviso.key)}
-            className="text-foreground/60 hover:bg-danger/10 hover:text-foreground focus-visible:ring-gold -me-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="text-muted hover:bg-danger/10 hover:text-foreground -me-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors"
             aria-label={t("chiudi")}
           >
             <X className="h-4 w-4" />

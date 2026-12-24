@@ -101,7 +101,7 @@ export default function YouTubeLiveSection({
         href={YOUTUBE_CHANNEL_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-primary min-h-11 gap-2 px-3 text-center leading-tight"
+        className="btn-secondary min-h-11 gap-2 px-3 text-center leading-tight"
       >
         <Bell className="h-4 w-4" aria-hidden />
         {t("youtubeIscriviti")}
@@ -120,11 +120,11 @@ export default function YouTubeLiveSection({
 
   return (
     <section aria-labelledby="youtube-title" className="@container">
-      <div className="max-w-full min-w-0 border-t border-foreground/15 pt-8">
+      <div className="max-w-full min-w-0 border-t border-border pt-8">
         <div className="grid gap-7 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] @4xl:gap-12">
           {/* Video: anteprima, il lettore parte al tocco */}
           <div className="min-w-0 @4xl:order-2">
-            <figure className="border border-foreground/15 bg-surface p-2">
+            <figure className="border border-border p-2">
               <div className="relative aspect-video overflow-hidden bg-foreground">
                 {video && !allowed ? (
                   // Anteprime e lettore sono di YouTube/Google: nessuna richiesta prima del consenso.
@@ -149,7 +149,7 @@ export default function YouTubeLiveSection({
                   <button
                     type="button"
                     onClick={() => setPlayingId(video.id)}
-                    className="group absolute inset-0 h-full w-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold"
+                    className="group absolute inset-0 h-full w-full focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-gold"
                     aria-label={`${t("youtubePlay")}: ${video.title}`}
                   >
                     {thumbnail && (
@@ -165,8 +165,8 @@ export default function YouTubeLiveSection({
                       <Play className="h-7 w-7 translate-x-0.5 fill-white text-white" aria-hidden />
                     </span>
                     {isLive && (
-                      <span className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-[2px] bg-accent px-2.5 py-1 text-xs font-semibold text-white">
-                        <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
+                      <span className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-command bg-accent px-2.5 py-1 text-xs font-semibold text-on-accent">
+                        <span className="h-2 w-2 animate-pulse rounded-full bg-on-accent" />
                         {t("youtubeLiveOra")}
                       </span>
                     )}
@@ -176,10 +176,10 @@ export default function YouTubeLiveSection({
                     href={YOUTUBE_CHANNEL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface-alt px-6 text-center transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold"
+                    className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface-alt px-6 text-center transition-colors hover:bg-surface-2 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-gold"
                   >
                     <Youtube className="h-9 w-9 text-accent" aria-hidden />
-                    <span className="text-[0.9375rem] font-medium text-foreground underline decoration-foreground/30 underline-offset-4">
+                    <span className="text-base text-foreground underline underline-offset-4 hover:decoration-2">
                       {t("youtubeVaiAlCanale")}
                     </span>
                   </a>
@@ -194,7 +194,7 @@ export default function YouTubeLiveSection({
                   <p className="font-display mt-0.5 line-clamp-2 text-lg leading-snug text-foreground" dir="auto">
                     {video.title}
                   </p>
-                  {published && <p className="mt-0.5 text-sm text-foreground/60">{published}</p>}
+                  {published && <p className="mt-0.5 text-sm text-muted">{published}</p>}
                 </figcaption>
               )}
             </figure>
@@ -205,19 +205,19 @@ export default function YouTubeLiveSection({
             <div>
               <h2
                 id="youtube-title"
-                className="font-display flex items-center gap-3 text-[1.625rem] leading-tight font-medium text-foreground sm:text-[2rem]"
+                className="section-title flex items-center gap-3"
               >
                 <Youtube className="h-7 w-7 shrink-0 text-accent" aria-hidden />
                 {t("youtubeSezione")}
               </h2>
-              <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-foreground/80">
+              <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-foreground">
                 {t("youtubeDesc")}
               </p>
-              <p className="mt-2 max-w-[60ch] text-[0.9375rem] leading-relaxed text-foreground/60">{t("youtubeStreaming")}</p>
+              <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-muted">{t("youtubeStreaming")}</p>
             </div>
 
             {data && (
-              <div className="flex items-center gap-3 border-y border-foreground/10 py-3">
+              <div className="flex items-center gap-3 border-y border-border py-3">
                 {data.channel.thumbnail && allowed ? (
                   <img
                     src={data.channel.thumbnail}
@@ -226,13 +226,13 @@ export default function YouTubeLiveSection({
                     className="h-11 w-11 shrink-0 rounded-full"
                   />
                 ) : (
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-foreground/15">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border">
                     <Youtube className="h-5 w-5 text-accent" aria-hidden />
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[0.9375rem] font-medium text-foreground">{data.channel.title}</p>
-                  <p className="truncate text-sm text-foreground/60">
+                  <p className="truncate text-base font-medium text-foreground">{data.channel.title}</p>
+                  <p className="truncate text-sm text-muted">
                     {t("youtubeIscrittiCount", {
                       count: formatNumber(data.channel.subscriberCount),
                     })}

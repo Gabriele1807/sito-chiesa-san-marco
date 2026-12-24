@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { separatore } from "@/lib/cifre";
+import { Filetto } from "@/components/ornament/Ornament";
 import type { Sezione } from "@/lib/letture/tipi";
 import TestoLettura, { useNomeRiferimento } from "./TestoLettura";
 
@@ -20,21 +21,21 @@ export default function SezioneLetture({
   const Titolo = livello === 2 ? "h2" : "h3";
   return (
     <section id={sezione.id} aria-labelledby={`${sezione.id}-t`} className="scroll-mt-20 pt-10">
-      <div className="text-border rule-double" aria-hidden />
+      <Filetto />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-5">
         <Titolo
           id={`${sezione.id}-t`}
-          className="font-display text-foreground text-[1.625rem] leading-tight font-medium sm:text-[2rem]"
+          className="section-title"
         >
           {t(`sezioni.${sezione.nome}`)}
         </Titolo>
         {sezione.vigiliaDi && <p className="rubric">{t(`vigilie.${sezione.vigiliaDi}`)}</p>}
       </div>
       {(quando || sezione.vigiliaDi) && (
-        <p className="text-foreground/75 mt-1 text-[0.9375rem]">{quando ?? t("vigiliaSpiega")}</p>
+        <p className="text-muted mt-1 text-base">{quando ?? t("vigiliaSpiega")}</p>
       )}
       {sezione.profezie.length > 0 && (
-        <div className="mt-4 max-w-[60ch] text-[0.9375rem] leading-relaxed">
+        <div className="mt-4 max-w-[60ch] text-base leading-relaxed">
           <p className="text-foreground">
             {sezione.nome !== "profezie" && <span className="rubric me-2">{t("profezie")}</span>}
             {sezione.profezie.map((rif, i) => (
@@ -44,9 +45,9 @@ export default function SezioneLetture({
               </span>
             ))}
           </p>
-          <p className="text-foreground/70 mt-1 text-sm">{t("profezieSpiega")}</p>
+          <p className="text-muted mt-1 text-sm">{t("profezieSpiega")}</p>
           {(sezione.profezieAltre || sezione.profezieUnaFonte) && (
-            <p className="text-foreground/80 mt-2">
+            <p className="text-foreground mt-2">
               <span className="rubric me-2">{t("verifica.titolo")}</span>
               {sezione.profezieUnaFonte && t("verifica.unaFonte")}
               {sezione.profezieAltre && (

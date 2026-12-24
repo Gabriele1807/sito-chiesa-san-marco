@@ -41,7 +41,7 @@ export default function InstallAppButton({ className }: { className?: string }) 
           onClick={() => setShowIos(false)}
         >
           <div
-            className="border-border bg-surface w-full max-w-md rounded-[2px] border p-5 text-start shadow-xl"
+            className="border-control bg-background w-full max-w-md rounded-command border p-5 text-start"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-start justify-between gap-3">
@@ -51,7 +51,7 @@ export default function InstallAppButton({ className }: { className?: string }) 
               <button
                 type="button"
                 onClick={() => setShowIos(false)}
-                className="text-foreground/60 hover:text-foreground rounded-full p-1"
+                className="text-muted hover:text-foreground rounded-full p-1"
                 aria-label={t("installClose")}
               >
                 <X className="h-4 w-4" />

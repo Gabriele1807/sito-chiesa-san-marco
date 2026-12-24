@@ -55,7 +55,7 @@ export default async function TestoSacroDetailPage({ params }: Props) {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <BookOpen className="h-16 w-16 text-foreground/25" aria-hidden />
+              <BookOpen className="h-16 w-16 text-muted" aria-hidden />
             )}
           </div>
 
@@ -63,15 +63,15 @@ export default async function TestoSacroDetailPage({ params }: Props) {
           <div className="flex-1 space-y-4">
             <div>
               <span className="rubric">{testo.tipo}</span>
-              <h1 className="font-display text-foreground mt-1 text-4xl leading-tight font-medium">{testo.titolo}</h1>
+              <h1 className="font-display text-foreground mt-1 text-[2rem] leading-[1.15] rtl:leading-[1.5] sm:text-[2.625rem]">{testo.titolo}</h1>
             </div>
 
-            <div className="flex items-center gap-2 text-foreground/70">
+            <div className="flex items-center gap-2 text-muted">
               <User className="text-accent h-4 w-4" aria-hidden />
               <span className="text-sm">{t("autore")}: {testo.autore}</span>
             </div>
 
-            <p className="text-foreground/70 leading-relaxed">{testo.descrizione}</p>
+            <p className="text-muted leading-relaxed">{testo.descrizione}</p>
 
             <div className="flex flex-wrap gap-3 pt-2">
               {testo.urlPDF && (
@@ -106,9 +106,9 @@ export default async function TestoSacroDetailPage({ params }: Props) {
         <section className="page-panel overflow-hidden">
           <div className="border-border bg-surface-alt flex items-center gap-2 border-b px-5 py-3">
             <FileText className="text-accent h-4 w-4" aria-hidden />
-            <span className="text-foreground/70 text-sm">PDF</span>
+            <span className="text-muted text-sm">PDF</span>
           </div>
-          <div className="aspect-[3/4] max-h-[700px]">
+          <div className="aspect-[3/4] max-h-[700px] w-full">
             {/* Il visualizzatore è di Google Drive: si carica solo con il consenso. */}
             <ConsentGate
               service="Google Drive"
@@ -128,7 +128,7 @@ export default async function TestoSacroDetailPage({ params }: Props) {
       {/* Related icons */}
       {iconeCorrelate.length > 0 && (
         <section>
-          <h2 className="font-display text-foreground mb-4 text-2xl font-medium">{t("iconeCorrelate")}</h2>
+          <h2 className="section-title mb-4">{t("iconeCorrelate")}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {iconeCorrelate.map((icona) => (
               <RelatedResourceCard

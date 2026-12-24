@@ -25,8 +25,8 @@ export default async function LibreriaPage() {
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {testi.map((testo, index) => (
-          <Link key={testo.id} href={`/libreria/${testo.slug}`} className="group animate-fade-in-up block rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" style={{ animationDelay: `${index * 60}ms` }}>
-            <div className="card-hover bg-surface rounded-[2px] overflow-hidden border border-border/70 h-full flex flex-col">
+          <Link key={testo.id} href={`/libreria/${testo.slug}`} className="group animate-fade-in-up block rounded-command" style={{ animationDelay: `${index * 60}ms` }}>
+            <div className="card-hover bg-surface rounded-command overflow-hidden border border-border h-full flex flex-col">
               <div className="h-44 bg-surface-alt flex items-center justify-center overflow-hidden">
                 {testo.copertina ? (
                   <img
@@ -35,23 +35,23 @@ export default async function LibreriaPage() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <BookOpen className="w-12 h-12 text-primary/30" />
+                  <BookOpen className="w-12 h-12 text-muted" />
                 )}
               </div>
               <div className="p-5 flex-1 flex flex-col">
                 <span className="badge-tag self-start">
                   {testo.tipo}
                 </span>
-                <h3 className="font-display text-lg text-foreground mt-1 group-hover:text-gold transition-colors">
+                <h3 className="font-display text-lg text-foreground mt-1 group-hover:text-accent transition-colors">
                   {testo.titolo}
                 </h3>
-                <p className="text-sm text-foreground/60 mt-1">{testo.autore}</p>
-                <p className="text-sm text-foreground/70 mt-2 line-clamp-3 flex-1">
+                <p className="text-sm text-muted mt-1">{testo.autore}</p>
+                <p className="text-sm text-muted mt-2 line-clamp-3 flex-1">
                   {testo.descrizione}
                 </p>
-                <div className="flex items-center gap-1 text-foreground/60 font-medium text-sm mt-3 group-hover:text-gold transition-colors">
+                <div className="flex items-center gap-1 text-muted font-medium text-sm mt-3 group-hover:text-accent transition-colors">
                   {t("leggiOnline")}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
                 </div>
               </div>
             </div>

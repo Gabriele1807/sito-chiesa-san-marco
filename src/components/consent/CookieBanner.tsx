@@ -51,7 +51,7 @@ export default function CookieBanner() {
       aria-modal="false"
       aria-labelledby="cookie-banner-title"
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-[2px] border border-border bg-surface p-4 text-foreground shadow-2xl sm:bottom-5 sm:p-5"
+      className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-command border border-control bg-background p-4 text-foreground sm:bottom-5 sm:p-5"
     >
       <div className="flex items-start gap-3">
         <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
@@ -59,13 +59,13 @@ export default function CookieBanner() {
           <h2 id="cookie-banner-title" className="font-display text-lg leading-tight">
             {t("title")}
           </h2>
-          <p className="mt-1 text-sm leading-relaxed text-foreground/75">
+          <p className="mt-1 text-sm leading-relaxed text-muted">
             {t("text")}{" "}
-            <Link href="/cookie-policy" className="text-accent underline underline-offset-2">
+            <Link href="/cookie-policy" className="text-link underline underline-offset-2">
               {t("policyLink")}
             </Link>
             {" · "}
-            <Link href="/privacy" className="text-accent underline underline-offset-2">
+            <Link href="/privacy" className="text-link underline underline-offset-2">
               {t("privacyLink")}
             </Link>
           </p>
@@ -74,7 +74,7 @@ export default function CookieBanner() {
           type="button"
           onClick={() => decide(false)}
           aria-label={t("close")}
-          className="-m-1 rounded-[2px] p-2 text-foreground/60 hover:bg-surface-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
+          className="-m-1 rounded-command p-2 text-muted hover:bg-surface-2 hover:text-foreground"
         >
           <X className="h-4 w-4" aria-hidden />
         </button>
@@ -85,7 +85,7 @@ export default function CookieBanner() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="font-semibold">{t("necessaryTitle")}</p>
-              <p className="text-foreground/65">{t("necessaryDesc")}</p>
+              <p className="text-muted">{t("necessaryDesc")}</p>
             </div>
             <input
               type="checkbox"
@@ -98,7 +98,7 @@ export default function CookieBanner() {
           <div className="flex items-start justify-between gap-4">
             <label htmlFor="consent-third-party" className="cursor-pointer">
               <span className="block font-semibold">{t("thirdPartyTitle")}</span>
-              <span className="text-foreground/65">{t("thirdPartyDesc")}</span>
+              <span className="text-muted">{t("thirdPartyDesc")}</span>
             </label>
             <input
               id="consent-third-party"
@@ -112,7 +112,7 @@ export default function CookieBanner() {
       )}
 
       <div className="mt-4 grid gap-2 sm:grid-cols-3">
-        <button type="button" onClick={() => decide(false)} className="btn-primary min-h-11">
+        <button type="button" onClick={() => decide(false)} className="btn-secondary">
           {t("reject")}
         </button>
         {showDetails ? (
@@ -131,7 +131,7 @@ export default function CookieBanner() {
             {t("customize")}
           </button>
         )}
-        <button type="button" onClick={() => decide(true)} className="btn-primary min-h-11">
+        <button type="button" onClick={() => decide(true)} className="btn-secondary">
           {t("accept")}
         </button>
       </div>

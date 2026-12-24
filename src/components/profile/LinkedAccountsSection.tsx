@@ -83,13 +83,13 @@ export default function LinkedAccountsSection({
 
   if (loading) {
     return (
-      <div id="accessi-collegati" className="scroll-mt-[calc(var(--topbar-height)+16px)] overflow-hidden rounded-[2px] border border-border bg-surface animate-pulse">
+      <div id="accessi-collegati" className="scroll-mt-[calc(var(--topbar-height)+16px)] overflow-hidden rounded-command border border-border bg-surface animate-pulse">
         <div className="border-b border-border px-5 py-4">
           <div className="h-4 w-40 rounded bg-surface-2" />
           <div className="mt-2 h-3 w-72 max-w-full rounded bg-surface-2" />
         </div>
         <div className="px-5 py-5">
-          <div className="h-10 w-full rounded-[2px] bg-surface-2" />
+          <div className="h-10 w-full rounded-command bg-surface-2" />
         </div>
       </div>
     );
@@ -101,13 +101,13 @@ export default function LinkedAccountsSection({
   return (
     <div
       id="accessi-collegati"
-      className={`scroll-mt-[calc(var(--topbar-height)+16px)] overflow-hidden rounded-[2px] border border-border bg-surface divide-y divide-border ${
+      className={`scroll-mt-[calc(var(--topbar-height)+16px)] overflow-hidden rounded-command border border-border bg-surface divide-y divide-border ${
         needsOAuthNudge ? "ring-1 ring-inset ring-accent-light/60" : ""
       }`}
     >
       <div className="px-5 py-4">
         <h3 className="font-display text-lg text-foreground">{t("linkedAccountsTitle")}</h3>
-        <p className="mt-0.5 text-sm text-foreground/60">{t("linkedAccountsSubtitle")}</p>
+        <p className="mt-0.5 text-sm text-muted">{t("linkedAccountsSubtitle")}</p>
       </div>
 
       {error && (
@@ -131,7 +131,7 @@ export default function LinkedAccountsSection({
                 <Icon className="h-6 w-6 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-foreground">{label}</p>
-                  <p className="text-xs text-foreground/60 flex items-center gap-1">
+                  <p className="text-xs text-muted flex items-center gap-1">
                     {isConnected ? (
                       <>
                         <CheckCircle className="w-3 h-3 text-success" />
@@ -140,7 +140,7 @@ export default function LinkedAccountsSection({
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-3 h-3 text-foreground/60" />
+                        <XCircle className="w-3 h-3 text-muted" />
                         {t("linkedAccountsNotConnected")}
                       </>
                     )}
@@ -162,7 +162,7 @@ export default function LinkedAccountsSection({
                     <button
                       type="button"
                       onClick={() => setConfirmingUnlink(null)}
-                      className="text-xs text-foreground/60 hover:underline"
+                      className="text-xs text-muted hover:underline"
                     >
                       {t("annulla")}
                     </button>
@@ -174,7 +174,7 @@ export default function LinkedAccountsSection({
                       isLast ? setError(t("linkedAccountsLastMethod")) : setConfirmingUnlink(id)
                     }
                     disabled={actionLoading !== null}
-                    className="shrink-0 text-xs font-semibold text-foreground/70 hover:text-danger transition-colors border border-border rounded-[2px] px-3 py-1.5"
+                    className="shrink-0 text-xs font-semibold text-muted hover:text-danger transition-colors border border-border rounded-command px-3 py-1.5"
                   >
                     {t("linkedAccountsDisconnect")}
                   </button>
@@ -184,7 +184,7 @@ export default function LinkedAccountsSection({
                   type="button"
                   onClick={() => handleConnect(id)}
                   disabled={actionLoading !== null}
-                  className="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline border border-accent/30 rounded-[2px] px-3 py-1.5 disabled:opacity-60"
+                  className="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline border border-border rounded-command px-3 py-1.5 disabled:opacity-60"
                 >
                   <Link2 className="w-3.5 h-3.5" />
                   {t("linkedAccountsConnect")}

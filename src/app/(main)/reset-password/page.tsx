@@ -66,7 +66,7 @@ function ResetPasswordForm() {
 
   if (!token) {
     return (
-      <div className="border-border bg-surface text-foreground/80 rounded-[2px] border p-4 text-sm">
+      <div className="border-border bg-surface text-foreground rounded-command border p-4 text-sm">
         {t("resetPasswordInvalidLink")}{" "}
         <Link href="/forgot-password" className="text-accent hover:underline">
           {t("resetPasswordRequestNewLink")}
@@ -79,7 +79,7 @@ function ResetPasswordForm() {
     return (
       <div
         role="status"
-        className="border-border bg-surface text-foreground/80 space-y-4 rounded-[2px] border p-4 text-sm"
+        className="border-border bg-surface text-foreground space-y-4 rounded-command border p-4 text-sm"
       >
         <p>{t("resetPasswordSuccess")}</p>
         <Link href="/?login=1" className="btn-primary w-full justify-center">
@@ -100,7 +100,7 @@ function ResetPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="password" className="text-foreground/75 mb-1.5 block text-sm font-medium">
+        <label htmlFor="password" className="text-muted mb-1.5 block text-sm font-medium">
           {t("resetPasswordNewLabel")}
         </label>
         <input
@@ -114,7 +114,7 @@ function ResetPasswordForm() {
         />
       </div>
       <div>
-        <label htmlFor="confirm" className="text-foreground/75 mb-1.5 block text-sm font-medium">
+        <label htmlFor="confirm" className="text-muted mb-1.5 block text-sm font-medium">
           {t("resetPasswordConfirmLabel")}
         </label>
         <input
@@ -127,7 +127,7 @@ function ResetPasswordForm() {
           className="input-field"
         />
       </div>
-      <ul className="text-foreground/60 space-y-1 text-xs">
+      <ul className="text-muted space-y-1 text-xs">
         {ruleItems.map((rule) => (
           <li key={rule.label} className={rule.ok ? "text-success" : ""}>
             {rule.label}
@@ -148,14 +148,14 @@ function ResetPasswordForm() {
 
 function ResetPasswordFallback() {
   const t = useTranslations("auth");
-  return <p className="text-foreground/60 text-sm">{t("resetPasswordLoading")}</p>;
+  return <p className="text-muted text-sm">{t("resetPasswordLoading")}</p>;
 }
 
 export default function ResetPasswordPage() {
   const t = useTranslations("auth");
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-16">
-      <SectionHeading as="h1" title={t("resetPasswordTitle")} rubric={t("passwordResetEyebrow")} className="mb-6" />
+      <SectionHeading as="h1" testata={false} title={t("resetPasswordTitle")} rubric={t("passwordResetEyebrow")} className="mb-6" />
       <Suspense fallback={<ResetPasswordFallback />}>
         <ResetPasswordForm />
       </Suspense>

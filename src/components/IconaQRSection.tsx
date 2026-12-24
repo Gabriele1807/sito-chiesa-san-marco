@@ -69,7 +69,7 @@ export default function IconaQRSection({ slug }: Props) {
       <h3 className="font-display text-foreground mb-3 text-lg font-medium">{t("qrIcona")}</h3>
       {/* Sotto i 400px il QR va sopra ai pulsanti: affiancati, "Scarica QR" andava a capo. */}
       <div className="flex flex-col items-center gap-4 min-[400px]:flex-row min-[400px]:items-start">
-        <div className="shrink-0 bg-surface p-3 rounded-[2px] ">
+        <div className="shrink-0 bg-surface p-3 rounded-command ">
           <QRCode
             id="qr-code-svg"
             value={iconUrl}
@@ -83,7 +83,7 @@ export default function IconaQRSection({ slug }: Props) {
           {/* FIX [11] — Download button with visual feedback */}
           <button
             onClick={handleDownloadQR}
-            className={`btn-primary w-full ${qrScaricato ? "bg-sage hover:bg-sage" : ""}`}
+            className={`btn-primary w-full ${qrScaricato ? "bg-success hover:bg-success" : ""}`}
           >
             {qrScaricato ? (
               <>
@@ -104,7 +104,7 @@ export default function IconaQRSection({ slug }: Props) {
             {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             {copied ? t("linkCopiato") : t("copiaLink")}
           </button>
-          <p className="text-xs text-foreground/60 break-all mt-1">{iconUrl}</p>
+          <p className="text-xs text-muted break-all mt-1">{iconUrl}</p>
         </div>
       </div>
     </div>

@@ -71,7 +71,7 @@ export default function CambioGiorno({
   return (
     <div role="status">
       {nuovo?.da === iso && (
-        <p className="text-foreground/80 flex flex-wrap items-center gap-x-3 pt-3">
+        <p className="text-foreground flex flex-wrap items-center gap-x-3 pt-3">
           {t("nuovoGiorno")}
           <button
             type="button"

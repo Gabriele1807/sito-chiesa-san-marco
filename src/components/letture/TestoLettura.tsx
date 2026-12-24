@@ -21,8 +21,8 @@ import {
  */
 const TESTO = "text-foreground";
 const CARATTERE = {
-  it: "font-(family-name:--font-display) text-[length:var(--letture-corpo,1.1875rem)] leading-[1.7] hyphens-auto",
-  ar: "font-(family-name:--font-arabic-display) text-[length:calc(var(--letture-corpo,1.1875rem)*1.15)] leading-[2.05]",
+  it: "font-(family-name:--font-display) text-[length:var(--letture-corpo,1.1875rem)] leading-[1.6]",
+  ar: "font-(family-name:--font-arabic-display) text-[length:calc(var(--letture-corpo,1.1875rem)*1.15)] leading-[1.85]",
 };
 
 const useLingua = (): Lingua => (useLocale() === "ar" ? "ar" : "it");
@@ -146,7 +146,7 @@ function NoteLettura({ lettura }: { lettura: Lettura }) {
   const nota = lettura.salmo?.nota;
   if (!righe.length && !nota) return null;
   return (
-    <p className="text-foreground/70 mt-3 text-sm leading-relaxed">
+    <p className="text-muted mt-3 text-sm leading-relaxed">
       {righe.map((r) => (r.endsWith(".") ? r : `${r}.`)).join(" ")}
       {nota && (
         <span lang="it" dir="ltr" className="mt-1 block">
@@ -163,11 +163,11 @@ function Verifica({ lettura }: { lettura: Lettura }) {
   if (!daVerificare(lettura)) return null;
   const { altra, salmo, unaFonte, soloRif } = lettura;
   return (
-    <details className="group border-border mt-5 border-y py-1 text-[0.9375rem]">
-      <summary className="[-webkit-tap-highlight-color:transparent] flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+    <details className="group border-border mt-5 border-y py-1 text-base">
+      <summary className="[-webkit-tap-highlight-color:transparent] flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <span className="rubric">{t("titolo")}</span>
         {altra && (
-          <span className="text-foreground/75 ms-auto text-end text-sm">
+          <span className="text-muted ms-auto text-end text-sm">
             {t("altra")}: <bdi>{nome(altra.rif)}</bdi>
             {numerazioneFonte(altra.rif, altra.salmo) && ` (${t("numerazioneFonte")})`}
           </span>
@@ -176,7 +176,7 @@ function Verifica({ lettura }: { lettura: Lettura }) {
           +
         </span>
       </summary>
-      <div className="text-foreground/80 space-y-3 pb-3 leading-relaxed">
+      <div className="text-foreground space-y-3 pb-3 leading-relaxed">
         {altra && <p>{t("riferimento")}</p>}
         {unaFonte && <p>{t("unaFonte")}</p>}
         {soloRif && (
@@ -240,15 +240,16 @@ export default function TestoLettura({
       id={lettura.id}
       aria-labelledby={`${lettura.id}-t`}
       data-lettura
-      className="max-w-[calc(var(--letture-corpo,1.1875rem)*30)] scroll-mt-20 pt-4"
+      className="scroll-mt-20 pt-2"
     >
       <details className="group/lettura">
-        <summary className="[-webkit-tap-highlight-color:transparent] flex min-h-12 cursor-pointer list-none items-center gap-3 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
-          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-            <Titolo id={`${lettura.id}-t`} className="rubric text-[1.0625rem]">
+        <summary className="[-webkit-tap-highlight-color:transparent] hover:text-accent flex min-h-12 cursor-pointer list-none items-center gap-3 py-1.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <Titolo id={`${lettura.id}-t`} className="font-display group-open/lettura:text-accent text-xl">
               {t(`tipiEstesi.${lettura.tipo}`)}
             </Titolo>
-            <span className="text-foreground/80 text-[0.9375rem]">
+            <span className="leader max-sm:hidden" aria-hidden />
+            <span className="text-base max-sm:w-full">
               <bdi>{nome(riferimentoLettura(lettura))}</bdi>
             </span>
           </span>
@@ -257,12 +258,12 @@ export default function TestoLettura({
             aria-hidden
           />
         </summary>
-        <div className="pt-2">
+        <div className="mx-auto max-w-[calc(var(--letture-corpo,1.1875rem)*30)] pt-2 pb-4">
           <TestoFormula formula={prima} />
           {lettura.salmo && <TestoSalmo salmo={lettura.salmo} />}
           {lettura.brano && <TestoBrano brano={lettura.brano} capolettera={lunga} />}
           {lettura.soloRif && (
-            <p className="text-foreground/75 text-[0.9375rem]">{t("verifica.soloRif")}</p>
+            <p className="text-muted text-base">{t("verifica.soloRif")}</p>
           )}
           {dopo && <TestoFormula formula={dopo} dopo />}
           <NoteLettura lettura={lettura} />

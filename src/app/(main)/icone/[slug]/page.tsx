@@ -61,7 +61,7 @@ export default async function IconaDetailPage({ params }: Props) {
               className="w-full h-full object-cover"
             />
           ) : (
-            <ImageIcon className="h-20 w-20 text-foreground/25" aria-hidden />
+            <ImageIcon className="h-20 w-20 text-muted" aria-hidden />
           )}
         </div>
 
@@ -69,18 +69,18 @@ export default async function IconaDetailPage({ params }: Props) {
         <div className="space-y-6">
           <div>
             <span className="rubric">{icona.categoria}</span>
-            <h1 className="font-display text-foreground mt-1 text-4xl leading-tight font-medium">
+            <h1 className="font-display text-foreground mt-1 text-[2rem] leading-[1.15] rtl:leading-[1.5] sm:text-[2.625rem]">
               {icona.nomeSanto}
             </h1>
             {/* FIX [17] — Removed redundant subtitle "Icona di [nome]", position already shown below */}
           </div>
 
-          <div className="flex items-center gap-2 text-foreground/70">
+          <div className="flex items-center gap-2 text-muted">
             <MapPin className="text-accent h-4 w-4" aria-hidden />
             <span className="text-sm">{t("posizione")}: {icona.posizione}</span>
           </div>
 
-          <p className="text-foreground/70 leading-relaxed">
+          <p className="text-muted leading-relaxed">
             {icona.descrizione}
           </p>
 
@@ -90,18 +90,18 @@ export default async function IconaDetailPage({ params }: Props) {
       </div>
 
       {/* Story section */}
-      <section className="page-panel p-5 sm:p-8">
-        <h2 className="font-display text-foreground mb-4 text-2xl font-medium">
+      <section className="border-border border-t pt-6">
+        <h2 className="section-title mb-3">
           {t("storiaSanto")}
         </h2>
-        <p className="text-foreground/70 leading-relaxed whitespace-pre-line">
+        <p className="font-text text-foreground max-w-[68ch] whitespace-pre-line">
           {icona.descrizioneEstesa}
         </p>
       </section>
 
       {/* Technical details */}
-      <section className="page-panel p-5 sm:p-8">
-        <h2 className="font-display text-foreground mb-6 text-2xl font-medium">
+      <section className="border-border border-t pt-6">
+        <h2 className="section-title mb-5">
           {t("dettagliTecnici")}
         </h2>
         <div className="grid sm:grid-cols-3 gap-6">
@@ -132,7 +132,7 @@ export default async function IconaDetailPage({ params }: Props) {
       {/* Related resources */}
       {(tCorrelati.length > 0 || iconeCorrelate.length > 0) && (
         <section>
-          <h2 className="font-display text-foreground mb-6 text-2xl font-medium">
+          <h2 className="section-title mb-5">
             {t("risorseCollegate")}
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

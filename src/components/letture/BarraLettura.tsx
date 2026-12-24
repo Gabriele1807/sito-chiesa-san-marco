@@ -159,13 +159,13 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
   if (!voce) return null;
   const posizione = cifre(t("posizione", { n: corrente + 1, tot: voci.length }), locale);
   const bottone =
-    "inline-flex h-12 min-w-12 items-center justify-center text-foreground/80 hover:bg-binding-hover hover:text-foreground disabled:text-foreground/30 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold";
+    "inline-flex h-12 min-w-12 items-center justify-center text-foreground hover:bg-binding-hover hover:text-foreground disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold";
 
   return (
     <div
       ref={barraRef}
       inert={!visibile}
-      className={`border-gilt/40 binding fixed end-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-30 flex flex-col-reverse border-t transition-opacity duration-200 motion-reduce:transition-none print:hidden max-lg:start-0 lg:bottom-0 lg:start-(--dock-width) ${
+      className={`border-control/55 binding fixed end-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-30 flex flex-col-reverse border-t transition-opacity duration-200 motion-reduce:transition-none print:hidden max-lg:start-0 lg:bottom-0 lg:start-(--dock-width) ${
         visibile ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
@@ -189,7 +189,7 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
           className={`${bottone} min-w-0 flex-1 gap-2 px-2`}
         >
           <span className="text-foreground truncate font-medium">{voce.nome}</span>
-          <span className="text-foreground/70 shrink-0 text-sm tabular-nums">
+          <span className="text-muted shrink-0 text-sm tabular-nums">
             {posizione}
           </span>
         </button>
@@ -209,7 +209,7 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
           aria-controls="letture-testo-barra"
           aria-label={t("testoLabel")}
           onClick={() => setPannello((p) => (p === "testo" ? null : "testo"))}
-          className={`${bottone} border-gilt/30 border-s px-3 font-display text-lg`}
+          className={`${bottone} border-control/55 border-s px-3 font-display text-lg`}
         >
           <span aria-hidden>
             A<span className="text-sm">a</span>
@@ -222,7 +222,7 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
         <nav
           id="letture-indice-barra"
           aria-label={tLetture("indice")}
-          className="border-gilt/30 bg-surface max-h-[55vh] overflow-y-auto overscroll-contain border-b"
+          className="border-control/55 bg-surface max-h-[55vh] overflow-y-auto overscroll-contain border-b"
         >
           <ol className="divide-border mx-auto max-w-3xl divide-y px-3 sm:px-6">
             {voci.map((v, i) => (
@@ -234,10 +234,10 @@ export default function BarraLettura({ voci, areaId }: { voci: VoceBarra[]; area
                     e.preventDefault();
                     vai(i);
                   }}
-                  className="aria-[current]:text-accent forced-colors:aria-[current]:underline text-foreground hover:text-accent flex min-h-11 items-baseline justify-between gap-4 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
+                  className="aria-[current]:text-accent forced-colors:aria-[current]:underline text-foreground hover:text-accent flex min-h-11 items-baseline justify-between gap-4 py-2.5 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold"
                 >
                   <span className="font-medium">{v.nome}</span>
-                  <span className="text-foreground/70 min-w-0 truncate text-end text-sm">
+                  <span className="text-muted min-w-0 truncate text-end text-sm">
                     <bdi>{v.riferimento}</bdi>
                   </span>
                 </a>
@@ -263,7 +263,7 @@ function PannelloTesto() {
       id="letture-testo-barra"
       role="group"
       aria-label={t("testoLabel")}
-      className="border-gilt/30 bg-surface border-b"
+      className="border-control/55 bg-surface border-b"
     >
       <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-3 sm:px-6">
         <div className="flex items-center gap-3">
@@ -276,7 +276,7 @@ function PannelloTesto() {
           >
             <Minus className="h-4 w-4" aria-hidden />
           </button>
-          <span className="text-foreground/75 text-sm tabular-nums" aria-live="polite">
+          <span className="text-muted text-sm tabular-nums" aria-live="polite">
             {cifre(t("dimensione", { n: corpo + 1, tot: CORPI.length }), locale)}
           </span>
           <button
@@ -290,7 +290,7 @@ function PannelloTesto() {
           </button>
         </div>
         {disponibile && (
-          <label className="text-foreground flex min-h-11 cursor-pointer items-center gap-2.5 text-[0.9375rem]">
+          <label className="text-foreground flex min-h-11 cursor-pointer items-center gap-2.5 text-base">
             <input
               type="checkbox"
               checked={attivo}

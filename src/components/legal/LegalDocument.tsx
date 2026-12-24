@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 export interface LegalSection {
   id: string;
@@ -34,15 +35,12 @@ export default function LegalDocument({
   return (
     <div className="space-y-8" dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
       <header>
-        <div className="border-foreground/15 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b pb-2.5">
-          <h1 className="font-display text-foreground text-[2rem] leading-[1.1] font-medium sm:text-[2.75rem]">{copy.title}</h1>
-          <p className="rubric">{copy.eyebrow}</p>
-        </div>
-        <div>
-          <p className="text-foreground/60 mt-2 text-sm">
+        <SectionHeading as="h1" title={copy.title} rubric={copy.eyebrow} />
+        <div className="mx-auto max-w-[62ch]">
+          <p className="text-muted mt-2 text-center text-sm">
             {copy.updatedLabel}: <time dateTime={updatedAt}>{updatedAt}</time>
           </p>
-          <p className="text-foreground/75 mt-4 max-w-[56ch] text-pretty text-base leading-relaxed">
+          <p className="text-muted mt-6 text-pretty text-base leading-relaxed">
             {copy.intro}
           </p>
         </div>
@@ -51,7 +49,7 @@ export default function LegalDocument({
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
         <nav
           aria-label={copy.tocTitle}
-          className="border-foreground/15 border-y py-4 text-[0.9375rem] lg:sticky lg:top-[calc(var(--topbar-height)+1rem)]"
+          className="border-border border-y py-4 text-base lg:sticky lg:top-[calc(var(--topbar-height)+1rem)]"
         >
           <p className="rubric mb-3 text-sm">
             {copy.tocTitle}
@@ -61,7 +59,7 @@ export default function LegalDocument({
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="text-foreground/70 hover:text-accent focus-visible:ring-gold/40 block rounded py-2 focus-visible:ring-2 focus-visible:outline-none lg:py-0"
+                  className="text-muted hover:text-accent block rounded py-2 lg:py-0"
                 >
                   {index + 1}. {section.title}
                 </a>
@@ -77,16 +75,16 @@ export default function LegalDocument({
               id={section.id}
               className="scroll-mt-[calc(var(--topbar-height)+1rem)]"
             >
-              <h2 className="font-display text-foreground text-xl">
+              <h2 className="section-title">
                 {index + 1}. {section.title}
               </h2>
               {section.paragraphs?.map((paragraph) => (
-                <p key={paragraph} className="text-foreground/75 mt-3 max-w-[56ch] text-pretty text-[0.9375rem] leading-relaxed sm:text-base">
+                <p key={paragraph} className="text-muted mt-3 max-w-[56ch] text-pretty text-base leading-relaxed sm:text-base">
                   {paragraph}
                 </p>
               ))}
               {section.items && (
-                <ul className="text-foreground/75 marker:text-accent mt-3 max-w-[56ch] text-pretty list-disc space-y-2 ps-5 text-[0.9375rem] leading-relaxed sm:text-base">
+                <ul className="text-muted marker:text-accent mt-3 max-w-[56ch] text-pretty list-disc space-y-2 ps-5 text-base leading-relaxed sm:text-base">
                   {section.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -96,7 +94,7 @@ export default function LegalDocument({
           ))}
 
           {copy.languageNotice && (
-            <p className="border-accent/40 text-foreground/60 border-s-2 ps-4 text-xs leading-relaxed">
+            <p className="border-accent/40 text-muted border-s-2 ps-4 text-xs leading-relaxed">
               {copy.languageNotice}
             </p>
           )}

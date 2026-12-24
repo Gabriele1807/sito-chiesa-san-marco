@@ -16,16 +16,16 @@ export interface AvvisoView {
 
 const LEVEL_STYLES: Record<AvvisoLevel, { box: string; badge: string; Icon: typeof Info }> = {
   urgente: {
-    box: "border-danger/30 bg-danger/[0.06]",
-    badge: "bg-danger text-white",
+    box: "border-danger/50",
+    badge: "text-danger",
     Icon: AlertTriangle,
   },
   importante: {
-    box: "border-accent/30 bg-accent/[0.06]",
-    badge: "bg-accent text-white",
+    box: "border-accent/50",
+    badge: "text-accent",
     Icon: BellRing,
   },
-  info: { box: "border-border bg-surface", badge: "bg-sage/10 text-sage", Icon: Info },
+  info: { box: "border-border", badge: "text-sage", Icon: Info },
 };
 
 export function AvvisoLink({
@@ -57,7 +57,7 @@ export default function AvvisoItem({ avviso }: { avviso: AvvisoView }) {
   const { Icon } = style;
 
   return (
-    <article className={`rounded-[2px] border p-4 sm:p-5 ${style.box}`}>
+    <article className={`rounded-command border p-4 sm:p-5 ${style.box}`}>
       <div className="flex items-start gap-3">
         <Icon
           className={`mt-0.5 h-5 w-5 shrink-0 ${avviso.livello === "urgente" ? "text-danger" : avviso.livello === "importante" ? "text-accent" : "text-sage"}`}
@@ -66,14 +66,14 @@ export default function AvvisoItem({ avviso }: { avviso: AvvisoView }) {
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`rounded-[2px] px-2 py-0.5 text-sm font-medium ${style.badge}`}
+              className={`text-base italic rtl:not-italic ${style.badge}`}
             >
               {avviso.levelLabel}
             </span>
-            {avviso.meta && <span className="text-foreground/60 text-sm">{avviso.meta}</span>}
+            {avviso.meta && <span className="text-muted text-sm">{avviso.meta}</span>}
           </div>
-          <h3 className="font-display text-foreground text-lg leading-snug">{avviso.titolo}</h3>
-          <p className="text-foreground/80 text-[0.9375rem] leading-relaxed whitespace-pre-line">
+          <h3 className="font-display text-foreground text-xl leading-snug">{avviso.titolo}</h3>
+          <p className="text-foreground text-base leading-relaxed whitespace-pre-line">
             {avviso.messaggio}
           </p>
           {avviso.link && (

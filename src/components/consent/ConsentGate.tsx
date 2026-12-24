@@ -31,14 +31,14 @@ export default function ConsentGate({ service, href, children, className }: Cons
       className={`flex h-full w-full flex-col items-center justify-center gap-3 bg-surface-alt p-4 text-center ${className ?? ""}`}
     >
       <ShieldCheck className="h-7 w-7 text-accent" aria-hidden />
-      <p className="max-w-sm text-sm leading-relaxed text-foreground/75">
+      <p className="max-w-sm text-sm leading-relaxed text-muted">
         {t("gateText", { service })}
       </p>
       <div className="flex flex-wrap items-center justify-center gap-2">
         <button
           type="button"
           onClick={() => saveConsent({ thirdParty: true })}
-          className="btn-primary min-h-10"
+          className="btn-secondary"
         >
           {t("gateAccept")}
         </button>

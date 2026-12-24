@@ -45,7 +45,7 @@ export default function EmailVerificationStatus({ verified }: { verified: boolea
         <MailWarning className="h-3.5 w-3.5" aria-hidden />
         {t("emailNonVerificata")}
       </span>
-      <p className="text-foreground/60 text-xs">
+      <p className="text-muted text-xs">
         {t("emailNonVerificataTesto")}{" "}
         <button
           type="button"

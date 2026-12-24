@@ -40,20 +40,20 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-16">
-      <SectionHeading as="h1" title={t("loginForgotPassword")} rubric={t("passwordResetEyebrow")} className="mb-6" />
+      <SectionHeading as="h1" testata={false} title={t("loginForgotPassword")} rubric={t("passwordResetEyebrow")} className="mb-6" />
 
       {submitted ? (
         <div
           role="status"
-          className="border-border bg-surface text-foreground/80 rounded-[2px] border p-4 text-sm"
+          className="border-border bg-surface text-foreground rounded-command border p-4 text-sm"
         >
           {t("forgotPasswordSent")}
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <p className="text-foreground/70 text-[0.9375rem] leading-relaxed">{t("forgotPasswordIntro")}</p>
+          <p className="text-muted text-base leading-relaxed">{t("forgotPasswordIntro")}</p>
           <div>
-            <label htmlFor="email" className="text-foreground/75 mb-1.5 block text-sm font-medium">
+            <label htmlFor="email" className="text-muted mb-1.5 block text-sm font-medium">
               {t("forgotPasswordEmailLabel")}
             </label>
             <input
@@ -80,7 +80,7 @@ export default function ForgotPasswordPage() {
 
       <Link
         href="/?login=1"
-        className="text-accent decoration-accent/30 hover:decoration-accent mt-6 text-center text-[0.9375rem] underline underline-offset-4"
+        className="text-link mt-6 text-center text-base underline underline-offset-4 hover:decoration-2"
       >
         {t("passwordResetBackToLogin")}
       </Link>

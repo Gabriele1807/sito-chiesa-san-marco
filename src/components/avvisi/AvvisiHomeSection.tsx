@@ -30,7 +30,7 @@ export default async function AvvisiHomeSection() {
         action={
           <Link
             href="/avvisi"
-            className="text-accent decoration-accent/30 hover:decoration-accent inline-flex min-h-10 items-center text-sm font-medium underline underline-offset-4"
+            className="text-link inline-flex min-h-10 items-center text-sm underline underline-offset-4 hover:decoration-2"
           >
             {t("vediTutti")}
             {avvisi.length > HOME_LIMIT ? ` (${avvisi.length})` : ""}

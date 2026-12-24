@@ -41,7 +41,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
             aria-selected={tab === "preghiere"}
             onClick={() => setTab("preghiere")}
             className={`px-4 py-2 rounded-full text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold ${
-              tab === "preghiere" ? "bg-primary text-white shadow" : "bg-surface-2 text-foreground/80 hover:bg-surface-2"
+              tab === "preghiere" ? "bg-primary text-on-accent shadow" : "bg-surface-2 text-foreground hover:bg-surface-2"
             }`}
           >
             {texts.sezionePreghiereTitolo}
@@ -52,28 +52,28 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
             aria-selected={tab === "video"}
             onClick={() => setTab("video")}
             className={`px-4 py-2 rounded-full text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold ${
-              tab === "video" ? "bg-accent text-white shadow" : "bg-surface-2 text-foreground/80 hover:bg-surface-2"
+              tab === "video" ? "bg-accent text-on-accent shadow" : "bg-surface-2 text-foreground hover:bg-surface-2"
             }`}
           >
             {texts.sezioneVideoTitolo}
           </button>
         </div>
 
-        <div className="text-sm text-foreground/60">{tab === "preghiere" ? texts.sezionePreghiereDescrizione : texts.sezioneVideoDescrizione}</div>
+        <div className="text-sm text-muted">{tab === "preghiere" ? texts.sezionePreghiereDescrizione : texts.sezioneVideoDescrizione}</div>
       </div>
 
       <div>
         {tab === "preghiere" && (
-          <section className="bg-surface rounded-[2px] border border-border p-6 sm:p-7 space-y-5 animate-fade-in-up">
+          <section className="bg-surface rounded-command border border-border p-6 sm:p-7 space-y-5 animate-fade-in-up">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-accent">
                   {texts.sezionePreghiereTitolo}
                 </p>
                 <h2 className="text-2xl font-bold text-foreground mt-2">{texts.sezionePreghiereTitolo}</h2>
-                <p className="text-sm text-foreground/70 mt-2 max-w-2xl leading-relaxed">{texts.sezionePreghiereDescrizione}</p>
+                <p className="text-sm text-muted mt-2 max-w-2xl leading-relaxed">{texts.sezionePreghiereDescrizione}</p>
               </div>
-              <div className="hidden sm:flex w-12 h-12 rounded-[2px] bg-primary/10 items-center justify-center shrink-0">
+              <div className="hidden sm:flex w-12 h-12 rounded-command bg-surface-2 items-center justify-center shrink-0">
                 <BookOpen className="w-5 h-5 text-primary" />
               </div>
             </div>
@@ -82,11 +82,11 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
               {preghiere.map((preghiera, index) => (
                 <article
                   key={preghiera.id}
-                  className="animate-fade-in-up card-hover bg-surface rounded-[2px] p-6 border border-border"
+                  className="animate-fade-in-up card-hover bg-surface rounded-command p-6 border border-border"
                   style={{ animationDelay: `${index * 60}ms` }}
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-[2px] bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-command bg-surface-2 flex items-center justify-center shrink-0">
                       <BookOpen className="w-5 h-5 text-primary" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -94,7 +94,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
                         <div>
                           <span className="text-sm font-medium text-accent">{preghiera.categoria}</span>
                           <h3 className="text-lg font-bold text-foreground mt-1">{preghiera.titolo}</h3>
-                          {preghiera.descrizione ? <p className="text-sm text-foreground/70 mt-1">{preghiera.descrizione}</p> : null}
+                          {preghiera.descrizione ? <p className="text-sm text-muted mt-1">{preghiera.descrizione}</p> : null}
                         </div>
 
                         {preghiera.urlPDF && (
@@ -102,7 +102,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
                             href={isGDriveUrl(preghiera.urlPDF) ? toGDrivePreviewUrl(preghiera.urlPDF) : preghiera.urlPDF}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-[2px] hover:bg-primary/20 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-2 text-primary text-sm font-medium rounded-command hover:bg-surface-2 transition-colors shrink-0"
                           >
                             <Download className="w-3.5 h-3.5" />
                             PDF
@@ -122,19 +122,19 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
         )}
 
         {tab === "video" && (
-          <section className="bg-surface rounded-[2px] border border-border p-6 sm:p-7 space-y-5 animate-fade-in-up">
+          <section className="bg-surface rounded-command border border-border p-6 sm:p-7 space-y-5 animate-fade-in-up">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-accent">{texts.sezioneVideoTitolo}</p>
                 <h2 className="text-2xl font-bold text-foreground mt-2">{texts.sezioneVideoTitolo}</h2>
-                <p className="text-sm text-foreground/70 mt-2 leading-relaxed">{texts.sezioneVideoDescrizione}</p>
+                <p className="text-sm text-muted mt-2 leading-relaxed">{texts.sezioneVideoDescrizione}</p>
               </div>
-              <div className="hidden sm:flex w-12 h-12 rounded-[2px] bg-accent/10 items-center justify-center shrink-0">
+              <div className="hidden sm:flex w-12 h-12 rounded-command bg-surface items-center justify-center shrink-0">
                 <Youtube className="w-5 h-5 text-accent" />
               </div>
             </div>
 
-            <p className="text-sm text-foreground/60 leading-relaxed">{texts.videoIntro}</p>
+            <p className="text-sm text-muted leading-relaxed">{texts.videoIntro}</p>
 
             <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
               {videoCorsi.map((video, index) => (
@@ -143,7 +143,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
                   href={video.urlVideo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block overflow-hidden rounded-[2px] border border-border bg-surface-2/50 hover:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                  className="group block overflow-hidden rounded-command border border-border bg-surface-2/50 hover:bg-surface-2 transition-colors"
                   style={{ animationDelay: `${140 + index * 60}ms` }}
                 >
                   <div className="aspect-video bg-gradient-to-br from-[#0f1a2e] via-[#15213b] to-[#c95d00] relative flex items-center justify-center">
@@ -155,7 +155,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
                       />
                     ) : null}
                     <div className="absolute inset-0 bg-black/35" />
-                    <div className="relative z-10 flex items-center justify-center w-14 h-14 rounded-full bg-surface/95 text-accent shadow-lg group-hover:scale-105 transition-transform">
+                    <div className="relative z-10 flex items-center justify-center w-14 h-14 rounded-full bg-surface/95 text-accent group-hover:scale-105 transition-transform">
                       <PlayCircle className="w-7 h-7" fill="currentColor" />
                     </div>
                   </div>
@@ -163,13 +163,13 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
                   <div className="p-4 space-y-2 bg-surface">
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-sm font-medium text-accent">{video.categoria}</span>
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground/60 group-hover:text-accent transition-colors">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-muted group-hover:text-accent transition-colors">
                         {texts.videoApri}
                         <ExternalLink className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                    <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">{video.titolo}</h3>
-                    {video.descrizione ? <p className="text-sm text-foreground/70 leading-relaxed">{video.descrizione}</p> : null}
+                    <h3 className="text-base font-bold text-foreground group-hover:text-accent transition-colors">{video.titolo}</h3>
+                    {video.descrizione ? <p className="text-sm text-muted leading-relaxed">{video.descrizione}</p> : null}
                   </div>
                 </a>
               ))}
@@ -177,7 +177,7 @@ export default function PreghiereTabs({ preghiere, videoCorsi, texts }: Props) {
 
             <a
               href="#"
-              className="inline-flex items-center gap-2 rounded text-sm font-semibold text-accent hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded text-sm font-semibold text-accent hover:text-accent transition-colors"
               onClick={(e) => {
                 // default to YouTube channel link coming from texts if provided
                 if (texts.youtubeChannel) {

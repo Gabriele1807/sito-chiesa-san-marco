@@ -157,11 +157,11 @@ export default function LoginModal() {
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-sm bg-surface rounded-[2px] shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto overscroll-contain animate-scale-in border border-border">
+      <div className="relative w-full max-w-sm bg-background rounded-command overflow-hidden max-h-[90dvh] overflow-y-auto overscroll-contain animate-scale-in border border-control">
         {/* Close button */}
         <button
           onClick={() => setShowLoginModal(false)}
-          className="absolute top-4 end-4 text-foreground/60 hover:text-foreground/70 transition-colors z-10"
+          className="absolute top-4 end-4 text-muted hover:text-muted transition-colors z-10"
           aria-label={tc("close")}
         >
           <X className="w-5 h-5" />
@@ -176,22 +176,22 @@ export default function LoginModal() {
                 alt={tc("logoAlt")}
                 width={96}
                 height={96}
-                className="rounded-[2px]"
+                className="rounded-command"
               />
             </div>
             <h2 className="font-display text-[1.75rem] font-medium leading-tight text-foreground">{t("loginTitle")}</h2>
-            <p className="text-foreground/60 text-sm mt-1">{t("loginSubtitle")}</p>
+            <p className="text-muted text-sm mt-1">{t("loginSubtitle")}</p>
           </div>
 
-          <div className="mb-4 rounded-[2px] border border-accent/20 bg-accent/10 px-4 py-3">
-            <p className="text-sm text-foreground/75 leading-relaxed">
+          <div className="mb-4 rounded-command border border-border bg-surface px-4 py-3">
+            <p className="text-sm text-muted leading-relaxed">
               {t("loginReminder")}
             </p>
           </div>
 
           {/* Errore */}
           {error && (
-            <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-[2px] px-4 py-3 mb-4">
+            <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-command px-4 py-3 mb-4">
               <AlertTriangle className="w-4 h-4 text-danger shrink-0" />
               <p className="text-danger text-sm">{error}</p>
             </div>
@@ -206,7 +206,7 @@ export default function LoginModal() {
               className="btn-secondary w-full gap-2 disabled:opacity-60"
             >
               {oauthLoading === "google" ? (
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-foreground/30 border-t-foreground" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-control border-t-foreground" />
               ) : (
                 <GoogleIcon className="h-4 w-4" />
               )}
@@ -219,7 +219,7 @@ export default function LoginModal() {
               className="btn-secondary w-full gap-2 disabled:opacity-60"
             >
               {oauthLoading === "facebook" ? (
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-foreground/30 border-t-foreground" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-control border-t-foreground" />
               ) : (
                 <FacebookIcon className="h-4 w-4" />
               )}
@@ -227,7 +227,7 @@ export default function LoginModal() {
             </button>
             <div className="flex items-center gap-3 py-1">
               <div className="h-px flex-1 bg-border" />
-              <span className="text-xs text-foreground/60">{t("oauthDivider")}</span>
+              <span className="text-xs text-muted">{t("oauthDivider")}</span>
               <div className="h-px flex-1 bg-border" />
             </div>
           </div>
@@ -235,7 +235,7 @@ export default function LoginModal() {
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-foreground/70 mb-1.5">
+              <label className="block text-sm font-medium text-muted mb-1.5">
                 {t("loginIdentifierLabel")}
               </label>
               <input
@@ -250,7 +250,7 @@ export default function LoginModal() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground/70 mb-1.5">
+              <label className="block text-sm font-medium text-muted mb-1.5">
                 {t("loginPasswordLabel")}
               </label>
               <div className="relative">
@@ -266,7 +266,7 @@ export default function LoginModal() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute end-3 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground/60 transition-colors"
+                  className="absolute end-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors"
                   tabIndex={-1}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -283,7 +283,7 @@ export default function LoginModal() {
                 onChange={(e) => setRememberMe(e.target.checked)}
                 className="w-4 h-4 rounded border-border bg-background/50 text-accent focus:ring-accent focus:ring-offset-0"
               />
-              <label htmlFor="login-remember" className="text-sm text-foreground/60 select-none cursor-pointer">
+              <label htmlFor="login-remember" className="text-sm text-muted select-none cursor-pointer">
                 {t("loginRemember")}
               </label>
             </div>
@@ -292,7 +292,7 @@ export default function LoginModal() {
               <Link
                 href="/forgot-password"
                 onClick={() => setShowLoginModal(false)}
-                className="text-sm text-foreground/60 hover:text-accent transition-colors"
+                className="text-sm text-muted hover:text-accent transition-colors"
               >
                 {t("loginForgotPassword")}
               </Link>
@@ -309,7 +309,7 @@ export default function LoginModal() {
 
           {/* Link a registrazione */}
           <div className="mt-4 text-center">
-            <p className="text-sm text-foreground/60">
+            <p className="text-sm text-muted">
               {t("loginNoAccount")}{" "}
               <button
                 onClick={handleSwitchToRegister}
@@ -327,7 +327,7 @@ export default function LoginModal() {
                 setIsExplicitGuest(true);
                 setShowLoginModal(false);
               }}
-              className="text-xs text-foreground/60 hover:text-foreground/60 transition-colors"
+              className="text-xs text-muted hover:text-muted transition-colors"
             >
               {t("loginGuest")}
             </button>

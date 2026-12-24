@@ -97,7 +97,7 @@ export default function PushToggle() {
   return (
     <section
       aria-labelledby="push-toggle-title"
-      className="border-border bg-surface rounded-[2px] border p-4 sm:p-5"
+      className="border-border bg-surface rounded-command border p-4 sm:p-5"
     >
       <div className="flex items-start gap-3">
         <div
@@ -111,18 +111,18 @@ export default function PushToggle() {
           </h2>
 
           {status === "unsupported" && (
-            <p className="text-foreground/70 text-sm">{t("pushUnsupported")}</p>
+            <p className="text-muted text-sm">{t("pushUnsupported")}</p>
           )}
-          {status === "denied" && <p className="text-foreground/70 text-sm">{t("pushDenied")}</p>}
+          {status === "denied" && <p className="text-muted text-sm">{t("pushDenied")}</p>}
           {status === "ios-install" && (
             <>
-              <p className="text-foreground/70 text-sm">{t("pushIosInstall")}</p>
+              <p className="text-muted text-sm">{t("pushIosInstall")}</p>
               <IosInstallSteps notSafari={install.platform === "ios-other"} />
             </>
           )}
           {(status === "off" || status === "on") && (
             <>
-              <p className="text-foreground/70 text-sm">
+              <p className="text-muted text-sm">
                 {status === "on" ? t("pushEnabled") : t("pushBody")}
               </p>
               <button

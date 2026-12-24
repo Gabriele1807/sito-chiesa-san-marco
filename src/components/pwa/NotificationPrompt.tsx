@@ -89,7 +89,7 @@ export default function NotificationPrompt() {
   return (
     <aside
       aria-labelledby="pwa-notify-title"
-      className="animate-fade-in-up border-border bg-surface fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-md rounded-[2px] border p-4 shadow-xl lg:inset-x-auto lg:end-6 lg:bottom-6 lg:mx-0 lg:w-[380px]"
+      className="animate-fade-in-up border-control bg-background fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-md rounded-command border p-4 lg:inset-x-auto lg:end-6 lg:bottom-6 lg:mx-0 lg:w-[380px]"
     >
       <div className="flex items-start gap-3">
         <div className="text-accent p-0.5">
@@ -97,7 +97,7 @@ export default function NotificationPrompt() {
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           {done ? (
-            <p role="status" className="text-foreground/80 text-sm">
+            <p role="status" className="text-foreground text-sm">
               {t("notifyDone")}
             </p>
           ) : (
@@ -105,7 +105,7 @@ export default function NotificationPrompt() {
               <p id="pwa-notify-title" className="font-display text-foreground text-lg leading-snug">
                 {t("notifyTitle")}
               </p>
-              <p className="text-foreground/70 text-sm leading-relaxed">{t("notifyBody")}</p>
+              <p className="text-muted text-sm leading-relaxed">{t("notifyBody")}</p>
               {error && (
                 <p role="alert" className="text-danger text-sm">
                   {t(error)}
@@ -124,7 +124,7 @@ export default function NotificationPrompt() {
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="text-foreground/70 hover:text-foreground min-h-10 px-3 py-2 text-sm underline decoration-foreground/25 underline-offset-4"
+                  className="text-muted hover:text-foreground min-h-10 px-3 py-2 text-sm underline underline-offset-4 hover:decoration-2"
                 >
                   {t("notifyLater")}
                 </button>
@@ -136,7 +136,7 @@ export default function NotificationPrompt() {
           <button
             type="button"
             onClick={dismiss}
-            className="text-foreground/60 hover:bg-foreground/5 hover:text-foreground -me-1 -mt-1 rounded-full p-1.5"
+            className="text-muted hover:bg-foreground/5 hover:text-foreground -me-1 -mt-1 rounded-full p-1.5"
             aria-label={t("installClose")}
           >
             <X className="h-4 w-4" />

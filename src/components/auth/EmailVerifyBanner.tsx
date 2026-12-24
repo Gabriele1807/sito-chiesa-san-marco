@@ -71,12 +71,12 @@ export default function EmailVerifyBanner() {
 
   return (
     <div
-      className="border-warning/30 bg-warning/[0.08] mb-5 flex items-start gap-3 rounded-[2px] border px-4 py-3 text-sm"
+      className="border-warning/30 bg-warning/[0.08] mb-5 flex items-start gap-3 rounded-command border px-4 py-3 text-sm"
       role="status"
     >
       <MailWarning className="text-warning mt-0.5 h-4 w-4 shrink-0" aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="text-foreground/85">{t("verifyBannerText", { email: user.email })}</p>
+        <p className="text-foreground">{t("verifyBannerText", { email: user.email })}</p>
         <button
           type="button"
           onClick={resend}
@@ -95,7 +95,7 @@ export default function EmailVerifyBanner() {
       <button
         type="button"
         onClick={hide}
-        className="text-foreground/60 hover:bg-warning/10 hover:text-foreground rounded-full p-1"
+        className="text-muted hover:bg-warning/10 hover:text-foreground rounded-full p-1"
         aria-label={t("verifyBannerClose")}
       >
         <X className="h-4 w-4" />

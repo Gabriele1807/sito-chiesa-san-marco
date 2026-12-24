@@ -97,10 +97,10 @@ export default function PwaManager() {
       {waitingWorker && (
         <div
           role="status"
-          className="border-border bg-surface fixed inset-x-3 top-[4.25rem] z-[80] mx-auto flex max-w-md items-center gap-3 rounded-[2px] border px-4 py-3 text-sm shadow-lg"
+          className="border-control bg-background fixed inset-x-3 top-[4.25rem] z-[80] mx-auto flex max-w-md items-center gap-3 rounded-command border px-4 py-3 text-sm"
         >
           <RefreshCw className="text-accent h-4 w-4 shrink-0" aria-hidden />
-          <span className="text-foreground/80 flex-1">{t("updateAvailable")}</span>
+          <span className="text-foreground flex-1">{t("updateAvailable")}</span>
           <button
             type="button"
             onClick={() => {

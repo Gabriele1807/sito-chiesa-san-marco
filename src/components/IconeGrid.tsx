@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { MapPin, ArrowRight } from "lucide-react";
+import { ArrowRight, Image as ImageIcon, MapPin } from "lucide-react";
 import type { Icona } from "@/types";
 import { toGDriveImageUrl } from "@/lib/gdrive";
 
@@ -30,7 +30,7 @@ export default function IconeGrid({ icone }: Props) {
       {/* Filters */}
       <div className="mb-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
         <div className="min-w-0">
-          <label htmlFor="icone-filtro-categoria" className="block text-sm font-medium text-foreground/60 mb-1.5">
+          <label htmlFor="icone-filtro-categoria" className="block text-sm font-medium text-muted mb-1.5">
             {t("filtraCategoria")}
           </label>
           <select
@@ -46,7 +46,7 @@ export default function IconeGrid({ icone }: Props) {
           </select>
         </div>
         <div className="min-w-0">
-          <label htmlFor="icone-filtro-posizione" className="block text-sm font-medium text-foreground/60 mb-1.5">
+          <label htmlFor="icone-filtro-posizione" className="block text-sm font-medium text-muted mb-1.5">
             {t("filtraPosizione")}
           </label>
           <select
@@ -66,8 +66,8 @@ export default function IconeGrid({ icone }: Props) {
       {/* Grid */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((icona, index) => (
-          <Link key={icona.id} href={`/icone/${icona.slug}`} className="group animate-fade-in-up block rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" style={{ animationDelay: `${index * 60}ms` }}>
-            <div className="card-hover bg-surface rounded-[2px] overflow-hidden border border-border/70 ">
+          <Link key={icona.id} href={`/icone/${icona.slug}`} className="group animate-fade-in-up block rounded-command" style={{ animationDelay: `${index * 60}ms` }}>
+            <div className="card-hover bg-surface rounded-command overflow-hidden border border-border ">
               <div className="h-52 bg-surface-alt flex items-center justify-center relative overflow-hidden">
                 {icona.immagini?.[0] ? (
                   <img
@@ -76,26 +76,26 @@ export default function IconeGrid({ icone }: Props) {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="text-5xl opacity-30">🖼️</span>
+                  <ImageIcon className="h-10 w-10 text-muted" aria-hidden />
                 )}
                 <div className="badge-tag absolute top-3 end-3">
                   {icona.categoria}
                 </div>
               </div>
               <div className="p-5">
-                <h3 className="font-display text-lg text-foreground group-hover:text-gold transition-colors">
+                <h3 className="font-display text-lg text-foreground group-hover:text-accent transition-colors">
                   {icona.nomeSanto}
                 </h3>
-                <div className="flex items-center gap-1.5 text-sm text-foreground/60 mt-1">
+                <div className="flex items-center gap-1.5 text-sm text-muted mt-1">
                   <MapPin className="w-3.5 h-3.5" />
                   {icona.posizione}
                 </div>
-                <p className="text-sm text-foreground/70 mt-2 line-clamp-2">
+                <p className="text-sm text-muted mt-2 line-clamp-2">
                   {icona.descrizione}
                 </p>
-                <div className="flex items-center gap-1 text-foreground/60 font-medium text-sm mt-3 group-hover:text-gold transition-colors">
+                <div className="flex items-center gap-1 text-muted font-medium text-sm mt-3 group-hover:text-accent transition-colors">
                   {t("scopri")}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
                 </div>
               </div>
             </div>
@@ -104,8 +104,8 @@ export default function IconeGrid({ icone }: Props) {
       </div>
 
       {filtered.length === 0 && (
-        <div className="rounded-[2px] border border-dashed border-border bg-surface px-6 py-12 text-center">
-          <p className="text-sm text-foreground/60">
+        <div className="rounded-command border border-dashed border-border bg-surface px-6 py-12 text-center">
+          <p className="text-sm text-muted">
             {icone.length === 0
               ? "Nessuna icona disponibile al momento."
               : "Nessuna icona trovata con i filtri selezionati."}

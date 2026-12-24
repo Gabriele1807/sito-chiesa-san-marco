@@ -50,7 +50,7 @@ export default async function SectionVisibilityGate({
         <div className="text-center">
           <Lock className="mx-auto mb-4 h-8 w-8 text-accent" aria-hidden />
           <h1 className="font-display text-[1.75rem] font-medium text-foreground mb-2">{tCommon("accessDenied")}</h1>
-          <p className="text-foreground/60">{tCommon("noPermission")}</p>
+          <p className="text-muted">{tCommon("noPermission")}</p>
         </div>
       </div>
     );

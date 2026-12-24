@@ -101,7 +101,7 @@ export default function ExpandableSection({
       id={id}
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="border-foreground/15 scroll-mt-24 border-b"
+      className="border-border scroll-mt-24 border-b"
     >
       <Heading id={headingId}>
         <button
@@ -109,13 +109,13 @@ export default function ExpandableSection({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={toggle}
-          className="group hover:bg-surface-alt/70 flex w-full items-center gap-4 px-1 py-4 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="group hover:bg-surface-alt/70 flex w-full items-center gap-4 px-1 py-4 text-start transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           {icon}
           <span className="min-w-0 flex-1">
             <span className="font-display text-foreground block text-xl">{title}</span>
             {description && (
-              <span className="text-foreground/60 mt-0.5 block text-sm leading-relaxed">
+              <span className="text-muted mt-0.5 block text-sm leading-relaxed">
                 {description}
               </span>
             )}

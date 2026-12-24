@@ -25,9 +25,9 @@ export default async function AvvisiPage() {
       <PushToggle />
 
       {views.length === 0 ? (
-        <div className="border-border bg-surface rounded-[2px] border px-6 py-14 text-center">
-          <Megaphone className="text-foreground/30 mx-auto mb-3 h-8 w-8" aria-hidden />
-          <p className="text-foreground/60 text-sm">{t("nessuno")}</p>
+        <div className="border-border border-y px-6 py-12 text-center">
+          <Megaphone className="text-muted mx-auto mb-3 h-8 w-8" aria-hidden />
+          <p className="text-muted text-sm">{t("nessuno")}</p>
         </div>
       ) : (
         <div className="space-y-3">

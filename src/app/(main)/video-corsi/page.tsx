@@ -38,8 +38,8 @@ export default async function VideoCorsiPage() {
                 href={video.urlVideo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group overflow-hidden rounded-[2px] border bg-surface-alt/40 transition-colors hover:bg-surface-alt/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
-                  index === 0 ? "border-accent/40" : "border-border/70"
+                className={`group overflow-hidden rounded-command border bg-surface-alt/40 transition-colors hover:bg-surface-alt/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
+                  index === 0 ? "border-accent/40" : "border-border"
                 }`}
               >
                 <div className="relative aspect-video bg-foreground/85">
@@ -63,16 +63,16 @@ export default async function VideoCorsiPage() {
                     <span className="badge-tag">
                       {video.categoria}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground/60 transition-colors group-hover:text-accent">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors group-hover:text-accent">
                       {t("videoApri")}
                       <ExternalLink className="h-3.5 w-3.5" />
                     </span>
                   </div>
-                  <h2 className="font-display text-base text-foreground transition-colors group-hover:text-primary">
+                  <h2 className="font-display text-base text-foreground transition-colors group-hover:text-accent">
                     {video.titolo}
                   </h2>
                   {video.descrizione ? (
-                    <p className="text-sm leading-relaxed text-foreground/70">
+                    <p className="text-sm leading-relaxed text-muted">
                       {video.descrizione}
                     </p>
                   ) : null}

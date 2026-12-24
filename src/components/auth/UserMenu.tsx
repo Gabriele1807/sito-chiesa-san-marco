@@ -37,7 +37,7 @@ export default function UserMenu() {
       <button
         type="button"
         onClick={() => setShowLoginModal(true)}
-        className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-[2px] px-2.5 text-sm font-medium text-accent transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-command px-2.5 text-sm font-medium text-accent transition-colors hover:bg-surface-alt focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
         aria-label={t("userMenuLogin")}
       >
         <LogIn className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden />
@@ -71,25 +71,25 @@ export default function UserMenu() {
     <div ref={menuRef} className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex h-11 items-center gap-1 rounded-[2px] transition-colors hover:bg-surface-alt active:bg-surface-2 px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="flex h-11 items-center gap-1 rounded-command transition-colors hover:bg-surface-alt active:bg-surface-2 px-1 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
         aria-expanded={open}
         aria-label={displayName}
       >
         <div
-          className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold ring-2 ring-offset-1 ${
-            isAdmin ? "bg-gold-light ring-gold-light/30" : "bg-primary ring-primary/20"
+          className={`w-8 h-8 rounded-full flex items-center justify-center text-on-accent text-xs font-bold ${
+            isAdmin ? "bg-link" : "bg-primary"
           }`}
         >
           {initials}
         </div>
-        <ChevronDown className={`w-3.5 h-3.5 text-foreground/60 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
-        <div className="absolute end-0 top-full mt-2 w-60 bg-surface rounded-[2px] shadow-[0_12px_32px_-12px_rgba(26,21,18,0.28)] border border-foreground/15 py-1.5 z-50 animate-scaleIn origin-top-right rtl:origin-top-left">
+        <div className="absolute end-0 top-full mt-2 w-60 bg-surface rounded-command border border-control py-1.5 z-50 animate-scaleIn origin-top-right rtl:origin-top-left">
           <div className="px-4 py-2 border-b border-border animate-fadeInUp stagger-1">
             <p className="text-sm font-semibold text-foreground truncate">{displayName}</p>
-            <p className="text-xs text-foreground/60">
+            <p className="text-xs text-muted">
               {isAdmin && admin
                 ? admin.ruolo === "superadmin" ? t("userMenuRoleSuperAdmin") : t("userMenuRoleAdmin")
                 : user?.role === "credente" ? t("userMenuRoleCredente")
@@ -104,7 +104,7 @@ export default function UserMenu() {
           <Link
             href="/profilo"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 px-4 py-3 text-sm text-foreground/80 hover:bg-surface-2 transition-colors animate-fadeInUp stagger-2"
+            className="flex items-center gap-2 px-4 py-3 text-sm text-foreground hover:bg-surface-2 transition-colors animate-fadeInUp stagger-2"
           >
             <UserCircle className="w-4 h-4" />
             {t("userMenuProfile")}
@@ -114,7 +114,7 @@ export default function UserMenu() {
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 px-4 py-3 text-sm text-gold-light hover:bg-gold-light/10 transition-colors animate-fadeInUp stagger-3"
+              className="flex items-center gap-2 px-4 py-3 text-sm text-link hover:bg-gold-light/10 transition-colors animate-fadeInUp stagger-3"
             >
               <Shield className="w-4 h-4" />
               {t("userMenuAdminPanel")}

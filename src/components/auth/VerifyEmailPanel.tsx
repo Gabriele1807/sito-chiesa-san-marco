@@ -50,7 +50,7 @@ export default function VerifyEmailPanel({ token }: { token: string }) {
     status === "done" ? "text-success" : status === "error" ? "text-danger" : "text-accent";
 
   return (
-    <div className="border-border bg-surface rounded-[2px] border p-6 text-center sm:p-8">
+    <div className="border-border bg-surface rounded-command border p-6 text-center sm:p-8">
       <Icon className={`mx-auto mb-4 h-12 w-12 ${iconClass}`} aria-hidden />
       <h1 className="font-display text-foreground text-3xl">
         {status === "done" ? t("successoTitolo") : t("titolo")}
@@ -58,7 +58,7 @@ export default function VerifyEmailPanel({ token }: { token: string }) {
 
       {status === "done" ? (
         <>
-          <p className="text-foreground/70 mt-3 text-sm" role="status">
+          <p className="text-muted mt-3 text-sm" role="status">
             {t("successoTesto")}
           </p>
           <Link href={type === "user" ? "/profilo" : "/"} className="btn-primary mt-6">
@@ -67,7 +67,7 @@ export default function VerifyEmailPanel({ token }: { token: string }) {
         </>
       ) : status === "error" ? (
         <>
-          <p className="text-foreground/70 mt-3 text-sm" role="alert">
+          <p className="text-muted mt-3 text-sm" role="alert">
             {error}
           </p>
           <Link href={type === "user" ? "/profilo" : "/"} className="btn-secondary mt-6">
@@ -76,7 +76,7 @@ export default function VerifyEmailPanel({ token }: { token: string }) {
         </>
       ) : (
         <>
-          <p className="text-foreground/70 mt-3 text-sm">{t("intro")}</p>
+          <p className="text-muted mt-3 text-sm">{t("intro")}</p>
           <button
             type="button"
             onClick={confirm}
