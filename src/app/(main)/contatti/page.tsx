@@ -78,7 +78,7 @@ export default async function ContattiPage() {
 
         {/* Mappa */}
         <figure className="self-start border border-border p-2">
-          <div className="relative h-68 overflow-hidden sm:h-80">
+          <div className="relative grid min-h-60 overflow-hidden sm:min-h-80">
             {/* La mappa è di Google (cookie di terze parti): si carica solo con il consenso. */}
             <ConsentGate service="Google Maps" href={ADDRESS_MAPS_URL}>
               <iframe
