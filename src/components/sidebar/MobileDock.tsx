@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import HashLink from "@/components/HashLink";
+import { CopticCross } from "@/components/ornament/Ornament";
 import { useTranslations } from "next-intl";
 import { useSectionAccessResolver } from "@/components/useSectionAccess";
 import type { SidebarItem } from "./nav-config";
@@ -61,7 +62,7 @@ export default function MobileDock() {
   return (
     <nav
       aria-label={tSidebar("navigazione")}
-      className="binding fixed right-0 bottom-0 left-0 z-40 border-t border-gilt/30 pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
+      className="binding fixed right-0 bottom-0 left-0 z-40 border-t border-control/55 pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
     >
       {/* Altezza esatta (--dock-bottom-height, bordo incluso): il drawer e il
           padding del contenuto la usano per finire proprio sopra il dock. */}
@@ -74,10 +75,10 @@ export default function MobileDock() {
           const label = getLabel(item);
           const active = isActive(item);
           const shortLabel = getShortLabel(item);
-          const baseClass = `relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[2px] px-0 py-1.5 text-[11px] font-medium leading-tight transition min-[375px]:text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
+          const baseClass = `relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-command px-0 py-1.5 text-[12px] leading-tight transition min-[390px]:text-[13px] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
             active
-              ? "text-accent after:absolute after:inset-x-[30%] after:top-0 after:h-0.5 after:bg-accent"
-              : "text-foreground/70 hover:text-foreground"
+              ? "text-accent [-webkit-text-stroke:0.4px]"
+              : "text-foreground hover:text-accent"
           }`;
 
           if (item.actionId === "openMobileMenu") {
@@ -109,6 +110,7 @@ export default function MobileDock() {
               aria-current={active ? "page" : undefined}
               className={baseClass}
             >
+              {active && <CopticCross className="absolute start-1/2 top-0 h-2.5 w-2.5 -translate-x-[22px] rtl:translate-x-[22px]" />}
               <Icon className="h-5 w-5 shrink-0" aria-hidden />
               <span aria-hidden className="max-w-full truncate">
                 {shortLabel}

@@ -38,18 +38,18 @@ export default function LanguageSwitcher({ currentLocale }: Props) {
   // nativo, trasparente, copre tutta la pillola e apre il selettore di sistema.
   return (
     <label
-      className={`relative flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-[2px] border border-foreground/20 px-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/45 hover:bg-surface-alt focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold sm:px-3 ${
+      className={`relative flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-command border border-control px-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-surface-alt focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-gold sm:px-3 ${
         isPending ? "opacity-60" : ""
       }`}
     >
-      <Globe className="h-4 w-4 shrink-0 text-foreground/60" aria-hidden />
+      <Globe className="h-4 w-4 shrink-0 text-muted" aria-hidden />
       <span aria-hidden className="sm:hidden">
         {current.value === "ar" ? "ع" : "IT"}
       </span>
       <span aria-hidden className="hidden sm:inline">
         {current.label}
       </span>
-      <ChevronDown className="hidden h-3.5 w-3.5 shrink-0 text-foreground/60 sm:block" aria-hidden />
+      <ChevronDown className="hidden h-3.5 w-3.5 shrink-0 text-muted sm:block" aria-hidden />
       <select
         value={currentLocale}
         onChange={(e) => handleSwitch(e.target.value)}

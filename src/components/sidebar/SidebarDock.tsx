@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import HashLink from "@/components/HashLink";
+import { CopticCross } from "@/components/ornament/Ornament";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthContext";
@@ -231,6 +232,8 @@ export default function SidebarDock() {
 
     const label = getLabel(item);
     const subLabel = item.subKey ? tSidebar(item.subKey as Parameters<typeof tSidebar>[0]) : null;
+    // Una riga per voce, come un indice: la spiegazione è nel suggerimento.
+    const title = subLabel ? `${label}: ${subLabel}` : label;
     const active = isActive(item);
     const Icon = item.icon;
     
@@ -246,25 +249,23 @@ export default function SidebarDock() {
     // vengono solo tagliate dalla larghezza del dock e sfumano. Lo stato
     // compatto è nel CSS (variante dock-compact, solo da lg), non in React:
     // così il primo paint è già giusto.
-    const baseClass = `sidebar-link group flex min-h-11 w-full items-center gap-2.5 overflow-hidden rounded-[2px] py-2 ps-[19px] pe-3 text-start text-[0.9375rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold`;
+    const baseClass = `sidebar-link group flex min-h-11 w-full items-center gap-2.5 overflow-hidden rounded-command py-2 ps-[19px] pe-3 text-start text-base transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-gold`;
     const labelClass = "min-w-0 flex-1 transition-opacity duration-150 dock-compact:opacity-0";
     const badgeClass = "transition-opacity duration-150 dock-compact:opacity-0";
-    const subLabelClass = isActiveState ? "text-accent/80" : "text-foreground/70";
 
     if (isComingSoon) {
       return (
         <div
           key={item.id}
-          className={`${baseClass} cursor-not-allowed text-foreground/40`}
+          className={`${baseClass} cursor-not-allowed text-muted`}
           aria-disabled="true"
-          title={label}
+          title={title}
         >
           <Icon className="h-4.5 w-4.5 shrink-0" />
           <div className={labelClass}>
             <span className="block truncate">{label}</span>
-            {subLabel && <span className="block text-xs text-foreground/40 truncate leading-tight">{subLabel}</span>}
           </div>
-          <span className={`shrink-0 font-[family-name:var(--font-rubric)] text-xs text-foreground/55 ${badgeClass}`}>
+          <span className={`shrink-0 text-xs text-muted italic rtl:not-italic ${badgeClass}`}>
             {tCommon("comingSoonTag")}
           </span>
         </div>
@@ -272,14 +273,15 @@ export default function SidebarDock() {
     }
 
     const activeClass = isActiveState
-      ? // Voce attiva: pagina chiara con un filetto bordeaux sul lato iniziale
-        // (pseudo-elemento, così la geometria della voce non cambia).
-        "relative bg-surface text-accent before:absolute before:inset-y-1.5 before:start-0 before:w-0.5 before:bg-accent"
-      : "text-foreground/75 hover:bg-binding-hover hover:text-foreground";
+      ? // Voce attiva: testo in minio e una piccola croce nel margine, che sta
+        // nei 19px prima dell'icona (la geometria della voce non cambia).
+        "relative text-accent [-webkit-text-stroke:0.45px]"
+      : "text-foreground hover:bg-binding-hover";
+    const mark = isActiveState && <CopticCross className="absolute start-px top-1/2 h-3 w-3 -translate-y-1/2" />;
     // Contorno discreto sulla voce "Profilo" finché l'utente non ha collegato
     // nessun provider esterno — sparisce da solo appena ne collega uno.
     const needsOAuthNudge = item.id === "profilo" && hasLinkedProvider === false;
-    const nudgeClass = needsOAuthNudge && !isActiveState ? "ring-1 ring-inset ring-accent-light/60" : "";
+    const nudgeClass = needsOAuthNudge && !isActiveState ? "ring-1 ring-inset ring-control" : "";
 
     if (item.href) {
       return (
@@ -289,12 +291,12 @@ export default function SidebarDock() {
           onClick={closeMobile}
           aria-current={active ? "page" : undefined}
           className={`${baseClass} ${activeClass} ${nudgeClass}`}
-          title={label}
+          title={title}
         >
+          {mark}
           <Icon className="h-4.5 w-4.5 shrink-0" />
           <div className={labelClass}>
             <span className="block truncate">{label}</span>
-            {subLabel && <span className={`block text-xs ${subLabelClass} truncate leading-tight`}>{subLabel}</span>}
           </div>
         </HashLink>
       );
@@ -309,6 +311,7 @@ export default function SidebarDock() {
         className={`${baseClass} ${activeClass}`}
         title={label}
       >
+        {mark}
         <Icon className="h-4.5 w-4.5 shrink-0" />
         <span className={`${labelClass} truncate`}>{label}</span>
       </button>
@@ -331,12 +334,12 @@ export default function SidebarDock() {
         // schermo visibile. Il padding della navbar è costante, così il dock
         // non salta quando la navbar si nasconde scorrendo. Sotto lg il drawer
         // finisce sopra la barra in basso, che resta visibile e cliccabile.
-        className={`sidebar-panel binding print:hidden fixed start-0 top-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-40 flex flex-col min-h-0 pt-[var(--topbar-height)] lg:bottom-0 lg:pt-[var(--topbar-offset)] border-e border-gilt/30 [transition-property:width,translate,opacity,padding-top] [transition-duration:220ms,220ms,220ms,300ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
+        className={`sidebar-panel binding print:hidden fixed start-0 top-0 bottom-[calc(var(--dock-bottom-height)+env(safe-area-inset-bottom))] z-40 flex flex-col min-h-0 pt-[var(--topbar-height)] lg:bottom-0 lg:pt-[var(--topbar-offset)] border-e border-control/55 [transition-property:width,translate,opacity,padding-top] [transition-duration:220ms,220ms,220ms,300ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isMobileOpen ? "translate-x-0 opacity-100" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full max-lg:opacity-0 max-lg:pointer-events-none"}`}
         ref={panelRef}
         aria-label={tSidebar("navigazione")}
         inert={drawerHidden}
       >
-        <div className="shrink-0 border-b border-gilt/30 px-2 py-2.5 lg:hidden">
+        <div className="shrink-0 border-b border-control/55 px-2 py-2.5 lg:hidden">
           <div className="p-0.5">
             <p className="rubric ps-[19px] pe-3 pb-1.5">
               {tSidebar("utility")}
@@ -365,7 +368,7 @@ export default function SidebarDock() {
 
         {/* Utility desktop e toggle del compatto: sotto lg le utility sono in
             cima al drawer e il compatto non esiste. */}
-        <div className="border-t border-gilt/30 px-2 py-3 space-y-2 max-lg:hidden">
+        <div className="border-t border-control/55 px-2 py-3 space-y-2 max-lg:hidden">
           <nav aria-label={tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}>
             <p className="rubric hidden mb-1.5 ps-[19px] pe-3 whitespace-nowrap transition-opacity duration-150 lg:flex dock-compact:opacity-0">
               {tSidebar(utilitySection.labelKey as Parameters<typeof tSidebar>[0])}

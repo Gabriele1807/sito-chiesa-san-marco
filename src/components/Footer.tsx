@@ -34,10 +34,10 @@ export default async function Footer() {
   const show = (key: string) => !hiddenKeys.has(key);
 
   const heading = "rubric";
-  const goldLink =
-    "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-6";
-  const dt = "text-xs text-foreground/70";
-  const dd = "text-[0.9375rem] text-foreground/85";
+  const mapLink =
+    "inline-flex min-h-11 items-center gap-1.5 text-base text-link underline underline-offset-4 hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-6";
+  const dt = "text-xs text-muted";
+  const dd = "text-base text-foreground";
 
   const email = tContact("emailIndirizzo");
   const phone = tContact("telefonoNumero");
@@ -54,10 +54,8 @@ export default async function Footer() {
   const srExternal = <span className="sr-only"> {tFooter("externalLink")}</span>;
 
   return (
-    <footer className="binding footer-clearance mt-20">
+    <footer className="binding footer-clearance mt-10 border-t border-control/55">
       <div className="mx-auto max-w-6xl px-6 pt-12 pb-6 sm:px-8 lg:px-10 lg:pt-14 lg:pb-8">
-        <div className="rule-double mb-10 text-gilt/45" aria-hidden="true" />
-
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.8fr_0.7fr] lg:gap-12">
           {/* Ente */}
           <section aria-labelledby="footer-ente" className="space-y-4">
@@ -93,13 +91,13 @@ export default async function Footer() {
             <h2 id="footer-contatti" className={heading}>
               {tFooter("contactTitle")}
             </h2>
-            <address className="space-y-0.5 text-[0.9375rem] not-italic text-foreground/85">
+            <address className="space-y-0.5 text-base not-italic text-foreground">
               <p className={dt}>{tFooter("sedeTitle")}</p>
               <p>{tContact("indirizzoVia")}</p>
               <p>{tContact("indirizzo2")}</p>
               <p>{tContact("indirizzo3")}</p>
             </address>
-            <a href={entity.mapsUrl} target="_blank" rel="noopener noreferrer" className={goldLink}>
+            <a href={entity.mapsUrl} target="_blank" rel="noopener noreferrer" className={mapLink}>
               {tContact("indicazioniButton")}
               {srExternal}
             </a>
@@ -148,7 +146,7 @@ export default async function Footer() {
             <h2 id="footer-naviga" className={heading}>
               {tFooter("quickLinksTitle")}
             </h2>
-            <div className="grid gap-1.5 text-[0.9375rem]">
+            <div className="grid gap-1.5 text-base">
               <HashLink href="/#orari" className="footer-link">
                 {tNav("orari")}
               </HashLink>
@@ -179,7 +177,7 @@ export default async function Footer() {
             <h2 id="footer-social" className={heading}>
               {tFooter("socialTitle")}
             </h2>
-            <div className="grid gap-1.5 text-[0.9375rem]">
+            <div className="grid gap-1.5 text-base">
               {showFacebook && (
                 <a href={entity.facebookUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
                   {tFooter("facebook")}
@@ -198,7 +196,7 @@ export default async function Footer() {
         </div>
 
         {/* Barra finale: sempre presente */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gilt/30 pt-6 text-xs text-foreground/75 lg:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-control/55 pt-6 text-sm text-muted lg:flex-row">
           <p className="text-center lg:text-start">
             © {year} {tCommon("nomeChiesa")}. {tFooter("rights")}
           </p>

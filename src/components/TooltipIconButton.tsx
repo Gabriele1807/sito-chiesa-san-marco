@@ -56,7 +56,7 @@ export default function TooltipIconButton({
             setDismissed(true);
           }
         }}
-        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center border border-foreground/30 bg-transparent text-foreground transition-colors duration-200 hover:border-foreground/60 hover:bg-surface-alt active:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${className}`}
+        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center border border-control bg-transparent text-foreground transition-colors duration-200 hover:border-foreground hover:bg-surface-alt active:bg-surface-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold ${className}`}
       >
         {children}
       </button>

@@ -57,7 +57,7 @@ export default function TopbarTitle({ className }: TopbarTitleProps) {
 
   return (
     <div className={`flex min-w-0 items-center ${className ?? ""}`}>
-      <span className="rubric min-w-0 truncate text-center">
+      <span className="min-w-0 truncate text-center text-base text-muted">
         {t(match.key as Parameters<typeof t>[0])}
       </span>
     </div>
