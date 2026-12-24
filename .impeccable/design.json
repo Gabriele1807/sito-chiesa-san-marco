@@ -1,347 +1,281 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T23:55:48+00:00",
+  "generatedAt": "2026-12-24T19:44:37.639Z",
   "title": "Design System: Chiesa Copta Ortodossa di San Marco",
   "extensions": {
     "colorMeta": {
-      "paper": {
+      "foglio": {
         "role": "neutral",
-        "displayName": "Carta",
-        "canonical": "#F8F2E9",
+        "displayName": "Foglio",
+        "canonical": "#F0E6D0",
         "tonalRamp": [
-          "#4A4946",
-          "#7C7974",
-          "#AEA9A3",
-          "#DAD5CD",
-          "#F8F2E9",
-          "#FBF7F2",
-          "#FDFBF8",
-          "#FEFEFD"
+          "#48453E",
+          "#787368",
+          "#A8A192",
+          "#D3CAB7",
+          "#F0E6D0",
+          "#F6F0E3",
+          "#FBF8F1",
+          "#FEFDFA"
         ]
       },
-      "page": {
+      "tavolo": {
         "role": "neutral",
-        "displayName": "Pagina",
-        "canonical": "#FDFAF5",
+        "displayName": "Tavolo",
+        "canonical": "#DCCEB1",
         "tonalRamp": [
-          "#4C4B4A",
-          "#7E7D7A",
-          "#B1AFAC",
-          "#DFDCD8",
-          "#FDFAF5",
-          "#FEFCF9",
-          "#FEFEFC",
-          "#FFFEFE"
+          "#423E35",
+          "#6E6759",
+          "#9A907C",
+          "#C2B59C",
+          "#DCCEB1",
+          "#EAE2D0",
+          "#F5F0E8",
+          "#FCFAF7"
         ]
       },
-      "paper-tint": {
+      "rialzo": {
         "role": "neutral",
-        "displayName": "Carta velata",
-        "canonical": "#F4ECE1",
+        "displayName": "Rialzo",
+        "canonical": "#F7F0E0",
         "tonalRamp": [
-          "#494744",
-          "#7A7670",
-          "#ABA59E",
-          "#D7D0C6",
-          "#F4ECE1",
-          "#F8F4ED",
-          "#FCF9F6",
-          "#FEFDFC"
+          "#4A4843",
+          "#7C7870",
+          "#ADA89D",
+          "#D9D3C5",
+          "#F7F0E0",
+          "#FAF6EC",
+          "#FDFBF6",
+          "#FEFEFC"
         ]
       },
-      "paper-shade": {
-        "role": "neutral",
-        "displayName": "Carta in ombra",
-        "canonical": "#EBDFCC",
-        "tonalRamp": [
-          "#47433D",
-          "#767066",
-          "#A49C8F",
-          "#CFC4B4",
-          "#EBDFCC",
-          "#F3ECE0",
-          "#F9F5F0",
-          "#FDFCFA"
-        ]
-      },
-      "hairline": {
-        "role": "neutral",
-        "displayName": "Filetto (beige chiaro)",
-        "canonical": "#E4C59E",
-        "tonalRamp": [
-          "#443B2F",
-          "#72624F",
-          "#A08A6F",
-          "#C9AD8B",
-          "#E4C59E",
-          "#EFDCC5",
-          "#F7EEE2",
-          "#FCF9F5"
-        ]
-      },
-      "ink": {
+      "inchiostro": {
         "role": "neutral",
         "displayName": "Inchiostro",
-        "canonical": "#18120F",
+        "canonical": "#2B2119",
         "tonalRamp": [
-          "#070505",
-          "#0C0908",
-          "#110D0A",
-          "#15100D",
-          "#18120F",
-          "#74716F",
-          "#BAB8B7",
-          "#E8E7E7"
+          "#0D0A08",
+          "#16110D",
+          "#1E1712",
+          "#261D16",
+          "#2B2119",
+          "#807A75",
+          "#BFBCBA",
+          "#EAE9E8"
         ]
       },
-      "ink-soft": {
+      "seppia": {
         "role": "neutral",
-        "displayName": "Inchiostro morbido (marrone scuro)",
-        "canonical": "#3B322C",
+        "displayName": "Seppia",
+        "canonical": "#5B4A36",
         "tonalRamp": [
-          "#120F0D",
-          "#1E1916",
-          "#29231F",
-          "#342C27",
-          "#3B322C",
-          "#898480",
-          "#C4C2C0",
-          "#EBEAEA"
+          "#1B1610",
+          "#2E251B",
+          "#403426",
+          "#504130",
+          "#5B4A36",
+          "#9D9286",
+          "#CEC9C3",
+          "#EFEDEB"
         ]
       },
-      "bordeaux": {
+      "minio": {
         "role": "primary",
-        "displayName": "Bordeaux delle rubriche",
-        "canonical": "#803D3B",
+        "displayName": "Minio",
+        "canonical": "#8A3423",
         "tonalRamp": [
-          "#261212",
-          "#401E1E",
-          "#5A2B29",
-          "#713634",
-          "#803D3B",
-          "#B38B89",
-          "#D9C5C4",
-          "#F2ECEB"
+          "#29100B",
+          "#451A12",
+          "#612419",
+          "#792E1F",
+          "#8A3423",
+          "#B9857B",
+          "#DCC2BD",
+          "#F3EBE9"
         ]
       },
-      "bordeaux-light": {
+      "minio-hover": {
         "role": "primary",
-        "displayName": "Bordeaux chiaro",
-        "canonical": "#96504D",
+        "displayName": "Minio, hover",
+        "canonical": "#742A1B",
         "tonalRamp": [
-          "#2D1817",
-          "#4B2826",
-          "#693836",
-          "#844644",
-          "#96504D",
-          "#C09694",
-          "#E0CACA",
-          "#F4EEED"
+          "#230D08",
+          "#3A150E",
+          "#511D13",
+          "#662518",
+          "#742A1B",
+          "#AC7F76",
+          "#D5BFBB",
+          "#F1EAE8"
         ]
       },
-      "bordeaux-hover": {
-        "role": "primary",
-        "displayName": "Bordeaux hover",
-        "canonical": "#6C3331",
-        "tonalRamp": [
-          "#200F0F",
-          "#361A18",
-          "#4C2422",
-          "#5F2D2B",
-          "#6C3331",
-          "#A78583",
-          "#D3C2C1",
-          "#F0EBEA"
-        ]
-      },
-      "bordeaux-active": {
-        "role": "primary",
-        "displayName": "Bordeaux premuto",
-        "canonical": "#5A2A29",
-        "tonalRamp": [
-          "#1B0D0C",
-          "#2D1514",
-          "#3F1D1D",
-          "#4F2524",
-          "#5A2A29",
-          "#9C7F7F",
-          "#CEBFBF",
-          "#EEEAEA"
-        ]
-      },
-      "frame": {
+      "indaco": {
         "role": "secondary",
-        "displayName": "Tela della cornice",
-        "canonical": "#F1E6D6",
+        "displayName": "Indaco",
+        "canonical": "#33506E",
         "tonalRamp": [
-          "#484540",
-          "#78736B",
-          "#A9A196",
-          "#D4CABC",
-          "#F1E6D6",
-          "#F7F0E6",
-          "#FBF8F3",
-          "#FEFCFB"
+          "#0F1821",
+          "#1A2837",
+          "#24384D",
+          "#2D4661",
+          "#33506E",
+          "#8596A8",
+          "#C2CBD4",
+          "#EBEEF1"
         ]
       },
-      "frame-hover": {
+      "verderame": {
         "role": "secondary",
-        "displayName": "Tela, hover",
-        "canonical": "#EBDDC9",
+        "displayName": "Verderame",
+        "canonical": "#35533F",
         "tonalRamp": [
-          "#47423C",
-          "#766E64",
-          "#A49B8D",
-          "#CFC2B1",
-          "#EBDDC9",
-          "#F3EBDF",
-          "#F9F5EF",
-          "#FDFCFA"
+          "#101913",
+          "#1B2A20",
+          "#253A2C",
+          "#2F4937",
+          "#35533F",
+          "#86988C",
+          "#C2CBC5",
+          "#EBEEEC"
         ]
       },
-      "frame-deep": {
-        "role": "secondary",
-        "displayName": "Tela, premuto",
-        "canonical": "#E6D6BF",
-        "tonalRamp": [
-          "#454039",
-          "#736B60",
-          "#A19686",
-          "#CABCA8",
-          "#E6D6BF",
-          "#F0E6D9",
-          "#F8F3EC",
-          "#FCFBF9"
-        ]
-      },
-      "walnut": {
-        "role": "secondary",
-        "displayName": "Marrone caldo (filetti e ornamenti)",
-        "canonical": "#AF8260",
-        "tonalRamp": [
-          "#35271D",
-          "#584130",
-          "#7A5B43",
-          "#9A7254",
-          "#AF8260",
-          "#CFB4A0",
-          "#E7DACF",
-          "#F7F2EF"
-        ]
-      },
-      "ochre": {
+      "ocra": {
         "role": "tertiary",
-        "displayName": "Ocra (focus ring, admin)",
-        "canonical": "#8C6D2F",
+        "displayName": "Ocra (solo ornamento)",
+        "canonical": "#846323",
         "tonalRamp": [
-          "#2A210E",
-          "#463618",
-          "#624C21",
-          "#7B6029",
-          "#8C6D2F",
-          "#BAA782",
-          "#DCD3C1",
-          "#F4F0EA"
+          "#281E0B",
+          "#423212",
+          "#5C4519",
+          "#74571F",
+          "#846323",
+          "#B5A17B",
+          "#DAD0BD",
+          "#F3EFE9"
         ]
       },
-      "ochre-light": {
-        "role": "tertiary",
-        "displayName": "Ocra chiara",
-        "canonical": "#A88647",
+      "bordo": {
+        "role": "neutral",
+        "displayName": "Bordo dei comandi",
+        "canonical": "#806B45",
         "tonalRamp": [
-          "#322815",
-          "#544324",
-          "#765E32",
-          "#94763E",
-          "#A88647",
-          "#CBB691",
-          "#E5DBC8",
-          "#F6F3ED"
+          "#262015",
+          "#403623",
+          "#5A4B30",
+          "#715E3D",
+          "#806B45",
+          "#B3A68F",
+          "#D9D3C7",
+          "#F2F0EC"
         ]
       },
-      "sage": {
-        "role": "tertiary",
-        "displayName": "Salvia",
-        "canonical": "#3F6B4A",
+      "rigatura": {
+        "role": "neutral",
+        "displayName": "Rigatura (filetti)",
+        "canonical": "#CDBB96",
         "tonalRamp": [
-          "#132016",
-          "#203625",
-          "#2C4B34",
-          "#375E41",
-          "#3F6B4A",
-          "#8CA692",
-          "#C5D3C9",
-          "#ECF0ED"
+          "#3E382D",
+          "#675E4B",
+          "#908369",
+          "#B4A584",
+          "#CDBB96",
+          "#E1D6C0",
+          "#F0EBE0",
+          "#FAF8F5"
+        ]
+      },
+      "trama": {
+        "role": "neutral",
+        "displayName": "Trama sul foglio",
+        "canonical": "#E9DEC6",
+        "tonalRamp": [
+          "#46433B",
+          "#756F63",
+          "#A39B8B",
+          "#CDC3AE",
+          "#E9DEC6",
+          "#F2EBDD",
+          "#F8F5EE",
+          "#FDFCF9"
+        ]
+      },
+      "trama-margine": {
+        "role": "neutral",
+        "displayName": "Trama sul tavolo",
+        "canonical": "#D1C19F",
+        "tonalRamp": [
+          "#3F3A30",
+          "#696150",
+          "#92876F",
+          "#B8AA8C",
+          "#D1C19F",
+          "#E3DAC5",
+          "#F1ECE2",
+          "#FAF9F5"
         ]
       },
       "danger": {
-        "role": "error",
+        "role": "neutral",
         "displayName": "Errore",
-        "canonical": "#9B1B3A",
+        "canonical": "#8C1533",
         "tonalRamp": [
-          "#2F0811",
-          "#4E0E1D",
-          "#6C1329",
-          "#881833",
-          "#9B1B3A",
-          "#C37689",
-          "#E1BBC4",
-          "#F5E8EB"
+          "#2A060F",
+          "#460B1A",
+          "#620F24",
+          "#7B122D",
+          "#8C1533",
+          "#BA7385",
+          "#DDB9C2",
+          "#F4E8EB"
         ]
       },
       "warning": {
-        "role": "warning",
-        "displayName": "Avviso",
-        "canonical": "#8F6210",
+        "role": "neutral",
+        "displayName": "Attenzione",
+        "canonical": "#684610",
         "tonalRamp": [
-          "#2B1D05",
-          "#483108",
-          "#64450B",
-          "#7E560E",
-          "#8F6210",
-          "#BCA170",
-          "#DDD0B7",
-          "#F4EFE7"
+          "#1F1505",
+          "#342308",
+          "#49310B",
+          "#5C3E0E",
+          "#684610",
+          "#A49070",
+          "#D2C8B7",
+          "#F0EDE7"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "Titolo di pagina (h1), compreso il titolo della copertina."
+        "displayName": "Titolo di pagina",
+        "purpose": "h1 centrato sotto la testata."
       },
       "heading": {
         "displayName": "Titolo di sezione",
-        "purpose": "h2 con rubrica sulla stessa riga."
-      },
-      "rubric": {
-        "displayName": "Rubrica",
-        "purpose": "Maiuscoletto rosso per testatine e stati."
+        "purpose": "h2 in minio, con filetto sotto."
       },
       "text": {
         "displayName": "Testo",
-        "purpose": "Testi lunghi, con capolettera rosso (non in arabo)."
+        "purpose": "Letture, preghiere e testi lunghi."
+      },
+      "rubric": {
+        "displayName": "Rubrica",
+        "purpose": "Corsivo in minio; dritto in arabo."
       },
       "body": {
-        "displayName": "Interfaccia",
-        "purpose": "Menu, form, bottoni, elenchi."
+        "displayName": "Voce",
+        "purpose": "Menu, moduli, pulsanti, elenchi."
       },
-      "arabic-display": {
-        "displayName": "Arabo, titoli",
-        "purpose": "Titoli e rubriche in arabo."
+      "note": {
+        "displayName": "Nota",
+        "purpose": "Testo minimo, 15px."
       },
-      "arabic-body": {
-        "displayName": "Arabo, testo",
-        "purpose": "Testo e interfaccia in arabo."
+      "arabic": {
+        "displayName": "Arabo",
+        "purpose": "Titoli, testo e interfaccia in arabo."
       }
     },
-    "shadows": [
-      {
-        "name": "next-inset",
-        "value": "inset 0 0 0 1px color-mix(in srgb, #803D3B 22%, transparent)",
-        "purpose": "Filetto di un pixel che segna la voce in evidenza (prossima celebrazione). Nessuna ombra diffusa."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
         "name": "ease-out-expo",
@@ -375,116 +309,119 @@
   },
   "components": [
     {
-      "name": "Bottone principale",
+      "name": "Pulsante principale",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "L'azione principale di una pagina su carta (invia, iscriviti).",
-      "html": "<button class=\"ds-btn-primary\">Invia la richiesta</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;font:500 15px/1.2 'Alegreya Sans',sans-serif;border-radius:2px;transition:background-color .2s,border-color .2s,color .2s;cursor:pointer;background:#803D3B;color:#fff;border:0} .ds-btn-primary:hover{background:#6C3331} .ds-btn-primary:active{background:#5A2A29} .ds-btn-primary:focus-visible{outline:2px solid #8C6D2F;outline-offset:2px;}"
+      "description": "L'azione principale: uno solo per schermata.",
+      "html": "<button class=\"ds-btn-primary\">Scopri gli orari</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;font:400 17px/24px 'Gentium Book Plus',Georgia,serif;border-radius:4px;cursor:pointer;background:#8A3423;color:#F7F0E0;border:1px solid transparent} .ds-btn-primary:hover{background:#742A1B} .ds-btn-primary:focus-visible{outline:3px solid #33506E;outline-offset:2px}"
     },
     {
-      "name": "Bottone secondario",
+      "name": "Pulsante secondario",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Azione alternativa sulla carta, con filetto d'inchiostro.",
-      "html": "<button class=\"ds-btn-secondary\">Annulla</button>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;font:500 15px/1.2 'Alegreya Sans',sans-serif;border-radius:2px;transition:background-color .2s,border-color .2s,color .2s;cursor:pointer;background:transparent;color:#18120F;border:1px solid rgba(24,18,15,.3)} .ds-btn-secondary:hover{border-color:rgba(24,18,15,.6);background:#F4ECE1} .ds-btn-secondary:focus-visible{outline:2px solid #8C6D2F;outline-offset:2px;}"
+      "description": "Le altre azioni.",
+      "html": "<button class=\"ds-btn-secondary\">Esplora gli eventi</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;font:400 17px/24px 'Gentium Book Plus',Georgia,serif;border-radius:4px;cursor:pointer;background:#F7F0E0;color:#2B2119;border:1px solid #806B45} .ds-btn-secondary:hover{color:#8A3423;border-color:#2B2119} .ds-btn-secondary:focus-visible{outline:3px solid #33506E;outline-offset:2px}"
     },
     {
       "name": "Campo di testo",
       "kind": "input",
       "refersTo": "input-field",
-      "description": "Unico stile per tutti i campi dei form pubblici.",
-      "html": "<label class=\"ds-label\">Il tuo nome<input class=\"ds-input\" placeholder=\"Facoltativo\"></label>",
-      "css": ".ds-label{display:grid;gap:6px;font:500 14px 'Alegreya Sans',sans-serif;color:#18120F} .ds-input{width:100%;padding:10px 14px;font:400 15px 'Alegreya Sans',sans-serif;color:#18120F;background:#FDFAF5;border:1px solid rgba(24,18,15,.2);border-radius:2px;transition:border-color .2s} .ds-input::placeholder{color:rgba(24,18,15,.6)} .ds-input:hover{border-color:rgba(24,18,15,.35)} .ds-input:focus{border-color:rgba(24,18,15,.6);outline:2px solid rgba(140,109,47,.6);outline-offset:1px}"
+      "description": "Unico stile per tutti i moduli pubblici.",
+      "html": "<label class=\"ds-label\">Email<input class=\"ds-input\" placeholder=\"email@esempio.it\"></label>",
+      "css": ".ds-label{display:grid;gap:6px;font:400 15px/22px 'Gentium Book Plus',Georgia,serif;color:#5B4A36} .ds-input{padding:10px 14px;font:400 17px/24px 'Gentium Book Plus',Georgia,serif;color:#2B2119;background:#F7F0E0;border:1px solid #806B45;border-radius:4px} .ds-input::placeholder{color:#5B4A36;opacity:1} .ds-input:focus{outline:3px solid #33506E;outline-offset:2px}"
     },
     {
-      "name": "Voce del dock",
+      "name": "Voce dell'indice",
       "kind": "navigation",
-      "refersTo": "frame",
-      "description": "Voce della cornice laterale: inchiostro su tela beige; la voce attiva è una pagina chiara con testo bordeaux e un filetto bordeaux sul lato iniziale.",
-      "html": "<nav class=\"ds-dock\"><a class=\"ds-dock-item ds-active\" href=\"#\">Home<small>Pagina iniziale</small></a><a class=\"ds-dock-item\" href=\"#\">Calendario copto<small>Giorno copto e letture</small></a></nav>",
-      "css": ".ds-dock{display:grid;gap:2px;width:240px;padding:8px;background:#F1E6D6;border-inline-end:1px solid rgba(175,130,96,.3)} .ds-dock-item{position:relative;display:flex;flex-direction:column;min-height:44px;justify-content:center;padding:8px 12px 8px 19px;border-radius:2px;font:400 15px/1.3 'Alegreya Sans',sans-serif;color:rgba(24,18,15,.75);text-decoration:none;transition:background-color .2s,color .2s} .ds-dock-item small{font-size:12px;color:rgba(24,18,15,.7)} .ds-dock-item:hover{color:#18120F;background:#EBDDC9} .ds-active{background:#FDFAF5;color:#803D3B} .ds-active::before{content:'';position:absolute;inset-block:6px;inset-inline-start:0;width:2px;background:#803D3B} .ds-active small{color:rgba(128,61,59,.8)} .ds-dock-item:focus-visible{outline:2px solid #8C6D2F;outline-offset:-2px}"
+      "refersTo": "table",
+      "description": "Una riga per voce; quella attiva è in minio con una croce nel margine.",
+      "html": "<nav class=\"ds-index\"><a class=\"ds-on\" href=\"#\">Home</a><a href=\"#\">Calendario copto</a></nav>",
+      "css": ".ds-index{display:grid;width:240px;padding:8px;background:#DCCEB1;border-inline-end:1px solid #806B45} .ds-index a{position:relative;display:flex;align-items:center;min-height:44px;padding-inline:24px 12px;border-radius:4px;font:400 17px/24px 'Gentium Book Plus',Georgia,serif;color:#2B2119;text-decoration:none} .ds-index a:hover{background:#F7F0E0} .ds-index .ds-on{color:#8A3423} .ds-index .ds-on::before{content:'✥';position:absolute;inset-inline-start:4px} .ds-index a:focus-visible{outline:3px solid #33506E;outline-offset:2px}"
+    },
+    {
+      "name": "Riga con puntini di guida",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Celebrazione e orario, lettura e riferimento.",
+      "html": "<p class=\"ds-row\"><span>Celebrazione</span><i></i><span>Orario</span></p>",
+      "css": ".ds-row{display:flex;align-items:baseline;gap:12px;margin:0;padding:8px 16px;background:#F0E6D0;font:400 19px/32px 'Gentium Book Plus',Georgia,serif;color:#2B2119} .ds-row i{flex:1;border-bottom:3px dotted #846323;opacity:.7}"
     },
     {
       "name": "Titolo di sezione",
       "kind": "custom",
-      "refersTo": "rubric",
-      "description": "Titolo a inizio riga, rubrica rossa in maiuscoletto a fine riga, filetto sotto.",
-      "html": "<header class=\"ds-heading\"><div class=\"ds-heading-row\"><h2>Orari settimanali</h2><p class=\"ds-rubric\">Vivi la chiesa dal vivo</p></div><p class=\"ds-heading-desc\">Consulta gli orari delle celebrazioni e delle attività della chiesa.</p></header>",
-      "css": ".ds-heading-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-bottom:10px;border-bottom:1px solid rgba(24,18,15,.15)} .ds-heading h2{margin:0;font:500 32px/1.25 Alegreya,serif;color:#18120F} .ds-rubric{margin:0;font:500 15px/1.3 'Alegreya SC',Alegreya,serif;letter-spacing:.03em;color:#803D3B} .ds-heading-desc{margin:12px 0 0;max-width:60ch;font:400 16px/1.6 'Alegreya Sans',sans-serif;color:rgba(24,18,15,.7)}"
-    },
-    {
-      "name": "Badge di festa",
-      "kind": "chip",
-      "refersTo": "badge-feast",
-      "description": "Tipo di voce nel calendario: festa fissa (rosso), mobile (inchiostro), digiuno (neutro).",
-      "html": "<span class=\"ds-badge ds-feast\">Festa fissa</span> <span class=\"ds-badge ds-mobile\">Festa mobile</span> <span class=\"ds-badge ds-neutral\">Digiuno</span>",
-      "css": ".ds-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:2px;font:500 12px 'Alegreya Sans',sans-serif} .ds-feast{color:#803D3B;border:1px solid rgba(128,61,59,.3)} .ds-mobile{color:#18120F;border:1px solid rgba(24,18,15,.25)} .ds-neutral{color:rgba(24,18,15,.7);background:#F4ECE1;border:1px solid #E4C59E}"
+      "refersTo": "sheet",
+      "description": "In minio, con la rubrica in fondo alla riga e un filetto sotto.",
+      "html": "<header class=\"ds-heading\"><h2>Orari settimanali</h2><p>Dalla chiesa</p></header>",
+      "css": ".ds-heading{display:flex;align-items:baseline;justify-content:space-between;padding:16px;background:#F0E6D0;border-bottom:1px solid #CDBB96;color:#8A3423} .ds-heading h2{margin:0;font:400 28px/36px 'Gentium Book Plus',Georgia,serif} .ds-heading p{margin:0;font:italic 400 17px/26px 'Gentium Book Plus',Georgia,serif}"
     }
   ],
   "narrative": {
-    "northStar": "Il libro liturgico della chiesa",
-    "overview": "Il sito è il libro che la comunità tiene sull'altare, letto con calma. Ogni pagina è il **blocco del testo**: carta beige chiaro, inchiostro bruno e **rubriche in bordeaux**, come nei libri liturgici copti e arabi stampati (il Katameros e l'Agpeya). La **cornice** (dock laterale, barra in basso su telefono e footer) è una tela beige appena più scura della carta, con filetti in marrone caldo: incornicia le pagine senza staccarsene.\n\nLa palette nasce da quattro colori: beige chiaro `#E4C59E`, marrone caldo `#AF8260`, bordeaux sobrio `#803D3B` e marrone scuro `#3B322C`. È pensata per riposare gli occhi: niente fondi scuri a tutta altezza, niente rosso acceso, contrasti forti solo dove servono alla lettura.\n\nLe regole sono quelle della tipografia del libro, non del web: filetti al posto dei riquadri, il titolo con la rubrica sulla stessa riga, il capolettera solo nei testi lunghi e la data in bordeaux quando è una festa. L'unico ornamento disegnato è la croce copta con i bracci a trifoglio. Il momento da ricordare è la copertina: il **logo della chiesa**, così com'è, accanto al titolo. Girata la pagina, compare la data copta.\n\nIl sito si rivolge ai fedeli, che lo usano dal telefono in italiano o in arabo. L'arabo è in RTL vero: la cornice passa a destra e le frecce si girano.",
+    "northStar": "Un codice aperto sul tavolo",
+    "overview": "Il sito usa **Saint Mark**, il design system dell'app della chiesa (https://claude.ai/artifact/9e5c6QCGp1DbbUqyS4pd1M), adattato a un sito web. Chi passa dall'app al sito deve riconoscere lo stesso libro.\n\nCi sono due piani. Il **tavolo**, più scuro, tiene la barra, l'indice laterale, la copertina della home e il piè di pagina. Il **foglio** di pergamena sta sul tavolo e porta il testo. Su entrambi si intravede la trama «Vite e croce». Il **rosso minio** parla come nei libri liturgici: rubriche, titoli di sezione, voce attiva, azione principale.\n\nIl momento da ricordare è l'apertura: in home il logo della chiesa accanto al titolo e le sezioni con gli emblemi a penna; nelle pagine interne la **testata** con gli uccelli, la vite e la croce sopra il titolo.\n\n**Cosa cambia rispetto all'app.** Il sito tiene il logo della chiesa al posto della copertina dell'app; ha l'indice a sinistra (a destra in arabo) con le icone di prima; ha solo il tema chiaro, «pergamena»; usa Noto Sans Coptic per i pochi caratteri copti.",
     "keyCharacteristics": [
-      "Due materiali soltanto: la pagina (carta, inchiostro e bordeaux) e la cornice (tela beige e filetti in marrone caldo).",
-      "Il bordeaux significa sempre rubrica, festa, azione o voce attiva. Non è mai decorazione.",
-      "I colori chiari (`#E4C59E`, `#AF8260`) disegnano filetti e ornamenti. Non sono mai colori del testo.",
+      "Due piani: il tavolo (barra, indice, margini) e il foglio di pergamena con il testo.",
+      "Il minio è rubrica, titolo di sezione, voce attiva o azione principale. Mai una fascia.",
+      "Una famiglia per scrittura: Gentium Book Plus e Noto Naskh Arabic. Mai sotto i 15px.",
+      "Ornamenti dai file originali: vite e croce, testata, emblemi, filetto.",
       "Il logo della chiesa non si ricolora, non si ridisegna e non si anima.",
-      "Filetti sottili e doppi invece di card. Raggio di 2px e nessuna ombra diffusa.",
-      "Bilingue, con un RTL vero. Lo stack copto è incluso in tutti i font."
+      "Nessuna ombra. Foglio 2px, comandi 4px. RTL vero."
     ],
     "rules": [
       {
         "name": "The Rubric Rule",
-        "body": "Il bordeaux è una funzione, non un colore d'accento. Se un elemento bordeaux non è una rubrica, una festa, un'azione o la voce attiva, deve essere inchiostro.",
+        "body": "Il minio è una funzione: rubrica, titolo di sezione, festa, voce attiva, azione principale. Mai fasce o riquadri rossi.",
         "section": "colors"
       },
       {
-        "name": "The Light Ornament Rule",
-        "body": "Beige chiaro e marrone caldo disegnano, non scrivono: filetti, divisori, ornamenti, scrollbar. Nessun testo, nemmeno grande, usa questi colori.",
+        "name": "The One Solid Button Rule",
+        "body": "Un solo pulsante pieno per schermata. Gli altri sono in rialzo con il contorno.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Faded Ink Rule",
+        "body": "Il testo secondario è `text-muted`, non inchiostro trasparente: `text-foreground/60` sulla pergamena non raggiunge 4,5:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ochre Is Ornament Rule",
+        "body": "L'ocra e la rigatura disegnano, non scrivono.",
         "section": "colors"
       },
       {
         "name": "The Original Logo Rule",
-        "body": "Il logo della chiesa (`public/logo-san-marco.png`) si usa sempre così com'è, con `next/image` e dimensioni esplicite: niente maschere, filtri, ricolorazioni, rotazioni o animazioni.",
+        "body": "Il logo della chiesa (`public/logo-san-marco.png`) si usa sempre così com'è: niente maschere, filtri, ricolorazioni, rotazioni o animazioni.",
         "section": "colors"
       },
       {
         "name": "The Danger Is Not a Rubric Rule",
-        "body": "Gli errori e le azioni distruttive usano `#9B1B3A`, un rosso più freddo, accompagnato da un'icona. Non si confondono con le rubriche.",
+        "body": "Errori e azioni distruttive usano `danger`, più freddo del minio, sempre con un'icona.",
         "section": "colors"
       },
       {
         "name": "The No-Eyebrow Rule",
-        "body": "Niente etichette maiuscole spaziate sopra i titoli. La rubrica sta sulla riga del titolo, a fine riga, o nella testatina della pagina.",
+        "body": "Niente maiuscole, maiuscoletto o lettere spaziate. La rubrica sta sotto il titolo di pagina o in fondo alla riga del titolo di sezione.",
         "section": "typography"
       },
       {
         "name": "The Initial Rule",
-        "body": "Il capolettera bordeaux si usa solo nei testi lunghi e mai in arabo, perché le lettere legate non si separano.",
+        "body": "L'iniziale in minio solo nei testi lunghi e mai in arabo, dove spezzerebbe la parola. I testi non si giustificano.",
         "section": "typography"
-      },
-      {
-        "name": "The Flat Page Rule",
-        "body": "Le ombre non si usano. Fanno eccezione solo i filetti inset di un pixel che segnano la voce in evidenza (es. la prossima celebrazione negli orari).",
-        "section": "elevation"
       }
     ],
     "dos": [
-      "Do usare il bordeaux solo per rubriche, feste, azioni e voce attiva.",
-      "Do separare i contenuti con filetti e righe, e tenere i testi lunghi entro 50–60ch con `text-pretty`.",
-      "Do usare le proprietà logiche (`ms`, `pe`, `start`, `end`) per tutto, così l'arabo si specchia da solo.",
-      "Do mantenere il testo secondario a `ink/60` o più sulla carta e a `ink/70` o più sulla cornice, e lanciare `npm run check:contrast` dopo ogni modifica alla palette.",
-      "Do usare il logo originale così com'è, e la croce copta a trifoglio come unico ornamento disegnato, piccola e in bordeaux."
+      "Do usare `text-muted` per il testo secondario e lanciare `npm run check:contrast` dopo ogni modifica alla palette.",
+      "Do separare i contenuti con filetti, puntini di guida e spazio.",
+      "Do usare le proprietà logiche (`ms`, `pe`, `start`, `end`) per tutto.",
+      "Do usare il logo originale così com'è e gli ornamenti dai file di Saint Mark."
     ],
     "donts": [
-      "Don't usare card arrotondate con ombra, riquadri per le icone o gradienti decorativi.",
-      "Don't mettere etichette maiuscole spaziate sopra i titoli, né la freccia `→` in fondo ai link.",
-      "Don't scrivere testo in beige chiaro (`#E4C59E`) o in marrone caldo (`#AF8260`): sono colori da filetto.",
-      "Don't ricolorare, mascherare, ruotare o animare il logo della chiesa.",
-      "Don't usare il capolettera in arabo o in testi brevi.",
-      "Don't usare animazioni d'entrata sulle sezioni. C'è solo il movimento che risponde a un'azione."
+      "Don't usare ombre, card arrotondate, gradienti o fasce rosse.",
+      "Don't mettere due pulsanti pieni nella stessa schermata.",
+      "Don't scrivere testo sotto i 15px, in ocra o in inchiostro trasparente.",
+      "Don't ingrandire, animare o ricolorare la trama, la testata o il logo.",
+      "Don't usare iniziale, corsivo o lettere spaziate in arabo."
     ]
   }
 }
