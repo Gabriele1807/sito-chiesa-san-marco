@@ -481,8 +481,8 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                         {selectedEvento?.titolo}
                       </p>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-surface sm:max-w-[180px]">
-                      <div className="h-full w-1/2 rounded-full bg-primary" />
+                    <div className="h-1 w-full bg-border sm:max-w-[180px]">
+                      <div className="h-full w-1/2 bg-accent" />
                     </div>
                   </div>
                 </div>
@@ -507,7 +507,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                       <span className="text-sm font-semibold text-foreground">
                         {t("perMe")}
                       </span>
-                      <span className="rounded-full border border-border bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted">
+                      <span className="badge-neutral">
                         Profilo
                       </span>
                     </div>
@@ -524,7 +524,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                       <span className="text-sm font-semibold text-foreground">
                         {t("perAltro")}
                       </span>
-                      <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-on-accent">
+                      <span className="badge-tipo-self">
                         Nuovo
                       </span>
                     </div>
@@ -538,7 +538,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-sm font-semibold text-foreground">{t("perFamiglia")}</span>
-                      <span className="rounded-full border border-border bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted">
+                      <span className="badge-neutral">
                         {t("famiglia")}
                       </span>
                     </div>
@@ -563,8 +563,8 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                           {selectedEvento?.titolo}
                         </p>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-surface sm:max-w-[180px]">
-                        <div className="h-full w-full rounded-full bg-primary" />
+                      <div className="h-1 w-full bg-border sm:max-w-[180px]">
+                        <div className="h-full w-full bg-accent" />
                       </div>
                     </div>
                   </div>
@@ -615,7 +615,7 @@ export default function EventiList({ eventi, iscrittiCount = {} }: Props) {
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="text-sm font-medium text-muted">{t("sezionePartecipante")}</h4>
                     {enrollmentFor === "me" && (
-                      <span className="flex items-center gap-1 text-xs font-medium text-primary bg-surface-2 px-2 py-0.5 rounded-full">
+                      <span className="badge-neutral">
                         <Lock className="w-2.5 h-2.5" />
                         {t("datiDalProfilo")}
                       </span>

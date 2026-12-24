@@ -29,6 +29,8 @@ import {
   LogOut,
   Link2,
   X,
+  UserRound,
+  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/components/auth/AuthContext";
@@ -48,14 +50,14 @@ export default function ProfiloPage() {
 
   function getRegistrationTypeInfo(
     type?: "self" | "other" | "family"
-  ): { label: string; icon: string; classes: string } {
+  ): { label: string; icon: LucideIcon; classes: string } {
     switch (type) {
       case "other":
-        return { label: tIscrizioni("iscrizionePerAltro"), icon: "👤", classes: "bg-surface-2 text-primary" };
+        return { label: tIscrizioni("iscrizionePerAltro"), icon: UserRound, classes: "badge-tipo-altro" };
       case "family":
-        return { label: tIscrizioni("iscrizionePerFamiglia"), icon: "👨‍👩‍👧", classes: "bg-surface-2 text-muted" };
+        return { label: tIscrizioni("iscrizionePerFamiglia"), icon: Users, classes: "badge-neutral" };
       default:
-        return { label: tIscrizioni("iscrizionePerMe"), icon: "🙋", classes: "bg-surface text-accent" };
+        return { label: tIscrizioni("iscrizionePerMe"), icon: User, classes: "badge-tipo-self" };
     }
   }
 
@@ -245,10 +247,10 @@ export default function ProfiloPage() {
           : t("nessunaRichiestaAdmin");
 
   const siteQuickActions = [
-    { href: "/eventi", label: t("azioneSitoEventi"), icon: CalendarDays, tone: "bg-surface text-accent" },
-    { href: "/icone", label: t("azioneSitoIcone"), icon: ImageIcon, tone: "bg-surface-2 text-primary" },
-    { href: "/preghiere", label: t("azioneSitoPreghiere"), icon: BookOpen, tone: "bg-surface text-accent" },
-    { href: "/libreria", label: t("azioneSitoLibreria"), icon: Library, tone: "bg-surface-2 text-primary" },
+    { href: "/eventi", label: t("azioneSitoEventi"), icon: CalendarDays },
+    { href: "/icone", label: t("azioneSitoIcone"), icon: ImageIcon },
+    { href: "/preghiere", label: t("azioneSitoPreghiere"), icon: BookOpen },
+    { href: "/libreria", label: t("azioneSitoLibreria"), icon: Library },
   ];
 
   const adminQuickActions = isSuperAdmin
@@ -486,9 +488,9 @@ export default function ProfiloPage() {
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-0.5 flex-wrap">
               {isAdmin && <Crown className="w-4 h-4 text-accent flex-shrink-0" />}
-              <h1 className="font-display text-[1.75rem] leading-tight truncate">{fullName || "Utente"}</h1>
+              <h1 className="font-display text-[1.75rem] leading-tight rtl:leading-normal break-words min-w-0">{fullName || "Utente"}</h1>
             </div>
-            {username && <p className="text-muted text-base mb-2">@{username}</p>}
+            {username && <p className="text-muted text-base mb-2"><bdi dir="ltr">@{username}</bdi></p>}
             <span className="badge-neutral">
               {roleDisplay}
             </span>
@@ -541,45 +543,45 @@ export default function ProfiloPage() {
       <div className="bg-surface rounded-command border border-border overflow-hidden divide-y divide-border">
         {email && (
           <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4">
-            <div className="w-9 h-9 rounded-command bg-surface flex items-center justify-center flex-shrink-0">
-              <Mail className="w-4 h-4 text-accent" />
+            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+              <Mail className="w-5 h-5 text-accent" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm text-muted font-medium mb-0.5">{t("email")}</p>
-              <p className="text-sm font-medium text-foreground truncate">{email}</p>
+              <p className="text-sm text-muted">{t("email")}</p>
+              <p className="text-base text-foreground truncate">{email}</p>
               {user && <EmailVerificationStatus verified={user.emailVerificata === true} />}
             </div>
           </div>
         )}
         <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4">
-          <div className="w-9 h-9 rounded-command bg-surface-2 flex items-center justify-center flex-shrink-0">
-            <Shield className="w-4 h-4 text-primary" />
+          <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+            <Shield className="w-5 h-5 text-accent" />
           </div>
           <div>
-            <p className="text-sm text-muted font-medium mb-0.5">{t("ruolo")}</p>
-            <p className="text-sm font-medium text-foreground">{roleDisplay}</p>
+            <p className="text-sm text-muted">{t("ruolo")}</p>
+            <p className="text-base text-foreground">{roleDisplay}</p>
           </div>
         </div>
         {username && (
           <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4">
-            <div className="w-9 h-9 rounded-command bg-surface-2 flex items-center justify-center flex-shrink-0">
-              <User className="w-4 h-4 text-muted" />
+            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+              <User className="w-5 h-5 text-accent" />
             </div>
             <div>
-              <p className="text-sm text-muted font-medium mb-0.5">{t("username")}</p>
-              <p className="text-sm font-medium text-foreground">@{username}</p>
+              <p className="text-sm text-muted">{t("username")}</p>
+              <p className="text-base text-foreground"><bdi dir="ltr">@{username}</bdi></p>
             </div>
           </div>
         )}
 
         {!isAdmin && user?.chiesa && user.role === "ospite_chiesa" && (
           <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4">
-            <div className="w-9 h-9 rounded-command bg-success/10 flex items-center justify-center flex-shrink-0">
-              <Shield className="w-4 h-4 text-success" />
+            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+              <Shield className="w-5 h-5 text-accent" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm text-muted font-medium mb-0.5">{t("chiesaProvenienza")}</p>
-              <p className="text-sm font-medium text-foreground truncate">{user.chiesa}</p>
+              <p className="text-sm text-muted">{t("chiesaProvenienza")}</p>
+              <p className="text-base text-foreground truncate">{user.chiesa}</p>
             </div>
           </div>
         )}
@@ -611,15 +613,15 @@ export default function ProfiloPage() {
             className="flex items-center justify-between px-5 py-4 hover:bg-surface-2 transition-colors group"
           >
             <div className="flex items-center gap-4">
-              <div className="w-9 h-9 rounded-command bg-surface flex items-center justify-center flex-shrink-0">
-                <Settings className="w-4 h-4 text-link" />
+              <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+                <Settings className="w-5 h-5 text-accent" />
               </div>
               <div>
-                <p className="text-sm text-muted font-medium mb-0.5">{t("visitaAdmin")}</p>
-                <p className="text-sm font-medium text-foreground">{t("pannelloAdmin")}</p>
+                <p className="text-sm text-muted">{t("visitaAdmin")}</p>
+                <p className="text-base text-foreground">{t("pannelloAdmin")}</p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-muted group-hover:text-foreground transition-colors" />
+            <ArrowRight className="rtl:rotate-180 w-4 h-4 text-muted group-hover:text-foreground transition-colors" />
           </Link>
         )}
       </div>
@@ -639,12 +641,12 @@ export default function ProfiloPage() {
             aria-expanded={showAdminEditSection}
           >
             <div className="flex items-center gap-4">
-              <div className="w-9 h-9 rounded-command bg-surface flex items-center justify-center flex-shrink-0">
-                <Pencil className="w-4 h-4 text-link" />
+              <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+                <Pencil className="w-5 h-5 text-accent" />
               </div>
               <div className="text-start">
-                <p className="text-sm text-muted font-medium mb-0.5">{t("account")}</p>
-                <p className="text-sm font-medium text-foreground">{t("modificaProfilo")}</p>
+                <p className="text-sm text-muted">{t("account")}</p>
+                <p className="text-base text-foreground">{t("modificaProfilo")}</p>
               </div>
             </div>
             <ChevronDown
@@ -761,12 +763,12 @@ export default function ProfiloPage() {
             aria-expanded={showEditSection}
           >
             <div className="flex items-center gap-4">
-              <div className="w-9 h-9 rounded-command bg-surface flex items-center justify-center flex-shrink-0">
-                <Pencil className="w-4 h-4 text-accent" />
+              <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+                <Pencil className="w-5 h-5 text-accent" />
               </div>
               <div className="text-start">
-                <p className="text-sm text-muted font-medium mb-0.5">{t("account")}</p>
-                <p className="text-sm font-medium text-foreground">{t("modificaProfilo")}</p>
+                <p className="text-sm text-muted">{t("account")}</p>
+                <p className="text-base text-foreground">{t("modificaProfilo")}</p>
               </div>
             </div>
             <ChevronDown
@@ -982,12 +984,12 @@ export default function ProfiloPage() {
           aria-expanded={showPasswordSection}
         >
           <div className="flex items-center gap-4">
-            <div className="w-9 h-9 rounded-command bg-surface-2 flex items-center justify-center flex-shrink-0">
-              <Lock className="w-4 h-4 text-muted" />
+            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+              <Lock className="w-5 h-5 text-accent" />
             </div>
             <div className="text-start">
-              <p className="text-sm text-muted font-medium mb-0.5">{t("sicurezza")}</p>
-              <p className="text-sm font-medium text-foreground">{t("cambiaPassword")}</p>
+              <p className="text-sm text-muted">{t("sicurezza")}</p>
+              <p className="text-base text-foreground">{t("cambiaPassword")}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -1159,12 +1161,12 @@ export default function ProfiloPage() {
       {/* ── Iscrizioni section ── */}
       <div className="bg-surface rounded-command border border-border overflow-hidden">
         <div className="flex items-center gap-4 px-5 py-4 border-b border-border">
-          <div className="w-9 h-9 rounded-command bg-surface flex items-center justify-center flex-shrink-0">
-            <CalendarDays className="w-4 h-4 text-accent" />
+          <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+            <CalendarDays className="w-5 h-5 text-accent" />
             </div>
             <div className="text-start">
-              <p className="text-sm text-muted font-medium mb-0.5">{t("azioniSitoTitle")}</p>
-              <p className="text-sm font-medium text-foreground">{t("leTueIscrizioni")}</p>
+              <p className="text-sm text-muted">{t("azioniSitoTitle")}</p>
+              <p className="text-base text-foreground">{t("leTueIscrizioni")}</p>
             </div>
           </div>
           <div className="px-5 py-5">
@@ -1181,11 +1183,11 @@ export default function ProfiloPage() {
                   const registrationTypeInfo = getRegistrationTypeInfo(registrationType);
 
                   return (
-                    <li key={idx} className="p-3 border border-border rounded-command bg-surface-2/50">
+                    <li key={idx} className="p-3 border border-border rounded-command">
                       <div className="flex items-start justify-between gap-2 mb-1 flex-wrap">
                         <p className="text-sm font-semibold text-foreground">{isc.eventoTitolo}</p>
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-command ${registrationTypeInfo.classes} text-xs font-semibold flex-shrink-0`}>
-                          {registrationTypeInfo.icon} {registrationTypeInfo.label}
+                        <span className={`${registrationTypeInfo.classes} flex-shrink-0`}>
+                          <registrationTypeInfo.icon className="h-3.5 w-3.5" aria-hidden /> {registrationTypeInfo.label}
                         </span>
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-4 text-xs text-muted">
@@ -1200,9 +1202,6 @@ export default function ProfiloPage() {
                           <div className="text-xs text-muted space-y-0.5">
                             {isc.familyMembers.map((member: { role: string; fullName: string }, memberIdx: number) => (
                               <div key={memberIdx} className="flex items-center gap-2">
-                                <span className="w-4 h-4 rounded-full bg-surface text-accent flex items-center justify-center text-xs font-semibold">
-                                  {member.role === "madre" ? "👩" : member.role === "padre" ? "👨" : "👧"}
-                                </span>
                                 <span>{member.fullName} <span className="text-muted">({member.role})</span></span>
                               </div>
                             ))}
@@ -1217,16 +1216,10 @@ export default function ProfiloPage() {
           </div>
         </div>
 
-      <div className="rounded-command border border-danger/20 bg-surface p-5 ">
-        <button
-          type="button"
-          onClick={handleLogoutFromProfile}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-command border border-danger/20 bg-danger/10 px-4 py-3 text-sm font-semibold text-danger hover:bg-danger/15 transition-colors"
-        >
-          <LogOut className="h-4 w-4" />
-          {tAuth("userMenuLogout")}
-        </button>
-      </div>
+      <button type="button" onClick={handleLogoutFromProfile} className="btn-secondary w-full text-danger sm:w-auto">
+        <LogOut className="h-4 w-4 rtl:rotate-180" aria-hidden />
+        {tAuth("userMenuLogout")}
+      </button>
         </div>
 
         <aside className="space-y-4 xl:sticky xl:top-20">
@@ -1246,12 +1239,12 @@ export default function ProfiloPage() {
                       className="group flex w-full items-center justify-between rounded-command border border-border px-3.5 py-3 text-start transition-colors hover:bg-surface-2"
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`flex h-8 w-8 items-center justify-center rounded-command ${action.tone}`}>
+                        <div className={`flex h-8 w-8 items-center justify-center text-accent`}>
                           <Icon className="h-4 w-4" />
                         </div>
                         <span className="text-sm font-medium text-foreground">{action.label}</span>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-muted transition-colors group-hover:text-foreground" />
+                      <ArrowRight className="rtl:rotate-180 h-4 w-4 text-muted transition-colors group-hover:text-foreground" />
                     </Link>
                   );
                 })}
@@ -1272,9 +1265,9 @@ export default function ProfiloPage() {
                         <div className="flex h-8 w-8 items-center justify-center rounded-command bg-surface">
                           <Crown className="h-4 w-4 text-link" />
                         </div>
-                        <span className="text-sm font-medium text-burgundy">{t("pannelloAdmin")}</span>
+                        <span className="text-sm font-medium text-foreground">{t("pannelloAdmin")}</span>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-link transition-colors group-hover:text-accent" />
+                      <ArrowRight className="rtl:rotate-180 h-4 w-4 text-link transition-colors group-hover:text-accent" />
                     </Link>
 
                     {adminQuickActions.map((action) => {
@@ -1298,12 +1291,12 @@ export default function ProfiloPage() {
                             >
                               <Icon className="h-4 w-4" />
                             </div>
-                            <span className={`text-sm font-medium ${highlighted ? "text-primary" : "text-burgundy"}`}>
+                            <span className={`text-sm font-medium ${highlighted ? "text-primary" : "text-foreground"}`}>
                               {action.label}
                             </span>
                           </div>
                           <ArrowRight
-                            className={`h-4 w-4 transition-colors ${
+                            className={`rtl:rotate-180 h-4 w-4 transition-colors ${
                               highlighted ? "text-muted group-hover:text-accent" : "text-link group-hover:text-accent"
                             }`}
                           />
@@ -1319,8 +1312,8 @@ export default function ProfiloPage() {
           {!isAdmin && (
             <div className="rounded-command border border-border bg-surface p-5 ">
               <div className="mb-3 flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-command bg-surface-2">
-                  <Shield className="h-4 w-4 text-muted" />
+                <div className="flex h-8 w-8 items-center justify-center">
+                  <Shield className="h-5 w-5 text-accent" />
                 </div>
                 <p className="text-sm font-semibold text-foreground">{t("richiediAdmin")}</p>
               </div>

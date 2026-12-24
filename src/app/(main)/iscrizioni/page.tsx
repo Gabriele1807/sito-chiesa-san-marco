@@ -174,12 +174,12 @@ export default function IscrizioniPage() {
                   <h3 className="font-display text-xl text-foreground truncate pe-4">
                     {isc.eventoTitolo}
                   </h3>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className={`${registrationTypeInfo.classes} flex-shrink-0`}>
                       <registrationTypeInfo.icon className="h-3.5 w-3.5" aria-hidden /> {registrationTypeInfo.label}
                     </span>
                     {isc.createdAt && (
-                      <span className="text-muted text-sm shrink-0">
+                      <span className="text-muted text-sm">
                         {t("iscrittoIl")} {formatCreatedAt(isc.createdAt)}
                       </span>
                     )}

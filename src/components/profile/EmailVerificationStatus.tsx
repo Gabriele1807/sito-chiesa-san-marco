@@ -41,7 +41,7 @@ export default function EmailVerificationStatus({ verified }: { verified: boolea
 
   return (
     <div className="mt-1.5 space-y-1.5">
-      <span className="border-warning/30 bg-warning/10 text-warning inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold">
+      <span className="border-warning/40 text-warning inline-flex items-center gap-1.5 rounded-command border px-2 py-0.5 text-xs">
         <MailWarning className="h-3.5 w-3.5" aria-hidden />
         {t("emailNonVerificata")}
       </span>
@@ -51,7 +51,7 @@ export default function EmailVerificationStatus({ verified }: { verified: boolea
           type="button"
           onClick={resend}
           disabled={sending}
-          className="text-accent inline-flex items-center gap-1 font-semibold hover:underline disabled:opacity-50"
+          className="text-link inline-flex items-center gap-1 underline underline-offset-2 disabled:opacity-50"
         >
           {sending && <Loader2 className="h-3 w-3 animate-spin" aria-hidden />}
           {t("inviaVerifica")}

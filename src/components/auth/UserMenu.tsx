@@ -88,7 +88,7 @@ export default function UserMenu() {
       {open && (
         <div className="absolute end-0 top-full mt-2 w-60 bg-surface rounded-command border border-control py-1.5 z-50 animate-scaleIn origin-top-right rtl:origin-top-left">
           <div className="px-4 py-2 border-b border-border animate-fadeInUp stagger-1">
-            <p className="text-sm font-semibold text-foreground truncate">{displayName}</p>
+            <p className="text-sm font-semibold text-foreground break-words">{displayName}</p>
             <p className="text-xs text-muted">
               {isAdmin && admin
                 ? admin.ruolo === "superadmin" ? t("userMenuRoleSuperAdmin") : t("userMenuRoleAdmin")
