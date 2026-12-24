@@ -49,7 +49,7 @@ export default function GregorianToCoptic({ locale, onShow }: Props) {
     <>
       <form onSubmit={convert} className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end" noValidate>
         <div>
-          <label htmlFor={`${id}-date`} className="text-foreground/75 mb-1.5 block text-sm font-medium">
+          <label htmlFor={`${id}-date`} className="text-muted mb-1.5 block text-sm font-medium">
             {t("inversa.dataGregoriana")}
           </label>
           <input
@@ -72,7 +72,7 @@ export default function GregorianToCoptic({ locale, onShow }: Props) {
         </button>
       </form>
 
-      <div aria-live="polite" className="mt-3 text-[0.9375rem]">
+      <div aria-live="polite" className="mt-3 text-base">
         {problem && (
           <p id={`${id}-err`} className="text-danger">
             {problem === "empty" ? t("inversa.dataVuota") : t("inversa.dataNonValida")}
@@ -86,7 +86,7 @@ export default function GregorianToCoptic({ locale, onShow }: Props) {
                 copto: formatCoptic(result.coptic, locale, era),
               })}
             </p>
-            <p className="text-foreground/60">
+            <p className="text-muted">
               {t("inversa.vigilia", {
                 vigilia: formatGregorian(jdnToGregorian(result.jdn - 1), locale),
               })}

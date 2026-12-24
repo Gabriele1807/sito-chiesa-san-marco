@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarDays, Moon, Sunset, Info } from "lucide-react";
-import { RuleCross } from "@/components/ornament/Ornament";
+import { Filetto } from "@/components/ornament/Ornament";
 import type { LiturgicalDayInfo } from "@/lib/calendario/resolver";
 import type { DayState } from "@/lib/calendario/service";
 import { jdnToGregorian } from "@/lib/calendario/jdn";
@@ -73,7 +73,6 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
       aria-labelledby="calendario-giorno-liturgico"
     >
       {/* Giorno liturgico: la pagina del giorno, la data in rosso come nel Katameros */}
-      <div className="rule-double text-foreground/20 mx-5 mt-5 sm:mx-8 sm:mt-7" aria-hidden />
       <div>
         <div className="space-y-2.5 px-5 pt-5 pb-6 sm:px-8 sm:pt-7 sm:pb-7">
           <p className="rubric">
@@ -82,7 +81,7 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
           </p>
           <h2
             id="calendario-giorno-liturgico"
-            className="font-display text-accent text-[2.5rem] leading-[1.05] font-medium sm:text-[3.5rem]"
+            className="font-display text-accent text-[2.25rem] leading-[1.15] rtl:leading-[1.45] sm:text-[3.25rem]"
             aria-live="polite"
           >
             {formatCoptic(info.coptic, locale, era)}
@@ -92,7 +91,7 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
               separatore(locale) +
               formatGregorian(info.gregorian, locale, false)}
           </p>
-          <p className="text-foreground/65 max-w-[62ch] text-[0.9375rem] leading-relaxed">
+          <p className="text-muted max-w-[62ch] text-base leading-relaxed">
             {bounds
               ? t("giornoLiturgicoSpiega", {
                   inizio: `${formatShortGregorian(eve, locale)} (${formatTime(bounds.start, tz, locale)})`,
@@ -104,7 +103,7 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
                 })}
           </p>
           {state?.isAfterSunset && (
-            <p className="text-foreground/80 inline-flex items-center gap-2 text-sm italic rtl:not-italic">
+            <p className="text-foreground inline-flex items-center gap-2 text-base italic rtl:not-italic">
               <Moon className="h-3.5 w-3.5" aria-hidden />
               {t("dopoTramonto")}
             </p>
@@ -112,7 +111,7 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
         </div>
       </div>
 
-      <RuleCross className="text-foreground/15 px-5 sm:px-8" />
+      <Filetto className="mx-5 sm:mx-8" />
 
       <div className="space-y-6 px-5 pt-5 pb-6 sm:px-8 sm:pb-7">
         {/* Giorno civile */}
@@ -121,22 +120,22 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
             <div>
               <h3
                 id="calendario-giorno-civile"
-                className="rubric text-[0.875rem]"
+                className="rubric"
               >
                 {t("giornoCivile")}
               </h3>
               <p className="text-foreground mt-0.5 text-lg font-medium">
                 {formatGregorian(state.civil.gregorian, locale)}
               </p>
-              <p className="text-foreground/60 text-sm">{t("giornoCivileSpiega")}</p>
+              <p className="text-muted text-sm">{t("giornoCivileSpiega")}</p>
             </div>
           </section>
         )}
 
         {/* Tempo liturgico, digiuni, feste */}
-        <dl className="border-foreground/10 grid gap-4 border-y py-4 sm:grid-cols-3 sm:gap-6">
+        <dl className="border-border grid gap-4 border-y py-4 sm:grid-cols-3 sm:gap-6">
           <div>
-            <dt className="rubric text-[0.875rem]">
+            <dt className="rubric">
               {t("stagione")}
             </dt>
             <dd className="text-foreground mt-1 text-base">
@@ -144,7 +143,7 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
             </dd>
           </div>
           <div>
-            <dt className="rubric text-[0.875rem]">
+            <dt className="rubric">
               {t("digiuni")}
             </dt>
             <dd className="mt-1 flex flex-wrap gap-1.5">
@@ -160,7 +159,7 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
             </dd>
           </div>
           <div>
-            <dt className="rubric text-[0.875rem]">
+            <dt className="rubric">
               {t("feste")}
             </dt>
             <dd className="mt-1 flex flex-wrap gap-1.5">
@@ -177,7 +176,7 @@ export default function DayCard({ info, state, bounds, nextFeast }: DayCardProps
           </div>
         </dl>
 
-        <ul className="text-foreground/75 space-y-2 text-[0.9375rem]">
+        <ul className="text-muted space-y-2 text-base">
           {feastLine && (
             <li className="flex items-baseline gap-2">
               <CalendarDays className="text-accent h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />

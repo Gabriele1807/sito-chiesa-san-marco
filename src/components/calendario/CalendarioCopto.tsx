@@ -181,7 +181,7 @@ export default function CalendarioCopto({
         <div
           role="group"
           aria-label={t("modalita")}
-          className="border-foreground/20 inline-flex rounded-[2px] border"
+          className="border-control inline-flex rounded-command border"
         >
           {(["live", "manual"] as const).map((m) => (
             <button
@@ -189,8 +189,8 @@ export default function CalendarioCopto({
               type="button"
               aria-pressed={mode === m}
               onClick={() => switchMode(m)}
-              className={`inline-flex min-h-11 items-center gap-2 px-4 text-[0.9375rem] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold [&:not(:first-child)]:border-s [&:not(:first-child)]:border-foreground/20 ${
-                mode === m ? "bg-foreground text-background" : "text-foreground/70 hover:bg-surface-alt hover:text-foreground"
+              className={`inline-flex min-h-11 items-center gap-2 px-4 text-base font-medium transition-colors focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold [&:not(:first-child)]:border-s [&:not(:first-child)]:border-control ${
+                mode === m ? "bg-foreground text-background" : "text-muted hover:bg-surface-alt hover:text-foreground"
               }`}
             >
               {m === "live" ? (
@@ -202,7 +202,7 @@ export default function CalendarioCopto({
             </button>
           ))}
         </div>
-        <p className="text-foreground/60 text-sm">
+        <p className="text-muted text-sm">
           {mode === "live" ? t("liveDescrizione") : t("manualeDescrizione")}
         </p>
       </div>
@@ -217,7 +217,7 @@ export default function CalendarioCopto({
             <div>
               <label
                 htmlFor={`${id}-date`}
-                className="text-foreground/75 mb-1.5 block text-sm font-medium"
+                className="text-muted mb-1.5 block text-sm font-medium"
               >
                 {t("data")}
               </label>
@@ -234,7 +234,7 @@ export default function CalendarioCopto({
             <div>
               <label
                 htmlFor={`${id}-time`}
-                className="text-foreground/75 mb-1.5 block text-sm font-medium"
+                className="text-muted mb-1.5 block text-sm font-medium"
               >
                 {t("ora")}
               </label>
@@ -260,7 +260,7 @@ export default function CalendarioCopto({
               <CalendarCheck className="h-4 w-4" aria-hidden />
               {t("vaiAOggi")}
             </button>
-            <button type="button" className="btn-primary px-4" onClick={() => switchMode("live")}>
+            <button type="button" className="btn-secondary px-4" onClick={() => switchMode("live")}>
               <RotateCcw className="h-4 w-4" aria-hidden />
               {t("tornaLive")}
             </button>
@@ -279,7 +279,7 @@ export default function CalendarioCopto({
           </div>
         )}
         {mode === "live" && state && (
-          <p className="text-foreground/60 mt-2 text-sm">
+          <p className="text-muted mt-2 text-sm">
             {state.nextChangeKind === "sunset"
               ? t("prossimoCambioTramonto", {
                   ora: formatTime(state.nextChangeAt, state.timeZone, locale),
@@ -303,7 +303,7 @@ export default function CalendarioCopto({
       <section aria-labelledby={`${id}-letture`} className="space-y-4 pt-4">
         <h2
           id={`${id}-letture`}
-          className="font-display border-foreground/15 text-foreground border-b pb-2.5 text-[1.625rem] leading-tight font-medium sm:text-[2rem]"
+          className="section-title border-border border-b pb-2.5"
         >
           {t("letture.titolo")}
         </h2>

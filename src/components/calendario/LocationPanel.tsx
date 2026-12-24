@@ -119,7 +119,7 @@ export default function LocationPanel({
     >
       <h2
         id={`${id}-title`}
-        className="rubric text-[0.875rem]"
+        className="rubric text-xs"
       >
         {t("localita")}
       </h2>
@@ -128,7 +128,7 @@ export default function LocationPanel({
         <span>{sunsetText ?? cifre(location.name, locale)}</span>
       </p>
       {state && (
-        <p className="text-foreground/60 mt-0.5 text-sm">
+        <p className="text-muted mt-0.5 text-sm">
           {t("fusoOrario", { fuso: state.timeZone })}
         </p>
       )}
@@ -143,7 +143,7 @@ export default function LocationPanel({
             <div className="min-w-48 flex-1">
               <label
                 htmlFor={`${id}-preset`}
-                className="text-foreground/75 mb-1.5 block text-sm font-medium"
+                className="text-muted mb-1.5 block text-sm font-medium"
               >
                 {t("preimpostate")}
               </label>
@@ -177,7 +177,7 @@ export default function LocationPanel({
               {geoStatus === "pending" ? t("posizioneInCorso") : t("usaPosizione")}
             </button>
           </div>
-          <p className="text-foreground/60 text-sm" role="status">
+          <p className="text-muted text-sm" role="status">
             {geoStatus === "denied"
               ? t("posizioneNegata", { nome: location.name })
               : t("posizioneNota")}
@@ -185,7 +185,7 @@ export default function LocationPanel({
 
           <form onSubmit={applyCustom} className="space-y-2" noValidate>
             <fieldset>
-              <legend className="text-foreground/75 mb-1.5 text-sm font-medium">
+              <legend className="text-muted mb-1.5 text-sm font-medium">
                 {t("coordinate")}
               </legend>
               <div className="grid gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
@@ -255,7 +255,7 @@ export default function LocationPanel({
               <div className="max-w-40">
                 <label
                   htmlFor={`${id}-sunset`}
-                  className="text-foreground/75 mb-1.5 block text-sm font-medium"
+                  className="text-muted mb-1.5 block text-sm font-medium"
                 >
                   {t("orarioTramonto")}
                 </label>

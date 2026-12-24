@@ -54,12 +54,12 @@ export default function LettureCalendario({ iso, data }: { iso: string; data: st
   return (
     <div>
       {indice === undefined && (
-        <p className="text-foreground/70 text-[0.9375rem]" role="status">
+        <p className="text-muted text-base" role="status">
           {t("calendario.caricamento")}
         </p>
       )}
       {indice === null && (
-        <p className="text-foreground/75 text-[0.9375rem]">{t("calendario.errore")}</p>
+        <p className="text-muted text-base">{t("calendario.errore")}</p>
       )}
       {indice && (
         <ol className="divide-border divide-y">
@@ -67,13 +67,13 @@ export default function LettureCalendario({ iso, data }: { iso: string; data: st
             <li key={v.id}>
               <Link
                 href={`${href}#${v.id}`}
-                className="text-foreground hover:text-accent flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
+                className="text-foreground hover:text-accent flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 py-2.5 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold"
               >
                 <span className="font-medium">
                   {t(`${v.gruppo}.${v.nome}`)}
                   {v.vigiliaDi && `${sep}${t(`vigilie.${v.vigiliaDi}`)}`}
                 </span>
-                <span className="text-foreground/75 text-[0.9375rem]">
+                <span className="text-muted text-base">
                   <bdi>
                     {v.riferimenti
                       .map((r) => `${t(`libri.${r.libro}`)} ${numeriRiferimento(r, locale)}`)
@@ -87,7 +87,7 @@ export default function LettureCalendario({ iso, data }: { iso: string; data: st
         </ol>
       )}
       {indice?.dueSerie && (
-        <p className="text-foreground/75 pt-3 text-[0.9375rem]">{t("verifica.giorno")}.</p>
+        <p className="text-muted pt-3 text-base">{t("verifica.giorno")}.</p>
       )}
       <Link href={href} className="btn-primary mt-4 inline-flex max-sm:w-full">
         {t("calendario.apri", { data })}

@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Alegreya,
-  Alegreya_SC,
-  Alegreya_Sans,
-  Amiri,
-  Noto_Naskh_Arabic,
-  Noto_Sans_Coptic,
-} from "next/font/google";
+import { Gentium_Book_Plus, Noto_Naskh_Arabic, Noto_Sans_Coptic } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { headers } from "next/headers";
@@ -25,29 +18,15 @@ import "./globals.css";
 
 export const dynamic = "force-dynamic";
 
-// Tipografia «Rubrica»: Alegreya (testo e titoli, con il greco), Alegreya SC
-// per le rubriche, Alegreya Sans per l'interfaccia; Amiri e Noto Naskh Arabic
-// per l'arabo; Noto Sans Coptic come ripiego per i caratteri copti
-// (scaricato solo se compaiono, grazie a unicode-range).
-const bodyFont = Alegreya_Sans({
-  variable: "--font-body",
+// Tipografia del design system Saint Mark: una famiglia per scrittura.
+// Gentium Book Plus per italiano e greco, Noto Naskh Arabic per l'arabo; Noto
+// Sans Coptic come ripiego per i caratteri copti (scaricato solo se compaiono,
+// grazie a unicode-range). L'area admin ha il suo font in src/app/admin/layout.tsx.
+const latinFont = Gentium_Book_Plus({
+  variable: "--font-latin",
   subsets: ["latin", "latin-ext", "greek"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
-const displayFont = Alegreya({
-  variable: "--font-display",
-  subsets: ["latin", "latin-ext", "greek"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "700"],
   style: ["normal", "italic"],
-  display: "swap",
-});
-
-const rubricFont = Alegreya_SC({
-  variable: "--font-rubric",
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "700"],
   display: "swap",
 });
 
@@ -55,14 +34,6 @@ const arabicFont = Noto_Naskh_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
   weight: ["400", "500", "700"],
-  display: "swap",
-  preload: false,
-});
-
-const arabicDisplayFont = Amiri({
-  variable: "--font-arabic-display",
-  subsets: ["arabic"],
-  weight: ["400", "700"],
   display: "swap",
   preload: false,
 });
@@ -125,7 +96,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F8F2E9",
+  themeColor: "#DCCEB1",
   colorScheme: "light",
 };
 
@@ -143,7 +114,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-locale={locale} suppressHydrationWarning>
       <body
-        className={`${bodyFont.variable} ${displayFont.variable} ${rubricFont.variable} ${arabicFont.variable} ${arabicDisplayFont.variable} ${copticFont.variable} force-motion antialiased`}
+        className={`${latinFont.variable} ${arabicFont.variable} ${copticFont.variable} force-motion antialiased`}
         suppressHydrationWarning
       >
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: STORAGE_SHIM_SCRIPT }} />

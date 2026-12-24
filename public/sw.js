@@ -21,7 +21,7 @@
  * Cambiando la logica di questo file aumentare CACHE_VERSION.
  */
 
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const STATIC_CACHE = `sm-static-${CACHE_VERSION}`;
 const IMAGE_CACHE = `sm-images-${CACHE_VERSION}`;
 const PAGE_CACHE = `sm-pages-${CACHE_VERSION}`;

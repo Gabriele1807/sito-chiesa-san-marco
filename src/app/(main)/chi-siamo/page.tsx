@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { BookOpen } from "lucide-react";
-import { CopticCross, RuleCross } from "@/components/ornament/Ornament";
+import { CopticCross, Filetto } from "@/components/ornament/Ornament";
 import SectionHeading from "@/components/ornament/SectionHeading";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -148,21 +148,21 @@ export default async function ChiSiamoPage() {
   return (
     <article className="mx-auto max-w-5xl space-y-14">
       {/* Apertura del capitolo: titolo e testo con il capolettera rosso */}
-      <div className="max-w-3xl">
+      <div>
         <SectionHeading as="h1" title={copy.title} />
-        <p className="initial font-text mt-6 max-w-[50ch] rtl:max-w-[62ch] text-pretty text-[1.125rem] leading-[1.75] text-foreground/90 sm:text-[1.1875rem]">
+        <p className="initial font-text mx-auto mt-8 max-w-[62ch] text-foreground">
           {copy.intro}
         </p>
       </div>
 
-      <div className="grid gap-x-12 gap-y-8 border-y border-foreground/15 py-8 md:grid-cols-2">
+      <div className="grid gap-x-12 gap-y-8 border-y border-border py-8 md:grid-cols-2">
         {pillars.map((pillar) => (
           <section key={pillar.title}>
-            <h2 className="flex items-center gap-2.5 font-display text-[1.375rem] font-medium text-foreground">
+            <h2 className="section-title flex items-center gap-3">
               <CopticCross className="h-4 w-4 shrink-0 text-accent" />
               {pillar.title}
             </h2>
-            <p className="font-text mt-3 text-[1.0625rem] leading-[1.7] text-foreground/80">{pillar.body}</p>
+            <p className="font-text mt-2 text-foreground">{pillar.body}</p>
           </section>
         ))}
       </div>
@@ -177,11 +177,11 @@ export default async function ChiSiamoPage() {
           {institutionLists.map((section) => (
             <section key={section.title}>
               <h3 className="rubric text-base">{section.title}</h3>
-              <dl className="mt-3 divide-y divide-foreground/10 border-y border-foreground/10">
+              <dl className="mt-3 divide-y divide-border border-y border-border">
                 {section.items.map((item) => (
                   <div key={item.title} className="py-4">
-                    <dt className="font-display text-lg text-foreground">{item.title}</dt>
-                    <dd className="font-text mt-1 text-pretty text-[1rem] leading-[1.7] text-foreground/75">{item.body}</dd>
+                    <dt className="font-display text-xl text-foreground">{item.title}</dt>
+                    <dd className="mt-1 text-base text-muted">{item.body}</dd>
                   </div>
                 ))}
               </dl>
@@ -190,13 +190,13 @@ export default async function ChiSiamoPage() {
         </div>
       </section>
 
-      <RuleCross className="text-foreground/15" />
+      <Filetto />
 
-      <aside className="flex items-start gap-3 text-foreground/70">
+      <aside className="flex items-start gap-3 text-muted">
         <BookOpen className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden />
         <div>
           <h2 className="font-display text-lg text-foreground">{copy.notesTitle}</h2>
-          <p className="mt-0.5 text-[0.9375rem] leading-relaxed">{copy.notes}</p>
+          <p className="mt-0.5 text-base leading-relaxed">{copy.notes}</p>
         </div>
       </aside>
     </article>

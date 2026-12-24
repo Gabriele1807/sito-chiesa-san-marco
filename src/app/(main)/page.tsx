@@ -3,7 +3,7 @@ import Image from "next/image";
 import { getTranslations, getLocale } from "next-intl/server";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import type { Metadata } from "next";
-import ScrollDownHint from "@/components/ScrollDownHint";
+import CategorieHome from "@/components/CategorieHome";
 import HashLink from "@/components/HashLink";
 import { getPreghiere, getEventi, getOrari } from "@/lib/db";
 import AvvisiHomeSection from "@/components/avvisi/AvvisiHomeSection";
@@ -69,63 +69,63 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(churchJsonLd).replace(/</g, "\\u003c") }}
       />
-      {/* ZONA 1 - COPERTINA: il logo della chiesa, così com'è, accanto al
-          titolo. Nessun effetto: la gerarchia è logo, titolo, azione. */}
-      <section aria-labelledby="home-title" className="pb-10 sm:pb-12">
-        {/* Testatina: comunità a inizio riga, data a fine riga */}
-        <div className="flex flex-col items-center gap-1 border-b border-border pb-3 text-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:text-start">
-          <span className="rubric">{t("heroEyebrow")}</span>
-          <span className="inline-flex items-center gap-1.5 text-sm text-foreground/70">
-            <CalendarDays className="h-3.5 w-3.5" aria-hidden />
-            {dateStr}
-          </span>
-        </div>
+      {/* COPERTINA: sul tavolo, il logo della chiesa così com'è accanto al
+          titolo. La gerarchia è logo, titolo, azione. */}
+      <section
+        aria-labelledby="home-title"
+        className="grid items-center gap-6 px-2 sm:gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-14"
+      >
+        <Image
+          src="/logo-san-marco.png"
+          alt={tCommon("logoAlt")}
+          width={996}
+          height={978}
+          priority
+          sizes="(min-width: 1024px) 288px, (min-width: 640px) 224px, 168px"
+          className="mx-auto h-auto w-42 sm:w-56 lg:w-72"
+        />
 
-        <div className="grid items-center gap-8 pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pt-14">
-          <div className="flex justify-center lg:order-2">
-            <Image
-              src="/logo-san-marco.png"
-              alt={tCommon("logoAlt")}
-              width={996}
-              height={978}
-              priority
-              sizes="(min-width: 1280px) 320px, (min-width: 1024px) 272px, (min-width: 640px) 224px, 176px"
-              className="h-auto w-44 sm:w-56 lg:w-[17rem] xl:w-80"
-            />
+        <div className="min-w-0 text-center lg:text-start">
+          <h1
+            id="home-title"
+            className="font-display text-[2.125rem] leading-[1.15] text-foreground rtl:leading-[1.5] sm:text-[2.75rem] xl:text-[3.25rem]"
+          >
+            {t("heroTitle")}
+          </h1>
+          <p className="mx-auto mt-4 max-w-[52ch] text-[1.125rem] leading-[1.6] text-foreground rtl:leading-[1.8] sm:text-xl sm:leading-[1.6] lg:mx-0">
+            {t("heroSubtitle")}
+          </p>
+
+          <div className="mt-6 flex flex-col justify-center gap-3 min-[420px]:flex-row min-[420px]:flex-wrap lg:justify-start">
+            <HashLink href="/#orari" className="btn-primary">
+              {t("heroCtaPrimary")}
+            </HashLink>
+            <Link href="/eventi" className="btn-secondary">
+              {t("eventiOverviewCta")}
+            </Link>
           </div>
 
-          <div className="min-w-0 text-center lg:order-1 lg:text-start">
-            <h1
-              id="home-title"
-              className="font-display text-[2.25rem] font-medium leading-[1.08] text-foreground sm:text-[3rem] lg:text-[3.5rem]"
-            >
-              {t("heroTitle")}
-            </h1>
-            <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-foreground/75 sm:text-[1.0625rem] lg:mx-0">
-              {t("heroSubtitle")}
-            </p>
-
-            <div className="mt-8 flex flex-col justify-center gap-3 min-[420px]:flex-row min-[420px]:flex-wrap lg:justify-start">
-              <HashLink href="/#orari" className="btn-primary">
-                {t("heroCtaPrimary")}
-              </HashLink>
-              <Link href="/eventi" className="btn-secondary">
-                {t("eventiOverviewCta")}
-              </Link>
-            </div>
-
-            <p className="mt-7 inline-flex items-center gap-1.5 text-sm text-foreground/70">
-              <MapPin className="h-3.5 w-3.5" aria-hidden />
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1 text-base text-muted lg:justify-start">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-4 w-4" aria-hidden />
               {t("heroMetaLocation")}
-            </p>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarDays className="h-4 w-4" aria-hidden />
+              {dateStr}
+            </span>
           </div>
         </div>
-
-        <div className="rule-double mt-10 text-border sm:mt-12" aria-hidden />
       </section>
 
-      {/* ZONA 1a - LA PRIMA PAGINA: giorno copto e prossima celebrazione */}
-      <section className="grid border-b border-foreground/15 sm:grid-cols-2 sm:divide-x sm:divide-foreground/15 sm:rtl:divide-x-reverse">
+      {/* LE SEZIONI: l'indice in apertura, con gli emblemi a penna */}
+      <div className="px-2 py-8 sm:py-12">
+        <CategorieHome label={t("quickAccessTitle")} />
+      </div>
+
+      <div className="foglio px-4 pt-3 pb-12 sm:px-8 sm:pt-5 sm:pb-16 lg:px-14">
+      {/* IL GIORNO: data copta e prossima celebrazione */}
+      <section className="grid grid-cols-1 border-b border-border sm:grid-cols-2 sm:divide-x sm:divide-border">
                   {/*
                   CTA iscrizione all'evento attivo disattivata temporaneamente.
                   Il blocco resta pronto per essere riattivato decommentandolo.
@@ -169,7 +169,7 @@ export default async function HomePage() {
                     </div>
                   </Link>
                   */}
-        <div className="border-b border-foreground/15 sm:border-b-0">
+        <div className="border-b border-border sm:border-b-0">
           <CalendarioHomeCard />
         </div>
         <NextCelebrationCard
@@ -179,37 +179,29 @@ export default async function HomePage() {
         />
       </section>
 
-      <div className="flex flex-col items-center gap-2 pt-6 text-foreground/60 lg:hidden">
-        <span className="text-center text-xs">{t("scrollHint")}</span>
-        <ScrollDownHint targetId="orari" />
-      </div>
-
-      {/* ZONA 1b - AVVISI (solo se presenti) */}
+      {/* AVVISI (solo se presenti) */}
       <AvvisiHomeSection />
 
-      {/* ZONA 2 - ORARI + LIVE */}
+      {/* ORARI E LIVE */}
       <section id="orari" className="mt-12 sm:mt-16">
         <SectionHeading
           title={tOrari("titolo")}
-          rubric={t("viviChiesa")}
           description={tOrari("sottotitolo")}
-          className="mb-5 sm:mb-6"
+          className="mb-3"
         />
         {/* <Link href="/video-corsi" className="btn-secondary w-full justify-center sm:w-auto">
             {tContatti("youtubeSezione")}
           </Link> */}
 
         <div className="grid min-w-0 items-start gap-10">
-          <div className="page-panel min-w-0 overflow-hidden">
-            <OrariTable
-              orari={orari}
-              labels={{
-                oggi: tOrari("oggi"),
-                prossima: tOrari("prossima"),
-                vuoto: t("noCelebration"),
-              }}
-            />
-          </div>
+          <OrariTable
+            orari={orari}
+            labels={{
+              oggi: tOrari("oggi"),
+              prossima: tOrari("prossima"),
+              vuoto: t("noCelebration"),
+            }}
+          />
 
           <div id="live" className="min-w-0">
             <YouTubeLiveSection channelUrl={entity.youtubeUrl} />
@@ -217,22 +209,22 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ZONA 4 - FEATURED CONTENT: due indici, come in fondo a un libro */}
+      {/* EVENTI E PREGHIERE: due indici, come in fondo a un libro */}
       <section className="mt-14 sm:mt-20" aria-labelledby="home-featured">
         <SectionHeading id="home-featured" title={t("featuredTitle")} className="mb-2" />
         <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-[1.2fr_1fr]">
           <Link
             href="/eventi"
-            className="group block py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            className="group block py-4 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             <div className="flex items-baseline justify-between gap-4 pb-2">
-              <h3 className="font-display text-xl text-foreground">{t("prossimiEventi")}</h3>
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-accent underline decoration-accent/30 underline-offset-4 group-hover:decoration-accent">
+              <h3 className="font-display text-[1.375rem] text-foreground group-hover:text-accent">{t("prossimiEventi")}</h3>
+              <span className="inline-flex shrink-0 items-center gap-1 text-base text-link underline underline-offset-4 group-hover:decoration-2">
                 {t("vediTutti")}
                 <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
               </span>
             </div>
-            <div className="divide-y divide-foreground/10 border-t border-foreground/10">
+            <div className="divide-y divide-border border-t border-border">
               {prossimiEventi.slice(0, 3).map((ev, index) => {
                 const d = new Date(ev.data);
                 return (
@@ -241,19 +233,19 @@ export default async function HomePage() {
                       <span className="block font-display text-[1.75rem] leading-none">
                         {d.toLocaleDateString(dateLocale, { day: "numeric" })}
                       </span>
-                      <span className="rubric mt-1 justify-center text-sm">
+                      <span className="rubric justify-center">
                         {d.toLocaleDateString(dateLocale, { month: "short" })}
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-1 font-display text-lg text-foreground">{ev.titolo}</p>
-                      <p className="mt-0.5 text-sm text-foreground/60">{ev.luogo}</p>
+                      <p className="line-clamp-1 font-display text-xl text-foreground">{ev.titolo}</p>
+                      <p className="mt-0.5 text-base text-muted">{ev.luogo}</p>
                     </div>
                   </div>
                 );
               })}
               {prossimiEventi.length === 0 && (
-                <div className="py-6 text-[0.9375rem] text-foreground/60">
+                <div className="py-6 text-base text-muted">
                   {t("nessunEvento")} — {t("controllaPiuTardi")}
                 </div>
               )}
@@ -262,27 +254,27 @@ export default async function HomePage() {
 
           <Link
             href="/preghiere"
-            className="group block py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            className="group block py-4 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             <div className="flex items-baseline justify-between gap-4 pb-2">
-              <h3 className="font-display text-xl text-foreground">{t("ultimePreghiere")}</h3>
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-accent underline decoration-accent/30 underline-offset-4 group-hover:decoration-accent">
+              <h3 className="font-display text-[1.375rem] text-foreground group-hover:text-accent">{t("ultimePreghiere")}</h3>
+              <span className="inline-flex shrink-0 items-center gap-1 text-base text-link underline underline-offset-4 group-hover:decoration-2">
                 {t("vediTutte")}
                 <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
               </span>
             </div>
-            <div className="divide-y divide-foreground/10 border-t border-foreground/10">
+            <div className="divide-y divide-border border-t border-border">
               {preghiere.slice(0, 3).map((p, index) => (
                 <div key={p.id ?? p.slug ?? `preghiera-${index}`} className="flex items-baseline gap-3 py-3.5">
                   <CopticCross className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" />
                   <div className="min-w-0 flex-1">
-                    <p className="line-clamp-1 font-display text-lg text-foreground">{p.titolo}</p>
-                    <p className="mt-0.5 text-sm text-foreground/60">{p.categoria}</p>
+                    <p className="line-clamp-1 font-display text-xl text-foreground">{p.titolo}</p>
+                    <p className="mt-0.5 text-base text-muted">{p.categoria}</p>
                   </div>
                 </div>
               ))}
               {preghiere.length === 0 && (
-                <div className="py-6 text-[0.9375rem] text-foreground/60">
+                <div className="py-6 text-base text-muted">
                   {t("nessunaPreghiera")}
                 </div>
               )}
@@ -290,6 +282,7 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+      </div>
     </div>
   );
 }

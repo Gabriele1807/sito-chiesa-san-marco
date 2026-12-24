@@ -38,7 +38,7 @@ const KIND_STYLE: Record<YearEntryKind, { date: string; badge: string }> = {
   fissa: { date: "text-accent", badge: "badge-tipo-self" },
   mobile: { date: "text-accent", badge: "badge-tipo-altro" },
   digiuno: { date: "text-foreground", badge: "badge-neutral" },
-  periodo: { date: "text-foreground/60", badge: "badge-neutral" },
+  periodo: { date: "text-muted", badge: "badge-neutral" },
 };
 
 const dayHref = (day: DayRef) => `/calendario?data=${isoKeyOfJdn(day.jdn)}`;
@@ -124,7 +124,7 @@ export default function FesteAnno({
             <label
               id={`${id}-anno`}
               htmlFor={`${id}-input`}
-              className="text-foreground/75 mb-1.5 block text-sm font-medium"
+              className="text-muted mb-1.5 block text-sm font-medium"
             >
               {t("festeAnno.anno")}
             </label>
@@ -182,7 +182,7 @@ export default function FesteAnno({
         </div>
 
         {cal && (
-          <p className="text-foreground/70 text-[0.9375rem]" aria-live="polite">
+          <p className="text-muted text-base" aria-live="polite">
             <span className="text-foreground font-semibold">
               {formatNumber(cal.year, locale)} {era}
             </span>
@@ -206,10 +206,10 @@ export default function FesteAnno({
       ) : (
         <>
           <section aria-labelledby={`${id}-elenco`} className="space-y-3">
-            <h3 id={`${id}-elenco`} className="font-display text-foreground text-[1.625rem] leading-tight font-medium sm:text-[2rem]">
+            <h3 id={`${id}-elenco`} className="section-title">
               {t("festeAnno.elenco", { anno: `${formatNumber(cal.year, locale)} ${era}` })}
             </h3>
-            <ol className="border-foreground/15 divide-foreground/10 divide-y border-y">
+            <ol className="border-border divide-border divide-y border-y">
               {cal.entries.map((e) => {
                 const status = timeline?.status[e.key];
                 const isNext = timeline?.nextFeastKey === e.key;
@@ -222,15 +222,15 @@ export default function FesteAnno({
                       href={dayHref(e.start)}
                       scroll={false}
                       onClick={(ev) => isPlainClick(ev) && section?.close()}
-                      className={`flex items-start gap-4 px-2 py-3.5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
-                        isNext ? "bg-accent/[0.06] hover:bg-accent/[0.1]" : "hover:bg-surface-alt"
-                      } ${status === "passata" ? "grayscale" : ""}`}
+                      className={`flex items-start gap-4 px-2 py-3.5 transition-colors focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
+                        isNext ? "bg-surface hover:bg-surface-alt" : "hover:bg-surface-alt"
+                      }`}
                     >
                       <span className="w-14 shrink-0 text-center" aria-hidden>
-                        <span className={`font-display block text-[1.75rem] leading-none lining-nums ${style.date}`}>
+                        <span className={`font-display block text-[1.75rem] leading-none lining-nums ${status === "passata" ? "text-muted" : style.date}`}>
                           {formatGregorianWith(e.start.gregorian, locale, { day: "numeric" })}
                         </span>
-                        <span className="text-foreground/60 mt-1 block text-sm">
+                        <span className="text-muted mt-1 block text-sm">
                           {formatGregorianWith(e.start.gregorian, locale, { month: "short" })}
                         </span>
                       </span>
@@ -252,7 +252,7 @@ export default function FesteAnno({
                             <span className="sr-only">{t("festeAnno.passata")}</span>
                           )}
                         </span>
-                        <span className="text-foreground/65 mt-1 block text-sm leading-relaxed">
+                        <span className="text-muted mt-1 block text-sm leading-relaxed">
                           {single
                             ? `${fmtLong(e.start)}${separatore(locale)}${fmtCoptic(e.start)}`
                             : `${t("festeAnno.intervallo", {
@@ -261,7 +261,7 @@ export default function FesteAnno({
                               })}${separatore(locale)}${fmtCoptic(e.start)} – ${fmtCoptic(e.end)}`}
                         </span>
                         {e.uncertain.length > 0 && (
-                          <span className="text-foreground/70 mt-1 flex items-center gap-1 text-sm">
+                          <span className="text-muted mt-1 flex items-center gap-1 text-sm">
                             <AlertCircle className="text-accent h-3.5 w-3.5 shrink-0" aria-hidden />
                             {t("festeAnno.concomitanza")}
                           </span>
@@ -276,21 +276,21 @@ export default function FesteAnno({
 
           {cal.pending.length > 0 && (
             <section aria-labelledby={`${id}-verifica`} className="space-y-2">
-              <h3 id={`${id}-verifica`} className="font-display text-foreground text-[1.375rem] font-medium">
+              <h3 id={`${id}-verifica`} className="section-title">
                 {t("festeAnno.inVerificaTitolo")}
               </h3>
               <ul className="space-y-2">
                 {cal.pending.map((p) => (
                   <li
                     key={p.id}
-                    className="border-foreground/20 rounded-[2px] border border-dashed px-4 py-3 text-[0.9375rem]"
+                    className="border-control rounded-command border border-dashed px-4 py-3 text-base"
                   >
                     {p.id === "natale" ? (
                       <>
                         <span className="text-foreground font-semibold">
                           {localized(NATIVITY_NAME, locale)}
                         </span>
-                        <span className="text-foreground/65 block text-sm">
+                        <span className="text-muted block text-sm">
                           {t("festeAnno.natalePending")}
                         </span>
                       </>
@@ -300,12 +300,12 @@ export default function FesteAnno({
                           href={dayHref(p.day)}
                           scroll={false}
                           onClick={(ev) => isPlainClick(ev) && section?.close()}
-                          className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                          className="block focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
                         >
                           <span className="text-foreground font-semibold">
                             {fmtCoptic(p.day) + separatore(locale) + fmtLong(p.day)}
                           </span>
-                          <span className="text-foreground/65 block text-sm">
+                          <span className="text-muted block text-sm">
                             {t("festeAnno.nasi6Pending")}
                           </span>
                         </Link>

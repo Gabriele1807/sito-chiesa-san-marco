@@ -2,6 +2,7 @@ import { getLocale } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Sidebar from "@/components/Sidebar";
 import Footer from "@/components/Footer";
+import Pagina from "@/components/Pagina";
 import { SidebarProvider } from "@/components/sidebar/SidebarContext";
 import UrgentAvvisiBanner from "@/components/avvisi/UrgentAvvisiBanner";
 import EmailVerifyBanner from "@/components/auth/EmailVerifyBanner";
@@ -21,17 +22,17 @@ export default async function MainLayout({
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
+      <div className="min-h-screen flex flex-col overflow-x-hidden">
         <Navbar locale={locale} />
-        <div className="main-shell flex flex-1 min-w-0 bg-background pt-14">
+        <div className="main-shell flex flex-1 min-w-0 pt-14">
           <Sidebar />
-          <main className="flex-1 min-w-0 flex flex-col w-0 bg-background">
-            <div className="px-3 py-6 sm:px-6 sm:py-10 lg:px-10 flex-1 max-w-full">
+          <main className="tavolo flex-1 min-w-0 flex flex-col w-0">
+            <Pagina>
               {urgenti.length > 0 && <UrgentAvvisiBanner avvisi={urgenti} />}
               <OAuthNoticeBanner />
               <EmailVerifyBanner />
               {children}
-            </div>
+            </Pagina>
             <Footer />
           </main>
         </div>

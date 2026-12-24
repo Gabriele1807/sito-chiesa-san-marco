@@ -43,7 +43,7 @@ export default function CalendarioHomeCard() {
 
   if (access === null) {
     return (
-      <div className={`${SLOT} ${FRAME} flex flex-col justify-center gap-2.5 px-1 sm:px-6`} aria-hidden>
+      <div className={`${SLOT} ${FRAME} flex flex-col justify-center gap-2.5 px-1 sm:ps-0 sm:pe-6`} aria-hidden>
         <div className="bg-surface-2 h-3.5 w-28 animate-pulse" />
         <div className="bg-surface-2 h-7 w-52 animate-pulse" />
         <div className="bg-surface-2 h-3 w-40 animate-pulse" />
@@ -58,7 +58,7 @@ export default function CalendarioHomeCard() {
 
   return (
     <div
-      className={`${SLOT} ${FRAME} group relative flex items-center gap-4 px-1 transition-colors hover:bg-surface-alt/60 sm:px-6`}
+      className={`${SLOT} ${FRAME} group relative flex items-start gap-4 pt-4 px-1 transition-colors sm:ps-0 sm:pe-6`}
     >
       <div className="min-w-0 flex-1">
         <h2 className="rubric">
@@ -75,24 +75,24 @@ export default function CalendarioHomeCard() {
             <div className="bg-surface-2 mt-2 h-7 w-52 animate-pulse" aria-hidden />
           ) : (
             today && (
-              <p className="font-display text-foreground mt-1 truncate text-[1.625rem] leading-tight sm:text-[1.75rem]">
+              <p className="font-display text-foreground mt-1 truncate text-[1.375rem] leading-tight rtl:leading-normal min-[390px]:text-[1.5rem] sm:text-[1.75rem]">
                 {t("home.oggi", { data: today })}
               </p>
             )
           )}
-          <p className="text-foreground/60 mt-1 truncate text-sm">{t("home.descrizione")}</p>
+          <p className="text-muted mt-1 truncate text-sm">{t("home.descrizione")}</p>
         </div>
         {/* Secondo collegamento sopra il link "esteso" della card. */}
         <Link
           href="/calendario#feste"
-          className="text-accent decoration-accent/30 hover:decoration-accent relative z-10 mt-2 inline-flex min-h-8 items-center gap-1 text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="text-link relative z-10 mt-2 inline-flex min-h-8 items-center gap-1 text-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           {t("festeAnno.titolo")}
           <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
         </Link>
       </div>
       <ArrowRight
-        className="text-accent h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+        className="text-accent h-5 w-5 shrink-0 self-center transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
         aria-hidden
       />
     </div>

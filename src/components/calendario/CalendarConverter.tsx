@@ -44,7 +44,7 @@ export default function CalendarConverter({ initialYear, locale, onShow }: Props
           >
             {title}
           </h2>
-          <p className="text-foreground/60 mt-1 text-sm">{t("inversa.suggerimento")}</p>
+          <p className="text-muted mt-1 text-sm">{t("inversa.suggerimento")}</p>
         </div>
         <TooltipIconButton label={actionLabel} onClick={toggle}>
           <ArrowRightLeft className="text-accent h-5 w-5" aria-hidden />

@@ -1,44 +1,63 @@
+import Image from "next/image";
+import { EMBLEMI, type EmblemaId } from "./emblemi";
+
 /**
- * Ornamenti del mondo «Rubrica».
+ * Ornamenti del design system Saint Mark, dai file originali.
  *
- * - CopticCross: la croce copta con i bracci a trifoglio (tre punte per braccio,
- *   dodici in tutto), disegnata in SVG, nel colore del testo.
- * - RuleCross: filetto con la croce al centro, separatore tra le parti di una pagina.
+ * - CopticCross: la croce a punte, nel colore del testo. Segna la voce attiva
+ *   e le voci di un elenco.
+ * - Filetto: due righe con tre losanghe in ocra, separa le parti di un foglio.
+ * - Testata: vite, uccelli e croce sopra il titolo. Una sola volta per pagina.
+ * - Emblema: disegno a penna di una sezione (home).
  *
- * Tutti decorativi: aria-hidden.
+ * Tutti decorativi: nascosti ai lettori di schermo.
  */
 
 type SvgProps = { className?: string };
 
+const CROCE =
+  "M-12 -12L-12 -49L-38 -77L-17 -81L0 -102L17 -81L38 -77L12 -49L12 -12L49 -12L77 -38L81 -17L102 0L81 17L77 38L49 12L12 12L12 49L38 77L17 81L0 102L-17 81L-38 77L-12 49L-12 12L-49 12L-77 38L-81 17L-102 0L-81 -17L-77 -38L-49 -12Z";
+
 export function CopticCross({ className = "h-4 w-4" }: SvgProps) {
-  // Croce a bracci uguali in un quadrato 32x32; ogni braccio termina in un trifoglio.
-  const lobes: Array<[number, number]> = [
-    // alto
-    [16, 3.4], [13.4, 5.9], [18.6, 5.9],
-    // basso
-    [16, 28.6], [13.4, 26.1], [18.6, 26.1],
-    // sinistra
-    [3.4, 16], [5.9, 13.4], [5.9, 18.6],
-    // destra
-    [28.6, 16], [26.1, 13.4], [26.1, 18.6],
-  ];
   return (
-    <svg viewBox="0 0 32 32" className={className} fill="currentColor" aria-hidden="true" focusable="false">
-      <path d="M14.2 6.5h3.6v7.7h7.7v3.6h-7.7v7.7h-3.6v-7.7H6.5v-3.6h7.7z" />
-      {lobes.map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r={2.15} />
-      ))}
-      <circle cx={16} cy={16} r={1.1} fill="var(--cross-eye, transparent)" />
+    <svg viewBox="-104 -104 208 208" className={className} fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={CROCE} />
     </svg>
   );
 }
 
-export function RuleCross({ className = "text-border" }: SvgProps) {
+export function Filetto({ className = "" }: SvgProps) {
   return (
     <div aria-hidden="true" className={`flex items-center gap-3 ${className}`}>
-      <span className="h-px flex-1 bg-current" />
-      <CopticCross className="h-3.5 w-3.5 text-accent/80" />
-      <span className="h-px flex-1 bg-current" />
+      <span className="h-px flex-1 bg-border" />
+      <svg viewBox="0 0 34 8" className="h-2 w-[34px] fill-gilt" focusable="false">
+        <path d="M5 1L8 4L5 7L2 4ZM17 0L21 4L17 8L13 4ZM29 1L32 4L29 7L26 4Z" />
+      </svg>
+      <span className="h-px flex-1 bg-border" />
     </div>
+  );
+}
+
+export function Testata({ className = "" }: SvgProps) {
+  return (
+    <Image
+      src="/ornamenti/testata.webp"
+      alt=""
+      width={560}
+      height={80}
+      unoptimized
+      loading="eager"
+      className={`mx-auto h-auto w-full max-w-[35rem] ${className}`}
+    />
+  );
+}
+
+export function Emblema({ id, className = "h-9 w-9 sm:h-[46px] sm:w-[46px]" }: SvgProps & { id: EmblemaId }) {
+  return (
+    <svg viewBox="0 0 100 100" className={`shrink-0 fill-accent ${className}`} aria-hidden="true" focusable="false">
+      {EMBLEMI[id].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
   );
 }

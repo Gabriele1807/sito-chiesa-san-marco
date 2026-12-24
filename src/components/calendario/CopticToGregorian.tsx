@@ -44,7 +44,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
         <div>
           <label
             htmlFor={`${id}-y`}
-            className="text-foreground/75 mb-1.5 block text-sm font-medium"
+            className="text-muted mb-1.5 block text-sm font-medium"
           >
             {t("inversa.anno")}
           </label>
@@ -64,7 +64,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
         <div>
           <label
             htmlFor={`${id}-m`}
-            className="text-foreground/75 mb-1.5 block text-sm font-medium"
+            className="text-muted mb-1.5 block text-sm font-medium"
           >
             {t("inversa.mese")}
           </label>
@@ -84,7 +84,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
         <div>
           <label
             htmlFor={`${id}-d`}
-            className="text-foreground/75 mb-1.5 block text-sm font-medium"
+            className="text-muted mb-1.5 block text-sm font-medium"
           >
             {t("inversa.giorno")}
           </label>
@@ -106,7 +106,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
         </button>
       </form>
 
-      <div aria-live="polite" className="mt-3 text-[0.9375rem]">
+      <div aria-live="polite" className="mt-3 text-base">
         {result === "invalid" && <p className="text-danger">{t("inversa.nonValida")}</p>}
         {result && result !== "invalid" && (
           <div className="space-y-2">
@@ -120,7 +120,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
                 gregoriano: formatGregorian(jdnToGregorian(result.jdn), locale),
               })}
             </p>
-            <p className="text-foreground/60">
+            <p className="text-muted">
               {t("inversa.vigilia", {
                 vigilia: formatGregorian(jdnToGregorian(result.jdn - 1), locale),
               })}

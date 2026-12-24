@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#F8F2E9" />
+    <meta name="theme-color" content="#DCCEB1" />
     <title>Offline – Chiesa di San Marco</title>
     <link rel="icon" href="/icons/icon-192.png" />
     <style>
       :root {
-        --bg: #f8f2e9;
-        --fg: #18120f;
-        --muted: rgba(24, 18, 15, 0.7);
-        --accent: #803d3b;
-        --border: #e4c59e;
-        --surface: #fdfaf5;
+        --bg: #f0e6d0;
+        --fg: #2b2119;
+        --muted: #5b4a36;
+        --accent: #8a3423;
+        --border: #cdbb96;
+        --surface: #f7f0e0;
       }
       * {
         box-sizing: border-box;
@@ -27,7 +27,7 @@
         padding: 24px 16px;
         background: var(--bg);
         color: var(--fg);
-        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-family: "Gentium Book Plus", Gentium, Georgia, "Times New Roman", serif;
       }
       html[dir="rtl"] body {
         font-family: "Noto Naskh Arabic", system-ui, sans-serif;
@@ -46,9 +46,9 @@
         padding: 6px;
       }
       h1 {
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: inherit;
         font-size: 30px;
-        font-weight: 600;
+        font-weight: 400;
         margin: 20px 0 8px;
       }
       p {
@@ -59,9 +59,9 @@
       button {
         appearance: none;
         border: 0;
-        border-radius: 999px;
+        border-radius: 4px;
         background: var(--accent);
-        color: #fff;
+        color: #f7f0e0;
         font: inherit;
         font-weight: 600;
         padding: 12px 24px;
@@ -69,7 +69,7 @@
       }
       button:focus-visible,
       a:focus-visible {
-        outline: 2px solid var(--accent);
+        outline: 3px solid #33506e;
         outline-offset: 3px;
       }
       section {
@@ -77,17 +77,16 @@
         text-align: start;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 16px;
+        border-radius: 2px;
         padding: 16px 18px;
       }
       section[hidden] {
         display: none;
       }
       h2 {
-        font-size: 13px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--muted);
+        font-size: 17px;
+        font-weight: 400;
+        color: var(--accent);
         margin: 0 0 8px;
       }
       ul {

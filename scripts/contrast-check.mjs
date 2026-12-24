@@ -4,8 +4,8 @@
  *
  * Legge i valori dal blocco `@theme` di src/app/globals.css, così non può
  * andare fuori sincrono con la palette, e controlla le coppie testo/fondo
- * che il sito usa davvero, comprese le varianti con trasparenza
- * (`text-foreground/60` ecc.) composte sul fondo reale.
+ * che il sito usa davvero. Il testo sta anche sopra il motivo «Vite e croce»,
+ * quindi si controlla pure il colore dei suoi tratti, letto dagli SVG.
  *
  * Soglie: 4,5:1 per il testo, 3:1 per i testi grandi e per gli indicatori
  * non testuali (focus ring). Filetti e ornamenti sono solo riportati: non
@@ -26,14 +26,6 @@ for (const [, name, hex] of theme.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6}
   tokens[name] = hex.toUpperCase();
 }
 tokens.white = "#FFFFFF";
-
-/** Valori della palette precedente: solo per il confronto su admin e calendario. */
-const BASELINE = {
-  background: "#FAF9F6",
-  surface: "#FFFFFF",
-  "surface-alt": "#F4F1EA",
-  foreground: "#1A1512",
-};
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const lum = (c) => {
@@ -57,8 +49,16 @@ const tok = (name) => {
   return v;
 };
 
-const PAPER = ["background", "surface", "surface-alt"];
-const FRAME = ["binding", "binding-hover", "binding-deep"];
+// Tratti del motivo: il testo ci passa sopra, contano come fondo.
+const motif = (name) =>
+  readFileSync(fileURLToPath(new URL(`../public/ornamenti/${name}.svg`, import.meta.url)), "utf8")
+    .match(/#[0-9a-fA-F]{6}/)[0]
+    .toUpperCase();
+tokens["trama-foglio"] = motif("vite-foglio");
+tokens["trama-tavolo"] = motif("vite-tavolo");
+
+const SHEET = ["background", "trama-foglio", "surface", "surface-alt", "surface-2"];
+const TABLE = ["binding", "trama-tavolo", "binding-hover"];
 
 /** [testo, alpha, fondo, soglia, uso] */
 const checks = [];
@@ -66,22 +66,24 @@ const add = (fg, alphas, bgs, min, use) => {
   for (const a of alphas) for (const bg of bgs) checks.push({ fg, alpha: a, bg, min, use });
 };
 
-// Testo sulla carta (pagine pubbliche, calendario, admin su surface-alt)
-add("foreground", [1, 0.8, 0.75, 0.7, 0.65, 0.6], PAPER, 4.5, "testo sulla carta");
-add("accent", [1], [...PAPER, "surface-2"], 4.5, "rubriche, link, voce attiva");
-add("accent-light", [1], PAPER, 4.5, "rubrica secondaria");
-add("danger", [1], PAPER, 4.5, "errori");
-add("success", [1], PAPER, 4.5, "conferme");
-add("warning", [1], PAPER, 4.5, "avvisi");
-add("primary-hover", [1], PAPER, 4.5, "inchiostro morbido (hover)");
-// Cornice chiara (dock, barra mobile, footer): mai sotto il 70%
-add("foreground", [1, 0.8, 0.75, 0.7], FRAME, 4.5, "testo sulla cornice");
-add("accent", [1], [...FRAME, "surface"], 4.5, "voce attiva sulla cornice");
-// Bottoni pieni
-add("white", [1], ["accent", "accent-hover"], 4.5, "btn-primary");
-add("white", [1], ["gold"], 4.5, "bottoni admin bg-gold");
+// Sul foglio
+add("foreground", [1], SHEET, 4.5, "testo");
+add("muted", [1], SHEET, 4.5, "testo secondario, segnaposto");
+add("accent", [1], SHEET, 4.5, "rubriche, titoli di sezione");
+add("link", [1], SHEET, 4.5, "collegamenti");
+add("danger", [1], SHEET, 4.5, "errori");
+add("success", [1], SHEET, 4.5, "conferme");
+add("warning", [1], SHEET, 4.5, "avvisi");
+// Sul tavolo: barra, indice, copertina, piè di pagina
+add("foreground", [1], TABLE, 4.5, "testo sul tavolo");
+add("muted", [1], TABLE, 4.5, "testo secondario sul tavolo");
+add("accent", [1], TABLE, 4.5, "voce attiva, rubriche sul tavolo");
+add("link", [1], TABLE, 4.5, "collegamenti sul tavolo");
+// Pulsante pieno
+add("on-accent", [1], ["accent", "accent-hover", "accent-active", "primary", "link"], 4.5, "testo su fondo pieno");
 // Indicatori non testuali
-add("gold", [1], [...PAPER, ...FRAME], 3, "focus ring");
+add("control", [1], ["background", "surface", "binding"], 3, "contorno di campi e pulsanti");
+add("gold", [1], [...SHEET, ...TABLE], 3, "contorno del fuoco");
 
 let failed = 0;
 const fmt = (n) => n.toFixed(2).padStart(5);
@@ -94,14 +96,15 @@ for (const c of checks) {
   console.log(`${ok ? "ok  " : "FAIL"} ${fmt(r)}:1 ≥ ${c.min}  ${fg.padEnd(16)} su ${c.bg.padEnd(14)} ${c.use}`);
 }
 
-// Admin e calendario non si toccano: il loro testo secondario non deve peggiorare.
-console.log("\nConfronto con la palette precedente (admin su surface-alt, calendario sulla carta)");
-for (const [bg, alpha] of [["surface-alt", 0.6], ["background", 0.6], ["surface", 0.6], ["surface-alt", 0.7]]) {
-  const before = ratio(BASELINE.foreground, BASELINE[bg], alpha);
-  const now = ratio(tok("foreground"), tok(bg), alpha);
-  const ok = now >= 4.5 || now >= before;
+// Riquadri di stato: testo pieno sulla sua stessa tinta al 10%.
+console.log("\nRiquadri di stato (tinta 10%)");
+for (const name of ["danger", "success", "warning"]) {
+  const bg = over(rgb(tok(name)), rgb(tok("background")), 0.1);
+  const [a, b] = [lum(rgb(tok(name))), lum(bg)].sort((x, y) => y - x);
+  const r = (a + 0.05) / (b + 0.05);
+  const ok = r >= 4.5;
   if (!ok) failed++;
-  console.log(`${ok ? "ok  " : "FAIL"} foreground/${Math.round(alpha * 100)} su ${bg.padEnd(12)} prima ${fmt(before)} → ora ${fmt(now)}`);
+  console.log(`${ok ? "ok  " : "FAIL"} ${fmt(r)}:1 ≥ 4.5  ${name}`);
 }
 
 // Area admin: `.admin-shell` ridefinisce i token solo al suo interno. Qui si
@@ -137,16 +140,10 @@ for (const c of adminChecks) {
   console.log(`${ok ? "ok  " : "FAIL"} ${fmt(r)}:1 ≥ ${c.min}  ${fg.padEnd(16)} su ${c.bg.padEnd(16)} ${c.use}`);
 }
 
-// Solo informativo: filetti e ornamenti, e le opacità storiche sotto il 60%
-// (placeholder e voci disabilitate, che WCAG non obbliga a contrastare).
-console.log("\nSolo riportati (non testo / disabilitati)");
-for (const [fg, alpha, bg] of [
-  ["border", 1, "background"], ["gilt-soft", 1, "binding"], ["gilt", 1, "binding"], ["gilt", 1, "background"],
-  ["foreground", 0.55, "background"], ["foreground", 0.5, "background"], ["foreground", 0.4, "background"],
-]) {
-  const before = BASELINE[bg] && fg === "foreground" ? ratio(BASELINE.foreground, BASELINE[bg], alpha) : null;
-  const label = alpha < 1 ? `${fg}/${Math.round(alpha * 100)}` : fg;
-  console.log(`  -  ${fmt(ratio(tok(fg), tok(bg), alpha))}:1  ${label.padEnd(16)} su ${bg}${before ? `  (prima ${before.toFixed(2)})` : ""}`);
+// Solo informativo: filetti e ornamenti, che non portano informazione.
+console.log("\nSolo riportati (ornamento)");
+for (const [fg, bg] of [["border", "background"], ["gilt", "background"], ["gilt", "binding"]]) {
+  console.log(`  -  ${fmt(ratio(tok(fg), tok(bg)))}:1  ${fg.padEnd(16)} su ${bg}`);
 }
 
 console.log(failed ? `\n${failed} coppie sotto soglia.` : "\nTutte le coppie rispettano le soglie.");

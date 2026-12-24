@@ -75,7 +75,7 @@ export default function DayReadings({
     if (hideWhenEmpty) return null;
     return (
       <div className="empty-state border-t-0">
-        <BookOpen className="text-accent/70 mx-auto mb-3 h-7 w-7" aria-hidden />
+        <BookOpen className="text-accent mx-auto mb-3 h-7 w-7" aria-hidden />
         <p className="font-display text-foreground text-xl">{t("inArrivo")}</p>
         <p className="mt-1">{t("inArrivoSpiega")}</p>
       </div>
@@ -83,11 +83,11 @@ export default function DayReadings({
   }
 
   return (
-    <div className="divide-foreground/10 divide-y">
+    <div className="divide-border divide-y">
       {sections.map((s) => (
         <section key={s.id} className="py-5 first:pt-1">
           <h3 className="rubric text-base">{s.label}</h3>
-          <p className="font-text text-foreground/90 mt-2 max-w-[68ch] text-[1.0625rem] leading-[1.7] whitespace-pre-line">
+          <p className="font-text text-foreground mt-2 max-w-[68ch] whitespace-pre-line">
             {s.text}
           </p>
         </section>
