@@ -41,7 +41,14 @@ export default function OrariTable({ orari, labels }: OrariTableProps) {
   const [picked, setPicked] = useState<string | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const giorni = useMemo(() => orari.filter((g) => g.celebrazioni.length > 0), [orari]);
+  // Una riga senza nome né orario (lasciata vuota nell'admin) non si mostra.
+  const giorni = useMemo(
+    () =>
+      orari
+        .map((g) => ({ ...g, celebrazioni: g.celebrazioni.filter((c) => c.tipo?.trim() || c.orario?.trim()) }))
+        .filter((g) => g.celebrazioni.length > 0),
+    [orari]
+  );
   const next = useMemo(() => (now ? getNextCelebration(giorni, now) : null), [giorni, now]);
   const nextKey = next ? `${next.giorno}__${next.tipo}__${next.orario}` : null;
   const today = now ? GIORNI_IT[now.getDay()] : null;

@@ -125,18 +125,13 @@ export default function YouTubeLiveSection({
           {/* Video: anteprima, il lettore parte al tocco */}
           <div className="min-w-0 @4xl:order-2">
             <figure className="border border-border p-2">
-              <div className="relative aspect-video overflow-hidden bg-foreground">
+              <div className={`relative aspect-video ${video && !allowed ? "grid" : "overflow-hidden bg-foreground"}`}>
                 {video && !allowed ? (
                   // Anteprime e lettore sono di YouTube/Google: nessuna richiesta prima del consenso.
-                  <div className="absolute inset-0">
-                    <ConsentGate
-                      service="YouTube"
-                      href={`https://www.youtube.com/watch?v=${video.id}`}
-                      className="overflow-y-auto"
-                    >
-                      {null}
-                    </ConsentGate>
-                  </div>
+                  // Su telefono il riquadro cresce con il testo, invece di tagliarlo.
+                  <ConsentGate service="YouTube" href={`https://www.youtube.com/watch?v=${video.id}`}>
+                    {null}
+                  </ConsentGate>
                 ) : video && playing ? (
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&autoplay=1`}

@@ -11,6 +11,8 @@ import NextCelebrationCard from "@/components/NextCelebrationCard";
 import CalendarioHomeCard from "@/components/calendario/CalendarioHomeCard";
 import OrariTable from "@/components/OrariTable";
 import YouTubeLiveSection from "@/components/YouTubeLiveSection";
+import { getAllSectionVisibilities } from "@/lib/mongo/visibility";
+import { accessForRole } from "@/lib/section-access-client";
 import { getHiddenKeys, getLegalEntity } from "@/lib/site-content/data";
 import { buildPageMetadata, siteUrl, SITE_NAME } from "@/lib/seo/metadata";
 import { buildChurchJsonLd } from "@/lib/seo/church-jsonld";
@@ -24,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [t, tOrari, tCommon, locale, preghiere, eventi, orari, entity, hiddenKeys] = await Promise.all([
+  const [t, tOrari, tCommon, locale, preghiere, eventi, orari, entity, hiddenKeys, visibilita] = await Promise.all([
     getTranslations("home"),
     getTranslations("orari"),
     getTranslations("common"),
@@ -34,7 +36,12 @@ export default async function HomePage() {
     getOrari(),
     getLegalEntity(),
     getHiddenKeys(),
+    // Se il database non risponde le sezioni si considerano visibili.
+    getAllSectionVisibilities().catch(() => []),
   ]);
+  const chiuseAgliOspiti = visibilita
+    .map((v) => v.sectionId)
+    .filter((id) => accessForRole(visibilita, id, "guest") !== "full");
 
   const churchJsonLd = buildChurchJsonLd({
     siteUrl: siteUrl(),
@@ -120,7 +127,7 @@ export default async function HomePage() {
 
       {/* LE SEZIONI: l'indice in apertura, con gli emblemi a penna */}
       <div className="px-2 py-8 sm:py-12">
-        <CategorieHome label={t("quickAccessTitle")} />
+        <CategorieHome label={t("quickAccessTitle")} chiuseAgliOspiti={chiuseAgliOspiti} />
       </div>
 
       <div className="foglio px-4 pt-3 pb-12 sm:px-8 sm:pt-5 sm:pb-16 lg:px-14">

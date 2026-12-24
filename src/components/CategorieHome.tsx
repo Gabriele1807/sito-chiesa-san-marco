@@ -6,22 +6,32 @@ import { Emblema } from "@/components/ornament/Ornament";
 import type { EmblemaId } from "@/components/ornament/emblemi";
 import { primarySection } from "@/components/sidebar/nav-config";
 import { useSectionAccessResolver } from "@/components/useSectionAccess";
+import { useAuth } from "@/components/auth/AuthContext";
 
 const IDS: readonly EmblemaId[] = ["orari", "calendario", "letture", "preghiere", "libreria", "eventi"];
 
 /**
  * Le sezioni principali in home, come l'indice in apertura di un libro.
  * Voci e visibilità sono quelle della sidebar: una sezione nascosta o in
- * arrivo non compare; finché l'accesso non è noto la voce resta.
+ * arrivo non compare. `chiuseAgliOspiti` arriva dal server: così la voce non
+ * lampeggia e non ricompare se la richiesta del browser scade.
  */
-export default function CategorieHome({ label }: { label: string }) {
+export default function CategorieHome({
+  label,
+  chiuseAgliOspiti,
+}: {
+  label: string;
+  chiuseAgliOspiti: readonly string[];
+}) {
   const tNav = useTranslations("nav");
   const tSidebar = useTranslations("sidebar");
   const accessOf = useSectionAccessResolver();
+  const { type } = useAuth();
 
   const voci = IDS.flatMap((id) => {
     const item = primarySection.items.find((i) => i.id === id);
     if (!item?.href) return [];
+    if (type === "guest" && item.sectionId && chiuseAgliOspiti.includes(item.sectionId)) return [];
     const access = item.sectionId ? accessOf(item.sectionId) : "full";
     return access === null || access === "full" ? [{ ...item, id, href: item.href }] : [];
   });
