@@ -38,7 +38,7 @@ export default function CategorieHome({
 
   return (
     <nav aria-label={label}>
-      <ul className="grid grid-cols-2 gap-2 max-[18rem]:grid-cols-1 sm:grid-cols-3 sm:gap-3 xl:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-2 max-[18rem]:grid-cols-1 sm:grid-cols-3 sm:gap-3 min-[90rem]:grid-cols-6">
         {voci.map((voce) => (
           <li key={voce.id} data-tono={tonoDi(voce.id)}>
             <HashLink

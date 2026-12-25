@@ -58,7 +58,7 @@ export default async function Footer() {
   return (
     <footer data-tono="indaco" className="blocco-pieno footer-clearance">
       <div className="px-[max(var(--margine),calc((100%-100rem)/2))] pt-8 pb-4 lg:pt-10 lg:pb-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.2fr_1.4fr_0.6fr] lg:gap-10">
+        <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-[1.2fr_1.2fr_1.4fr_0.6fr] xl:gap-10">
           {/* Ente */}
           <section aria-labelledby="footer-ente" className="space-y-4">
             <div className="flex items-center gap-4">
@@ -129,7 +129,14 @@ export default async function Footer() {
               {show("contatti.telefonoOrari") && (
                 <div>
                   <dt className={dt}>{tFooter("hoursLabel")}</dt>
-                  <dd className={dd}>{hours}</dd>
+                  {/* «Lun–Ven … | Dom …»: una riga per ogni parte, così un orario non si spezza. */}
+                  <dd className={dd}>
+                    {hours.split("|").map((parte) => (
+                      <span key={parte} className="block">
+                        {parte.trim()}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               )}
               {entity.pec && show("ente.pec") && (
