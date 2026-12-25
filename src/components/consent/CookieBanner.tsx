@@ -52,25 +52,13 @@ export default function CookieBanner() {
       aria-modal="false"
       aria-labelledby="cookie-banner-title"
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[100] mx-auto max-w-3xl rounded-command border border-control bg-background max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-4 text-foreground sm:bottom-5 sm:p-5"
+      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[100] mx-auto max-w-3xl rounded-command border border-control bg-background max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-3.5 text-foreground sm:bottom-5 sm:p-5"
     >
-      <div className="flex items-start gap-3">
-        <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
-        <div className="min-w-0 flex-1">
-          <h2 id="cookie-banner-title" className="font-display text-voce">
-            {t("title")}
-          </h2>
-          <p className="mt-1 text-base text-foreground">
-            {t("text")}{" "}
-            <Link href="/cookie-policy" className="text-link underline underline-offset-2">
-              {t("policyLink")}
-            </Link>
-            {separatore(locale)}
-            <Link href="/privacy" className="text-link underline underline-offset-2">
-              {t("privacyLink")}
-            </Link>
-          </p>
-        </div>
+      <div className="flex items-center gap-3">
+        <Cookie className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+        <h2 id="cookie-banner-title" className="min-w-0 flex-1 font-display text-voce">
+          {t("title")}
+        </h2>
         <button
           type="button"
           onClick={() => decide(false)}
@@ -80,6 +68,16 @@ export default function CookieBanner() {
           <X className="h-5 w-5" aria-hidden />
         </button>
       </div>
+      <p className="text-base text-foreground">
+        {t("text")}{" "}
+        <Link href="/cookie-policy" className="text-link underline underline-offset-2">
+          {t("policyLink")}
+        </Link>
+        {separatore(locale)}
+        <Link href="/privacy" className="text-link underline underline-offset-2">
+          {t("privacyLink")}
+        </Link>
+      </p>
 
       {showDetails && (
         <div className="mt-4 space-y-3 border-t border-border pt-4 text-base">
@@ -112,12 +110,16 @@ export default function CookieBanner() {
         </div>
       )}
 
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <div className="mt-3 flex flex-wrap gap-2 [&>button]:flex-1 [&>button]:px-3 [&>button]:whitespace-nowrap">
+        {/* Rifiuta e accetta affiancati, con lo stesso peso; se non c'è posto va a capo la terza. */}
         <button type="button" onClick={() => decide(false)} className="btn-secondary">
           {t("reject")}
         </button>
+        <button type="button" onClick={() => decide(true)} className="btn-secondary">
+          {t("accept")}
+        </button>
         {showDetails ? (
-          <button type="button" onClick={() => decide(thirdParty)} className="btn-secondary max-sm:order-last max-sm:col-span-2">
+          <button type="button" onClick={() => decide(thirdParty)} className="btn-secondary">
             {t("save")}
           </button>
         ) : (
@@ -127,14 +129,11 @@ export default function CookieBanner() {
               setThirdParty(consent.thirdParty);
               setShowDetails(true);
             }}
-            className="btn-secondary max-sm:order-last max-sm:col-span-2"
+            className="btn-secondary"
           >
             {t("customize")}
           </button>
         )}
-        <button type="button" onClick={() => decide(true)} className="btn-secondary">
-          {t("accept")}
-        </button>
       </div>
     </div>
   );
