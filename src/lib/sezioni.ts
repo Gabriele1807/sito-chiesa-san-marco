@@ -29,9 +29,14 @@ export function tonoDaPercorso(pathname: string): Tono {
   return tonoDi(pathname.split("/")[1]);
 }
 
-/** Pagine da leggere dall'inizio alla fine: testata completa e foglio con la trama. */
+/** Pagine da leggere dall'inizio alla fine: testata completa. */
 const LETTURA = /^\/(letture|preghiere|chi-siamo|privacy|cookie-policy|termini)(\/|$)|^\/(icone|libreria)\/[^/]+/;
 
 export function eLettura(pathname: string): boolean {
   return LETTURA.test(pathname);
+}
+
+/** Il testo sta su un foglio posato sul tavolo. L'elenco delle preghiere no: si scorre. */
+export function haFoglio(pathname: string): boolean {
+  return eLettura(pathname) && !/^\/preghiere\/?$/.test(pathname);
 }

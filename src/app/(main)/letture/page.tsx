@@ -132,11 +132,14 @@ export default async function LetturePage({ searchParams }: Props) {
       <CorpoTesto />
       <TitoloScheda titolo={`${t("titolo")}: ${data(jdn)}`} />
       <SchermoAcceso />
-      <div className="mx-auto max-w-3xl">
-        <SectionHeading as="h1" title={t("titolo")} rubric={t("rubrica")} />
+      <SectionHeading as="h1" title={t("titolo")} rubric={t("rubrica")} />
 
-        <div className="pt-6 text-center">
-          <p className="font-display text-foreground text-[1.625rem] leading-tight first-letter:uppercase rtl:leading-normal sm:text-[1.75rem]">
+      {/* Da 1024px: il giorno e l'indice accanto al testo; da 1792px l'indice
+          passa dall'altra parte, così lo spazio ai lati serve a qualcosa. */}
+      <div className="pt-5 lg:grid lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:pt-6 min-[112rem]:grid-cols-[minmax(0,21rem)_minmax(0,1fr)_minmax(0,21rem)]">
+      <div className="min-w-0">
+        <div className="text-center lg:text-start">
+          <p className="font-display text-foreground text-sezione first-letter:uppercase">
             {data(jdn)}
           </p>
           <p className="text-muted mt-1">
@@ -151,7 +154,7 @@ export default async function LetturePage({ searchParams }: Props) {
 
         <nav
           aria-label={t("giornoLabel")}
-          className="border-border mt-5 flex flex-wrap items-center justify-between border-y"
+          className="border-control/55 mt-4 flex flex-wrap items-center justify-between border-y"
         >
           {esiste(jdn - 1) && (
             <Link href={href(jdn - 1)} className={`${freccia} -ms-2`}>
@@ -161,7 +164,7 @@ export default async function LetturePage({ searchParams }: Props) {
           )}
           <Link
             href={`/calendario?data=${isoKeyOfJdn(jdn)}`}
-            className={`${freccia} text-accent max-sm:order-last max-sm:border-border max-sm:w-full max-sm:justify-center max-sm:border-t`}
+            className={`${freccia} text-link max-sm:order-last max-sm:border-control/55 max-sm:w-full max-sm:justify-center max-sm:border-t lg:order-last lg:border-control/55 lg:w-full lg:justify-center lg:border-t`}
           >
             <CalendarRange className="h-4 w-4" aria-hidden />
             {t("scegliGiorno")}
@@ -184,12 +187,15 @@ export default async function LetturePage({ searchParams }: Props) {
           </p>
         )}
 
+      </div>
+
         {!giorno ? (
-          <p className="empty-state mt-8">{t("nonDisponibili")}</p>
+          <p className="empty-state mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">{t("nonDisponibili")}</p>
         ) : (
           <>
+            <div className="lg:sticky lg:top-[calc(var(--topbar-height)+1rem)] lg:col-start-1 lg:row-start-2 lg:max-h-[calc(100dvh-var(--topbar-height)-6.5rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain min-[112rem]:col-start-3 min-[112rem]:row-span-2 min-[112rem]:row-start-1">
             {giorno.alternativa && (
-              <div className="border-border mt-6 border-b pb-5">
+              <div className="border-control/55 mt-5 border-b pb-4 min-[112rem]:mt-0">
                 <p className="rubric">{t("verifica.titolo")}</p>
                 <p className="text-foreground mt-1 max-w-[60ch] text-base leading-relaxed">
                   {t("verifica.giorno")}. {t(`motivi.${giorno.alternativa.motivo}`)}{" "}
@@ -200,13 +206,13 @@ export default async function LetturePage({ searchParams }: Props) {
               </div>
             )}
 
-            <nav aria-label={t("indice")} className="pt-6">
-              <ol className="divide-border divide-y">
+            <nav aria-label={t("indice")} className="pt-4 min-[112rem]:pt-0">
+              <ol className="divide-control/40 divide-y">
                 {voci.map((v) => (
                   <li key={v.id}>
                     <a
                       href={`#${v.id}`}
-                      className="text-foreground hover:text-accent flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 py-2.5 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold"
+                      className="text-foreground hover:text-accent flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 px-1 py-2 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold"
                     >
                       <span className="font-medium">{v.nome}</span>
                       <span className="text-muted text-base">
@@ -218,18 +224,20 @@ export default async function LetturePage({ searchParams }: Props) {
                 ))}
               </ol>
             </nav>
+            </div>
 
-            <div id="letture-area">
+            <div id="letture-area" className="foglio mt-6 pb-8 max-sm:-mb-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+            <div className="mx-auto max-w-[48rem] sm:px-6">
             {/* `key`: cambiando giorno le letture tornano chiuse. */}
             <div id="letture-testo" key={jdn}>
-              {giorno.sezioni.map((s) => (
-                <SezioneLetture key={s.id} sezione={s} quando={quando(s.nome)} />
+              {giorno.sezioni.map((s, i) => (
+                <SezioneLetture key={s.id} sezione={s} quando={quando(s.nome)} prima={i === 0} />
               ))}
 
               {vespriDomani && esiste(jdn + 1) && (
-                <p className="border-border text-foreground mt-12 border-t pt-5 text-base">
+                <p className="border-border text-foreground mt-10 border-t pt-4 text-base">
                   {t("vespriStasera")}{" "}
-                  <Link href={`${href(jdn + 1)}#vespri`} className="btn-link">
+                  <Link href={`${href(jdn + 1)}#vespri`} className="btn-link min-h-11">
                     {t("vespriVai", { data: data(jdn + 1) })}
                   </Link>
                 </p>
@@ -245,7 +253,7 @@ export default async function LetturePage({ searchParams }: Props) {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h2
                     id="altra-serie-t"
-                    className="font-display text-foreground text-[1.625rem] leading-tight font-medium sm:text-[2rem]"
+                    className="font-display text-foreground text-sezione"
                   >
                     {t("verifica.altraSerie")}
                   </h2>
@@ -259,8 +267,9 @@ export default async function LetturePage({ searchParams }: Props) {
                 ))}
               </section>
             )}
+            <p className="text-muted mt-8 text-sm">{t("fonti")}</p>
             </div>
-            <p className="text-muted mt-10 text-sm">{t("fonti")}</p>
+            </div>
             {/* `key`: a ogni giorno la barra riparte e apre la lettura indicata dall'indirizzo. */}
             <BarraLettura
               key={jdn}

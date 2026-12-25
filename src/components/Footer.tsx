@@ -1,3 +1,4 @@
+import Testo from "@/components/Testo";
 import Link from "next/link";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -94,7 +95,9 @@ export default async function Footer() {
             </h2>
             <address className="space-y-0.5 text-base not-italic text-foreground">
               <p className={dt}>{tFooter("sedeTitle")}</p>
-              <p>{tContact("indirizzoVia")}</p>
+              <p>
+                <Testo>{tContact("indirizzoVia")}</Testo>
+              </p>
               <p>{tContact("indirizzo2")}</p>
               <p>{tContact("indirizzo3")}</p>
             </address>
@@ -108,7 +111,7 @@ export default async function Footer() {
                   <dt className={dt}>{tFooter("emailLabel")}</dt>
                   <dd className={dd}>
                     <a href={`mailto:${email}`} className="footer-link break-all">
-                      {email}
+                      <Testo>{email}</Testo>
                     </a>
                   </dd>
                 </div>

@@ -1,3 +1,4 @@
+import Testo from "@/components/Testo";
 import Link from "next/link";
 import { AlertTriangle, BellRing, Info, ArrowUpRight } from "lucide-react";
 import type { AvvisoLevel } from "@/lib/mongo/announcements";
@@ -72,9 +73,11 @@ export default function AvvisoItem({ avviso }: { avviso: AvvisoView }) {
             </span>
             {avviso.meta && <span className="text-muted text-sm">{avviso.meta}</span>}
           </div>
-          <h3 className="font-display text-foreground text-voce">{avviso.titolo}</h3>
+          <h3 className="font-display text-foreground text-voce">
+            <Testo>{avviso.titolo}</Testo>
+          </h3>
           <p className="text-foreground text-base whitespace-pre-line">
-            {avviso.messaggio}
+            <Testo>{avviso.messaggio}</Testo>
           </p>
           {avviso.link && (
             <AvvisoLink

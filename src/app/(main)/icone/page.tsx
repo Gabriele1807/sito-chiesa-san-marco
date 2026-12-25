@@ -16,10 +16,8 @@ export default async function IconePage() {
   const [t, icone] = await Promise.all([getTranslations("icone"), getIcone()]);
 
   const content = (
-    <div className="space-y-8">
-      <div>
-        <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
-      </div>
+    <div className="space-y-5 sm:space-y-6">
+      <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
 
       <IconeGrid icone={icone} />
     </div>

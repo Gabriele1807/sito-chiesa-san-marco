@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { ArrowRight, Image as ImageIcon, MapPin } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { CopticCross } from "@/components/ornament/Ornament";
+import Testo from "@/components/Testo";
+import { separatore } from "@/lib/cifre";
 import type { Icona } from "@/types";
 import { toGDriveImageUrl } from "@/lib/gdrive";
 
@@ -13,6 +15,7 @@ interface Props {
 
 export default function IconeGrid({ icone }: Props) {
   const t = useTranslations("icone");
+  const locale = useLocale();
   const [categoriaFilter, setCategoriaFilter] = useState("all");
   const [posizioneFilter, setPosizioneFilter] = useState("all");
 
@@ -28,7 +31,7 @@ export default function IconeGrid({ icone }: Props) {
   return (
     <>
       {/* Filters */}
-      <div className="mb-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
         <div className="min-w-0">
           <label htmlFor="icone-filtro-categoria" className="block text-sm font-medium text-muted mb-1.5">
             {t("filtraCategoria")}
@@ -63,54 +66,47 @@ export default function IconeGrid({ icone }: Props) {
         </div>
       </div>
 
-      {/* Grid */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map((icona, index) => (
-          <Link key={icona.id} href={`/icone/${icona.slug}`} className="group animate-fade-in-up block rounded-command" style={{ animationDelay: `${index * 60}ms` }}>
-            <div className="card-hover bg-surface rounded-command overflow-hidden border border-border ">
-              <div className="h-52 bg-surface-alt flex items-center justify-center relative overflow-hidden">
+      {/* Le immagini sono il contenuto: griglia fitta, nome e posto sotto. */}
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+        {filtered.map((icona) => (
+          <li key={icona.id}>
+            <Link
+              href={`/icone/${icona.slug}`}
+              className="group block focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            >
+              <span className="flex aspect-[4/5] items-center justify-center overflow-hidden border border-control bg-tono-velo">
                 {icona.immagini?.[0] ? (
                   <img
                     src={toGDriveImageUrl(icona.immagini[0])}
-                    alt={icona.nomeSanto}
-                    className="w-full h-full object-cover"
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
-                  <ImageIcon className="h-10 w-10 text-muted" aria-hidden />
+                  <CopticCross className="h-14 w-14 text-tono" />
                 )}
-                <div className="badge-tag absolute top-3 end-3">
-                  {icona.categoria}
-                </div>
-              </div>
-              <div className="p-5">
-                <h3 className="font-display text-lg text-foreground group-hover:text-accent transition-colors">
-                  {icona.nomeSanto}
-                </h3>
-                <div className="flex items-center gap-1.5 text-sm text-muted mt-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  {icona.posizione}
-                </div>
-                <p className="text-sm text-muted mt-2 line-clamp-2">
-                  {icona.descrizione}
-                </p>
-                <div className="flex items-center gap-1 text-muted font-medium text-sm mt-3 group-hover:text-accent transition-colors">
-                  {t("scopri")}
-                  <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
-                </div>
-              </div>
-            </div>
-          </Link>
+              </span>
+              <span className="mt-2 block [overflow-wrap:anywhere]">
+                <span
+                  role="heading"
+                  aria-level={2}
+                  className="font-display block text-voce text-foreground underline decoration-control decoration-1 underline-offset-4 group-hover:text-tono group-hover:decoration-2"
+                >
+                  <Testo>{icona.nomeSanto}</Testo>
+                </span>
+                <span className="block text-base text-muted">
+                  <Testo>{icona.categoria}</Testo>
+                  {separatore(locale)}
+                  <Testo>{icona.posizione}</Testo>
+                </span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {filtered.length === 0 && (
-        <div className="rounded-command border border-dashed border-border bg-surface px-6 py-12 text-center">
-          <p className="text-sm text-muted">
-            {icone.length === 0
-              ? "Nessuna icona disponibile al momento."
-              : "Nessuna icona trovata con i filtri selezionati."}
-          </p>
-        </div>
+        <p className="empty-state">{icone.length === 0 ? t("statoVuoto") : t("nessunRisultato")}</p>
       )}
     </>
   );

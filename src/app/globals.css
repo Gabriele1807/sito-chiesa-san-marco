@@ -380,7 +380,9 @@ a {
     background-color: var(--color-background);
     padding-inline: max(var(--margine), calc((100% - 100rem) / 2));
   }
+  /* Pagina di lettura: tavolo liscio, su cui la pagina mette il suo foglio */
   .pagina-lettura {
+    background-color: var(--color-binding);
     padding-inline: max(var(--margine), calc((100% - 100rem) / 2));
   }
 

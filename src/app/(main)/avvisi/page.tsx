@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Megaphone } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getActiveAvvisi } from "@/lib/db";
 import AvvisoItem from "@/components/avvisi/AvvisoItem";
@@ -17,25 +16,22 @@ export default async function AvvisiPage() {
   const views = await toAvvisoViews(avvisi);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <header>
-        <SectionHeading as="h1" title={t("titolo")} rubric={t("eyebrow")} description={t("sottotitolo")} />
-      </header>
+    <div className="space-y-5 sm:space-y-6">
+      <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
 
-      <PushToggle />
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-10">
+        {views.length === 0 ? (
+          <p className="empty-state">{t("nessuno")}</p>
+        ) : (
+          <div className="grid gap-3 2xl:grid-cols-2">
+            {views.map((view) => (
+              <AvvisoItem key={view.id} avviso={view} />
+            ))}
+          </div>
+        )}
 
-      {views.length === 0 ? (
-        <div className="border-border border-y px-6 py-12 text-center">
-          <Megaphone className="text-muted mx-auto mb-3 h-8 w-8" aria-hidden />
-          <p className="text-muted text-sm">{t("nessuno")}</p>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {views.map((view) => (
-            <AvvisoItem key={view.id} avviso={view} />
-          ))}
-        </div>
-      )}
+        <PushToggle />
+      </div>
     </div>
   );
 }

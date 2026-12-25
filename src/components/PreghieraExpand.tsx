@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 interface Props {
@@ -10,19 +10,23 @@ interface Props {
 
 export default function PreghieraExpand({ testo, labelRead }: Props) {
   const [expanded, setExpanded] = useState(false);
+  const id = useId();
 
   return (
-    <div className="mt-1">
+    <div className="mt-3">
       <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={id}
         onClick={() => setExpanded(!expanded)}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-command text-base text-accent hover:underline transition-colors cursor-pointer"
+        className="btn-secondary px-4"
       >
         {labelRead}
-        {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        {expanded ? <ChevronUp className="w-4 h-4" aria-hidden /> : <ChevronDown className="w-4 h-4" aria-hidden />}
       </button>
       {expanded && (
-        <div className="mt-3 border-t border-border pt-4 animate-fade-in-up">
-          <p className="font-text max-w-[68ch] text-foreground whitespace-pre-line">
+        <div id={id} className="foglio mt-4 py-5 sm:px-8 sm:py-7">
+          <p dir="auto" className="font-text mx-auto max-w-[66ch] text-foreground whitespace-pre-line [overflow-wrap:anywhere]">
             {testo}
           </p>
         </div>
