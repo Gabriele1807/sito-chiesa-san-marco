@@ -1,29 +1,30 @@
 import Link from "next/link";
+import Testo from "@/components/Testo";
 
 interface RelatedResourceCardProps {
   href: string;
   tag: string;
-  tagColor: "primary" | "accent";
   title: string;
   subtitle?: string;
 }
 
-export default function RelatedResourceCard({ href, tag, tagColor, title, subtitle }: RelatedResourceCardProps) {
-  const hoverColor = tagColor === "primary" ? "group-hover:text-accent" : "group-hover:text-accent";
-
+/** Riga di una risorsa collegata (testo o icona), da usare dentro un <ul>. */
+export default function RelatedResourceCard({ href, tag, title, subtitle }: RelatedResourceCardProps) {
   return (
-    <Link href={href} className="group block rounded-command">
-      <div className="card-hover bg-surface rounded-command p-5 border border-border">
-        <span className="rubric text-sm">
-          {tag}
+    <li className="border-b border-border">
+      <Link href={href} className="group block py-3">
+        <span className="block text-base text-muted">
+          <Testo>{tag}</Testo>
         </span>
-        <h4 className={`font-display text-foreground mt-1 text-lg font-medium ${hoverColor} transition-colors`}>
-          {title}
-        </h4>
+        <span className="block font-display text-voce text-foreground underline decoration-border underline-offset-4 [overflow-wrap:anywhere] group-hover:decoration-current">
+          <Testo>{title}</Testo>
+        </span>
         {subtitle && (
-          <p className="text-sm text-muted mt-1 line-clamp-2">{subtitle}</p>
+          <span className="line-clamp-2 text-base text-muted">
+            <Testo>{subtitle}</Testo>
+          </span>
         )}
-      </div>
-    </Link>
+      </Link>
+    </li>
   );
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import SectionHeading from "@/components/ornament/SectionHeading";
+import { cifre } from "@/lib/cifre";
+import { formattaDataEvento } from "@/lib/events/date";
 
 export interface LegalSection {
   id: string;
@@ -33,58 +35,51 @@ export default function LegalDocument({
   // arabo serve la direzione nativa, altrimenti numerazione e punteggiatura
   // finiscono sul lato sbagliato della riga.
   return (
-    <div className="space-y-8" dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
-      <header>
-        <SectionHeading as="h1" title={copy.title} rubric={copy.eyebrow} />
-        <div className="mx-auto max-w-[62ch]">
-          <p className="text-muted mt-2 text-center text-sm">
-            {copy.updatedLabel}: <time dateTime={updatedAt}>{updatedAt}</time>
-          </p>
-          <p className="text-muted mt-6 text-pretty text-base leading-relaxed">
-            {copy.intro}
-          </p>
-        </div>
-      </header>
+    <div dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
+      <SectionHeading as="h1" title={copy.title} rubric={copy.eyebrow} />
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+      <div className="grid items-start gap-x-10 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,50rem)]">
         <nav
           aria-label={copy.tocTitle}
-          className="border-border border-y py-4 text-base lg:sticky lg:top-[calc(var(--topbar-height)+1rem)]"
+          className="mt-4 text-base sm:mt-6 lg:sticky lg:top-[calc(var(--topbar-height)+1rem)] lg:max-h-[calc(100dvh-var(--topbar-height)-2rem)] lg:overflow-y-auto"
         >
-          <p className="rubric mb-3 text-sm">
-            {copy.tocTitle}
-          </p>
-          <ol className="space-y-0.5 lg:space-y-2">
+          <h2 className="rubric">{copy.tocTitle}</h2>
+          <ol className="divide-y divide-border border-y border-border">
             {copy.sections.map((section, index) => (
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="text-muted hover:text-accent block rounded py-2 lg:py-0"
+                  className="flex min-h-11 items-center gap-2 py-2 text-foreground hover:text-accent hover:underline"
                 >
-                  {index + 1}. {section.title}
+                  <span className="min-w-6 text-muted tabular-nums">{cifre(index + 1, locale)}.</span>
+                  {section.title}
                 </a>
               </li>
             ))}
           </ol>
         </nav>
 
-        <article className="max-w-3xl space-y-8">
+        <article className="foglio mt-6 pt-6 pb-10 sm:px-10 sm:pt-8">
+          <p className="text-base text-muted">
+            {copy.updatedLabel}: <time dateTime={updatedAt}>{formattaDataEvento(updatedAt, locale, { day: "numeric", month: "long", year: "numeric" })}</time>
+          </p>
+          <p className="font-text mt-3 max-w-[66ch] text-foreground">{copy.intro}</p>
           {copy.sections.map((section, index) => (
             <section
               key={section.id}
               id={section.id}
-              className="scroll-mt-[calc(var(--topbar-height)+1rem)]"
+              className="mt-9 scroll-mt-[calc(var(--topbar-height)+1rem)]"
             >
               <h2 className="section-title">
-                {index + 1}. {section.title}
+                {cifre(index + 1, locale)}. {section.title}
               </h2>
               {section.paragraphs?.map((paragraph) => (
-                <p key={paragraph} className="text-muted mt-3 max-w-[56ch] text-pretty text-base leading-relaxed sm:text-base">
+                <p key={paragraph} className="mt-3 max-w-[68ch] text-base text-foreground [overflow-wrap:anywhere]">
                   {paragraph}
                 </p>
               ))}
               {section.items && (
-                <ul className="text-muted marker:text-accent mt-3 max-w-[56ch] text-pretty list-disc space-y-2 ps-5 text-base leading-relaxed sm:text-base">
+                <ul className="mt-3 max-w-[68ch] list-disc space-y-2 ps-5 text-base text-foreground [overflow-wrap:anywhere] marker:text-accent">
                   {section.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -94,12 +89,10 @@ export default function LegalDocument({
           ))}
 
           {copy.languageNotice && (
-            <p className="border-accent/40 text-muted border-s-2 ps-4 text-xs leading-relaxed">
-              {copy.languageNotice}
-            </p>
+            <p className="velo mt-9 rounded-page px-4 py-3 text-base text-foreground">{copy.languageNotice}</p>
           )}
 
-          <Link href={copy.related.href} className="btn-secondary inline-flex">
+          <Link href={copy.related.href} className="btn-secondary mt-8">
             {copy.related.label}
           </Link>
         </article>

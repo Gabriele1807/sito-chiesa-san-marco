@@ -157,7 +157,7 @@
   },
   "preghiere": {
     "titolo": "Preghiere",
-    "sottotitolo": "Una raccolta di preghiere della tradizione copta ortodossa. Puoi leggere il testo online o scaricare il PDF.",
+    "sottotitolo": "Preghiere della tradizione copta ortodossa, da leggere qui o da scaricare in PDF.",
     "leggiTesto": "Leggi il testo",
     "scaricaPDF": "Scarica PDF",
     "sezionePreghiereTitolo": "Preghiere & Testi",
@@ -182,7 +182,7 @@
   },
   "icone": {
     "titolo": "Galleria delle icone sacre",
-    "sottotitolo": "Esplora le icone presenti nella nostra chiesa. Ogni icona ha un QR code fisico: scansionalo quando sei in chiesa per accedere direttamente alla sua pagina.",
+    "sottotitolo": "Le icone della nostra chiesa. In chiesa, ognuna ha un codice QR che apre la sua pagina.",
     "filtraCategoria": "Filtra per categoria",
     "filtraPosizione": "Filtra per posizione",
     "tutte": "Tutte",
@@ -195,17 +195,18 @@
     "anno": "Anno",
     "qrIcona": "QR di questa icona",
     "scaricaQR": "Scarica QR",
-    "qrScaricato": "QR scaricato!",
+    "qrScaricato": "QR scaricato",
     "copiaLink": "Copia link",
-    "linkCopiato": "Link copiato!",
+    "linkCopiato": "Link copiato",
     "risorseCollegate": "Risorse collegate",
     "tornaGalleria": "Torna alla galleria",
     "statoVuoto": "Nessuna icona pubblicata per ora.",
-    "nessunRisultato": "Nessuna icona corrisponde alla ricerca."
+    "nessunRisultato": "Nessuna icona corrisponde alla ricerca.",
+    "icona": "Icona"
   },
   "libreria": {
     "titolo": "Libreria sacra",
-    "sottotitolo": "Una raccolta di testi sacri, omelie e catechismi della tradizione copta ortodossa, disponibili per la lettura online e il download.",
+    "sottotitolo": "Testi sacri, omelie e catechismi della tradizione copta ortodossa, da leggere qui o da scaricare.",
     "leggiOnline": "Leggi online",
     "scaricaPDF": "Scarica PDF",
     "tipo": "Tipo",

@@ -28,8 +28,12 @@ export default function IconaQRSection({ slug }: Props) {
 
   if (!baseUrl) return null;
 
-  function handleCopyLink() {
-    navigator.clipboard.writeText(iconUrl);
+  async function handleCopyLink() {
+    try {
+      await navigator.clipboard.writeText(iconUrl);
+    } catch {
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -65,48 +69,32 @@ export default function IconaQRSection({ slug }: Props) {
   }
 
   return (
-    <div className="page-panel bg-surface-alt p-4 sm:p-5">
-      <h3 className="font-display text-foreground mb-3 text-lg font-medium">{t("qrIcona")}</h3>
+    <section className="rounded-page border border-border bg-background p-4 sm:p-5">
+      <h2 className="mb-3 text-voce text-foreground">{t("qrIcona")}</h2>
       {/* Sotto i 400px il QR va sopra ai pulsanti: affiancati, "Scarica QR" andava a capo. */}
       <div className="flex flex-col items-center gap-4 min-[400px]:flex-row min-[400px]:items-start">
-        <div className="shrink-0 bg-surface p-3 rounded-command ">
-          <QRCode
-            id="qr-code-svg"
-            value={iconUrl}
-            size={120}
-            level="M"
-            bgColor="#ffffff"
-            fgColor="var(--color-primary)"
-          />
+        <div className="shrink-0 rounded-command bg-white p-3">
+          <QRCode id="qr-code-svg" value={iconUrl} size={120} level="M" bgColor="#ffffff" fgColor="#000000" />
         </div>
-        <div className="w-full min-w-0 space-y-2 min-[400px]:flex-1">
+        <div className="w-full min-w-0 space-y-2 min-[400px]:max-w-72 min-[400px]:flex-1">
           {/* FIX [11] — Download button with visual feedback */}
-          <button
-            onClick={handleDownloadQR}
-            className={`btn-primary w-full ${qrScaricato ? "bg-success hover:bg-success" : ""}`}
-          >
-            {qrScaricato ? (
-              <>
-                <Check className="w-4 h-4" />
-                <span>{t("qrScaricato")}</span>
-              </>
-            ) : (
-              <>
-                <Download className="w-4 h-4" />
-                <span>{t("scaricaQR")}</span>
-              </>
-            )}
+          <button type="button" onClick={handleDownloadQR} className="btn-secondary w-full">
+            {qrScaricato ? <Check className="h-5 w-5 text-success" aria-hidden /> : <Download className="h-5 w-5" aria-hidden />}
+            {qrScaricato ? t("qrScaricato") : t("scaricaQR")}
           </button>
-          <button
-            onClick={handleCopyLink}
-            className="w-full min-h-11 btn-secondary"
-          >
-            {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+          <button type="button" onClick={handleCopyLink} className="btn-secondary w-full">
+            {copied ? <Check className="h-5 w-5 text-success" aria-hidden /> : <Copy className="h-5 w-5" aria-hidden />}
             {copied ? t("linkCopiato") : t("copiaLink")}
           </button>
-          <p className="text-xs text-muted break-all mt-1">{iconUrl}</p>
+          <p role="status" className="sr-only">
+            {qrScaricato ? t("qrScaricato") : copied ? t("linkCopiato") : ""}
+          </p>
+          {/* L'indirizzo resta scritto: si copia a mano se il browser non lo permette. */}
+          <p className="text-base break-all text-muted" dir="ltr">
+            {iconUrl}
+          </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

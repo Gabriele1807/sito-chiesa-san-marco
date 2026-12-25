@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
-import { BookOpen } from "lucide-react";
-import { CopticCross, Filetto } from "@/components/ornament/Ornament";
 import SectionHeading from "@/components/ornament/SectionHeading";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -131,6 +129,26 @@ const AR_COPY: Copy = {
     "تم تحديث المعلومات المؤسسية بالرجوع إلى الصفحات الرسمية `copticorthodox.church` و `diocesicoptamilano.com` المتاحة بتاريخ 27 يونيو 2026.",
 };
 
+/** Gli indirizzi scritti tra apici inversi diventano collegamenti. */
+function conIndirizzi(testo: string) {
+  return testo.split("`").map((parte, i) =>
+    i % 2 === 0 ? (
+      parte
+    ) : (
+      <a
+        key={parte}
+        href={`https://${parte}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        dir="ltr"
+        className="text-link underline underline-offset-4 [overflow-wrap:anywhere] hover:decoration-2"
+      >
+        {parte}
+      </a>
+    )
+  );
+}
+
 export default async function ChiSiamoPage() {
   const locale = await getLocale();
   const copy = locale === "ar" ? AR_COPY : IT_COPY;
@@ -146,60 +164,46 @@ export default async function ChiSiamoPage() {
   ];
 
   return (
-    <article className="mx-auto max-w-5xl space-y-14">
-      {/* Apertura del capitolo: titolo e testo con il capolettera rosso */}
-      <div>
-        <SectionHeading as="h1" title={copy.title} />
-        <p className="initial font-text mx-auto mt-8 max-w-[62ch] text-foreground">
-          {copy.intro}
-        </p>
+    <article>
+      <SectionHeading as="h1" title={copy.title} />
+
+      {/* Il testo da leggere sta sul foglio, missione e comunità accanto */}
+      <div className="grid items-start gap-x-10 gap-y-8 xl:grid-cols-[minmax(0,46rem)_minmax(0,1fr)] xl:pt-6">
+        <div className="foglio pt-6 pb-8 max-xl:sm:mt-6 sm:px-10 sm:pt-8 sm:pb-10">
+          <p className="initial font-text max-w-[66ch] text-foreground">{copy.intro}</p>
+        </div>
+        <div className="grid gap-x-10 gap-y-7 sm:max-xl:grid-cols-2">
+          {pillars.map((pillar) => (
+            <section key={pillar.title}>
+              <SectionHeading title={pillar.title} />
+              <p className="mt-2 text-base text-foreground">{pillar.body}</p>
+            </section>
+          ))}
+        </div>
       </div>
 
-      <div className="grid gap-x-12 gap-y-8 border-y border-border py-8 md:grid-cols-2">
-        {pillars.map((pillar) => (
-          <section key={pillar.title}>
-            <h2 className="section-title flex items-center gap-3">
-              <CopticCross className="h-4 w-4 shrink-0 text-accent" />
-              {pillar.title}
-            </h2>
-            <p className="font-text mt-2 text-foreground">{pillar.body}</p>
+      <div className="mt-10 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+        {institutionLists.map((section) => (
+          <section key={section.title}>
+            <SectionHeading title={section.title} />
+            <dl className="divide-y divide-border">
+              {section.items.map((item) => (
+                <div key={item.title} className="py-3">
+                  <dt className="text-voce text-foreground">{item.title}</dt>
+                  <dd className="mt-0.5 max-w-[68ch] text-base text-muted">{conIndirizzi(item.body)}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         ))}
       </div>
 
-      <section className="space-y-8">
-        <SectionHeading
-          title={copy.institutionTitle}
-          description={copy.institutionIntro}
-        />
-
-        <div className="grid gap-x-12 gap-y-10 xl:grid-cols-2">
-          {institutionLists.map((section) => (
-            <section key={section.title}>
-              <h3 className="rubric text-base">{section.title}</h3>
-              <dl className="mt-3 divide-y divide-border border-y border-border">
-                {section.items.map((item) => (
-                  <div key={item.title} className="py-4">
-                    <dt className="font-display text-xl text-foreground">{item.title}</dt>
-                    <dd className="mt-1 text-base text-muted">{item.body}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ))}
-        </div>
+      <section className="mt-8 border-t border-border pt-4">
+        <h2 className="text-base font-bold text-foreground">{copy.notesTitle}</h2>
+        <p className="mt-0.5 max-w-[68ch] text-base text-muted">
+          {copy.institutionIntro} {conIndirizzi(copy.notes)}
+        </p>
       </section>
-
-      <Filetto />
-
-      <aside className="flex items-start gap-3 text-muted">
-        <BookOpen className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden />
-        <div>
-          <h2 className="font-display text-lg text-foreground">{copy.notesTitle}</h2>
-          <p className="mt-0.5 text-base leading-relaxed">{copy.notes}</p>
-        </div>
-      </aside>
     </article>
   );
 }
-
