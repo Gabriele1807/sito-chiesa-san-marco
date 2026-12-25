@@ -51,7 +51,7 @@ export default function UserMenu() {
         className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-command px-2.5 text-base text-accent transition-colors hover:bg-surface-alt focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
         aria-label={t("userMenuLogin")}
       >
-        <LogIn className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden />
+        <LogIn className="cede-al-testo h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden />
         <span className="hidden min-[360px]:inline">{t("userMenuLogin")}</span>
       </button>
     );

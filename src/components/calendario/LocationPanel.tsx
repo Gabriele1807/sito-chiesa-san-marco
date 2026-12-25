@@ -139,7 +139,7 @@ export default function LocationPanel({
 
         <div className="mt-4 space-y-5">
           <div className="flex flex-wrap items-end gap-3">
-            <div className="min-w-48 flex-1">
+            <div className="min-w-0 flex-1 basis-48">
               <label
                 htmlFor={`${id}-preset`}
                 className="text-muted mb-1.5 block text-sm font-medium"

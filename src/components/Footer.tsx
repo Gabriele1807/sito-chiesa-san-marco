@@ -150,7 +150,7 @@ export default async function Footer() {
             <h2 id="footer-naviga" className={heading}>
               {tFooter("quickLinksTitle")}
             </h2>
-            <div className="grid grid-cols-2 gap-x-4 text-base">
+            <div className="grid grid-cols-2 gap-x-4 text-base max-[18rem]:grid-cols-1">
               <HashLink href="/#orari" className="footer-link">
                 {tNav("orari")}
               </HashLink>

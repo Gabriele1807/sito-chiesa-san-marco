@@ -141,7 +141,7 @@ export default function ProfiloPage() {
   }
 
   function scrollToLinkedAccounts() {
-    document.getElementById("accessi-collegati")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("accessi-collegati")?.scrollIntoView({ block: "start" });
   }
 
   const showOauthNudge = (type === "user" || type === "admin") && hasLinkedProvider === false && !oauthNudgeDismissed;
@@ -700,7 +700,7 @@ export default function ProfiloPage() {
               title={t("leTueIscrizioni")}
               action={
                 iscrizioni.stato === "pronto" && iscrizioni.iscrizioni.length > 0 ? (
-                  <Link href="/iscrizioni" className="btn-link">
+                  <Link href="/iscrizioni" className="btn-link min-h-11">
                     {t("vediTutte")}
                   </Link>
                 ) : undefined

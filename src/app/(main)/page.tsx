@@ -100,7 +100,7 @@ export default async function HomePage() {
           height={978}
           priority
           sizes="(min-width: 640px) 128px, 72px"
-          className="h-auto w-18 shrink-0 sm:w-32"
+          className="cede-al-testo h-auto w-18 shrink-0 sm:w-32"
         />
         <div className="min-w-0">
           <h1 id="home-title" className="font-display text-foreground text-sezione sm:text-titolo">
@@ -223,7 +223,7 @@ export default async function HomePage() {
                       </span>
                       <span className="text-sm">{dataEvento(ev.data, { month: "short" })}</span>
                     </span>
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                       <span className="line-clamp-2 font-display text-voce text-foreground group-hover:underline">
                         <Testo>{ev.titolo}</Testo>
                       </span>
@@ -258,7 +258,7 @@ export default async function HomePage() {
                 <li key={p.id ?? p.slug ?? `preghiera-${index}`}>
                   <Link href="/preghiere" className="group flex items-baseline gap-3 py-3">
                     <CopticCross className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-tono" />
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                       <span className="line-clamp-2 font-display text-voce text-foreground group-hover:underline">
                         <Testo>{p.titolo}</Testo>
                       </span>

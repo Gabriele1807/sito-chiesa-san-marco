@@ -31,7 +31,7 @@ export default function IconeGrid({ icone }: Props) {
   return (
     <>
       {/* Filters */}
-      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
+      <div className="grid grid-cols-2 gap-3 max-[18rem]:grid-cols-1 sm:flex sm:flex-wrap sm:gap-4">
         <div className="min-w-0">
           <label htmlFor="icone-filtro-categoria" className="block text-sm font-medium text-muted mb-1.5">
             {t("filtraCategoria")}
@@ -67,7 +67,7 @@ export default function IconeGrid({ icone }: Props) {
       </div>
 
       {/* Le immagini sono il contenuto: griglia fitta, nome e posto sotto. */}
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 max-[18rem]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
         {filtered.map((icona) => (
           <li key={icona.id}>
             <Link

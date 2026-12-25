@@ -174,7 +174,7 @@ export default function CalendarioCopto({
   function showCopticDay(date: YMD) {
     setManual({ date: toDateInput(date), time: "12:00" });
     setMode("manual");
-    document.getElementById(`${id}-day`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(`${id}-day`)?.scrollIntoView({ block: "start" });
   }
 
   return (
@@ -185,7 +185,7 @@ export default function CalendarioCopto({
         <div
           role="group"
           aria-label={t("modalita")}
-          className="border-control bg-surface inline-flex rounded-command border"
+          className="border-control bg-surface inline-flex max-w-full flex-wrap rounded-command border"
         >
           {(["live", "manual"] as const).map((m) => (
             <button

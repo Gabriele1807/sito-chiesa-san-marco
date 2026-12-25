@@ -77,7 +77,7 @@ export default function CalendarioHomeCard({
           ora: formatTime(stato.sunset.at, stato.timeZone, locale),
         })}
       </p>
-      <div className="mt-auto grid w-full grid-cols-2 gap-2 pt-4 sm:flex sm:gap-3">
+      <div className="mt-auto grid w-full grid-cols-2 max-[18rem]:grid-cols-1 gap-2 pt-4 sm:flex sm:gap-3">
         <Link href="/letture" className="btn-secondary px-3 text-center">
           {tHome("lettureOggi")}
         </Link>

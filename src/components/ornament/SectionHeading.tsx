@@ -56,7 +56,7 @@ export default function SectionHeading({
     return (
       <header className={`fascia flex items-center justify-between gap-6 pt-4 pb-4 sm:pt-6 sm:pb-6 ${className}`}>
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
-          {emblema && <Emblema id={emblema} className="h-11 w-11 sm:h-16 sm:w-16" />}
+          {emblema && <Emblema id={emblema} className="cede-al-testo h-11 w-11 sm:h-16 sm:w-16" />}
           <div className="min-w-0">
             <h1 id={id} className="font-display text-titolo text-foreground">
               {title}

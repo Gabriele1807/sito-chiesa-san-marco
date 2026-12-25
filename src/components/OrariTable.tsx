@@ -178,7 +178,7 @@ export default function OrariTable({ orari, adesso, labels }: OrariTableProps) {
           <section
             key={giorno.giorno}
             aria-label={localizeGiorno(giorno.giorno, locale)}
-            className="grid grid-cols-[7rem_minmax(0,1fr)] gap-5 rtl:grid-cols-[8rem_minmax(0,1fr)] py-1.5"
+            className="grid grid-cols-[7rem_minmax(0,1fr)] gap-5 rtl:grid-cols-[8rem_minmax(0,1fr)] max-[18rem]:grid-cols-1 rtl:max-[18rem]:grid-cols-1 py-1.5"
           >
             <div className="py-2">
               <h3 className="font-display text-voce text-foreground">
@@ -212,7 +212,7 @@ function CelebrationRow({
   const orario = separaOrario(cel.orario);
   return (
     <li
-      className={`grid grid-cols-[8.75rem_minmax(0,1fr)] items-baseline gap-x-4 py-2.5 rtl:grid-cols-[11rem_minmax(0,1fr)] ${
+      className={`grid grid-cols-[8.75rem_minmax(0,1fr)] items-baseline gap-x-4 py-2.5 rtl:grid-cols-[11rem_minmax(0,1fr)] max-[18rem]:grid-cols-1 rtl:max-[18rem]:grid-cols-1 ${
         isNext ? "-mx-3 bg-tono-velo px-3" : ""
       }`}
     >

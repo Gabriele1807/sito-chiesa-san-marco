@@ -128,8 +128,10 @@
 :root {
   --dock-width: 240px;
   --dock-width-compact: 72px;
-  --dock-bottom-height: 64px;
-  --topbar-height: 56px;
+  /* 64px e 56px con il carattere normale; crescono, fino a un limite, per chi
+     tiene il testo del browser ingrandito. */
+  --dock-bottom-height: clamp(64px, 4rem, 92px);
+  --topbar-height: clamp(56px, 3.5rem, 92px);
   --topbar-offset: var(--topbar-height);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -279,6 +281,35 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* Il fuoco da tastiera non finisce sotto la barra in alto né sotto quella in basso */
+main :is(a, button, input, select, textarea, summary) {
+  scroll-margin-top: calc(var(--topbar-height) + 1rem);
+}
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-bottom: calc(var(--dock-bottom-height) + env(safe-area-inset-bottom) + 0.5rem);
+  }
+}
+
+/* Una parola lunga nel titolo (un cognome) va a capo invece di uscire */
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Telefono con il testo del browser ingrandito, fino al 200%: le soglie in rem
+   seguono il carattere scelto da chi legge. Le parole contano più dei segni,
+   quindi logo ed emblemi lasciano il posto e nessun titolo viene accorciato. */
+@media (max-width: 18rem) {
+  .cede-al-testo {
+    display: none !important;
+  }
+  [class*="line-clamp-"] {
+    -webkit-line-clamp: none;
   }
 }
 
@@ -524,13 +555,6 @@ a {
   /* Categoria: una riga del libro con un emblema a penna, senza riquadro */
   .category {
     @apply flex min-h-14 items-center gap-3 text-foreground transition-colors hover:text-tono;
-  }
-  .category:focus-visible {
-    outline: none;
-  }
-  .category:focus-visible .category-name {
-    text-decoration: underline 3px var(--color-gold);
-    text-underline-offset: 4px;
   }
 
   .btn-primary {

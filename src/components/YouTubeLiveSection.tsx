@@ -96,7 +96,7 @@ export default function YouTubeLiveSection({
   };
 
   const actions = (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-2 gap-3 max-[18rem]:grid-cols-1">
       <a
         href={YOUTUBE_CHANNEL_URL}
         target="_blank"
