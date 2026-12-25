@@ -9,13 +9,13 @@ export default function IosInstallSteps({ notSafari = false }: { notSafari?: boo
   const iconClass = "mx-0.5 inline h-4 w-4 align-[-3px] text-accent";
 
   if (notSafari) {
-    return <p className="text-muted text-sm leading-relaxed">{t("iosNotSafari")}</p>;
+    return <p className="text-foreground text-base">{t("iosNotSafari")}</p>;
   }
 
   return (
-    <ol className="text-muted list-decimal space-y-1.5 ps-5 text-sm leading-relaxed">
+    <ol className="text-foreground list-decimal space-y-1.5 ps-5 text-base">
       <li>
-        {t.rich("iosStep1", { icon: () => <Share className={iconClass} aria-label="Condividi" /> })}
+        {t.rich("iosStep1", { icon: () => <Share className={iconClass} aria-hidden /> })}
       </li>
       <li>
         {t.rich("iosStep2", { icon: () => <SquarePlus className={iconClass} aria-hidden /> })}

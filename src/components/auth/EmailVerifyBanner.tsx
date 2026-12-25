@@ -71,23 +71,23 @@ export default function EmailVerifyBanner() {
 
   return (
     <div
-      className="border-warning/30 bg-warning/[0.08] mb-5 flex items-start gap-3 rounded-command border px-4 py-3 text-sm"
+      className="border-warning mt-3 flex items-start gap-3 rounded-page border-s-4 bg-warning/10 px-4 py-3 text-base"
       role="status"
     >
-      <MailWarning className="text-warning mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+      <MailWarning className="text-warning mt-0.5 h-5 w-5 shrink-0" aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="text-foreground">{t("verifyBannerText", { email: user.email })}</p>
+        <p className="text-foreground [overflow-wrap:anywhere]">{t("verifyBannerText", { email: user.email })}</p>
         <button
           type="button"
           onClick={resend}
           disabled={sending}
-          className="text-accent mt-1 inline-flex items-center gap-1 font-semibold hover:underline disabled:opacity-50"
+          className="btn-link min-h-11 disabled:cursor-wait"
         >
           {sending && <Loader2 className="h-3 w-3 animate-spin" aria-hidden />}
           {t("verifyBannerAction")}
         </button>
         {message && (
-          <p className={`mt-1 text-sm ${message.ok ? "text-success" : "text-danger"}`}>
+          <p className={`text-base ${message.ok ? "text-success" : "text-danger"}`}>
             {message.text}
           </p>
         )}
@@ -95,10 +95,10 @@ export default function EmailVerifyBanner() {
       <button
         type="button"
         onClick={hide}
-        className="text-muted hover:bg-warning/10 hover:text-foreground rounded-full p-1"
+        className="-me-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-command text-foreground hover:bg-surface-alt"
         aria-label={t("verifyBannerClose")}
       >
-        <X className="h-4 w-4" />
+        <X className="h-5 w-5" aria-hidden />
       </button>
     </div>
   );

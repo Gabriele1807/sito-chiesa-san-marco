@@ -1,8 +1,9 @@
 "use client";
 
+import Finestra from "@/components/Finestra";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Smartphone, X } from "lucide-react";
+import { Smartphone } from "lucide-react";
 import { canOfferInstall, promptInstall, useInstallState } from "./install-store";
 import IosInstallSteps from "./IosInstallSteps";
 
@@ -29,37 +30,13 @@ export default function InstallAppButton({ className }: { className?: string }) 
           className ?? "hover:text-accent inline-flex items-center gap-1.5 transition-colors"
         }
       >
-        <Smartphone className="h-3.5 w-3.5" aria-hidden />
+        <Smartphone className="h-4 w-4" aria-hidden />
         {t("installButton")}
       </button>
       {showIos && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="ios-install-title"
-          className="fixed inset-0 z-[90] flex items-end justify-center bg-foreground/55 p-3 sm:items-center"
-          onClick={() => setShowIos(false)}
-        >
-          <div
-            className="border-control bg-background w-full max-w-md rounded-command border p-5 text-start"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-3 flex items-start justify-between gap-3">
-              <p id="ios-install-title" className="font-display text-foreground text-lg leading-snug">
-                {t("iosTitle")}
-              </p>
-              <button
-                type="button"
-                onClick={() => setShowIos(false)}
-                className="text-muted hover:text-foreground rounded-full p-1"
-                aria-label={t("installClose")}
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <IosInstallSteps notSafari={install.platform === "ios-other"} />
-          </div>
-        </div>
+        <Finestra titolo={t("iosTitle")} onChiudi={() => setShowIos(false)} chiudiFuori larghezza="max-w-md">
+          <IosInstallSteps notSafari={install.platform === "ios-other"} />
+        </Finestra>
       )}
     </>
   );

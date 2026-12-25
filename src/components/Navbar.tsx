@@ -84,7 +84,7 @@ export default function Navbar({ locale }: Props) {
               height={40}
               className="h-9 w-9 sm:h-10 sm:w-10"
             />
-            <span className="hidden sm:inline font-display text-[1.1875rem] text-foreground">
+            <span className="hidden sm:inline font-display text-voce text-foreground">
               {t("sanMarco")}
             </span>
           </Link>

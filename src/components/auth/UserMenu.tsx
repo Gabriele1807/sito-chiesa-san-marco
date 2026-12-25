@@ -21,13 +21,24 @@ export default function UserMenu() {
         setOpen(false);
       }
     }
+    function handleKey(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      setOpen((aperto) => {
+        if (aperto) menuRef.current?.querySelector("button")?.focus();
+        return false;
+      });
+    }
+    document.addEventListener("keydown", handleKey);
     document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("keydown", handleKey);
+    };
   }, []);
 
   if (loading) {
     return (
-      <div className="w-8 h-8 rounded-full bg-surface-2 animate-pulse" />
+      <div className="h-11 w-[5.5rem]" aria-hidden />
     );
   }
 
@@ -37,7 +48,7 @@ export default function UserMenu() {
       <button
         type="button"
         onClick={() => setShowLoginModal(true)}
-        className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-command px-2.5 text-sm font-medium text-accent transition-colors hover:bg-surface-alt focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-command px-2.5 text-base text-accent transition-colors hover:bg-surface-alt focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
         aria-label={t("userMenuLogin")}
       >
         <LogIn className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden />
@@ -76,7 +87,7 @@ export default function UserMenu() {
         aria-label={displayName}
       >
         <div
-          className={`w-8 h-8 rounded-full flex items-center justify-center text-on-accent text-xs font-bold ${
+          className={`w-9 h-9 rounded-full flex items-center justify-center text-on-accent text-xs font-bold ${
             isAdmin ? "bg-link" : "bg-primary"
           }`}
         >
@@ -86,9 +97,9 @@ export default function UserMenu() {
       </button>
 
       {open && (
-        <div className="absolute end-0 top-full mt-2 w-60 bg-surface rounded-command border border-control py-1.5 z-50 animate-scaleIn origin-top-right rtl:origin-top-left">
-          <div className="px-4 py-2 border-b border-border animate-fadeInUp stagger-1">
-            <p className="text-sm font-semibold text-foreground break-words">{displayName}</p>
+        <div className="absolute end-0 top-full mt-2 w-60 bg-surface rounded-command border border-control py-1.5 z-50">
+          <div className="px-4 py-2 border-b border-border">
+            <p className="text-base font-bold text-foreground break-words">{displayName}</p>
             <p className="text-xs text-muted">
               {isAdmin && admin
                 ? admin.ruolo === "superadmin" ? t("userMenuRoleSuperAdmin") : t("userMenuRoleAdmin")
@@ -104,7 +115,7 @@ export default function UserMenu() {
           <Link
             href="/profilo"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 px-4 py-3 text-sm text-foreground hover:bg-surface-2 transition-colors animate-fadeInUp stagger-2"
+            className="flex items-center gap-2 px-4 py-2.5 min-h-11 text-base text-foreground hover:bg-surface-2 transition-colors"
           >
             <UserCircle className="w-4 h-4" />
             {t("userMenuProfile")}
@@ -114,17 +125,17 @@ export default function UserMenu() {
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 px-4 py-3 text-sm text-link hover:bg-gold-light/10 transition-colors animate-fadeInUp stagger-3"
+              className="flex items-center gap-2 px-4 py-2.5 min-h-11 text-base text-link hover:bg-surface-2 transition-colors"
             >
               <Shield className="w-4 h-4" />
               {t("userMenuAdminPanel")}
             </Link>
           )}
 
-          <div className="border-t border-border mt-1 pt-1 animate-fadeInUp stagger-4">
+          <div className="border-t border-border mt-1 pt-1">
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 px-4 py-3 text-sm text-danger hover:bg-danger/10 transition-colors w-full text-start"
+            className="flex items-center gap-2 px-4 py-2.5 min-h-11 text-base text-danger hover:bg-danger/10 transition-colors w-full text-start"
           >
             <LogOut className="w-4 h-4" />
             {t("userMenuLogout")}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Errore } from "@/components/moduli/Campo";
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Bell, BellOff, BellRing, Loader2 } from "lucide-react";
@@ -95,57 +96,36 @@ export default function PushToggle() {
     status === "on" ? BellRing : status === "denied" || status === "unsupported" ? BellOff : Bell;
 
   return (
-    <section
-      aria-labelledby="push-toggle-title"
-      className="border-border bg-surface rounded-command border p-4 sm:p-5"
-    >
-      <div className="flex items-start gap-3">
-        <div
-          className={`p-0.5 ${status === "on" ? "text-success" : "text-accent"}`}
-        >
-          <Icon className="h-5 w-5" aria-hidden />
-        </div>
-        <div className="min-w-0 flex-1 space-y-2">
-          <h2 id="push-toggle-title" className="font-display text-foreground text-lg">
-            {t("pushTitle")}
-          </h2>
+    <section aria-labelledby="push-toggle-title" className="velo rounded-page p-4 sm:p-5">
+      <div className="space-y-2 text-base">
+        <h2 id="push-toggle-title" className="section-title flex items-start gap-3">
+          <Icon className="mt-1 h-5 w-5 shrink-0" aria-hidden />
+          {t("pushTitle")}
+        </h2>
 
-          {status === "unsupported" && (
-            <p className="text-muted text-sm">{t("pushUnsupported")}</p>
-          )}
-          {status === "denied" && <p className="text-muted text-sm">{t("pushDenied")}</p>}
-          {status === "ios-install" && (
-            <>
-              <p className="text-muted text-sm">{t("pushIosInstall")}</p>
-              <IosInstallSteps notSafari={install.platform === "ios-other"} />
-            </>
-          )}
-          {(status === "off" || status === "on") && (
-            <>
-              <p className="text-muted text-sm">
-                {status === "on" ? t("pushEnabled") : t("pushBody")}
-              </p>
-              <button
-                type="button"
-                onClick={status === "on" ? disable : enable}
-                disabled={busy}
-                className={
-                  status === "on"
-                    ? "btn-secondary min-h-10 gap-2 px-4 disabled:opacity-50"
-                    : "btn-primary min-h-10 px-4 inline-flex items-center gap-2  disabled:opacity-50"
-                }
-              >
-                {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-                {status === "on" ? t("pushDisable") : t("pushEnable")}
-              </button>
-            </>
-          )}
-          {error && (
-            <p role="alert" className="text-danger text-sm">
-              {error}
-            </p>
-          )}
-        </div>
+        {status === "unsupported" && <p className="text-foreground">{t("pushUnsupported")}</p>}
+        {status === "denied" && <p className="text-foreground">{t("pushDenied")}</p>}
+        {status === "ios-install" && (
+          <>
+            <p className="text-foreground">{t("pushIosInstall")}</p>
+            <IosInstallSteps notSafari={install.platform === "ios-other"} />
+          </>
+        )}
+        {(status === "off" || status === "on") && (
+          <>
+            <p className="text-foreground">{status === "on" ? t("pushEnabled") : t("pushBody")}</p>
+            <button
+              type="button"
+              onClick={status === "on" ? disable : enable}
+              disabled={busy}
+              className="btn-secondary"
+            >
+              {busy && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
+              {status === "on" ? t("pushDisable") : t("pushEnable")}
+            </button>
+          </>
+        )}
+        {error && <Errore>{error}</Errore>}
       </div>
     </section>
   );
