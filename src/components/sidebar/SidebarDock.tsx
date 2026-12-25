@@ -279,7 +279,8 @@ export default function SidebarDock() {
         // geometria della voce non cambia).
         "relative bg-surface text-tono [-webkit-text-stroke:0.45px]"
       : "text-foreground hover:bg-binding-hover";
-    const mark = isActiveState && <CopticCross className="absolute start-px top-1/2 h-3 w-3 -translate-y-1/2" />;
+    // La croce segna solo la pagina in cui ci si trova, non un comando premuto.
+    const mark = active && <CopticCross className="absolute start-px top-1/2 h-3 w-3 -translate-y-1/2" />;
     // Contorno discreto sulla voce "Profilo" finché l'utente non ha collegato
     // nessun provider esterno — sparisce da solo appena ne collega uno.
     const needsOAuthNudge = item.id === "profilo" && hasLinkedProvider === false;
@@ -315,7 +316,7 @@ export default function SidebarDock() {
         title={label}
       >
         {mark}
-        <Icon className="h-4.5 w-4.5 shrink-0" />
+        <Icon className="h-4.5 w-4.5 shrink-0 rtl:-scale-x-100" aria-hidden />
         <span className={`${labelClass} truncate`}>{label}</span>
       </button>
     );
