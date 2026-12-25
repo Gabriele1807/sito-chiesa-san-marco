@@ -1,27 +1,25 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useScrollLock } from "@/lib/use-scroll-lock";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X, AlertTriangle, Eye, EyeOff } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { cifre } from "@/lib/cifre";
 import { useAuth } from "./AuthContext";
-import { GoogleIcon, FacebookIcon } from "./ProviderIcons";
+import Provider from "./Provider";
+import Finestra from "@/components/Finestra";
+import Campo, { ErroreModulo } from "@/components/moduli/Campo";
 import { OAUTH_ERROR_KEYS } from "@/lib/oauth/error-messages";
 
 export default function LoginModal() {
   const t = useTranslations("auth");
-  const tc = useTranslations("common");
+  const locale = useLocale();
   const { showLoginModal, setShowLoginModal, setShowRegisterModal, setIsExplicitGuest, refresh } = useAuth();
   const pathname = usePathname();
-  useScrollLock(showLoginModal);
 
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [oauthLoading, setOauthLoading] = useState<"google" | "facebook" | null>(null);
@@ -47,7 +45,7 @@ export default function LoginModal() {
   function formatError(errorText?: string, remaining?: number) {
     const base = errorText && errorMap[errorText] ? errorMap[errorText] : t("loginErrorGeneric");
     if (remaining !== undefined && remaining > 0) {
-      return `${base} ${t("loginAttemptsRemaining", { count: remaining })}`;
+      return `${base} ${t("loginAttemptsRemaining", { count: cifre(remaining, locale) })}`;
     }
     return base;
   }
@@ -58,7 +56,6 @@ export default function LoginModal() {
       setIdentifier("");
       setPassword("");
       setRememberMe(false);
-      setShowPassword(false);
       setError(pendingOauthErrorRef.current);
       pendingOauthErrorRef.current = "";
       setLoading(false);
@@ -95,21 +92,15 @@ export default function LoginModal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Chiudi con Escape
-  useEffect(() => {
-    function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape" && showLoginModal) {
-        setShowLoginModal(false);
-      }
-    }
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
-  }, [showLoginModal, setShowLoginModal]);
-
   if (!showLoginModal) return null;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
+    if (!identifier.trim() || !password) {
+      setError(t("loginErrorRequired"));
+      return;
+    }
     setError("");
     setLoading(true);
 
@@ -149,191 +140,76 @@ export default function LoginModal() {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-foreground/55 animate-fade-in"
-        onClick={() => setShowLoginModal(false)}
+    <Finestra
+      titolo={t("loginTitle")}
+      onChiudi={() => setShowLoginModal(false)}
+      chiudiFuori
+      larghezza="max-w-md"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        {error && <ErroreModulo>{error}</ErroreModulo>}
+
+        <Campo
+          etichetta={t("loginIdentifierLabel")}
+          value={identifier}
+          onChange={(e) => setIdentifier(e.target.value)}
+          required
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          dir="ltr"
+        />
+        <Campo
+          etichetta={t("loginPasswordLabel")}
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          autoComplete="current-password"
+          dir="ltr"
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-base text-foreground">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="h-5 w-5 shrink-0 accent-accent"
+            />
+            {t("loginRemember")}
+          </label>
+          <Link href="/forgot-password" onClick={() => setShowLoginModal(false)} className="btn-link min-h-11">
+            {t("loginForgotPassword")}
+          </Link>
+        </div>
+
+        <button type="submit" disabled={loading} className="btn-primary w-full">
+          {loading ? t("loginLoading") : t("loginButton")}
+        </button>
+      </form>
+
+      <Provider
+        inCorso={oauthLoading}
+        onScegli={startOAuth}
       />
 
-      {/* Modal */}
-      <div className="relative w-full max-w-sm bg-background rounded-command overflow-hidden max-h-[90dvh] overflow-y-auto overscroll-contain animate-scale-in border border-control">
-        {/* Close button */}
-        <button
-          onClick={() => setShowLoginModal(false)}
-          className="absolute top-4 end-4 text-muted hover:text-muted transition-colors z-10"
-          aria-label={tc("close")}
-        >
-          <X className="w-5 h-5" />
+      <div className="mt-5 flex flex-wrap items-center gap-x-2 border-t border-border pt-3 text-base">
+        <span className="text-foreground">{t("loginNoAccount")}</span>
+        <button type="button" onClick={handleSwitchToRegister} className="btn-link min-h-11">
+          {t("loginRegisterAction")}
         </button>
-
-        <div className="p-6">
-          {/* Header */}
-          <div className="text-center mb-6">
-            <div className="w-24 h-24 mx-auto mb-3">
-              <Image
-                src="/logo-san-marco.png"
-                alt={tc("logoAlt")}
-                width={96}
-                height={96}
-                className="rounded-command"
-              />
-            </div>
-            <h2 className="font-display text-[1.75rem] font-medium leading-tight text-foreground">{t("loginTitle")}</h2>
-            <p className="text-muted text-sm mt-1">{t("loginSubtitle")}</p>
-          </div>
-
-          <div className="mb-4 rounded-command border border-border bg-surface px-4 py-3">
-            <p className="text-sm text-muted leading-relaxed">
-              {t("loginReminder")}
-            </p>
-          </div>
-
-          {/* Errore */}
-          {error && (
-            <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-command px-4 py-3 mb-4">
-              <AlertTriangle className="w-4 h-4 text-danger shrink-0" />
-              <p className="text-danger text-sm">{error}</p>
-            </div>
-          )}
-
-          {/* Provider buttons */}
-          <div className="space-y-2 mb-4">
-            <button
-              type="button"
-              onClick={() => startOAuth("google")}
-              disabled={oauthLoading !== null}
-              className="btn-secondary w-full gap-2 disabled:opacity-60"
-            >
-              {oauthLoading === "google" ? (
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-control border-t-foreground" />
-              ) : (
-                <GoogleIcon className="h-4 w-4" />
-              )}
-              {t("oauthContinueWithGoogle")}
-            </button>
-            <button
-              type="button"
-              onClick={() => startOAuth("facebook")}
-              disabled={oauthLoading !== null}
-              className="btn-secondary w-full gap-2 disabled:opacity-60"
-            >
-              {oauthLoading === "facebook" ? (
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-control border-t-foreground" />
-              ) : (
-                <FacebookIcon className="h-4 w-4" />
-              )}
-              {t("oauthContinueWithFacebook")}
-            </button>
-            <div className="flex items-center gap-3 py-1">
-              <div className="h-px flex-1 bg-border" />
-              <span className="text-xs text-muted">{t("oauthDivider")}</span>
-              <div className="h-px flex-1 bg-border" />
-            </div>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-muted mb-1.5">
-                {t("loginIdentifierLabel")}
-              </label>
-              <input
-                type="text"
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                placeholder={t("loginIdentifierPlaceholder")}
-                required
-                autoComplete="username"
-                className="input-field"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-muted mb-1.5">
-                {t("loginPasswordLabel")}
-              </label>
-              <div className="relative">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                  autoComplete="current-password"
-                  className="input-field pe-10"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute end-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors"
-                  tabIndex={-1}
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            {/* Remember me */}
-            <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                id="login-remember"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-border bg-background/50 text-accent focus:ring-accent focus:ring-offset-0"
-              />
-              <label htmlFor="login-remember" className="text-sm text-muted select-none cursor-pointer">
-                {t("loginRemember")}
-              </label>
-            </div>
-
-            <div className="text-end">
-              <Link
-                href="/forgot-password"
-                onClick={() => setShowLoginModal(false)}
-                className="text-sm text-muted hover:text-accent transition-colors"
-              >
-                {t("loginForgotPassword")}
-              </Link>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary w-full justify-center"
-            >
-              {loading ? t("loginLoading") : t("loginButton")}
-            </button>
-          </form>
-
-          {/* Link a registrazione */}
-          <div className="mt-4 text-center">
-            <p className="text-sm text-muted">
-              {t("loginNoAccount")}{" "}
-              <button
-                onClick={handleSwitchToRegister}
-                className="text-accent hover:text-accent font-semibold transition-colors"
-              >
-                {t("loginRegisterAction")}
-              </button>
-            </p>
-          </div>
-
-          {/* Accesso ospite */}
-          <div className="mt-3 text-center">
-            <button
-              onClick={() => {
-                setIsExplicitGuest(true);
-                setShowLoginModal(false);
-              }}
-              className="text-xs text-muted hover:text-muted transition-colors"
-            >
-              {t("loginGuest")}
-            </button>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setIsExplicitGuest(true);
+            setShowLoginModal(false);
+          }}
+          className="btn-link min-h-11 sm:ms-auto"
+        >
+          {t("loginGuest")}
+        </button>
       </div>
-    </div>
+    </Finestra>
   );
 }
