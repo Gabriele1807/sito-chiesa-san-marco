@@ -114,7 +114,7 @@ export default function AdminOrariPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>;
 
   const giorniDisponibili = giorniSettimana.filter((g) => !orari.find((o) => o.giorno === g));
 
@@ -179,8 +179,8 @@ export default function AdminOrariPage() {
                   <div key={idx} className="px-4 py-2.5 flex justify-between">
                     <span className="text-sm text-foreground">{cel.tipo}</span>
                     <div className="text-right">
-                      <span className="text-sm text-foreground/70">{cel.orario}</span>
-                      {cel.note && <span className="text-xs text-foreground/60 ml-2">({cel.note})</span>}
+                      <span className="text-sm text-muted">{cel.orario}</span>
+                      {cel.note && <span className="text-xs text-muted ml-2">({cel.note})</span>}
                     </div>
                   </div>
                 ))}

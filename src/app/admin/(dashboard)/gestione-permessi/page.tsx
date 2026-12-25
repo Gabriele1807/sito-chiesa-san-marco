@@ -22,7 +22,7 @@ export default async function SuperAdminPermissionsPage() {
       {/* Header */}
       <div>
         <h1 className="adm-title">Gestione permessi sezioni</h1>
-        <p className="text-foreground/70 mt-2">
+        <p className="text-muted mt-2">
           Configura i permessi di accesso per ogni sezione e ruolo. Puoi decidere quale ruolo avrà accesso completo, visualizzerà &quot;Coming Soon&quot; o non avrà accesso.
         </p>
       </div>

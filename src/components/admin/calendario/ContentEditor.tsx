@@ -162,7 +162,7 @@ export default function ContentEditor({
             {t(`livelli.${level}`)} · <code className="text-gold">{contentKey}</code>
           </h3>
           {existing && (
-            <p className="text-foreground/60 text-xs">
+            <p className="text-muted text-xs">
               {t("ultimaModifica", {
                 autore: existing.updatedBy,
                 data: new Date(existing.updatedAt).toLocaleString("it-IT"),
@@ -267,7 +267,7 @@ export default function ContentEditor({
 
       {preview && (
         <section aria-label={t("anteprima")} className="public-preview space-y-4 rounded-xl p-4">
-          <p className="text-foreground/60 text-xs">{t("anteprimaSpiega")}</p>
+          <p className="text-muted text-xs">{t("anteprimaSpiega")}</p>
           {info && <DayCard info={info} />}
           <DayReadings bundle={bundle} />
         </section>

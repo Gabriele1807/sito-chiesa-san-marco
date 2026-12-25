@@ -108,7 +108,7 @@ export default function AdminLibreriaPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>;
 
   return (
     <div className="space-y-6">
@@ -178,18 +178,18 @@ export default function AdminLibreriaPage() {
         <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="bg-background border-b border-border">
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Titolo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Tipo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Autore</th>
-              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Titolo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Tipo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Autore</th>
+              <th className="text-right px-4 py-3 font-medium text-muted">Azioni</th>
             </tr>
           </thead>
           <tbody>
             {libri.map((libro) => (
               <tr key={libro.id} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3 font-medium text-foreground">{libro.titolo}</td>
-                <td className="px-4 py-3 text-foreground/70">{libro.tipo}</td>
-                <td className="px-4 py-3 text-foreground/70">{libro.autore}</td>
+                <td className="px-4 py-3 text-muted">{libro.tipo}</td>
+                <td className="px-4 py-3 text-muted">{libro.autore}</td>
                 <td className="px-4 py-3 text-right">
                   <button aria-label="Modifica" onClick={() => openEdit(libro)} className="adm-btn-icon"><Pencil className="w-4 h-4" /></button>
                   <button aria-label="Elimina" onClick={() => setDeleteTarget(libro)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>

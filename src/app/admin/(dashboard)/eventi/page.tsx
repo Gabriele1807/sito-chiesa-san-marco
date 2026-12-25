@@ -196,7 +196,7 @@ export default function AdminEventiPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>;
 
   return (
     <div className="space-y-6">
@@ -269,14 +269,14 @@ export default function AdminEventiPage() {
               />
               Mostra opzione raccoglimento nel form pubblico
             </label>
-            <p className="text-xs text-foreground/60 mt-1">Se disattivato, la sezione non appare nell&apos;iscrizione pubblica.</p>
+            <p className="text-xs text-muted mt-1">Se disattivato, la sezione non appare nell&apos;iscrizione pubblica.</p>
           </div>
 
           <div className="rounded-xl border border-border bg-surface p-4 space-y-4">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div>
                 <h4 className="text-sm font-medium text-foreground">Punti di raccolta</h4>
-                <p className="text-xs text-foreground/60">Ogni punto richiede nome e orario nel formato HH:mm.</p>
+                <p className="text-xs text-muted">Ogni punto richiede nome e orario nel formato HH:mm.</p>
               </div>
               <button
                 type="button"
@@ -344,22 +344,22 @@ export default function AdminEventiPage() {
         <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="bg-background border-b border-border">
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Titolo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Data</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Luogo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Referente</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Posti</th>
-              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Titolo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Data</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Luogo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Referente</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Posti</th>
+              <th className="text-right px-4 py-3 font-medium text-muted">Azioni</th>
             </tr>
           </thead>
           <tbody>
             {eventi.map((ev, i) => (
               <tr key={ev.id ?? ev.slug ?? `evento-${i}`} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3 font-medium text-foreground">{ev.titolo}</td>
-                <td className="px-4 py-3 text-foreground/70">{new Date(ev.data).toLocaleDateString("it-IT")}</td>
-                <td className="px-4 py-3 text-foreground/70">{ev.luogo}</td>
-                <td className="px-4 py-3 text-foreground/70">{ev.referente || "—"}</td>
-                <td className="px-4 py-3 text-foreground/70">{ev.postiDisponibili ?? "—"}</td>
+                <td className="px-4 py-3 text-muted">{new Date(ev.data).toLocaleDateString("it-IT")}</td>
+                <td className="px-4 py-3 text-muted">{ev.luogo}</td>
+                <td className="px-4 py-3 text-muted">{ev.referente || "—"}</td>
+                <td className="px-4 py-3 text-muted">{ev.postiDisponibili ?? "—"}</td>
                 <td className="px-4 py-3 text-right">
                   <button aria-label="Modifica" onClick={() => openEdit(ev)} className="adm-btn-icon"><Pencil className="w-4 h-4" /></button>
                   <button aria-label="Elimina" onClick={() => setDeleteTarget(ev)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>

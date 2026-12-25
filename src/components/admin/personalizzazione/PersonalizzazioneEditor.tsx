@@ -52,7 +52,7 @@ export default function PersonalizzazioneEditor() {
   if (!data) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" aria-label="Caricamento" />
+        <Loader2 className="text-muted h-6 w-6 animate-spin" aria-label="Caricamento" />
       </div>
     );
   }
@@ -80,7 +80,7 @@ export default function PersonalizzazioneEditor() {
               className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 selected
                   ? "border-gold bg-gold/10 text-foreground"
-                  : "border-border text-foreground/70 hover:bg-surface-2"
+                  : "border-border text-muted hover:bg-surface-2"
               }`}
             >
               {g.label}
@@ -94,7 +94,7 @@ export default function PersonalizzazioneEditor() {
 
       <section id="panel-personalizzazione" role="tabpanel" aria-labelledby={`tab-${group.id}`} className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <p className="text-foreground/70 max-w-2xl text-sm">{group.description}</p>
+          <p className="text-muted max-w-2xl text-sm">{group.description}</p>
           <a
             href={GROUP_PAGE[group.id] ?? "/"}
             target="_blank"

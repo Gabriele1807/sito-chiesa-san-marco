@@ -368,12 +368,12 @@ export default function GestioneAdminPage() {
           <table className="w-full">
             <thead>
               <tr className="bg-background border-b border-border">
-                <th className="text-left text-xs font-medium text-foreground/60 px-5 py-3">Admin</th>
-                <th className="text-left text-xs font-medium text-foreground/60 px-5 py-3">Username</th>
-                <th className="text-left text-xs font-medium text-foreground/60 px-5 py-3">Ruolo</th>
-                <th className="text-left text-xs font-medium text-foreground/60 px-5 py-3">Stato</th>
-                <th className="text-left text-xs font-medium text-foreground/60 px-5 py-3">Ultimo accesso</th>
-                <th className="text-right text-xs font-medium text-foreground/60 px-5 py-3">Azioni</th>
+                <th className="text-left text-xs font-medium text-muted px-5 py-3">Admin</th>
+                <th className="text-left text-xs font-medium text-muted px-5 py-3">Username</th>
+                <th className="text-left text-xs font-medium text-muted px-5 py-3">Ruolo</th>
+                <th className="text-left text-xs font-medium text-muted px-5 py-3">Stato</th>
+                <th className="text-left text-xs font-medium text-muted px-5 py-3">Ultimo accesso</th>
+                <th className="text-right text-xs font-medium text-muted px-5 py-3">Azioni</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -392,7 +392,7 @@ export default function GestioneAdminPage() {
                       <div>
                         <p className="text-sm font-medium text-foreground">{admin.nome} {admin.cognome}</p>
                         {admin.email && (
-                          <p className="text-xs text-foreground/60">{admin.email}</p>
+                          <p className="text-xs text-muted">{admin.email}</p>
                         )}
                       </div>
                     </div>
@@ -400,7 +400,7 @@ export default function GestioneAdminPage() {
 
                   {/* Username */}
                   <td className="px-5 py-4">
-                    <span className="text-sm text-foreground/70 font-mono">{admin.username}</span>
+                    <span className="text-sm text-muted font-mono">{admin.username}</span>
                   </td>
 
                   {/* Ruolo badge */}
@@ -432,7 +432,7 @@ export default function GestioneAdminPage() {
                   </td>
 
                   {/* Ultimo accesso */}
-                  <td className="px-5 py-4 text-sm text-foreground/60">
+                  <td className="px-5 py-4 text-sm text-muted">
                     {admin.ultimo_accesso
                       ? new Date(admin.ultimo_accesso).toLocaleString("it-IT", {
                           day: "2-digit",
@@ -451,7 +451,7 @@ export default function GestioneAdminPage() {
                       <button
                         onClick={() => handleToggle(admin.id)}
                         disabled={togglingId === admin.id}
-                        className="p-2 rounded-lg text-foreground/60 hover:text-accent hover:bg-accent/10 transition-colors disabled:opacity-50"
+                        className="p-2 rounded-lg text-muted hover:text-accent hover:bg-accent/10 transition-colors disabled:border-border disabled:bg-surface-2 disabled:text-muted"
                         title={admin.attivo ? "Disattiva" : "Attiva"}
                       >
                         {togglingId === admin.id ? (
@@ -478,7 +478,7 @@ export default function GestioneAdminPage() {
                           <button
                             onClick={() => handleDelete(admin.id)}
                             disabled={deletingId === admin.id}
-                            className="px-2 py-1 text-xs font-medium text-white bg-danger rounded hover:bg-danger disabled:opacity-50"
+                            className="px-2 py-1 text-xs font-medium text-white bg-danger rounded hover:bg-danger disabled:border-border disabled:bg-surface-2 disabled:text-muted"
                           >
                             {deletingId === admin.id ? "..." : "Conferma"}
                           </button>
@@ -529,8 +529,8 @@ export default function GestioneAdminPage() {
                     <p className="text-sm font-medium text-foreground truncate">
                       {req.nome} {req.cognome}
                     </p>
-                    <p className="text-xs text-foreground/60 truncate">{req.email} · @{req.username}</p>
-                    <p className="text-xs text-foreground/60 mt-0.5">
+                    <p className="text-xs text-muted truncate">{req.email} · @{req.username}</p>
+                    <p className="text-xs text-muted mt-0.5">
                       Ruolo: <span className="font-medium">{req.role}</span> · Età: {req.ageGroup}
                       {req.adminRequestDate && (
                         <> · Richiesta il {new Date(req.adminRequestDate).toLocaleDateString("it-IT")}</>
@@ -542,7 +542,7 @@ export default function GestioneAdminPage() {
                   <button
                     onClick={() => handleRejectRequest(req._id)}
                     disabled={processingRequest === req._id}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-danger border border-danger/30 rounded-lg hover:bg-danger/10 transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-danger border border-danger/30 rounded-lg hover:bg-danger/10 transition-colors disabled:border-border disabled:bg-surface-2 disabled:text-muted"
                   >
                     {processingRequest === req._id ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -554,7 +554,7 @@ export default function GestioneAdminPage() {
                   <button
                     onClick={() => handleApproveRequest(req._id)}
                     disabled={processingRequest === req._id}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-success rounded-lg hover:bg-success transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-success rounded-lg hover:bg-success transition-colors disabled:border-border disabled:bg-surface-2 disabled:text-muted"
                   >
                     {processingRequest === req._id ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -589,8 +589,8 @@ export default function GestioneAdminPage() {
                     <p className="text-sm font-medium text-foreground truncate">
                       {req.nome} {req.cognome}
                     </p>
-                    <p className="text-xs text-foreground/60 truncate">{req.email} · @{req.username}</p>
-                    <p className="text-xs text-foreground/60 mt-0.5">
+                    <p className="text-xs text-muted truncate">{req.email} · @{req.username}</p>
+                    <p className="text-xs text-muted mt-0.5">
                       Richiede promozione a superadmin
                       {req.superAdminRequestDate && (
                         <> · Richiesta il {new Date(req.superAdminRequestDate).toLocaleDateString("it-IT")}</>
@@ -602,7 +602,7 @@ export default function GestioneAdminPage() {
                   <button
                     onClick={() => handleRejectSuperAdminRequest(req._id)}
                     disabled={processingRequest === req._id}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-danger border border-danger/30 rounded-lg hover:bg-danger/10 transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-danger border border-danger/30 rounded-lg hover:bg-danger/10 transition-colors disabled:border-border disabled:bg-surface-2 disabled:text-muted"
                   >
                     {processingRequest === req._id ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -614,7 +614,7 @@ export default function GestioneAdminPage() {
                   <button
                     onClick={() => handleApproveSuperAdminRequest(req._id)}
                     disabled={processingRequest === req._id}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-gold rounded-lg hover:bg-gold-light transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-gold rounded-lg hover:bg-gold-light transition-colors disabled:border-border disabled:bg-surface-2 disabled:text-muted"
                   >
                     {processingRequest === req._id ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -684,7 +684,7 @@ export default function GestioneAdminPage() {
                   onChange={(e) => setForm({ ...form, username: e.target.value })}
                   required
                   disabled={!!editingId}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gold/20 focus:border-gold disabled:bg-surface-2 disabled:text-foreground/60"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gold/20 focus:border-gold disabled:bg-surface-2 disabled:text-muted"
                 />
               </div>
 
@@ -740,7 +740,7 @@ export default function GestioneAdminPage() {
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="flex-1 px-4 py-2.5 border border-border rounded-lg text-sm font-medium text-foreground/70 hover:bg-background transition-colors"
+                  className="flex-1 px-4 py-2.5 border border-border rounded-lg text-sm font-medium text-muted hover:bg-background transition-colors"
                 >
                   Annulla
                 </button>

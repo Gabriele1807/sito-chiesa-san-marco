@@ -103,7 +103,7 @@ export default function AdminPreghierePage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>;
 
   return (
     <div className="space-y-6">
@@ -162,18 +162,18 @@ export default function AdminPreghierePage() {
         <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="bg-background border-b border-border">
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Titolo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Categoria</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Formato</th>
-              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Titolo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Categoria</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Formato</th>
+              <th className="text-right px-4 py-3 font-medium text-muted">Azioni</th>
             </tr>
           </thead>
           <tbody>
             {preghiere.map((p) => (
               <tr key={p.id} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3 font-medium text-foreground">{p.titolo}</td>
-                <td className="px-4 py-3 text-foreground/70">{p.categoria}</td>
-                <td className="px-4 py-3 text-foreground/70">{p.testoInline ? "Testo" : "PDF"}</td>
+                <td className="px-4 py-3 text-muted">{p.categoria}</td>
+                <td className="px-4 py-3 text-muted">{p.testoInline ? "Testo" : "PDF"}</td>
                 <td className="px-4 py-3 text-right">
                   <button aria-label="Modifica" onClick={() => openEdit(p)} className="adm-btn-icon"><Pencil className="w-4 h-4" /></button>
                   <button aria-label="Elimina" onClick={() => setDeleteTarget(p)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>

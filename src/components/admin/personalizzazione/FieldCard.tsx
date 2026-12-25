@@ -208,7 +208,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="text-foreground text-base font-medium">{field.label}</h3>
-          {field.hint && <p className="text-foreground/70 mt-0.5 text-sm">{field.hint}</p>}
+          {field.hint && <p className="text-muted mt-0.5 text-sm">{field.hint}</p>}
         </div>
         <span
           className={
@@ -216,7 +216,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
               ? "bg-danger/10 text-danger rounded-md px-2 py-0.5 text-xs font-medium"
               : modified
                 ? "bg-gold/15 text-gold rounded-md px-2 py-0.5 text-xs font-medium"
-                : "bg-foreground/5 text-foreground/70 rounded-md px-2 py-0.5 text-xs font-medium"
+                : "bg-foreground/5 text-muted rounded-md px-2 py-0.5 text-xs font-medium"
           }
         >
           {field.hidden ? "Nascosto" : modified ? "Modificato" : "Testo predefinito"}
@@ -229,7 +229,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
             <p id={`${uid}-vis`} className="text-foreground text-sm font-medium">
               Mostra sul sito
             </p>
-            <p className="text-foreground/70 text-xs">
+            <p className="text-muted text-xs">
               {field.hidden
                 ? "Nascosto: i visitatori non lo vedono. Il testo resta salvato."
                 : "Visibile ai visitatori."}
@@ -242,7 +242,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
             aria-labelledby={`${uid}-vis`}
             disabled={readOnly || saving}
             onClick={toggleVisibility}
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-2 disabled:text-muted"
           >
             <span
               aria-hidden
@@ -257,7 +257,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
       )}
 
       {readOnly && (
-        <p className="text-foreground/70 flex items-center gap-2 text-sm">
+        <p className="text-muted flex items-center gap-2 text-sm">
           <Lock className="h-4 w-4 shrink-0" aria-hidden />
           Solo un superamministratore può modificare questo dato.
         </p>
@@ -291,12 +291,12 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
                 <p id={errId} role={errors[lang] ? "alert" : undefined} className="text-danger">
                   {errors[lang]}
                 </p>
-                <span className={values[lang].length > field.maxLen ? "text-danger shrink-0" : "text-foreground/60 shrink-0"}>
+                <span className={values[lang].length > field.maxLen ? "text-danger shrink-0" : "text-muted shrink-0"}>
                   {values[lang].length}/{field.maxLen}
                 </span>
               </div>
               {modified && field.defaults[lang] !== values[lang] && (
-                <p className="text-foreground/60 mt-1 text-xs" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
+                <p className="text-muted mt-1 text-xs" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
                   Predefinito: {field.defaults[lang] || "(vuoto)"}
                 </p>
               )}
@@ -333,15 +333,15 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
       {historyOpen && (
         <div className="border-border space-y-2 border-t pt-3">
           {historyError && <p className="text-danger text-sm">{historyError}</p>}
-          {!history && !historyError && <p className="text-foreground/60 text-sm">Caricamento…</p>}
+          {!history && !historyError && <p className="text-muted text-sm">Caricamento…</p>}
           {history && history.length === 0 && (
-            <p className="text-foreground/70 text-sm">Nessuna modifica registrata per questo campo.</p>
+            <p className="text-muted text-sm">Nessuna modifica registrata per questo campo.</p>
           )}
           {history && history.length > 0 && (
             <ul className="space-y-2">
               {history.map((h) => (
                 <li key={`${h.at}-${h.action}`} className="border-border rounded-lg border p-3 text-sm">
-                  <p className="text-foreground/70 text-xs">
+                  <p className="text-muted text-xs">
                     {when(h.at)} · {h.adminUsername} ·{" "}
                     {h.action === "reset"
                       ? "ripristino del predefinito"
@@ -353,7 +353,7 @@ export default function FieldCard({ field, onSaved }: { field: FieldView; onSave
                   </p>
                   {(h.action === "update" || h.action === "reset") && (
                     <>
-                      <p className="text-foreground/70 mt-1 break-words">Prima: {preview(h.before)}</p>
+                      <p className="text-muted mt-1 break-words">Prima: {preview(h.before)}</p>
                       <p className="text-foreground mt-0.5 break-words">Dopo: {preview(h.after)}</p>
                     </>
                   )}

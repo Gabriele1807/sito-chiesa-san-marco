@@ -141,7 +141,7 @@ export default function AdminVideoCorsiPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-6 h-6 animate-spin text-foreground/60" />
+        <Loader2 className="w-6 h-6 animate-spin text-muted" />
       </div>
     );
   }
@@ -170,7 +170,7 @@ export default function AdminVideoCorsiPage() {
             className="w-full pl-3 pr-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-gold-light"
           />
         </div>
-        <div className="flex items-center gap-2 text-sm text-foreground/60">
+        <div className="flex items-center gap-2 text-sm text-muted">
           <span>Mostra</span>
           <select
             value={limit}
@@ -250,7 +250,7 @@ export default function AdminVideoCorsiPage() {
             <button
               type="submit"
               disabled={saving}
-              className="btn-primary text-sm disabled:opacity-50"
+              className="btn-primary text-sm disabled:border-border disabled:bg-surface-2 disabled:text-muted"
             >
               {saving ? "Salvando..." : editId ? "Salva modifiche" : "Aggiungi"}
             </button>
@@ -269,18 +269,18 @@ export default function AdminVideoCorsiPage() {
         <table className="w-full text-sm min-w-[720px]">
           <thead>
             <tr className="bg-surface border-b border-border">
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Titolo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Categoria</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Link</th>
-              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Titolo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Categoria</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Link</th>
+              <th className="text-right px-4 py-3 font-medium text-muted">Azioni</th>
             </tr>
           </thead>
           <tbody>
             {paginatedItems.map((item) => (
               <tr key={item.id} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3 font-medium text-foreground">{item.titolo}</td>
-                <td className="px-4 py-3 text-foreground/70">{item.categoria}</td>
-                <td className="px-4 py-3 text-foreground/70 truncate max-w-[240px]">{item.urlVideo}</td>
+                <td className="px-4 py-3 text-muted">{item.categoria}</td>
+                <td className="px-4 py-3 text-muted truncate max-w-[240px]">{item.urlVideo}</td>
                 <td className="px-4 py-3 text-right">
                   <button aria-label="Modifica" onClick={() => openEdit(item)} className="adm-btn-icon">
                     <Pencil className="w-4 h-4" />
@@ -293,23 +293,23 @@ export default function AdminVideoCorsiPage() {
             ))}
           </tbody>
         </table>
-        {paginatedItems.length === 0 && <p className="text-center py-8 text-foreground/60 text-sm">{search ? "Nessun video trovato" : "Nessun video presente"}</p>}
+        {paginatedItems.length === 0 && <p className="text-center py-8 text-muted text-sm">{search ? "Nessun video trovato" : "Nessun video presente"}</p>}
       </div>
       {totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 text-sm text-foreground/60 border-t border-border">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 text-sm text-muted border-t border-border">
           <span>Pagina {page} di {totalPages}</span>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPage(Math.max(1, page - 1))}
               disabled={page === 1}
-              className="rounded-lg border border-border px-3 py-1 disabled:opacity-50"
+              className="rounded-lg border border-border px-3 py-1 disabled:border-border disabled:bg-surface-2 disabled:text-muted"
             >
               Precedente
             </button>
             <button
               onClick={() => setPage(Math.min(totalPages, page + 1))}
               disabled={page === totalPages}
-              className="rounded-lg border border-border px-3 py-1 disabled:opacity-50"
+              className="rounded-lg border border-border px-3 py-1 disabled:border-border disabled:bg-surface-2 disabled:text-muted"
             >
               Successiva
             </button>

@@ -72,7 +72,7 @@ export default function AdminLibreriaPrivataPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>;
 
   return (
     <div className="space-y-6">
@@ -128,10 +128,10 @@ export default function AdminLibreriaPrivataPage() {
         <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="bg-background border-b border-border">
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Nome</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Tipo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Data caricamento</th>
-              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Nome</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Tipo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Data caricamento</th>
+              <th className="text-right px-4 py-3 font-medium text-muted">Azioni</th>
             </tr>
           </thead>
           <tbody>
@@ -139,12 +139,12 @@ export default function AdminLibreriaPrivataPage() {
               <tr key={f.id} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3">
                   <p className="font-medium text-foreground">{f.nome}</p>
-                  {f.descrizione && <p className="text-xs text-foreground/60 mt-0.5">{f.descrizione}</p>}
+                  {f.descrizione && <p className="text-xs text-muted mt-0.5">{f.descrizione}</p>}
                 </td>
-                <td className="px-4 py-3 text-foreground/70">{f.tipo}</td>
-                <td className="px-4 py-3 text-foreground/70">{new Date(f.dataCaricamento).toLocaleDateString("it-IT")}</td>
+                <td className="px-4 py-3 text-muted">{f.tipo}</td>
+                <td className="px-4 py-3 text-muted">{new Date(f.dataCaricamento).toLocaleDateString("it-IT")}</td>
                 <td className="px-4 py-3 text-right">
-                  <a href={f.url} target="_blank" rel="noopener noreferrer" className="p-1.5 text-foreground/60 hover:text-gold transition-colors inline-block"><Download className="w-4 h-4" /></a>
+                  <a href={f.url} target="_blank" rel="noopener noreferrer" className="p-1.5 text-muted hover:text-gold transition-colors inline-block"><Download className="w-4 h-4" /></a>
                   <button aria-label="Elimina" onClick={() => setDeleteTarget(f)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>
                 </td>
               </tr>

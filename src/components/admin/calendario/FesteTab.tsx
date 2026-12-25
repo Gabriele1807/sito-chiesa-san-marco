@@ -111,7 +111,7 @@ export default function FesteTab({ feste, onChange }: Props) {
 
   return (
     <div className="space-y-6">
-      <p className="text-foreground/70 text-sm">{t("feste.spiega")}</p>
+      <p className="text-muted text-sm">{t("feste.spiega")}</p>
 
       <ul className="space-y-2">
         {feste.map((f) => (
@@ -123,7 +123,7 @@ export default function FesteTab({ feste, onChange }: Props) {
               <p className="text-foreground font-medium">
                 {f.giorno} {COPTIC_MONTHS[f.mese - 1]?.translit} · {f.nome.it}
               </p>
-              <p className="text-foreground/60 text-xs">
+              <p className="text-muted text-xs">
                 <code>{f.id}</code>
                 {f.nome.ar && (
                   <span dir="rtl" lang="ar" className="ms-2">
@@ -183,7 +183,7 @@ export default function FesteTab({ feste, onChange }: Props) {
               aria-describedby="festa-id-hint"
               onChange={(e) => setForm({ ...form, id: e.target.value.toLowerCase() })}
             />
-            <p id="festa-id-hint" className="text-foreground/60 mt-1 text-xs">
+            <p id="festa-id-hint" className="text-muted mt-1 text-xs">
               {t("feste.idSpiega")}
             </p>
           </div>

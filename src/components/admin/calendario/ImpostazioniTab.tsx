@@ -96,7 +96,7 @@ export default function ImpostazioniTab({
           <h2 id="loc-title" className="text-foreground font-medium">
             {t("impostazioni.localita")}
           </h2>
-          <p className="text-foreground/60 text-sm">{t("impostazioni.localitaSpiega")}</p>
+          <p className="text-muted text-sm">{t("impostazioni.localitaSpiega")}</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           {(["name", "lat", "lon"] as const).map((k) => (
@@ -118,7 +118,7 @@ export default function ImpostazioniTab({
           ))}
         </div>
         {data.updatedBy && data.updatedAt && (
-          <p className="text-foreground/60 text-xs">
+          <p className="text-muted text-xs">
             {t("ultimaModifica", {
               autore: data.updatedBy,
               data: new Date(data.updatedAt).toLocaleString("it-IT"),
@@ -144,7 +144,7 @@ export default function ImpostazioniTab({
         <h2 id="vis-title" className="text-foreground font-medium">
           {t("impostazioni.visibilita")}
         </h2>
-        <p className="text-foreground/60 text-sm">{t("impostazioni.visibilitaSpiega")}</p>
+        <p className="text-muted text-sm">{t("impostazioni.visibilitaSpiega")}</p>
         <label className="flex items-center gap-3 text-sm">
           <input
             type="checkbox"

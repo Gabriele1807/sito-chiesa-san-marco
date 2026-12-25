@@ -257,7 +257,7 @@ function PannelloTesto() {
   const corpo = useCorpo();
   const { attivo, disponibile, cambia } = useSchermoAcceso();
   const passo =
-    "btn-secondary min-h-11 min-w-11 px-0 aria-disabled:opacity-40 inline-flex items-center justify-center";
+    "btn-secondary min-h-11 min-w-11 px-0 aria-disabled:border-dashed aria-disabled:border-border aria-disabled:text-muted inline-flex items-center justify-center";
   return (
     <div
       id="letture-testo-barra"

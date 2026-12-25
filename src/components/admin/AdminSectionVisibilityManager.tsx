@@ -76,7 +76,7 @@ export default function AdminSectionVisibilityManager({
       <div className="flex items-center justify-center py-12">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-foreground mx-auto mb-2"></div>
-          <p className="text-foreground/70">Caricamento sezioni...</p>
+          <p className="text-muted">Caricamento sezioni...</p>
         </div>
       </div>
     );
@@ -107,7 +107,7 @@ export default function AdminSectionVisibilityManager({
           >
             <div>
               <h4 className="font-medium text-foreground">{section.sectionLabel}</h4>
-              <p className="text-xs text-foreground/60 mt-0.5">ID: {section.sectionId}</p>
+              <p className="text-xs text-muted mt-0.5">ID: {section.sectionId}</p>
             </div>
             
             <button

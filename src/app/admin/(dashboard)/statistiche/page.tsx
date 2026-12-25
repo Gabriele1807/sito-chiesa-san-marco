@@ -65,7 +65,7 @@ function Card({
   return (
     <section className="border-border bg-surface rounded-xl border p-5">
       <h2 className="text-foreground font-medium">{title}</h2>
-      {subtitle && <div className="text-foreground/60 mt-0.5 text-xs">{subtitle}</div>}
+      {subtitle && <div className="text-muted mt-0.5 text-xs">{subtitle}</div>}
       <div className="mt-4">{children}</div>
       {table && (
         <details className="mt-4 text-sm">
@@ -83,7 +83,7 @@ function SimpleTable({ head, rows }: { head: string[]; rows: (string | number)[]
   return (
     <table className="w-full text-left text-xs">
       <thead>
-        <tr className="border-border text-foreground/60 border-b">
+        <tr className="border-border text-muted border-b">
           {head.map((h) => (
             <th key={h} className="py-1.5 pe-3 font-medium">
               {h}
@@ -141,7 +141,7 @@ export default function AdminStatistichePage() {
   if (!stats) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" />
+        <Loader2 className="text-muted h-6 w-6 animate-spin" />
       </div>
     );
   }
@@ -153,7 +153,7 @@ export default function AdminStatistichePage() {
   const monthly = utenti.perMese.map((m) => ({ ...monthLabels(m.mese), value: m.nuovi }));
 
   return (
-    <div className={`space-y-6 transition-opacity ${refreshing ? "opacity-60" : ""}`}>
+    <div className={`space-y-6 ${refreshing ? "cursor-progress" : ""}`} aria-busy={refreshing}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="adm-title">Statistiche</h1>
@@ -239,7 +239,7 @@ export default function AdminStatistichePage() {
           {eventi.dettaglio.length ? (
             <EventRegistrations events={eventi.dettaglio} />
           ) : (
-            <p className="text-foreground/60 text-sm">Nessun evento recente o in programma.</p>
+            <p className="text-muted text-sm">Nessun evento recente o in programma.</p>
           )}
         </Card>
 

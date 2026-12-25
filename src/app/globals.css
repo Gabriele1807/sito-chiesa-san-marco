@@ -698,6 +698,21 @@ a {
 .admin-shell * {
   scrollbar-color: #C6C6C0 transparent;
 }
+/* Segnaposto leggibili (4,6:1) e contorno dei campi visibile (3:1), anche dove
+   la pagina usa ancora le classi sciolte. */
+.admin-shell ::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+.admin-shell
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea):not(
+    :focus,
+    :disabled,
+    [aria-invalid="true"],
+    [class*="border-danger"]
+  ) {
+  border-color: var(--color-control);
+}
 /* Menu laterale: niente scrollbar con le frecce; una dissolvenza in fondo
    segnala che la lista continua. */
 .admin-shell .adm-side-nav {
@@ -778,16 +793,16 @@ a {
 @layer components {
   /* Classi del sito usate anche in admin: qui tengono l'aspetto di prima. */
   .admin-shell .btn-primary {
-    @apply border-0 bg-accent px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:bg-accent disabled:text-white disabled:opacity-50;
+    @apply border-0 bg-accent px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:bg-surface-2 disabled:text-muted;
   }
   .admin-shell .btn-secondary {
-    @apply border-foreground/30 bg-transparent px-5 py-2.5 text-[0.9375rem] font-medium text-foreground hover:border-foreground/60 hover:bg-surface-alt hover:text-foreground active:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:border-solid disabled:text-foreground disabled:opacity-50;
+    @apply border-foreground/30 bg-transparent px-5 py-2.5 text-[0.9375rem] font-medium text-foreground hover:border-foreground/60 hover:bg-surface-alt hover:text-foreground active:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:border-solid disabled:border-border disabled:bg-surface-2 disabled:text-muted;
   }
   .admin-shell .badge-success {
     @apply border-success/30 font-medium;
   }
   .admin-shell .badge-neutral {
-    @apply bg-surface-alt font-medium text-foreground/70;
+    @apply bg-surface-alt font-medium text-muted;
   }
 
   /* Titolo di pagina e riga di contesto */
@@ -797,7 +812,7 @@ a {
     letter-spacing: -0.01em;
   }
   .adm-subtitle {
-    @apply mt-1 text-sm text-foreground/60;
+    @apply mt-1 text-sm text-muted;
   }
 
   /* Pannello: filetto e carta bianca, nessuna ombra */
@@ -817,7 +832,7 @@ a {
     transform: scale(0.98);
   }
   .adm-btn:disabled {
-    @apply cursor-not-allowed opacity-50;
+    @apply cursor-not-allowed border-border bg-surface-2 text-muted;
   }
   .adm-btn-primary {
     @apply bg-gold text-white hover:bg-gold-light;
@@ -826,7 +841,7 @@ a {
     @apply border-foreground/20 bg-surface text-foreground hover:border-foreground/35 hover:bg-surface-2;
   }
   .adm-btn-ghost {
-    @apply text-foreground/70 hover:bg-surface-2 hover:text-foreground;
+    @apply text-muted hover:bg-surface-2 hover:text-foreground;
   }
   .adm-btn-danger {
     @apply bg-danger text-white hover:brightness-90;
@@ -836,7 +851,7 @@ a {
   }
   /* Pulsante con sola icona: sempre con aria-label */
   .adm-btn-icon {
-    @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-foreground/60 hover:bg-surface-2 hover:text-foreground;
+    @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-foreground;
     transition: background-color 150ms ease, color 150ms ease;
   }
   .adm-btn-icon + .adm-btn-icon {
@@ -858,11 +873,11 @@ a {
     @apply mb-1.5 block text-sm font-medium text-foreground/80;
   }
   .adm-input {
-    @apply w-full rounded-lg border border-control bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted hover:border-foreground/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-foreground/60;
+    @apply w-full rounded-lg border border-control bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted hover:border-foreground/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted;
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
   .adm-hint {
-    @apply mt-1 text-xs text-foreground/60;
+    @apply mt-1 text-xs text-muted;
   }
   .adm-error {
     @apply text-sm text-danger;
@@ -879,7 +894,7 @@ a {
     @apply border-b border-border bg-surface-alt;
   }
   .adm-table th {
-    @apply px-4 py-3 text-left font-medium text-foreground/70;
+    @apply px-4 py-3 text-left font-medium text-muted;
   }
   .adm-table tbody tr {
     @apply border-b border-border transition-colors duration-150 last:border-b-0 hover:bg-surface-alt;
@@ -893,12 +908,12 @@ a {
 
   /* Stato vuoto: testo e filetto tratteggiato, nessuna illustrazione */
   .adm-empty {
-    @apply rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-foreground/60;
+    @apply rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted;
   }
 
   /* Metadati: testo semplice, mai in pillole */
   .adm-meta {
-    @apply text-xs text-foreground/60;
+    @apply text-xs text-muted;
   }
 }
 

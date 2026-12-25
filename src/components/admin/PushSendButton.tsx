@@ -89,7 +89,7 @@ export default function PushSendButton({
           disabledReason ??
           (pushSentAt ? "Notifica già inviata: invia di nuovo" : "Invia notifica push")
         }
-        className={`rounded-lg p-2 transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
+        className={`rounded-lg p-2 transition-colors disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-2 disabled:text-muted ${
           incomplete
             ? "text-danger hover:bg-danger/10"
             : pushSentAt

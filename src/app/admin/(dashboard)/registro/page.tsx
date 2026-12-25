@@ -137,7 +137,7 @@ export default function AdminRegistroPage() {
       </div>
 
       <div className="border-border bg-surface grid grid-cols-1 gap-3 rounded-xl border p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <label className="text-foreground/60 space-y-1 text-xs font-medium">
+        <label className="text-muted space-y-1 text-xs font-medium">
           Area
           <select
             value={filters.entity}
@@ -152,7 +152,7 @@ export default function AdminRegistroPage() {
             ))}
           </select>
         </label>
-        <label className="text-foreground/60 space-y-1 text-xs font-medium">
+        <label className="text-muted space-y-1 text-xs font-medium">
           Azione
           <select
             value={filters.action}
@@ -167,7 +167,7 @@ export default function AdminRegistroPage() {
             ))}
           </select>
         </label>
-        <label className="text-foreground/60 space-y-1 text-xs font-medium">
+        <label className="text-muted space-y-1 text-xs font-medium">
           Admin
           <select
             value={filters.admin}
@@ -182,7 +182,7 @@ export default function AdminRegistroPage() {
             ))}
           </select>
         </label>
-        <label className="text-foreground/60 space-y-1 text-xs font-medium">
+        <label className="text-muted space-y-1 text-xs font-medium">
           Dal
           <input
             type="date"
@@ -191,7 +191,7 @@ export default function AdminRegistroPage() {
             className={selectClass}
           />
         </label>
-        <label className="text-foreground/60 space-y-1 text-xs font-medium">
+        <label className="text-muted space-y-1 text-xs font-medium">
           Al
           <input
             type="date"
@@ -207,7 +207,7 @@ export default function AdminRegistroPage() {
               setFilters(emptyFilters);
               setPage(1);
             }}
-            className="text-foreground/60 hover:text-foreground inline-flex items-center gap-1.5 justify-self-start text-sm sm:col-span-2 lg:col-span-5"
+            className="text-muted hover:text-foreground inline-flex items-center gap-1.5 justify-self-start text-sm sm:col-span-2 lg:col-span-5"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Azzera filtri
           </button>
@@ -220,11 +220,11 @@ export default function AdminRegistroPage() {
         </p>
       ) : loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" />
+          <Loader2 className="text-muted h-6 w-6 animate-spin" />
         </div>
       ) : entries.length === 0 ? (
-        <div className="border-border bg-surface text-foreground/60 rounded-xl border py-16 text-center text-sm">
-          <History className="text-foreground/60 mx-auto mb-3 h-8 w-8" />
+        <div className="border-border bg-surface text-muted rounded-xl border py-16 text-center text-sm">
+          <History className="text-muted mx-auto mb-3 h-8 w-8" />
           {hasFilters
             ? "Nessuna attività con questi filtri."
             : "Nessuna attività registrata finora."}
@@ -238,25 +238,25 @@ export default function AdminRegistroPage() {
                 className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:gap-4"
               >
                 <time
-                  className="text-foreground/60 shrink-0 text-xs tabular-nums sm:w-36"
+                  className="text-muted shrink-0 text-xs tabular-nums sm:w-36"
                   dateTime={entry.at}
                 >
                   {formatDateTime(entry.at)}
                 </time>
                 <span
                   className={`inline-flex w-fit shrink-0 rounded-md px-2 py-0.5 text-xs font-medium ${
-                    ACTION_STYLES[entry.action] ?? "bg-foreground/5 text-foreground/70"
+                    ACTION_STYLES[entry.action] ?? "bg-foreground/5 text-muted"
                   }`}
                 >
                   {ACTION_LABELS[entry.action] ?? entry.action}
                 </span>
                 <span className="text-foreground min-w-0 flex-1 text-sm">
-                  <span className="text-foreground/60">
+                  <span className="text-muted">
                     {ENTITY_LABELS[entry.entity] ?? entry.entity} ·{" "}
                   </span>
                   {entry.summary}
                 </span>
-                <span className="text-foreground/60 shrink-0 text-xs" title={entry.adminNome}>
+                <span className="text-muted shrink-0 text-xs" title={entry.adminNome}>
                   @{entry.adminUsername}
                 </span>
               </li>
@@ -266,7 +266,7 @@ export default function AdminRegistroPage() {
       )}
 
       {!error && total > PAGE_SIZE && (
-        <div className="text-foreground/60 flex items-center justify-between text-sm">
+        <div className="text-muted flex items-center justify-between text-sm">
           <span>
             {total} attività · pagina {page} di {totalPages}
           </span>
@@ -275,7 +275,7 @@ export default function AdminRegistroPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
-              className="border-border inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 disabled:opacity-40"
+              className="border-border inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 disabled:border-border disabled:bg-surface-2 disabled:text-muted"
             >
               <ChevronLeft className="h-4 w-4" /> Precedente
             </button>
@@ -283,7 +283,7 @@ export default function AdminRegistroPage() {
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => p + 1)}
-              className="border-border inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 disabled:opacity-40"
+              className="border-border inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 disabled:border-border disabled:bg-surface-2 disabled:text-muted"
             >
               Successiva <ChevronRight className="h-4 w-4" />
             </button>
