@@ -1,7 +1,8 @@
 import Link from "next/link";
 import SectionHeading from "@/components/ornament/SectionHeading";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { getActiveAvvisi } from "@/lib/db";
+import { cifre } from "@/lib/cifre";
 import AvvisoItem from "./AvvisoItem";
 import { toAvvisoViews } from "./avvisi-view";
 
@@ -12,7 +13,8 @@ export default async function AvvisiHomeSection() {
   const avvisi = await getActiveAvvisi();
   if (avvisi.length === 0) return null;
 
-  const [t, views] = await Promise.all([
+  const [locale, t, views] = await Promise.all([
+    getLocale(),
     getTranslations("avvisi"),
     toAvvisoViews(avvisi.slice(0, HOME_LIMIT)),
   ]);
@@ -32,7 +34,7 @@ export default async function AvvisiHomeSection() {
             className="btn-link min-h-11"
           >
             {t("vediTutti")}
-            {avvisi.length > HOME_LIMIT ? ` (${avvisi.length})` : ""}
+            {avvisi.length > HOME_LIMIT ? ` (${cifre(avvisi.length, locale)})` : ""}
           </Link>
         }
         className="mb-3"

@@ -85,7 +85,7 @@ export default function AvvisoItem({ avviso }: { avviso: AvvisoView }) {
               className="btn-link min-h-11"
             >
               {avviso.linkLabel}
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
             </AvvisoLink>
           )}
         </div>
