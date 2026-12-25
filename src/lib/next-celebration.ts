@@ -32,81 +32,80 @@ export function shortGiorno(giorno: string, locale: string): string {
   return GIORNI_IT.includes(giorno) ? giorno.slice(0, 3) : giorno;
 }
 
-interface NextCelebration {
+/** Gli orari salvati sono quelli di Milano, ovunque si trovi chi guarda. */
+export const FUSO_CHIESA = "Europe/Rome";
+
+export interface NextCelebration {
   giorno: string;
   tipo: string;
   orario: string;
   note?: string;
+  /** Giorni da oggi (0 = oggi, 1 = domani, fino a 7). */
+  traGiorni: number;
 }
 
-/**
- * Estrae l'orario di inizio da una stringa come "08:00 – 11:00" o "18:30"
- */
-function parseStartTime(orario: string): { hours: number; minutes: number } | null {
-  const match = orario.match(/^(\d{1,2}):(\d{2})/);
+const MINUTI_GIORNO = 24 * 60;
+
+/** Inizio in minuti da mezzanotte: «08:00 – 11:00», «18:30» e anche «8.30». */
+export function inizioInMinuti(orario: string): number | null {
+  const match = orario.trim().match(/^(\d{1,2})[:.](\d{2})(?!\d)/);
   if (!match) return null;
-  return { hours: parseInt(match[1], 10), minutes: parseInt(match[2], 10) };
+  const minuti = Number(match[1]) * 60 + Number(match[2]);
+  return Number(match[2]) < 60 && minuti < MINUTI_GIORNO ? minuti : null;
+}
+
+/** Inizio e fine già in forma «8:30», se l'orario è scritto solo così; altrimenti null. */
+export function separaOrario(orario: string): { inizio: string; fine?: string } | null {
+  const match = orario.trim().match(/^(\d{1,2}[:.]\d{2})(?:\s*[-–—]\s*(\d{1,2}[:.]\d{2}))?$/);
+  if (!match) return null;
+  const forma = (v: string) => v.replace(".", ":");
+  return { inizio: forma(match[1]), fine: match[2] && forma(match[2]) };
+}
+
+const orologioChiesa = new Intl.DateTimeFormat("en-US", {
+  timeZone: FUSO_CHIESA,
+  weekday: "short",
+  hour: "numeric",
+  minute: "numeric",
+  hourCycle: "h23",
+});
+const GIORNI_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/** Giorno della settimana (0 = domenica) e minuti da mezzanotte, a Milano. */
+export function oraDellaChiesa(now: Date): { giorno: number; minuti: number } {
+  const parti = orologioChiesa.formatToParts(now);
+  const valore = (tipo: string) => parti.find((p) => p.type === tipo)?.value ?? "";
+  return {
+    giorno: GIORNI_EN.indexOf(valore("weekday")),
+    minuti: Number(valore("hour")) * 60 + Number(valore("minute")),
+  };
+}
+
+/** Celebrazioni in ordine di orario; quelle senza un orario leggibile restano in fondo. */
+export function ordinaPerOrario<T extends { orario: string }>(celebrazioni: readonly T[]): T[] {
+  const chiave = (c: T) => inizioInMinuti(c.orario) ?? MINUTI_GIORNO;
+  return [...celebrazioni].sort((a, b) => chiave(a) - chiave(b));
 }
 
 /**
- * Calcola la prossima celebrazione in base al giorno e orario corrente.
+ * La prossima celebrazione a partire da `now`. Guarda oggi (solo ciò che deve
+ * ancora cominciare) e i sette giorni dopo, così trova anche l'unica
+ * celebrazione della settimana quando quella di oggi è già passata.
  */
 export function getNextCelebration(
   orari: OrarioSettimanale[],
   now: Date = new Date()
 ): NextCelebration | null {
-  if (!orari.length) return null;
+  const adesso = oraDellaChiesa(now);
 
-  const currentDayIndex = now.getDay(); // 0=Domenica, 1=Lunedì, ...
-  const currentHours = now.getHours();
-  const currentMinutes = now.getMinutes();
-  const currentTimeInMinutes = currentHours * 60 + currentMinutes;
-
-  // Mappa giorni italiani a indice JS (0=Domenica)
-  const giornoToIndex: Record<string, number> = {};
-  for (let i = 0; i < GIORNI_IT.length; i++) {
-    giornoToIndex[GIORNI_IT[i]] = i;
-  }
-
-  // Cerca nelle prossime 7 giornate (partendo da oggi)
-  for (let offset = 0; offset < 7; offset++) {
-    const dayIndex = (currentDayIndex + offset) % 7;
-    const dayName = GIORNI_IT[dayIndex];
-
-    const daySchedule = orari.find((o) => o.giorno === dayName);
-    if (!daySchedule || !daySchedule.celebrazioni.length) continue;
-
-    for (const cel of daySchedule.celebrazioni) {
-      const startTime = parseStartTime(cel.orario);
-      if (!startTime) continue;
-
-      const celTimeInMinutes = startTime.hours * 60 + startTime.minutes;
-
-      // Se è oggi, prendi solo celebrazioni future
-      if (offset === 0 && celTimeInMinutes <= currentTimeInMinutes) {
-        continue;
-      }
-
-      return {
-        giorno: dayName,
-        tipo: cel.tipo,
-        orario: cel.orario,
-        note: cel.note,
-      };
+  for (let traGiorni = 0; traGiorni <= 7; traGiorni++) {
+    const giorno = GIORNI_IT[(adesso.giorno + traGiorni) % 7];
+    const celebrazioni = orari.find((o) => o.giorno === giorno)?.celebrazioni ?? [];
+    for (const cel of ordinaPerOrario(celebrazioni)) {
+      const inizio = inizioInMinuti(cel.orario);
+      if (inizio === null || (traGiorni === 0 && inizio <= adesso.minuti)) continue;
+      return { giorno, tipo: cel.tipo, orario: cel.orario, note: cel.note, traGiorni };
     }
   }
-
-  // Fallback: prima celebrazione della settimana
-  for (const schedule of orari) {
-    if (schedule.celebrazioni.length > 0) {
-      return {
-        giorno: schedule.giorno,
-        tipo: schedule.celebrazioni[0].tipo,
-        orario: schedule.celebrazioni[0].orario,
-        note: schedule.celebrazioni[0].note,
-      };
-    }
-  }
-
   return null;
 }
