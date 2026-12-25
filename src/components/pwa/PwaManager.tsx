@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { RefreshCw, WifiOff } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { initInstallStore, useInstallState } from "./install-store";
 import InstallPrompt from "./InstallPrompt";
 import NotificationPrompt from "./NotificationPrompt";
@@ -19,15 +19,6 @@ import NotificationPrompt from "./NotificationPrompt";
 const SW_ENABLED =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_ENABLE_SW_IN_DEV === "1";
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000;
-
-function ascoltaRete(avvisa: () => void) {
-  window.addEventListener("online", avvisa);
-  window.addEventListener("offline", avvisa);
-  return () => {
-    window.removeEventListener("online", avvisa);
-    window.removeEventListener("offline", avvisa);
-  };
-}
 
 export default function PwaManager() {
   const t = useTranslations("pwa");
@@ -110,26 +101,10 @@ export default function PwaManager() {
     worker.postMessage({ type: "SAVE_PAGE", url: window.location.href });
   }, [pathname, standalone]);
 
-  const offline = useSyncExternalStore(
-    ascoltaRete,
-    () => !navigator.onLine,
-    () => false
-  );
-
   const isAdmin = pathname?.startsWith("/admin");
 
   return (
     <>
-      {/* Senza rete si vede una copia salvata: orari e avvisi possono essere cambiati. */}
-      {offline && (
-        <p
-          role="status"
-          className="border-control bg-background text-foreground fixed inset-x-3 top-[4.25rem] z-[79] mx-auto flex max-w-md items-center gap-3 rounded-command border px-4 py-3 text-base"
-        >
-          <WifiOff className="text-accent h-5 w-5 shrink-0" aria-hidden />
-          {t("offline")}
-        </p>
-      )}
       {waitingWorker && (
         <div
           role="status"
