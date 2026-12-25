@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { MailCheck, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
+import SectionHeading from "@/components/ornament/SectionHeading";
+import { ErroreModulo } from "@/components/moduli/Campo";
 import { useAuth } from "@/components/auth/AuthContext";
 
 const KNOWN_ERRORS = ["invalid_token", "email_changed", "rate_limit"];
@@ -45,49 +47,40 @@ export default function VerifyEmailPanel({ token }: { token: string }) {
     }
   }
 
-  const Icon = status === "done" ? CheckCircle2 : status === "error" ? AlertCircle : MailCheck;
-  const iconClass =
-    status === "done" ? "text-success" : status === "error" ? "text-danger" : "text-accent";
+  const profilo = type === "user";
+  const uscita = (
+    <Link href={profilo ? "/profilo" : "/"} className={status === "done" ? "btn-primary" : "btn-secondary"}>
+      {profilo ? t("vaiProfilo") : t("vaiHome")}
+    </Link>
+  );
 
   return (
-    <div className="border-border bg-surface rounded-command border p-6 text-center sm:p-8">
-      <Icon className={`mx-auto mb-4 h-12 w-12 ${iconClass}`} aria-hidden />
-      <h1 className="font-display text-foreground text-3xl">
-        {status === "done" ? t("successoTitolo") : t("titolo")}
-      </h1>
-
-      {status === "done" ? (
-        <>
-          <p className="text-muted mt-3 text-sm" role="status">
-            {t("successoTesto")}
-          </p>
-          <Link href={type === "user" ? "/profilo" : "/"} className="btn-primary mt-6">
-            {type === "user" ? t("vaiProfilo") : t("vaiHome")}
-          </Link>
-        </>
-      ) : status === "error" ? (
-        <>
-          <p className="text-muted mt-3 text-sm" role="alert">
-            {error}
-          </p>
-          <Link href={type === "user" ? "/profilo" : "/"} className="btn-secondary mt-6">
-            {type === "user" ? t("vaiProfilo") : t("vaiHome")}
-          </Link>
-        </>
-      ) : (
-        <>
-          <p className="text-muted mt-3 text-sm">{t("intro")}</p>
-          <button
-            type="button"
-            onClick={confirm}
-            disabled={status === "loading"}
-            className="btn-primary mt-6"
-          >
-            {status === "loading" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-            {status === "loading" ? t("confermaInCorso") : t("conferma")}
-          </button>
-        </>
-      )}
-    </div>
+    <>
+      <SectionHeading as="h1" testata={false} title={status === "done" ? t("successoTitolo") : t("titolo")} />
+      <div className="mt-6 max-w-lg space-y-4">
+        {status === "done" ? (
+          <>
+            <p role="status" className="flex items-start gap-2 text-base text-success">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+              {t("successoTesto")}
+            </p>
+            {uscita}
+          </>
+        ) : status === "error" ? (
+          <>
+            <ErroreModulo>{error}</ErroreModulo>
+            {uscita}
+          </>
+        ) : (
+          <>
+            <p className="text-base text-foreground">{t("intro")}</p>
+            <button type="button" onClick={confirm} disabled={status === "loading"} className="btn-primary">
+              {status === "loading" && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
+              {status === "loading" ? t("confermaInCorso") : t("conferma")}
+            </button>
+          </>
+        )}
+      </div>
+    </>
   );
 }

@@ -51,7 +51,7 @@ export default function ConfirmModal({
         <h3 id={titleId} className="mb-2 text-lg font-medium text-foreground">
           {title}
         </h3>
-        <p className="mb-6 text-sm text-foreground/70">{message}</p>
+        <p className="mb-6 text-sm text-muted">{message}</p>
         <div className="flex justify-end gap-3">
           <button
             type="button"

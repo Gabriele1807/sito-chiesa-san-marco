@@ -33,7 +33,7 @@ export default function HashLink({ href, onClick, ...props }: Props) {
     if (!el) return;
 
     e.preventDefault();
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.scrollIntoView({ block: "start" });
     window.history.replaceState(null, "", `${targetPath}#${id}`);
   }
 

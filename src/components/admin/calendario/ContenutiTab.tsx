@@ -215,7 +215,7 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
             return (
               <li key={level} className="border-border rounded-lg border p-4">
                 <p className="text-foreground text-sm font-medium">{t(`livelli.${level}`)}</p>
-                <p className="text-foreground/60 mt-1 text-xs">
+                <p className="text-muted mt-1 text-xs">
                   {t(`livelliSpiega.${level}`, { chiave: keys[level] })}
                 </p>
                 <p className="mt-2 text-xs">
@@ -230,7 +230,7 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
                       {t(existing.stato)}
                     </span>
                   ) : (
-                    <span className="text-foreground/60">{t("nessunContenuto")}</span>
+                    <span className="text-muted">{t("nessunContenuto")}</span>
                   )}
                 </p>
                 <button
@@ -271,14 +271,14 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
       <section className={cardClass}>
         <h2 className="text-foreground mb-3 font-medium">{t("tuttiContenuti")}</h2>
         {all === null ? (
-          <Loader2 className="text-foreground/60 h-5 w-5 animate-spin" aria-hidden />
+          <Loader2 className="text-muted h-5 w-5 animate-spin" aria-hidden />
         ) : all.length === 0 ? (
-          <p className="text-foreground/60 text-sm">{t("nessunSalvato")}</p>
+          <p className="text-muted text-sm">{t("nessunSalvato")}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-foreground/60 text-left text-xs">
+                <tr className="text-muted text-left text-xs">
                   <th className="py-2 pe-3">{t("stato")}</th>
                   <th className="py-2 pe-3">{t("colonne.livello")}</th>
                   <th className="py-2 pe-3">{t("colonne.chiave")}</th>
@@ -298,7 +298,7 @@ export default function ContenutiTab({ config, todayJdn }: Props) {
                     </td>
                     <td className="py-2 pe-3">{t(`livelli.${c.livello}`)}</td>
                     <td className="py-2 pe-3 font-mono">{c.chiave}</td>
-                    <td className="text-foreground/60 py-2 pe-3 text-xs">
+                    <td className="text-muted py-2 pe-3 text-xs">
                       {c.updatedBy} · {new Date(c.updatedAt).toLocaleDateString("it-IT")}
                     </td>
                     <td className="py-2 text-end">

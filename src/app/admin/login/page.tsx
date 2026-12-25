@@ -122,7 +122,7 @@ export default function AdminLoginPage() {
             onChange={(e) => setRememberMe(e.target.checked)}
             className="size-4 rounded border-foreground/30 accent-gold"
           />
-          <label htmlFor="rememberMe" className="cursor-pointer text-sm text-foreground/70 select-none">
+          <label htmlFor="rememberMe" className="cursor-pointer text-sm text-muted select-none">
             Ricordami per 7 giorni
           </label>
         </div>

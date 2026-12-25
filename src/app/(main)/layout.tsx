@@ -7,6 +7,7 @@ import { SidebarProvider } from "@/components/sidebar/SidebarContext";
 import UrgentAvvisiBanner from "@/components/avvisi/UrgentAvvisiBanner";
 import EmailVerifyBanner from "@/components/auth/EmailVerifyBanner";
 import OAuthNoticeBanner from "@/components/auth/OAuthNoticeBanner";
+import AvvisoOffline from "@/components/pwa/AvvisoOffline";
 import { getActiveAvvisi } from "@/lib/db";
 import { localizeAvviso } from "@/lib/mongo/announcements";
 
@@ -22,12 +23,13 @@ export default async function MainLayout({
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex flex-col overflow-x-hidden">
+      <div className="min-h-screen flex flex-col overflow-x-clip">
         <Navbar locale={locale} />
-        <div className="main-shell flex flex-1 min-w-0 pt-14">
+        <div className="main-shell flex flex-1 min-w-0 pt-[var(--topbar-height)]">
           <Sidebar />
-          <main className="tavolo flex-1 min-w-0 flex flex-col w-0">
+          <main className="tavolo flex-1 min-w-0 flex flex-col w-0 overflow-x-clip">
             <Pagina>
+              <AvvisoOffline />
               {urgenti.length > 0 && <UrgentAvvisiBanner avvisi={urgenti} />}
               <OAuthNoticeBanner />
               <EmailVerifyBanner />

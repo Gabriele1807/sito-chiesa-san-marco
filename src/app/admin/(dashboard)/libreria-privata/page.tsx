@@ -72,7 +72,7 @@ export default function AdminLibreriaPrivataPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>;
 
   return (
     <div className="space-y-6">
@@ -91,23 +91,23 @@ export default function AdminLibreriaPrivataPage() {
           <h3 className="text-lg font-medium text-foreground">Nuovo file privato</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">Nome / Titolo</label>
-              <input type="text" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} required placeholder="Nome del file" className="adm-input" />
+              <label htmlFor="adm-libreria-privata-nome-titolo" className="adm-label">Nome / Titolo</label>
+              <input id="adm-libreria-privata-nome-titolo" type="text" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} required placeholder="Nome del file" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Tipo</label>
-              <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
+              <label htmlFor="adm-libreria-privata-tipo" className="adm-label">Tipo</label>
+              <select id="adm-libreria-privata-tipo" value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
                 {tipiFile.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
           </div>
           <div>
-            <label className="adm-label">Descrizione (opzionale)</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={2} placeholder="Breve descrizione" className="adm-input" />
+            <label htmlFor="adm-libreria-privata-descrizione" className="adm-label">Descrizione (opzionale)</label>
+            <textarea id="adm-libreria-privata-descrizione" value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={2} placeholder="Breve descrizione" className="adm-input" />
           </div>
           <div>
-            <label className="adm-label">URL / Link Google Drive</label>
-            <input type="text" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} required placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+            <label htmlFor="adm-libreria-privata-url-link-google-drive" className="adm-label">URL / Link Google Drive</label>
+            <input id="adm-libreria-privata-url-link-google-drive" type="text" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} required placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
             <p className="adm-hint">Incolla il link di condivisione di Google Drive</p>
             <p className="text-xs text-warning mt-1">
               Il sito protegge solo l&apos;elenco: il file resta su Google Drive. In Drive imposta
@@ -128,10 +128,10 @@ export default function AdminLibreriaPrivataPage() {
         <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="bg-background border-b border-border">
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Nome</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Tipo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Data caricamento</th>
-              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Nome</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Tipo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Data caricamento</th>
+              <th className="text-right px-4 py-3 font-medium text-muted">Azioni</th>
             </tr>
           </thead>
           <tbody>
@@ -139,12 +139,12 @@ export default function AdminLibreriaPrivataPage() {
               <tr key={f.id} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3">
                   <p className="font-medium text-foreground">{f.nome}</p>
-                  {f.descrizione && <p className="text-xs text-foreground/60 mt-0.5">{f.descrizione}</p>}
+                  {f.descrizione && <p className="text-xs text-muted mt-0.5">{f.descrizione}</p>}
                 </td>
-                <td className="px-4 py-3 text-foreground/70">{f.tipo}</td>
-                <td className="px-4 py-3 text-foreground/70">{new Date(f.dataCaricamento).toLocaleDateString("it-IT")}</td>
+                <td className="px-4 py-3 text-muted">{f.tipo}</td>
+                <td className="px-4 py-3 text-muted">{new Date(f.dataCaricamento).toLocaleDateString("it-IT")}</td>
                 <td className="px-4 py-3 text-right">
-                  <a href={f.url} target="_blank" rel="noopener noreferrer" className="p-1.5 text-foreground/60 hover:text-gold transition-colors inline-block"><Download className="w-4 h-4" /></a>
+                  <a href={f.url} target="_blank" rel="noopener noreferrer" className="p-1.5 text-muted hover:text-gold transition-colors inline-block"><Download className="w-4 h-4" /></a>
                   <button aria-label="Elimina" onClick={() => setDeleteTarget(f)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>
                 </td>
               </tr>

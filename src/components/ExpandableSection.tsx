@@ -101,7 +101,7 @@ export default function ExpandableSection({
       id={id}
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="border-border scroll-mt-24 border-b"
+      className="scroll-mt-24 border-y border-control"
     >
       <Heading id={headingId}>
         <button
@@ -109,19 +109,19 @@ export default function ExpandableSection({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={toggle}
-          className="group hover:bg-surface-alt/70 flex w-full items-center gap-4 px-1 py-4 text-start transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="group hover:bg-surface flex w-full items-center gap-3 px-1 py-3 text-start transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           {icon}
           <span className="min-w-0 flex-1">
-            <span className="font-display text-foreground block text-xl">{title}</span>
+            <span className="section-title block underline decoration-1 underline-offset-4 group-hover:decoration-2">{title}</span>
             {description && (
-              <span className="text-muted mt-0.5 block text-sm leading-relaxed">
+              <span className="text-muted mt-0.5 block text-base">
                 {description}
               </span>
             )}
           </span>
           <ChevronDown
-            className={`text-accent h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:duration-300 ${
+            className={`text-tono h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:duration-300 ${
               open ? "rotate-180" : ""
             }`}
             aria-hidden

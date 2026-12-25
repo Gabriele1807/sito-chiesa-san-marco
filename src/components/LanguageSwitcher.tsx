@@ -38,8 +38,8 @@ export default function LanguageSwitcher({ currentLocale }: Props) {
   // nativo, trasparente, copre tutta la pillola e apre il selettore di sistema.
   return (
     <label
-      className={`relative flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-command border border-control px-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-surface-alt focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-gold sm:px-3 ${
-        isPending ? "opacity-60" : ""
+      className={`relative flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-command border border-control px-2.5 text-base text-foreground transition-colors hover:border-foreground hover:bg-surface-alt focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-gold sm:px-3 ${
+        isPending ? "cursor-wait border-dashed" : ""
       }`}
     >
       <Globe className="h-4 w-4 shrink-0 text-muted" aria-hidden />

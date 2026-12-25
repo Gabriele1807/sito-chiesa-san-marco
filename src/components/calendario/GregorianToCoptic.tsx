@@ -91,7 +91,7 @@ export default function GregorianToCoptic({ locale, onShow }: Props) {
                 vigilia: formatGregorian(jdnToGregorian(result.jdn - 1), locale),
               })}
             </p>
-            <button type="button" className="btn-link" onClick={() => onShow(result.gregorian)}>
+            <button type="button" className="btn-link min-h-11" onClick={() => onShow(result.gregorian)}>
               {t("inversa.mostra")}
             </button>
           </div>

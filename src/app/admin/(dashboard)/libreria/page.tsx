@@ -108,7 +108,7 @@ export default function AdminLibreriaPage() {
     }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-foreground/60" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>;
 
   return (
     <div className="space-y-6">
@@ -128,37 +128,37 @@ export default function AdminLibreriaPage() {
           <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica libro" : "Nuovo libro"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">Titolo</label>
-              <input type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo del libro" className="adm-input" />
+              <label htmlFor="adm-libreria-titolo" className="adm-label">Titolo</label>
+              <input id="adm-libreria-titolo" type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo del libro" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Autore</label>
-              <input type="text" value={form.autore} onChange={(e) => setForm({ ...form, autore: e.target.value })} required placeholder="Autore" className="adm-input" />
+              <label htmlFor="adm-libreria-autore" className="adm-label">Autore</label>
+              <input id="adm-libreria-autore" type="text" value={form.autore} onChange={(e) => setForm({ ...form, autore: e.target.value })} required placeholder="Autore" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Tipo</label>
-              <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
+              <label htmlFor="adm-libreria-tipo" className="adm-label">Tipo</label>
+              <select id="adm-libreria-tipo" value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
                 {tipi.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
             <div>
-              <label className="adm-label">Slug</label>
-              <input type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato dal titolo" className="adm-input" />
+              <label htmlFor="adm-libreria-slug" className="adm-label">Slug</label>
+              <input id="adm-libreria-slug" type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato dal titolo" className="adm-input" />
             </div>
           </div>
           <div>
-            <label className="adm-label">Descrizione</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione breve" className="adm-input" />
+            <label htmlFor="adm-libreria-descrizione" className="adm-label">Descrizione</label>
+            <textarea id="adm-libreria-descrizione" value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione breve" className="adm-input" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">URL PDF</label>
-              <input type="text" value={form.urlPDF} onChange={(e) => setForm({ ...form, urlPDF: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <label htmlFor="adm-libreria-url-pdf" className="adm-label">URL PDF</label>
+              <input id="adm-libreria-url-pdf" type="text" value={form.urlPDF} onChange={(e) => setForm({ ...form, urlPDF: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
               <p className="adm-hint">Link Google Drive del PDF</p>
             </div>
             <div>
-              <label className="adm-label">Immagine copertina</label>
-              <input type="text" value={form.copertina} onChange={(e) => setForm({ ...form, copertina: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <label htmlFor="adm-libreria-immagine-copertina" className="adm-label">Immagine copertina</label>
+              <input id="adm-libreria-immagine-copertina" type="text" value={form.copertina} onChange={(e) => setForm({ ...form, copertina: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
               <p className="adm-hint">Link Google Drive dell&apos;immagine</p>
             </div>
           </div>
@@ -178,18 +178,18 @@ export default function AdminLibreriaPage() {
         <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="bg-background border-b border-border">
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Titolo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Tipo</th>
-              <th className="text-left px-4 py-3 font-medium text-foreground/70">Autore</th>
-              <th className="text-right px-4 py-3 font-medium text-foreground/70">Azioni</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Titolo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Tipo</th>
+              <th className="text-left px-4 py-3 font-medium text-muted">Autore</th>
+              <th className="text-right px-4 py-3 font-medium text-muted">Azioni</th>
             </tr>
           </thead>
           <tbody>
             {libri.map((libro) => (
               <tr key={libro.id} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-alt">
                 <td className="px-4 py-3 font-medium text-foreground">{libro.titolo}</td>
-                <td className="px-4 py-3 text-foreground/70">{libro.tipo}</td>
-                <td className="px-4 py-3 text-foreground/70">{libro.autore}</td>
+                <td className="px-4 py-3 text-muted">{libro.tipo}</td>
+                <td className="px-4 py-3 text-muted">{libro.autore}</td>
                 <td className="px-4 py-3 text-right">
                   <button aria-label="Modifica" onClick={() => openEdit(libro)} className="adm-btn-icon"><Pencil className="w-4 h-4" /></button>
                   <button aria-label="Elimina" onClick={() => setDeleteTarget(libro)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>

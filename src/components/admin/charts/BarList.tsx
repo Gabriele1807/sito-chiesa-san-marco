@@ -21,7 +21,7 @@ export default function BarList({
           className="grid grid-cols-[10.5rem_1fr] items-center gap-3 text-sm"
           title={`${d.label}: ${d.value} ${unit}`}
         >
-          <span className="text-foreground/70 truncate">{d.label}</span>
+          <span className="text-muted truncate">{d.label}</span>
           <span className="flex items-center gap-2">
             {d.value > 0 && (
               <span

@@ -115,15 +115,14 @@ export default function LocationPanel({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="page-panel px-5 py-4 sm:px-6"
     >
       <h2
         id={`${id}-title`}
-        className="rubric text-xs"
+        className="section-title border-b-2 border-tono pb-1.5"
       >
         {t("localita")}
       </h2>
-      <p className="text-foreground mt-1 flex items-center gap-2 text-base font-medium">
+      <p className="text-foreground mt-3 flex items-center gap-2 text-base">
         <MapPin className="text-accent h-4 w-4 shrink-0" aria-hidden />
         <span>{sunsetText ?? cifre(location.name, locale)}</span>
       </p>
@@ -133,14 +132,14 @@ export default function LocationPanel({
         </p>
       )}
 
-      <details className="group mt-3">
-        <summary className="btn-link cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+      <details className="group mt-1">
+        <summary className="btn-link min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
           {t("cambiaLocalita")}
         </summary>
 
         <div className="mt-4 space-y-5">
           <div className="flex flex-wrap items-end gap-3">
-            <div className="min-w-48 flex-1">
+            <div className="min-w-0 flex-1 basis-48">
               <label
                 htmlFor={`${id}-preset`}
                 className="text-muted mb-1.5 block text-sm font-medium"
@@ -237,10 +236,10 @@ export default function LocationPanel({
           </form>
 
           <div className="space-y-2">
-            <label className="text-foreground flex items-center gap-2 text-sm">
+            <label className="text-foreground flex min-h-11 items-center gap-2 text-base">
               <input
                 type="checkbox"
-                className="accent-accent h-4 w-4"
+                className="accent-accent h-5 w-5 shrink-0"
                 checked={Boolean(manualSunset)}
                 onChange={(e) =>
                   updateCalendarPrefs({
@@ -276,7 +275,7 @@ export default function LocationPanel({
           {(stored || manualSunset) && (
             <button
               type="button"
-              className="btn-link"
+              className="btn-link min-h-11"
               onClick={() => updateCalendarPrefs({ location: undefined, manualSunset: null })}
             >
               {t("ripristina", { nome: defaultLocation.name })}

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { validatePasswordRules } from "@/lib/auth/password-rules";
 import SectionHeading from "@/components/ornament/SectionHeading";
+import Campo, { ErroreModulo, Regole } from "@/components/moduli/Campo";
 
 function ResetPasswordForm() {
   const t = useTranslations("auth");
@@ -26,6 +27,7 @@ function ResetPasswordForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [errori, setErrori] = useState<{ password?: string; confirm?: string }>({});
 
   const rules = validatePasswordRules(password);
 
@@ -33,12 +35,13 @@ function ResetPasswordForm() {
     e.preventDefault();
     setError(null);
 
-    if (password !== confirm) {
-      setError(t("resetPasswordMismatch"));
+    if (loading) return;
+    if (!Object.values(rules).every(Boolean)) {
+      setErrori({ password: t("resetPasswordRulesNotMet") });
       return;
     }
-    if (!Object.values(rules).every(Boolean)) {
-      setError(t("resetPasswordRulesNotMet"));
+    if (password !== confirm) {
+      setErrori({ confirm: t("resetPasswordMismatch") });
       return;
     }
 
@@ -66,9 +69,9 @@ function ResetPasswordForm() {
 
   if (!token) {
     return (
-      <div className="border-border bg-surface text-foreground rounded-command border p-4 text-sm">
-        {t("resetPasswordInvalidLink")}{" "}
-        <Link href="/forgot-password" className="text-accent hover:underline">
+      <div className="space-y-4">
+        <ErroreModulo>{t("resetPasswordInvalidLink")}</ErroreModulo>
+        <Link href="/forgot-password" className="btn-primary max-sm:w-full">
           {t("resetPasswordRequestNewLink")}
         </Link>
       </div>
@@ -77,69 +80,54 @@ function ResetPasswordForm() {
 
   if (success) {
     return (
-      <div
-        role="status"
-        className="border-border bg-surface text-foreground space-y-4 rounded-command border p-4 text-sm"
-      >
-        <p>{t("resetPasswordSuccess")}</p>
-        <Link href="/?login=1" className="btn-primary w-full justify-center">
+      <div role="status" className="space-y-4">
+        <p className="velo rounded-page px-4 py-3 text-base text-foreground">{t("resetPasswordSuccess")}</p>
+        <Link href="/?login=1" className="btn-primary max-sm:w-full">
           {t("loginTitle")}
         </Link>
       </div>
     );
   }
 
-  const ruleItems: { ok: boolean; label: string }[] = [
-    { ok: rules.length, label: t("registerPasswordRuleLength") },
-    { ok: rules.lowercase, label: t("registerPasswordRuleLowercase") },
-    { ok: rules.uppercase, label: t("registerPasswordRuleUppercase") },
-    { ok: rules.number, label: t("registerPasswordRuleNumber") },
-    { ok: rules.special, label: t("registerPasswordRuleSpecial") },
+  const ruleItems = [
+    { ok: rules.length, testo: t("registerPasswordRuleLength") },
+    { ok: rules.lowercase, testo: t("registerPasswordRuleLowercase") },
+    { ok: rules.uppercase, testo: t("registerPasswordRuleUppercase") },
+    { ok: rules.number, testo: t("registerPasswordRuleNumber") },
+    { ok: rules.special, testo: t("registerPasswordRuleSpecial") },
   ];
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="password" className="text-muted mb-1.5 block text-sm font-medium">
-          {t("resetPasswordNewLabel")}
-        </label>
-        <input
-          id="password"
-          type="password"
-          required
-          autoComplete="new-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="input-field"
-        />
-      </div>
-      <div>
-        <label htmlFor="confirm" className="text-muted mb-1.5 block text-sm font-medium">
-          {t("resetPasswordConfirmLabel")}
-        </label>
-        <input
-          id="confirm"
-          type="password"
-          required
-          autoComplete="new-password"
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-          className="input-field"
-        />
-      </div>
-      <ul className="text-muted space-y-1 text-xs">
-        {ruleItems.map((rule) => (
-          <li key={rule.label} className={rule.ok ? "text-success" : ""}>
-            {rule.label}
-          </li>
-        ))}
-      </ul>
-      {error && (
-        <p role="alert" className="badge-danger">
-          {error}
-        </p>
-      )}
-      <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
+    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+      <Campo
+        etichetta={t("resetPasswordNewLabel")}
+        type="password"
+        required
+        autoComplete="new-password"
+        dir="ltr"
+        value={password}
+        errore={errori.password}
+        aiuto={<Regole voci={ruleItems} />}
+        onChange={(e) => {
+          setPassword(e.target.value);
+          setErrori({});
+        }}
+      />
+      <Campo
+        etichetta={t("resetPasswordConfirmLabel")}
+        type="password"
+        required
+        autoComplete="new-password"
+        dir="ltr"
+        value={confirm}
+        errore={errori.confirm}
+        onChange={(e) => {
+          setConfirm(e.target.value);
+          setErrori({});
+        }}
+      />
+      {error && <ErroreModulo>{error}</ErroreModulo>}
+      <button type="submit" disabled={loading} className="btn-primary max-sm:w-full">
         {loading ? t("resetPasswordSubmitting") : t("resetPasswordSubmit")}
       </button>
     </form>
@@ -148,17 +136,19 @@ function ResetPasswordForm() {
 
 function ResetPasswordFallback() {
   const t = useTranslations("auth");
-  return <p className="text-muted text-sm">{t("resetPasswordLoading")}</p>;
+  return <p className="text-base text-muted">{t("resetPasswordLoading")}</p>;
 }
 
 export default function ResetPasswordPage() {
   const t = useTranslations("auth");
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-16">
-      <SectionHeading as="h1" testata={false} title={t("resetPasswordTitle")} rubric={t("passwordResetEyebrow")} className="mb-6" />
-      <Suspense fallback={<ResetPasswordFallback />}>
-        <ResetPasswordForm />
-      </Suspense>
-    </div>
+    <>
+      <SectionHeading as="h1" testata={false} title={t("resetPasswordTitle")} />
+      <div className="mt-6 max-w-lg">
+        <Suspense fallback={<ResetPasswordFallback />}>
+          <ResetPasswordForm />
+        </Suspense>
+      </div>
+    </>
   );
 }

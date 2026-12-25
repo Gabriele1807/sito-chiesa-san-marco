@@ -19,14 +19,13 @@ export default async function EventiPage() {
     countIscrizioniPerEvento(),
   ]);
 
-  const content = (
-    <div className="space-y-8">
-      <div>
-        <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
-      </div>
+  const adesso = new Date();
 
-      <EventiList eventi={eventi} iscrittiCount={iscrittiCount} />
-    </div>
+  const content = (
+    <>
+      <SectionHeading as="h1" emblema="eventi" title={t("titolo")} description={t("sottotitolo")} />
+      <EventiList eventi={eventi} iscrittiCount={iscrittiCount} adesso={adesso.getTime()} />
+    </>
   );
 
   return (

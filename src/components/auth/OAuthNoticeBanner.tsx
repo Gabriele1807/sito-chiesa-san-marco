@@ -35,17 +35,17 @@ export default function OAuthNoticeBanner() {
   return (
     <div
       role="status"
-      className="border-border bg-primary/[0.05] mb-5 flex items-start gap-3 rounded-command border px-4 py-3 text-sm"
+      className="velo mt-3 flex items-start gap-3 rounded-page px-4 py-3 text-base"
     >
-      <Info className="text-primary mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+      <Info className="text-tono mt-0.5 h-5 w-5 shrink-0" aria-hidden />
       <p className="text-foreground min-w-0 flex-1">{t(notice)}</p>
       <button
         type="button"
         onClick={() => setNotice(null)}
         aria-label={t("oauthNoticeClose")}
-        className="text-muted hover:bg-foreground/5 hover:text-foreground -me-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors"
+        className="-me-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-command text-foreground hover:bg-surface-alt"
       >
-        <X className="h-4 w-4" aria-hidden />
+        <X className="h-5 w-5" aria-hidden />
       </button>
     </div>
   );

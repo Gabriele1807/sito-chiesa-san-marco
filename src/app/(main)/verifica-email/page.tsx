@@ -18,9 +18,5 @@ export default async function VerificaEmailPage({
   searchParams: Promise<{ token?: string }>;
 }) {
   const { token } = await searchParams;
-  return (
-    <div className="mx-auto max-w-md py-6">
-      <VerifyEmailPanel token={typeof token === "string" ? token : ""} />
-    </div>
-  );
+  return <VerifyEmailPanel token={typeof token === "string" ? token : ""} />;
 }

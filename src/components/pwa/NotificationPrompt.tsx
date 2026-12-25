@@ -97,17 +97,17 @@ export default function NotificationPrompt() {
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           {done ? (
-            <p role="status" className="text-foreground text-sm">
+            <p role="status" className="text-foreground text-base">
               {t("notifyDone")}
             </p>
           ) : (
             <>
-              <p id="pwa-notify-title" className="font-display text-foreground text-lg leading-snug">
+              <p id="pwa-notify-title" className="font-display text-foreground text-voce">
                 {t("notifyTitle")}
               </p>
-              <p className="text-muted text-sm leading-relaxed">{t("notifyBody")}</p>
+              <p className="text-foreground text-base">{t("notifyBody")}</p>
               {error && (
-                <p role="alert" className="text-danger text-sm">
+                <p role="alert" className="text-danger text-base">
                   {t(error)}
                 </p>
               )}
@@ -116,7 +116,7 @@ export default function NotificationPrompt() {
                   type="button"
                   onClick={enable}
                   disabled={busy}
-                  className="btn-primary min-h-10 px-4 inline-flex items-center gap-2  disabled:opacity-50"
+                  className="btn-primary"
                 >
                   {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
                   {t("notifyEnable")}
@@ -124,7 +124,7 @@ export default function NotificationPrompt() {
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="text-muted hover:text-foreground min-h-10 px-3 py-2 text-sm underline underline-offset-4 hover:decoration-2"
+                  className="btn-link min-h-11 px-3"
                 >
                   {t("notifyLater")}
                 </button>
@@ -136,10 +136,10 @@ export default function NotificationPrompt() {
           <button
             type="button"
             onClick={dismiss}
-            className="text-muted hover:bg-foreground/5 hover:text-foreground -me-1 -mt-1 rounded-full p-1.5"
+            className="-me-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-command text-foreground hover:bg-surface-alt"
             aria-label={t("installClose")}
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" aria-hidden />
           </button>
         )}
       </div>

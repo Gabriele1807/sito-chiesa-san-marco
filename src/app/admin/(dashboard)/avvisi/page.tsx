@@ -89,9 +89,9 @@ function formatDate(iso: string): string {
 
 function statusOf(avviso: Avviso, now: number): { label: string; className: string } {
   if (!avviso.pubblicato)
-    return { label: "Bozza", className: "bg-foreground/5 text-foreground/60" };
+    return { label: "Bozza", className: "bg-foreground/5 text-muted" };
   if (avviso.scadenza && new Date(avviso.scadenza).getTime() <= now) {
-    return { label: "Scaduto", className: "bg-foreground/5 text-foreground/60" };
+    return { label: "Scaduto", className: "bg-foreground/5 text-muted" };
   }
   if (avviso.inizio && new Date(avviso.inizio).getTime() > now) {
     return { label: `Dal ${formatDate(avviso.inizio)}`, className: "bg-warning/10 text-warning" };
@@ -231,7 +231,7 @@ export default function AdminAvvisiPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="text-foreground/60 h-6 w-6 animate-spin" />
+        <Loader2 className="text-muted h-6 w-6 animate-spin" />
       </div>
     );
   }
@@ -257,9 +257,9 @@ export default function AdminAvvisiPage() {
       </div>
 
       <div className="border-border bg-surface flex flex-wrap items-start gap-3 rounded-xl border px-4 py-3 text-sm">
-        <BellRing className={`h-4 w-4 ${push.configured ? "text-gold" : "text-foreground/60"}`} />
+        <BellRing className={`h-4 w-4 ${push.configured ? "text-gold" : "text-muted"}`} />
         {push.configured ? (
-          <span className="text-foreground/70">
+          <span className="text-muted">
             Notifiche push attive:{" "}
             <strong className="text-foreground">{push.subscribers.total}</strong> dispositivi
             iscritti ({push.subscribers.it} in italiano, {push.subscribers.ar} in arabo). Usa il
@@ -267,7 +267,7 @@ export default function AdminAvvisiPage() {
             visibile per inviarlo.
           </span>
         ) : (
-          <div className="text-foreground/70 min-w-0 flex-1 space-y-1">
+          <div className="text-muted min-w-0 flex-1 space-y-1">
             <p className="text-foreground font-medium">Notifiche push non attive</p>
             {push.problems && push.problems.length > 0 ? (
               <ul className="list-disc space-y-1 ps-5">
@@ -281,7 +281,7 @@ export default function AdminAvvisiPage() {
                 VAPID_SUBJECT (vedi PROJECT_CONTEXT.md).
               </p>
             )}
-            <p className="text-foreground/60 text-xs">
+            <p className="text-muted text-xs">
               Dopo aver corretto le variabili su Vercel serve un nuovo deploy (Redeploy).
             </p>
           </div>
@@ -299,8 +299,8 @@ export default function AdminAvvisiPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_220px]">
             <div>
-              <label className={labelClass}>Titolo *</label>
-              <input
+              <label htmlFor="adm-avvisi-titolo" className={labelClass}>Titolo *</label>
+              <input id="adm-avvisi-titolo"
                 type="text"
                 value={form.titolo}
                 onChange={(e) => setForm({ ...form, titolo: e.target.value })}
@@ -311,8 +311,8 @@ export default function AdminAvvisiPage() {
               />
             </div>
             <div>
-              <label className={labelClass}>Livello</label>
-              <select
+              <label htmlFor="adm-avvisi-livello" className={labelClass}>Livello</label>
+              <select id="adm-avvisi-livello"
                 value={form.livello}
                 onChange={(e) => setForm({ ...form, livello: e.target.value as Livello })}
                 className={inputClass}
@@ -325,11 +325,11 @@ export default function AdminAvvisiPage() {
               </select>
             </div>
           </div>
-          {livelloHint && <p className="text-foreground/60 -mt-2 text-xs">{livelloHint}</p>}
+          {livelloHint && <p className="text-muted -mt-2 text-xs">{livelloHint}</p>}
 
           <div>
-            <label className={labelClass}>Messaggio *</label>
-            <textarea
+            <label htmlFor="adm-avvisi-messaggio" className={labelClass}>Messaggio *</label>
+            <textarea id="adm-avvisi-messaggio"
               value={form.messaggio}
               onChange={(e) => setForm({ ...form, messaggio: e.target.value })}
               required
@@ -366,7 +366,7 @@ export default function AdminAvvisiPage() {
                   placeholder="الرسالة"
                   className={inputClass}
                 />
-                <p className="text-foreground/60 text-xs" dir="ltr">
+                <p className="text-muted text-xs" dir="ltr">
                   Senza traduzione, chi usa il sito in arabo vede il testo italiano.
                 </p>
               </div>
@@ -375,8 +375,8 @@ export default function AdminAvvisiPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className={labelClass}>Link (opzionale)</label>
-              <input
+              <label htmlFor="adm-avvisi-link" className={labelClass}>Link (opzionale)</label>
+              <input id="adm-avvisi-link"
                 type="text"
                 value={form.link}
                 onChange={(e) => setForm({ ...form, link: e.target.value })}
@@ -385,8 +385,8 @@ export default function AdminAvvisiPage() {
               />
             </div>
             <div>
-              <label className={labelClass}>Visibile dal (opzionale)</label>
-              <input
+              <label htmlFor="adm-avvisi-visibile-dal" className={labelClass}>Visibile dal (opzionale)</label>
+              <input id="adm-avvisi-visibile-dal"
                 type="datetime-local"
                 value={form.inizio}
                 onChange={(e) => setForm({ ...form, inizio: e.target.value })}
@@ -394,8 +394,8 @@ export default function AdminAvvisiPage() {
               />
             </div>
             <div>
-              <label className={labelClass}>Scade il (opzionale)</label>
-              <input
+              <label htmlFor="adm-avvisi-scade-il" className={labelClass}>Scade il (opzionale)</label>
+              <input id="adm-avvisi-scade-il"
                 type="datetime-local"
                 value={form.scadenza}
                 onChange={(e) => setForm({ ...form, scadenza: e.target.value })}
@@ -420,7 +420,7 @@ export default function AdminAvvisiPage() {
             <button
               type="submit"
               disabled={saving}
-              className="bg-gold hover:bg-gold-light rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50"
+              className="bg-gold hover:bg-gold-light rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors disabled:border-border disabled:bg-surface-2 disabled:text-muted"
             >
               {saving ? "Salvataggio..." : editId ? "Salva modifiche" : "Pubblica avviso"}
             </button>
@@ -436,8 +436,8 @@ export default function AdminAvvisiPage() {
       )}
 
       {avvisi.length === 0 ? (
-        <div className="border-border bg-surface text-foreground/60 rounded-xl border py-16 text-center text-sm">
-          <Megaphone className="text-foreground/60 mx-auto mb-3 h-8 w-8" />
+        <div className="border-border bg-surface text-muted rounded-xl border py-16 text-center text-sm">
+          <Megaphone className="text-muted mx-auto mb-3 h-8 w-8" />
           Nessun avviso. Creane uno per comunicare variazioni o appuntamenti.
         </div>
       ) : (
@@ -460,24 +460,24 @@ export default function AdminAvvisiPage() {
                             ? "bg-danger/10 text-danger"
                             : avviso.livello === "importante"
                               ? "bg-warning/10 text-warning"
-                              : "bg-foreground/5 text-foreground/60"
+                              : "bg-foreground/5 text-muted"
                         }`}
                       >
                         {LIVELLI.find((l) => l.value === avviso.livello)?.label}
                       </span>
                       {(avviso.titoloAr || avviso.messaggioAr) && (
-                        <span className="text-foreground/60 text-xs">
+                        <span className="text-muted text-xs">
                           IT + AR
                         </span>
                       )}
                       {avviso.scadenza && (
-                        <span className="text-foreground/60 text-xs">
+                        <span className="text-muted text-xs">
                           scade {formatDate(avviso.scadenza)}
                         </span>
                       )}
                     </div>
                     <p className="text-foreground font-medium">{avviso.titolo}</p>
-                    <p className="text-foreground/70 line-clamp-2 text-sm whitespace-pre-line">
+                    <p className="text-muted line-clamp-2 text-sm whitespace-pre-line">
                       {avviso.messaggio}
                     </p>
                   </div>
@@ -494,7 +494,7 @@ export default function AdminAvvisiPage() {
                     />
                     <button
                       onClick={() => togglePublished(avviso)}
-                      className="text-foreground/60 hover:bg-background hover:text-foreground rounded-lg p-2"
+                      className="text-muted hover:bg-background hover:text-foreground rounded-lg p-2"
                       title={avviso.pubblicato ? "Nascondi (bozza)" : "Pubblica"}
                     >
                       {avviso.pubblicato ? (

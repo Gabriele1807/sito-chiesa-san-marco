@@ -1,3 +1,4 @@
+import Testo from "@/components/Testo";
 import Link from "next/link";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -18,7 +19,8 @@ function telHref(phone: string): string {
  * PEC, contatti, collegamenti) arrivano dai messaggi e da getLegalEntity(),
  * quindi si modificano da Admin → Personalizzazione. I campi vuoti non
  * compaiono. Nessun blocco promozionale né pulsante: chi cerca gli orari li
- * trova nel menu e nella home.
+ * trova nel menu e nella home. È un blocco pieno in indaco, il colore dei
+ * collegamenti: chiude ogni pagina.
  */
 export default async function Footer() {
   const [tCommon, tFooter, tNav, tContact, tLegal, entity, hiddenKeys] = await Promise.all([
@@ -33,7 +35,7 @@ export default async function Footer() {
   // Dati nascosti da Admin → Personalizzazione: non compaiono (il testo resta salvato).
   const show = (key: string) => !hiddenKeys.has(key);
 
-  const heading = "rubric";
+  const heading = "text-voce";
   const mapLink =
     "inline-flex min-h-11 items-center gap-1.5 text-base text-link underline underline-offset-4 hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold lg:min-h-6";
   const dt = "text-xs text-muted";
@@ -54,9 +56,9 @@ export default async function Footer() {
   const srExternal = <span className="sr-only"> {tFooter("externalLink")}</span>;
 
   return (
-    <footer className="binding footer-clearance mt-10 border-t border-control/55">
-      <div className="mx-auto max-w-6xl px-6 pt-12 pb-6 sm:px-8 lg:px-10 lg:pt-14 lg:pb-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.8fr_0.7fr] lg:gap-12">
+    <footer data-tono="indaco" className="blocco-pieno footer-clearance">
+      <div className="px-[max(var(--margine),calc((100%-100rem)/2))] pt-8 pb-4 lg:pt-10 lg:pb-6">
+        <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-[1.2fr_1.2fr_1.4fr_0.6fr] xl:gap-10">
           {/* Ente */}
           <section aria-labelledby="footer-ente" className="space-y-4">
             <div className="flex items-center gap-4">
@@ -69,7 +71,7 @@ export default async function Footer() {
                 className="h-[71px] w-[72px] shrink-0"
               />
               <div className="min-w-0">
-                <h2 id="footer-ente" className="font-display text-xl leading-snug text-foreground">
+                <h2 id="footer-ente" className="font-display text-voce text-foreground">
                   {tCommon("nomeChiesa")}
                 </h2>
               </div>
@@ -87,13 +89,15 @@ export default async function Footer() {
           </section>
 
           {/* Sede e contatti */}
-          <section aria-labelledby="footer-contatti" className="space-y-4">
+          <section aria-labelledby="footer-contatti" className="space-y-1.5">
             <h2 id="footer-contatti" className={heading}>
               {tFooter("contactTitle")}
             </h2>
             <address className="space-y-0.5 text-base not-italic text-foreground">
               <p className={dt}>{tFooter("sedeTitle")}</p>
-              <p>{tContact("indirizzoVia")}</p>
+              <p>
+                <Testo>{tContact("indirizzoVia")}</Testo>
+              </p>
               <p>{tContact("indirizzo2")}</p>
               <p>{tContact("indirizzo3")}</p>
             </address>
@@ -107,7 +111,7 @@ export default async function Footer() {
                   <dt className={dt}>{tFooter("emailLabel")}</dt>
                   <dd className={dd}>
                     <a href={`mailto:${email}`} className="footer-link break-all">
-                      {email}
+                      <Testo>{email}</Testo>
                     </a>
                   </dd>
                 </div>
@@ -125,7 +129,14 @@ export default async function Footer() {
               {show("contatti.telefonoOrari") && (
                 <div>
                   <dt className={dt}>{tFooter("hoursLabel")}</dt>
-                  <dd className={dd}>{hours}</dd>
+                  {/* «Lun–Ven … | Dom …»: una riga per ogni parte, così un orario non si spezza. */}
+                  <dd className={dd}>
+                    {hours.split("|").map((parte) => (
+                      <span key={parte} className="block">
+                        {parte.trim()}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               )}
               {entity.pec && show("ente.pec") && (
@@ -142,11 +153,11 @@ export default async function Footer() {
           </section>
 
           {/* Navigazione essenziale */}
-          <nav aria-labelledby="footer-naviga" className="space-y-3">
+          <nav aria-labelledby="footer-naviga" className="space-y-1">
             <h2 id="footer-naviga" className={heading}>
               {tFooter("quickLinksTitle")}
             </h2>
-            <div className="grid gap-1.5 text-base">
+            <div className="grid grid-cols-2 gap-x-4 text-base max-[18rem]:grid-cols-1">
               <HashLink href="/#orari" className="footer-link">
                 {tNav("orari")}
               </HashLink>
@@ -173,7 +184,7 @@ export default async function Footer() {
 
           {/* Social */}
           {(showFacebook || showYoutube) && (
-          <section aria-labelledby="footer-social" className="space-y-3">
+          <section aria-labelledby="footer-social" className="space-y-1">
             <h2 id="footer-social" className={heading}>
               {tFooter("socialTitle")}
             </h2>
@@ -196,7 +207,7 @@ export default async function Footer() {
         </div>
 
         {/* Barra finale: sempre presente */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-control/55 pt-6 text-sm text-muted lg:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-4 text-sm text-muted lg:flex-row">
           <p className="text-center lg:text-start">
             © {year} {tCommon("nomeChiesa")}. {tFooter("rights")}
           </p>

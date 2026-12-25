@@ -225,6 +225,16 @@ export function validateContent(
     if (result.value !== undefined) data[name] = result.value;
   }
 
+  // Un evento non può finire prima di cominciare: le date arrivano entrambe
+  // nello stesso formato locale ("2027-01-14T15:00"), quindi si confrontano così.
+  if (entity === "eventi" && typeof data.data === "string" && typeof data.dataFine === "string") {
+    const inizio = Date.parse(data.data);
+    const fine = Date.parse(data.dataFine);
+    if (Number.isFinite(inizio) && Number.isFinite(fine) && fine < inizio) {
+      return { ok: false, error: "La data di fine è precedente alla data di inizio" };
+    }
+  }
+
   return { ok: true, data };
 }
 

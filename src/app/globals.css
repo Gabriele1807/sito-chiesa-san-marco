@@ -58,6 +58,25 @@
   --color-success: #35533F;
   --color-warning: #684610;
 
+  /* I tre colori delle sezioni (C del brief) e i loro veli: tinte piene, già
+     calcolate al 10% sul foglio e all'8% sul tavolo, così non si sommano tra
+     loro e lo script del contrasto le legge. */
+  --color-indaco: #33506E;            /* orari, celebrazioni, collegamenti */
+  --color-verderame: #35533F;         /* eventi, iscrizioni, conferme */
+  --color-minio: #8A3423;             /* calendario, feste, rubriche */
+  --color-velo-indaco: #DDD7C6;
+  --color-velo-verderame: #DDD7C2;
+  --color-velo-minio: #E6D4BF;
+  --color-velo-indaco-tavolo: #CEC4AC;
+  --color-velo-verderame-tavolo: #CFC4A8;
+  --color-velo-minio-tavolo: #D5C2A6;
+  /* Riquadri di stato: 10% sul foglio, pieni anche quando stanno sul tavolo */
+  --color-velo-danger: #E6D1C0;
+  --color-velo-success: #DDD7C2;
+  --color-velo-warning: #E2D6BD;
+  --color-filetto-indaco: #9FA8AD;    /* filetti dentro il blocco pieno */
+  --color-filetto-verderame: #A0A998;
+
   /* Raggi: foglio 2px, comandi 4px. Nessuna ombra. */
   --radius-page: 2px;
   --radius-command: 4px;
@@ -69,6 +88,17 @@
   --text-sm--line-height: 1.45;
   --text-base: 1.0625rem;
   --text-base--line-height: 1.5;
+
+  /* Scala da consultazione: voce (nome in una riga), sezione, titolo di
+     pagina, dato (ora e data). Sezione, titolo e dato crescono da 640px. */
+  --text-voce: 1.25rem;
+  --text-voce--line-height: 1.35;
+  --text-sezione: 1.375rem;
+  --text-sezione--line-height: 1.3;
+  --text-titolo: 1.75rem;
+  --text-titolo--line-height: 1.2;
+  --text-dato: 2.25rem;
+  --text-dato--line-height: 1.1;
 
   /* Sidebar dell'area admin: grafite neutra. Nomi nuovi (adm-*), quindi non
      toccano nulla del sito pubblico. Vedi il blocco «Area admin» più sotto. */
@@ -82,6 +112,9 @@
 /* I font arrivano da next/font come variabili su <body>: inline, così le
    utility non dipendono da variabili non ancora definite su :root. */
 @theme inline {
+  /* Colore della sezione in cui ci si trova: lo decide `data-tono`. */
+  --color-tono: var(--tono);
+  --color-tono-velo: var(--tono-velo);
   --font-sans: var(--font-body), var(--font-coptic), serif;
   --font-serif: var(--font-display), var(--font-coptic), serif;
 }
@@ -99,20 +132,78 @@
 :root {
   --dock-width: 240px;
   --dock-width-compact: 72px;
-  --dock-bottom-height: 64px;
-  --topbar-height: 56px;
+  /* 64px e 56px con il carattere normale; crescono, fino a un limite, per chi
+     tiene il testo del browser ingrandito. */
+  --dock-bottom-height: clamp(64px, 4rem, 92px);
+  --topbar-height: clamp(56px, 3.5rem, 92px);
   --topbar-offset: var(--topbar-height);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Il naskh ha l'occhio più piccolo del latino: corpi e interlinea più ampi. */
+@media (min-width: 640px) {
+  :root {
+    --text-sezione: 1.5rem;
+    --text-titolo: 2.25rem;
+    --text-dato: 2.5rem;
+  }
+}
+
+/* Scheherazade New ha l'occhio più piccolo di Gentium: per la stessa altezza
+   apparente i corpi arabi sono circa 1,3 volte quelli italiani, con
+   interlinea più ampia per i segni sopra e sotto le lettere. */
 html[data-locale="ar"] {
-  --text-xs: 1rem;
-  --text-xs--line-height: 1.65;
-  --text-sm: 1rem;
-  --text-sm--line-height: 1.65;
-  --text-base: 1.125rem;
-  --text-base--line-height: 1.7;
+  --text-xs: 1.1875rem;
+  --text-xs--line-height: 1.55;
+  --text-sm: 1.1875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.375rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.4375rem;
+  --text-lg--line-height: 1.5;
+  --text-voce: 1.5625rem;
+  --text-voce--line-height: 1.45;
+  --text-sezione: 1.75rem;
+  --text-sezione--line-height: 1.4;
+  --text-titolo: 2.125rem;
+  --text-titolo--line-height: 1.35;
+  --text-dato: 2.5rem;
+  --text-dato--line-height: 1.2;
+}
+@media (min-width: 640px) {
+  html[data-locale="ar"] {
+    --text-sezione: 1.875rem;
+    --text-titolo: 2.75rem;
+    --text-dato: 2.75rem;
+  }
+}
+
+/* Il colore della sezione. Senza `data-tono` vale il minio. */
+:root,
+[data-tono="minio"] {
+  --tono: #8A3423;
+  --tono-velo: #E6D4BF;
+}
+[data-tono="indaco"] {
+  --tono: #33506E;
+  --tono-velo: #DDD7C6;
+}
+[data-tono="verderame"] {
+  --tono: #35533F;
+  --tono-velo: #DDD7C2;
+}
+
+/* Margine laterale unico del sito: nessun altro contenitore ne aggiunge. */
+:root {
+  --margine: 1rem;
+}
+@media (min-width: 640px) {
+  :root { --margine: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  :root { --margine: 2rem; }
+}
+@media (min-width: 90.0625rem) {
+  :root { --margine: 2.5rem; }
 }
 
 /* La navbar si nasconde scorrendo: il dock (da lg) recupera lo spazio che
@@ -135,9 +226,14 @@ body > script[data-nextjs-dev-overlay] {
   scroll-margin-top: calc(var(--topbar-height) + 16px);
 }
 
-/* Una famiglia per scrittura: Gentium Book Plus per il latino, Noto Naskh
-   Arabic per l'arabo. I nomi storici (display, rubric) sono alias. */
+/* Una famiglia per scrittura: Gentium Book Plus per il latino, Scheherazade
+   New per l'arabo, con Noto Naskh Arabic di riserva per i segni mancanti. I
+   nomi storici (display, rubric) sono alias. */
 body {
+  /* I nomi per esteso vengono prima: le variabili di next/font portano con sé
+     una riserva di sistema (Times New Roman) che ha l'arabo e passerebbe
+     davanti a Noto Naskh. */
+  --font-arabic: "Scheherazade New", "Noto Naskh Arabic", var(--font-scheherazade), var(--font-naskh);
   --font-body: var(--font-latin);
   --font-display: var(--font-latin);
   --font-rubric: var(--font-latin);
@@ -148,7 +244,10 @@ body {
   font-family: var(--font-body), var(--font-coptic), serif;
   font-size: 1.0625rem;
   line-height: 1.5;
+  /* clip e non hidden: hidden farebbe del body un contenitore di scorrimento
+     e gli indici fissi delle letture (position: sticky) non si fermerebbero. */
   overflow-x: hidden;
+  overflow-x: clip;
   font-variant-numeric: lining-nums;
   caret-color: var(--color-accent);
   -webkit-tap-highlight-color: transparent;
@@ -189,6 +288,35 @@ html {
   }
 }
 
+/* Il fuoco da tastiera non finisce sotto la barra in alto né sotto quella in basso */
+main :is(a, button, input, select, textarea, summary) {
+  scroll-margin-top: calc(var(--topbar-height) + 1rem);
+}
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-bottom: calc(var(--dock-bottom-height) + env(safe-area-inset-bottom) + 0.5rem);
+  }
+}
+
+/* Una parola lunga nel titolo (un cognome) va a capo invece di uscire */
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Telefono con il testo del browser ingrandito, fino al 200%: le soglie in rem
+   seguono il carattere scelto da chi legge. Le parole contano più dei segni,
+   quindi logo ed emblemi lasciano il posto e nessun titolo viene accorciato. */
+@media (max-width: 18rem) {
+  .cede-al-testo {
+    display: none !important;
+  }
+  [class*="line-clamp-"] {
+    -webkit-line-clamp: none;
+  }
+}
+
 /* Con la barra di lettura in basso, il fuoco da tastiera non ci finisce sotto */
 html:has(#letture-testo) {
   scroll-padding-bottom: 7.5rem;
@@ -196,9 +324,18 @@ html:has(#letture-testo) {
 
 [data-locale="ar"] body {
   font-family: var(--font-arabic), var(--font-body), var(--font-coptic), serif;
-  font-size: 1.125rem;
-  line-height: 1.7;
-  word-spacing: 0.08em;
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+/* Testo di una lingua dentro la pagina dell'altra (nomi salvati in italiano,
+   titoli in arabo): ognuno con il suo carattere e la stessa altezza apparente. */
+[data-locale="ar"] .latino {
+  font-family: var(--font-latin), var(--font-coptic), serif;
+  font-size: 0.8em;
+}
+:root:not([data-locale="ar"]) .arabo {
+  font-family: var(--font-arabic), serif;
+  font-size: 1.25em;
 }
 
 a {
@@ -257,10 +394,75 @@ a {
   .tavolo {
     background: var(--color-binding) url("/ornamenti/vite-tavolo.svg") top center / 144px 176px;
   }
+  /* Solo per la lettura. Su telefono il foglio va a tutta larghezza, senza
+     bordo: il margine è quello della pagina. */
   .foglio {
     background: var(--color-background) url("/ornamenti/vite-foglio.svg") top center / 144px 176px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-page);
+    margin-inline: calc(var(--margine) * -1);
+    padding-inline: var(--margine);
+  }
+  @media (min-width: 640px) {
+    .foglio {
+      margin-inline: 0;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-page);
+    }
+  }
+
+  /* Pagina di consultazione: foglio liscio, senza trama, da bordo a bordo.
+     La larghezza utile arriva a 100rem, quindi a 1920px i margini sono 40px. */
+  .pagina {
+    background-color: var(--color-background);
+    padding-inline: max(var(--margine), calc((100% - 100rem) / 2));
+  }
+  /* Pagina di lettura: tavolo liscio, su cui la pagina mette il suo foglio */
+  .pagina-lettura {
+    background-color: var(--color-binding);
+    padding-inline: max(var(--margine), calc((100% - 100rem) / 2));
+  }
+
+  /* Fascia di tavolo da bordo a bordo, con la trama: apre la pagina e tiene il
+     titolo. Il fondo sta in uno pseudo-elemento; `isolation` è sicura perché
+     qui dentro non ci sono finestre. `main` taglia ciò che esce ai lati. */
+  .fascia {
+    position: relative;
+    isolation: isolate;
+  }
+  .fascia::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline: -100vw;
+    background: var(--color-binding) url("/ornamenti/vite-tavolo.svg") top center / 144px 176px;
+    border-bottom: 3px solid var(--tono);
+  }
+
+  /* Blocco pieno nel colore della sezione: al massimo uno per schermata. I
+     token cambiano qui dentro, così collegamenti, note e fuoco restano leggibili. */
+  .blocco-pieno {
+    --color-foreground: #F7F0E0;
+    --color-muted: #F7F0E0;
+    --color-link: #F7F0E0;
+    --color-accent: #F7F0E0;
+    --color-gold: #F7F0E0;
+    --color-border: #9FA8AD;
+    --color-control: #F7F0E0;
+    background-color: var(--tono);
+    color: #F7F0E0;
+  }
+  .blocco-pieno[data-tono="verderame"] {
+    --color-border: #A0A998;
+  }
+  .blocco-pieno ::selection {
+    background: #F7F0E0;
+    color: #2B2119;
+  }
+
+  /* Riquadro appena tinto con il colore della sezione */
+  .velo {
+    background-color: var(--tono-velo);
+    border-inline-start: 4px solid var(--tono);
   }
 
   /* Titoli: stessa famiglia del testo, la gerarchia viene da corpo e colore */
@@ -272,33 +474,29 @@ a {
     font-family: var(--font-arabic-display), var(--font-arabic), var(--font-coptic), serif;
   }
 
-  /* Titolo di sezione: 28/36 in minio */
+  /* Titolo di sezione: 22px, 24 da 640, nel colore della sezione */
   .section-title {
-    color: var(--color-accent);
+    color: var(--tono);
     font-family: var(--font-display), var(--font-coptic), serif;
-    font-size: 1.5rem;
-    line-height: 1.3;
-  }
-  @media (min-width: 640px) {
-    .section-title {
-      font-size: 1.75rem;
-    }
+    font-size: var(--text-sezione);
+    line-height: var(--text-sezione--line-height);
   }
   [data-locale="ar"] .section-title {
     font-family: var(--font-arabic-display), var(--font-coptic), serif;
-    line-height: 1.55;
   }
 
-  /* Testo di lettura (chi siamo, preghiere): 20/32, arabo 27/46 */
+  /* Testo di lettura (chi siamo, preghiere): 20/32, arabo 32/48 */
   .font-text {
     font-family: var(--font-display), var(--font-coptic), serif;
     font-size: 1.25rem;
     line-height: 1.6;
   }
-  [data-locale="ar"] .font-text {
+  /* Secondo la lingua del testo, non della pagina: una preghiera in arabo si
+     legge a 32/48 anche dal sito in italiano. */
+  .font-text:lang(ar) {
     font-family: var(--font-arabic-display), var(--font-arabic), serif;
-    font-size: 1.5rem;
-    line-height: 1.75;
+    font-size: 2rem;
+    line-height: 1.5;
   }
 
   /*
@@ -315,9 +513,9 @@ a {
   }
   [data-locale="ar"] .rubric {
     font-family: var(--font-arabic-display), var(--font-arabic), serif;
-    font-size: 1.125rem;
+    font-size: 1.375rem;
     font-style: normal;
-    line-height: 1.65;
+    line-height: 1.5;
   }
 
   /* Iniziale in minio per i testi lunghi. Mai in arabo: le lettere si
@@ -362,18 +560,17 @@ a {
 
   /* Categoria: una riga del libro con un emblema a penna, senza riquadro */
   .category {
-    @apply flex min-h-14 items-center gap-3 text-foreground transition-colors hover:text-accent sm:gap-4;
-  }
-  .category:focus-visible {
-    outline: none;
-  }
-  .category:focus-visible .category-name {
-    text-decoration: underline 3px var(--color-gold);
-    text-underline-offset: 4px;
+    @apply flex min-h-14 items-center gap-3 text-foreground transition-colors hover:text-tono;
   }
 
   .btn-primary {
     @apply inline-flex min-h-11 items-center justify-center gap-2 border border-transparent bg-accent px-5 py-2 text-base text-on-accent transition-colors duration-200 hover:bg-accent-hover active:bg-accent-active disabled:cursor-not-allowed disabled:border-dashed disabled:border-control disabled:bg-transparent disabled:text-muted;
+    border-radius: var(--radius-command);
+  }
+
+  /* Pulsante dentro un blocco pieno: solo contorno chiaro */
+  .btn-chiaro {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border border-[#F7F0E0] px-5 py-2 text-base text-[#F7F0E0] transition-colors duration-200 hover:bg-[#F7F0E0] hover:text-[var(--tono)];
     border-radius: var(--radius-command);
   }
 
@@ -481,7 +678,7 @@ a {
   --color-background: #F5F5F3;
   --color-surface: #FFFFFF;
   --color-surface-alt: #F5F5F3;
-  --color-surface-2: #EDEDEA;
+  --color-surface-2: #F0F0ED;
   --color-border: #DCDCD7;
   --color-foreground: #131417;
   --color-primary: #131417;
@@ -493,22 +690,23 @@ a {
   --color-accent-hover: #1B3E6E;
   --color-accent-light: #24508A;
 
-  /* Valori che il sito pubblico ha cambiato con il design system Saint Mark:
-     qui restano quelli di prima, così l'admin non si muove. */
-  --color-muted: #6E6F72;
+  /* Valori propri dell'admin, dove il sito pubblico usa quelli di Saint Mark.
+     Testo almeno 4,6:1 e contorni dei campi almeno 3:1, come nel sito. */
+  --color-muted: #5F6064;
   --color-link: #24508A;
-  --color-control: #C9CACB;
+  --color-control: #85868A;
   --color-on-accent: #FFFFFF;
   --color-primary-light: #3F6B4A;
   --color-accent-active: #5A2A29;
   --color-sage: #3F6B4A;
   --color-success: #3F6B4A;
-  --color-warning: #8F6210;
+  --color-warning: #845A0E;
   --radius-command: 2px;
-  --text-xs: 0.75rem;
-  --text-xs--line-height: calc(1 / 0.75);
-  --text-sm: 0.875rem;
-  --text-sm--line-height: calc(1.25 / 0.875);
+  /* Anche qui nessun testo sotto i 15px */
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4;
   --text-base: 1rem;
   --text-base--line-height: calc(1.5 / 1);
   --font-body: var(--font-admin);
@@ -529,6 +727,21 @@ a {
 .admin-shell,
 .admin-shell * {
   scrollbar-color: #C6C6C0 transparent;
+}
+/* Segnaposto leggibili (4,6:1) e contorno dei campi visibile (3:1), anche dove
+   la pagina usa ancora le classi sciolte. */
+.admin-shell ::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+.admin-shell
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea):not(
+    :focus,
+    :disabled,
+    [aria-invalid="true"],
+    [class*="border-danger"]
+  ) {
+  border-color: var(--color-control);
 }
 /* Menu laterale: niente scrollbar con le frecce; una dissolvenza in fondo
    segnala che la lista continua. */
@@ -610,16 +823,16 @@ a {
 @layer components {
   /* Classi del sito usate anche in admin: qui tengono l'aspetto di prima. */
   .admin-shell .btn-primary {
-    @apply border-0 bg-accent px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:bg-accent disabled:text-white disabled:opacity-50;
+    @apply border-0 bg-accent px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:bg-surface-2 disabled:text-muted;
   }
   .admin-shell .btn-secondary {
-    @apply border-foreground/30 bg-transparent px-5 py-2.5 text-[0.9375rem] font-medium text-foreground hover:border-foreground/60 hover:bg-surface-alt hover:text-foreground active:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:border-solid disabled:text-foreground disabled:opacity-50;
+    @apply border-foreground/30 bg-transparent px-5 py-2.5 text-[0.9375rem] font-medium text-foreground hover:border-foreground/60 hover:bg-surface-alt hover:text-foreground active:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:border-solid disabled:border-border disabled:bg-surface-2 disabled:text-muted;
   }
   .admin-shell .badge-success {
     @apply border-success/30 font-medium;
   }
   .admin-shell .badge-neutral {
-    @apply bg-surface-alt font-medium text-foreground/70;
+    @apply bg-surface-alt font-medium text-muted;
   }
 
   /* Titolo di pagina e riga di contesto */
@@ -629,7 +842,7 @@ a {
     letter-spacing: -0.01em;
   }
   .adm-subtitle {
-    @apply mt-1 text-sm text-foreground/60;
+    @apply mt-1 text-sm text-muted;
   }
 
   /* Pannello: filetto e carta bianca, nessuna ombra */
@@ -649,7 +862,7 @@ a {
     transform: scale(0.98);
   }
   .adm-btn:disabled {
-    @apply cursor-not-allowed opacity-50;
+    @apply cursor-not-allowed border-border bg-surface-2 text-muted;
   }
   .adm-btn-primary {
     @apply bg-gold text-white hover:bg-gold-light;
@@ -658,7 +871,7 @@ a {
     @apply border-foreground/20 bg-surface text-foreground hover:border-foreground/35 hover:bg-surface-2;
   }
   .adm-btn-ghost {
-    @apply text-foreground/70 hover:bg-surface-2 hover:text-foreground;
+    @apply text-muted hover:bg-surface-2 hover:text-foreground;
   }
   .adm-btn-danger {
     @apply bg-danger text-white hover:brightness-90;
@@ -668,7 +881,7 @@ a {
   }
   /* Pulsante con sola icona: sempre con aria-label */
   .adm-btn-icon {
-    @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-foreground/60 hover:bg-surface-2 hover:text-foreground;
+    @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-foreground;
     transition: background-color 150ms ease, color 150ms ease;
   }
   .adm-btn-icon + .adm-btn-icon {
@@ -690,11 +903,11 @@ a {
     @apply mb-1.5 block text-sm font-medium text-foreground/80;
   }
   .adm-input {
-    @apply w-full rounded-lg border border-foreground/20 bg-surface px-3 py-2 text-sm text-foreground placeholder:text-foreground/60 hover:border-foreground/35 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-foreground/60;
+    @apply w-full rounded-lg border border-control bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted hover:border-foreground/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted;
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
   .adm-hint {
-    @apply mt-1 text-xs text-foreground/60;
+    @apply mt-1 text-xs text-muted;
   }
   .adm-error {
     @apply text-sm text-danger;
@@ -711,7 +924,7 @@ a {
     @apply border-b border-border bg-surface-alt;
   }
   .adm-table th {
-    @apply px-4 py-3 text-left font-medium text-foreground/70;
+    @apply px-4 py-3 text-left font-medium text-muted;
   }
   .adm-table tbody tr {
     @apply border-b border-border transition-colors duration-150 last:border-b-0 hover:bg-surface-alt;
@@ -725,12 +938,12 @@ a {
 
   /* Stato vuoto: testo e filetto tratteggiato, nessuna illustrazione */
   .adm-empty {
-    @apply rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-foreground/60;
+    @apply rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted;
   }
 
   /* Metadati: testo semplice, mai in pillole */
   .adm-meta {
-    @apply text-xs text-foreground/60;
+    @apply text-xs text-muted;
   }
 }
 

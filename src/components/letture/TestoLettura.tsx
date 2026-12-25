@@ -16,13 +16,13 @@ import {
 
 /**
  * Il testo segue la lingua dell'interfaccia: Bibbia di Gerusalemme in italiano,
- * Katamares e Van Dyck in arabo. L'arabo è vocalizzato: vuole un corpo più grande e
- * righe più distanti. La dimensione è scelta dal lettore (variabile `--letture-corpo`).
+ * Katamares e Van Dyck in arabo. 20/32 in italiano e 32/48 in arabo, che è vocalizzato e
+ * vuole un corpo più grande. La dimensione è scelta dal lettore (variabile `--letture-corpo`).
  */
 const TESTO = "text-foreground";
 const CARATTERE = {
-  it: "font-(family-name:--font-display) text-[length:var(--letture-corpo,1.1875rem)] leading-[1.6]",
-  ar: "font-(family-name:--font-arabic-display) text-[length:calc(var(--letture-corpo,1.1875rem)*1.15)] leading-[1.85]",
+  it: "font-(family-name:--font-display) text-[length:var(--letture-corpo,1.25rem)] leading-[1.6]",
+  ar: "font-(family-name:--font-arabic-display) text-[length:calc(var(--letture-corpo,1.25rem)*1.6)] leading-[1.5]",
 };
 
 const useLingua = (): Lingua => (useLocale() === "ar" ? "ar" : "it");
@@ -32,7 +32,7 @@ function Numero({ children }: { children: string | number }) {
   return (
     <span
       aria-hidden
-      className="text-accent me-[0.25em] align-[0.35em] font-sans text-[0.62em] leading-none tabular-nums select-none"
+      className="text-accent me-[0.25em] align-[0.35em] font-sans text-[max(0.9375rem,0.62em)] leading-none tabular-nums select-none"
     >
       {children}
     </span>
@@ -245,7 +245,7 @@ export default function TestoLettura({
       <details className="group/lettura">
         <summary className="[-webkit-tap-highlight-color:transparent] hover:text-accent flex min-h-12 cursor-pointer list-none items-center gap-3 py-1.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
           <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <Titolo id={`${lettura.id}-t`} className="font-display group-open/lettura:text-accent text-xl">
+            <Titolo id={`${lettura.id}-t`} className="font-display group-open/lettura:text-accent text-voce underline decoration-control decoration-1 underline-offset-4 group-hover/lettura:decoration-current">
               {t(`tipiEstesi.${lettura.tipo}`)}
             </Titolo>
             <span className="leader max-sm:hidden" aria-hidden />
@@ -258,7 +258,7 @@ export default function TestoLettura({
             aria-hidden
           />
         </summary>
-        <div className="mx-auto max-w-[calc(var(--letture-corpo,1.1875rem)*30)] pt-2 pb-4">
+        <div className="mx-auto max-w-[calc(var(--letture-corpo,1.25rem)*30)] rtl:max-w-[calc(var(--letture-corpo,1.25rem)*36)] pt-2 pb-4">
           <TestoFormula formula={prima} />
           {lettura.salmo && <TestoSalmo salmo={lettura.salmo} />}
           {lettura.brano && <TestoBrano brano={lettura.brano} capolettera={lunga} />}

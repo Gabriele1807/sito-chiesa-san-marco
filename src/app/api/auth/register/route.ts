@@ -4,7 +4,7 @@ import { hashPassword } from "@/lib/auth/password";
 import { validatePasswordRules } from "@/lib/auth/password-rules";
 import { createUser, findUserByEmail } from "@/lib/mongo/users";
 import { isUsernameTaken } from "@/lib/auth/username";
-import { isAdminEmailTaken } from "@/lib/auth/email-unique";
+import { EMAIL_REGEX, isAdminEmailTaken } from "@/lib/auth/email-unique";
 import { getClientIp, isIpRateLimited, recordIpRequest } from "@/lib/auth/rate-limit";
 import { consumeActionLimit, LIMITS } from "@/lib/auth/action-limit";
 import { VALID_ROLES, VALID_AGE_GROUPS } from "@/lib/auth/registration-constants";
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (typeof email !== "string" || !email.includes("@") || email.length > 254) {
+    if (typeof email !== "string" || !EMAIL_REGEX.test(email.trim()) || email.length > 254) {
       return NextResponse.json(
         { success: false, error: "Email non valida" },
         { status: 400 }
@@ -74,16 +74,23 @@ export async function POST(request: Request) {
       );
     }
 
-    if (typeof nome !== "string" || nome.length < 1 || nome.length > 100) {
+    if (typeof nome !== "string" || !nome.trim() || nome.length > 100) {
       return NextResponse.json(
         { success: false, error: "Nome non valido" },
         { status: 400 }
       );
     }
 
-    if (typeof cognome !== "string" || cognome.length < 1 || cognome.length > 100) {
+    if (typeof cognome !== "string" || !cognome.trim() || cognome.length > 100) {
       return NextResponse.json(
         { success: false, error: "Cognome non valido" },
+        { status: 400 }
+      );
+    }
+
+    if (chiesa != null && (typeof chiesa !== "string" || chiesa.length > 200)) {
+      return NextResponse.json(
+        { success: false, error: "Nome chiesa non valido" },
         { status: 400 }
       );
     }

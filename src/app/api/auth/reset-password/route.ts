@@ -36,6 +36,13 @@ export async function POST(request: Request) {
     }
     await recordResetPasswordAttempt(ip);
 
+    if (newPassword.length > 128) {
+      return NextResponse.json(
+        { success: false, error: "La password deve essere tra 8 e 128 caratteri" },
+        { status: 400 }
+      );
+    }
+
     const passwordRules = validatePasswordRules(newPassword);
     if (Object.values(passwordRules).some((rule) => !rule)) {
       return NextResponse.json(

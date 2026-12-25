@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import HashLink from "@/components/HashLink";
+import { tonoDi } from "@/lib/sezioni";
 import { CopticCross } from "@/components/ornament/Ornament";
 import { useTranslations } from "next-intl";
 import { useSectionAccessResolver } from "@/components/useSectionAccess";
@@ -67,7 +68,7 @@ export default function MobileDock() {
       {/* Altezza esatta (--dock-bottom-height, bordo incluso): il drawer e il
           padding del contenuto la usano per finire proprio sopra il dock. */}
       <div
-        className="grid h-[calc(var(--dock-bottom-height)-1px)] gap-0.5 px-1.5 py-1.5"
+        className="grid h-[calc(var(--dock-bottom-height)-1px)] gap-[2px] px-[6px] py-[6px]"
         style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       >
         {items.map((item) => {
@@ -75,10 +76,10 @@ export default function MobileDock() {
           const label = getLabel(item);
           const active = isActive(item);
           const shortLabel = getShortLabel(item);
-          const baseClass = `relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-command px-0 py-1.5 text-[12px] leading-tight transition min-[390px]:text-[13px] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
+          const baseClass = `relative flex h-full min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-command px-0 py-1.5 text-[12px] leading-tight transition min-[390px]:text-[13px] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
             active
-              ? "text-accent [-webkit-text-stroke:0.4px]"
-              : "text-foreground hover:text-accent"
+              ? "text-tono [-webkit-text-stroke:0.4px]"
+              : "text-foreground hover:text-tono"
           }`;
 
           if (item.actionId === "openMobileMenu") {
@@ -92,8 +93,8 @@ export default function MobileDock() {
                 aria-expanded={isMobileOpen}
                 aria-controls="mobile-sidebar"
               >
-                <Icon className="h-5 w-5 shrink-0" aria-hidden />
-                <span aria-hidden className="max-w-full truncate">
+                <Icon className="h-[clamp(20px,1.25rem,28px)] w-[clamp(20px,1.25rem,28px)] shrink-0" aria-hidden />
+                <span aria-hidden className="max-w-full truncate rtl:leading-normal">
                   {shortLabel}
                 </span>
               </button>
@@ -106,13 +107,14 @@ export default function MobileDock() {
             <HashLink
               key={item.id}
               href={item.href}
+              data-tono={tonoDi(item.id)}
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={baseClass}
             >
               {active && <CopticCross className="absolute start-1/2 top-0 h-2.5 w-2.5 -translate-x-[22px] rtl:translate-x-[22px]" />}
-              <Icon className="h-5 w-5 shrink-0" aria-hidden />
-              <span aria-hidden className="max-w-full truncate">
+              <Icon className="h-[clamp(20px,1.25rem,28px)] w-[clamp(20px,1.25rem,28px)] shrink-0" aria-hidden />
+              <span aria-hidden className="max-w-full truncate rtl:leading-normal">
                 {shortLabel}
               </span>
             </HashLink>

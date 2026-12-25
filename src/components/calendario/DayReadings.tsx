@@ -76,7 +76,7 @@ export default function DayReadings({
     return (
       <div className="empty-state border-t-0">
         <BookOpen className="text-accent mx-auto mb-3 h-7 w-7" aria-hidden />
-        <p className="font-display text-foreground text-xl">{t("inArrivo")}</p>
+        <p className="font-display text-foreground text-voce">{t("inArrivo")}</p>
         <p className="mt-1">{t("inArrivoSpiega")}</p>
       </div>
     );

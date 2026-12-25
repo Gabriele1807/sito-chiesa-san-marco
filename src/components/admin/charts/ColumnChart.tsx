@@ -68,7 +68,7 @@ export default function ColumnChart({
               x={LEFT - 6}
               y={y(t) + 4}
               textAnchor="end"
-              className="fill-foreground/55 text-[13px] tabular-nums"
+              className="fill-muted text-[15px] tabular-nums"
             >
               {t}
             </text>
@@ -111,7 +111,7 @@ export default function ColumnChart({
                   x={cx}
                   y={yTop - 5}
                   textAnchor="middle"
-                  className="fill-foreground text-[14px] font-medium"
+                  className="fill-foreground text-[15px] font-medium"
                 >
                   {d.value}
                 </text>
@@ -120,7 +120,7 @@ export default function ColumnChart({
                 x={cx}
                 y={HEIGHT - 7}
                 textAnchor="middle"
-                className="fill-foreground/60 text-[13px]"
+                className="fill-muted text-[15px]"
               >
                 {d.label}
               </text>
@@ -139,7 +139,7 @@ export default function ColumnChart({
           <p className="text-foreground text-sm font-medium">
             {data[active].value} {unit}
           </p>
-          <p className="text-foreground/60">{data[active].fullLabel}</p>
+          <p className="text-muted">{data[active].fullLabel}</p>
         </div>
       )}
     </div>

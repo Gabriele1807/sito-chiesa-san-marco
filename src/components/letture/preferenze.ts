@@ -1,6 +1,6 @@
 /** Dimensione del testo scelta dal lettore, ricordata sul dispositivo. */
 
-export const CORPI = ["1.0625rem", "1.1875rem", "1.3125rem", "1.5rem", "1.75rem", "2.125rem"] as const;
+export const CORPI = ["1.125rem", "1.25rem", "1.375rem", "1.5625rem", "1.8125rem", "2.125rem"] as const;
 export const CORPO_PREDEFINITO = 1;
 const CHIAVE = "letture:corpo";
 

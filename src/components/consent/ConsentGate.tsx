@@ -30,8 +30,8 @@ export default function ConsentGate({ service, href, children, className }: Cons
     <div
       className={`flex h-full w-full flex-col items-center justify-center gap-3 bg-surface-alt p-4 text-center ${className ?? ""}`}
     >
-      <ShieldCheck className="h-7 w-7 text-accent" aria-hidden />
-      <p className="max-w-sm text-sm leading-relaxed text-muted">
+      <ShieldCheck className="h-7 w-7 text-tono" aria-hidden />
+      <p className="max-w-md text-base text-foreground">
         {t("gateText", { service })}
       </p>
       <div className="flex flex-wrap items-center justify-center gap-2">
@@ -43,12 +43,12 @@ export default function ConsentGate({ service, href, children, className }: Cons
           {t("gateAccept")}
         </button>
         {href && (
-          <a href={href} target="_blank" rel="noopener noreferrer" className="btn-secondary min-h-10">
+          <a href={href} target="_blank" rel="noopener noreferrer" className="btn-secondary">
             {t("gateOpen", { service })}
           </a>
         )}
       </div>
-      <button type="button" onClick={openConsentPreferences} className="btn-link min-h-8 text-xs">
+      <button type="button" onClick={openConsentPreferences} className="btn-link min-h-11">
         {t("gateManage")}
       </button>
     </div>

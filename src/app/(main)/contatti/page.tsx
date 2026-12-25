@@ -5,6 +5,7 @@ import { CopticCross } from "@/components/ornament/Ornament";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import ConsentGate from "@/components/consent/ConsentGate";
 import SectionHeading from "@/components/ornament/SectionHeading";
+import Testo from "@/components/Testo";
 import { getHiddenKeys, getLegalEntity } from "@/lib/site-content/data";
 
 export const revalidate = 60;
@@ -31,54 +32,51 @@ export default async function ContattiPage() {
   const FACEBOOK_URL = entity.facebookUrl;
 
   return (
-    <div className="space-y-14 text-foreground">
+    <>
       <SectionHeading as="h1" title={t("titolo")} description={t("sottotitolo")} />
 
       {/* Recapiti e mappa: testo a sinistra, la tavola della mappa a destra */}
-      <section className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
-        <div className="divide-y divide-border border-y border-border">
+      <section className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12">
+        <div className="flex flex-col gap-9">
           {/* Email */}
           {showEmail && (
-          <div className="space-y-3 py-6">
+          <div className="order-2 space-y-2">
             <h2 className="section-title flex items-center gap-3">
-              <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+              <Mail className="h-5 w-5 shrink-0" aria-hidden />
               {t("emailSezione")}
             </h2>
-            <p className="text-base leading-relaxed text-muted">{t("emailDesc")}</p>
-            <p className="font-display text-xl break-all text-foreground">{EMAIL}</p>
-            <a href={`mailto:${EMAIL}`} className="btn-primary w-fit">
-              <Mail className="h-4 w-4" />
+            <p className="text-voce text-foreground [overflow-wrap:anywhere]">
+              <Testo>{EMAIL}</Testo>
+            </p>
+            <p className="text-base text-muted">{t("emailDesc")}</p>
+            <a href={`mailto:${EMAIL}`} className="btn-secondary mt-1">
               {t("emailButton")}
             </a>
           </div>
           )}
 
           {/* Indirizzo */}
-          <div className="space-y-3 py-6">
+          <div className="order-1 space-y-2">
             <h2 className="section-title flex items-center gap-3">
-              <MapPin className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+              <MapPin className="h-5 w-5 shrink-0" aria-hidden />
               {t("indirizzoSezione")}
             </h2>
-            <p className="text-base leading-relaxed text-muted">{t("indirizzoDesc")}</p>
-            <address className="font-display text-lg leading-snug not-italic text-foreground">
-              {t("indirizzoVia")}
+            <address className="text-voce not-italic text-foreground">
+              <Testo>{t("indirizzoVia")}</Testo>
               <br />
-              <span className="text-muted">
-                {t("indirizzo2")}
-                <br />
-                {t("indirizzo3")}
-              </span>
+              {t("indirizzo2")}
+              <span className="block text-base text-muted">{t("indirizzo3")}</span>
             </address>
-            <a href={ADDRESS_MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary w-fit">
-              <MapPin className="h-4 w-4" />
+            <p className="text-base text-muted">{t("indirizzoDesc")}</p>
+            <a href={ADDRESS_MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-1">
               {t("indicazioniButton")}
+              <ExternalLink className="h-4 w-4" aria-hidden />
             </a>
           </div>
         </div>
 
         {/* Mappa */}
-        <figure className="self-start border border-border p-2">
-          <div className="relative grid min-h-60 overflow-hidden sm:min-h-80">
+        <div className="relative grid min-h-64 self-start overflow-hidden rounded-page border border-control sm:min-h-96">
             {/* La mappa è di Google (cookie di terze parti): si carica solo con il consenso. */}
             <ConsentGate service="Google Maps" href={ADDRESS_MAPS_URL}>
               <iframe
@@ -110,40 +108,22 @@ export default async function ContattiPage() {
                 </div>
               </div>
             </ConsentGate>
-          </div>
-          <figcaption>
-            <a
-              href={ADDRESS_MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between gap-4 px-2 pt-3 pb-1.5 transition-colors hover:text-accent focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
-            >
-              <span>
-                <span className="block font-display text-lg text-foreground">{t("indirizzoVia")}</span>
-                <span className="block text-sm text-muted">
-                  {t("indirizzo2")} · {t("indirizzo3")}
-                </span>
-              </span>
-              <span className="flex shrink-0 items-center gap-1.5 text-sm text-link underline underline-offset-4 hover:decoration-2">
-                {t("indicazioniButton")}
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-              </span>
-            </a>
-          </figcaption>
-        </figure>
+        </div>
       </section>
 
       {/* Sacerdoti */}
       {priests.length > 0 && (
-        <section>
-          <SectionHeading title={t("sacerdoteSezione")} className="mb-1" />
-          <ul className="grid divide-y divide-border border-b border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <section className="mt-12">
+          <SectionHeading title={t("sacerdoteSezione")} />
+          <ul className="grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
             {priests.map((k) => (
-              <li key={k} className="flex items-center gap-3 py-4 sm:px-5 sm:first:ps-0">
-                <CopticCross className="h-5 w-5 shrink-0 text-accent" />
+              <li key={k} className="flex items-baseline gap-3 border-b border-border py-3">
+                <CopticCross className="h-4 w-4 shrink-0 translate-y-0.5 text-tono" />
                 <div className="min-w-0">
-                  <h3 className="font-display text-lg leading-tight text-foreground">{t(k)}</h3>
-                  <p className="mt-0.5 text-sm text-muted">{t("sacerdoteRuolo")}</p>
+                  <h3 className="font-display text-voce text-foreground">
+                    <Testo>{t(k)}</Testo>
+                  </h3>
+                  <p className="text-base text-muted">{t("sacerdoteRuolo")}</p>
                 </div>
               </li>
             ))}
@@ -153,23 +133,23 @@ export default async function ContattiPage() {
 
       {/* Social */}
       {showFacebook && (
-      <section>
-        <SectionHeading title={t("socialSezione")} className="mb-1" />
-        <a
-          href={FACEBOOK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center gap-4 border-b border-border px-1 py-4 transition-colors hover:bg-surface-alt/70 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
-        >
-          <Facebook className="h-6 w-6 shrink-0 text-accent" aria-hidden />
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-lg text-foreground">Facebook</p>
-            <p className="text-sm text-muted">{t("facebookDesc")}</p>
-          </div>
-          <ExternalLink className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent" aria-hidden />
-        </a>
-      </section>
+        <section className="mt-12">
+          <SectionHeading title={t("socialSezione")} />
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex min-h-14 items-center gap-4 border-b border-border py-3"
+          >
+            <Facebook className="h-6 w-6 shrink-0 text-tono" aria-hidden />
+            <span className="min-w-0 flex-1">
+              <span className="block text-voce text-link underline underline-offset-4 group-hover:decoration-2">Facebook</span>
+              <span className="block text-base text-muted">{t("facebookDesc")}</span>
+            </span>
+            <ExternalLink className="h-4 w-4 shrink-0 text-muted" aria-hidden />
+          </a>
+        </section>
       )}
-    </div>
+    </>
   );
 }

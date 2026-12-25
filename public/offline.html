@@ -20,17 +20,21 @@
       }
       body {
         margin: 0;
-        min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 24px 16px;
         background: var(--bg);
         color: var(--fg);
+        font-size: 17px;
+        line-height: 1.5;
         font-family: "Gentium Book Plus", Gentium, Georgia, "Times New Roman", serif;
       }
       html[dir="rtl"] body {
-        font-family: "Noto Naskh Arabic", system-ui, sans-serif;
+        font-family: "Scheherazade New", "Noto Naskh Arabic", serif;
+        font-size: 22px;
+        line-height: 1.5;
       }
       main {
         width: 100%;
@@ -47,7 +51,7 @@
       }
       h1 {
         font-family: inherit;
-        font-size: 30px;
+        font-size: 28px;
         font-weight: 400;
         margin: 20px 0 8px;
       }
@@ -64,7 +68,8 @@
         color: #f7f0e0;
         font: inherit;
         font-weight: 600;
-        padding: 12px 24px;
+        min-height: 44px;
+        padding: 8px 24px;
         cursor: pointer;
       }
       button:focus-visible,
@@ -84,7 +89,7 @@
         display: none;
       }
       h2 {
-        font-size: 17px;
+        font-size: 22px;
         font-weight: 400;
         color: var(--accent);
         margin: 0 0 8px;
@@ -95,8 +100,11 @@
         padding: 0;
       }
       li a {
-        display: block;
-        padding: 9px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        padding: 6px 0;
         color: var(--fg);
         text-decoration: none;
         border-bottom: 1px solid var(--border);
@@ -105,11 +113,11 @@
         border-bottom: 0;
       }
       li a::after {
-        content: " ›";
+        content: "›";
         color: var(--accent);
       }
       html[dir="rtl"] li a::after {
-        content: " ‹";
+        content: "‹";
       }
     </style>
   </head>
@@ -140,6 +148,8 @@
               "/avvisi": "Avvisi",
               "/eventi": "Eventi",
               "/orari": "Orari",
+              "/calendario": "Calendario copto",
+              "/letture": "Letture del giorno",
               "/preghiere": "Preghiere",
               "/video-corsi": "Video e corsi",
               "/chi-siamo": "Chi siamo",
@@ -147,12 +157,13 @@
               "/icone": "Galleria icone",
               "/libreria": "Libreria",
               "/privacy": "Privacy",
+              "/cookie-policy": "Cookie policy",
               "/termini": "Termini di servizio",
             },
           },
           ar: {
             title: "أنت غير متصل",
-            message: "لا يوجد اتصال بالإنترنت. ستُعاد تحميل الصفحة تلقائيًا عند عودة الاتصال.",
+            message: "لا يوجد اتصال بالإنترنت. سيُعاد تحميل الصفحة تلقائيًا عند عودة الاتصال.",
             retry: "إعادة المحاولة",
             cached: "متاح بدون اتصال",
             pages: {
@@ -160,6 +171,8 @@
               "/avvisi": "الإعلانات",
               "/eventi": "الفعاليات",
               "/orari": "المواعيد",
+              "/calendario": "التقويم القبطي",
+              "/letture": "قراءات اليوم",
               "/preghiere": "الصلوات",
               "/video-corsi": "الفيديوهات والدورات",
               "/chi-siamo": "من نحن",
@@ -167,6 +180,7 @@
               "/icone": "معرض الأيقونات",
               "/libreria": "المكتبة",
               "/privacy": "الخصوصية",
+              "/cookie-policy": "سياسة ملفات تعريف الارتباط",
               "/termini": "شروط الخدمة",
             },
           },
@@ -211,11 +225,19 @@
               requests.forEach(function (request) {
                 var url = new URL(request.url);
                 var path = url.pathname.replace(/\/$/, "") || "/";
-                if (seen[path] || url.pathname === window.location.pathname) return;
-                seen[path] = true;
+                // Calendario e letture hanno una copia per giorno (?data=2026-12-27).
+                var day = url.searchParams.get("data");
+                var href = path + (day ? "?data=" + encodeURIComponent(day) : "");
+                if (seen[href] || href === window.location.pathname + window.location.search) return;
+                seen[href] = true;
                 var base = "/" + path.split("/")[1];
                 var label = t.pages[path] || (t.pages[base] ? t.pages[base] + " · " + decodeURIComponent(path.split("/")[2] || "") : path);
-                items.push({ path: path, label: label });
+                if (day) {
+                  var date = new Date(day + "T12:00:00");
+                  if (isNaN(date.getTime())) return;
+                  label += ": " + date.toLocaleDateString(locale === "ar" ? "ar-EG" : "it-IT", { day: "numeric", month: "long", year: "numeric" });
+                }
+                items.push({ path: href, label: label });
               });
             });
             if (items.length === 0) return;

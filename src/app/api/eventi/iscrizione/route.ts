@@ -22,6 +22,11 @@ export async function POST(request: NextRequest) {
     await recordIpRequest(ip);
 
     const body = (await request.json()) as Partial<CreateIscrizioneData>;
+    // Campi di testo con un altro tipo: 400, non un errore del server.
+    const testi = [body.telefono, body.nome, body.cognome, body.padreNome, body.padreCognome, body.email];
+    if (testi.some((valore) => valore != null && typeof valore !== "string")) {
+      return NextResponse.json({ error: "Dati non validi.", errorCode: "validation" }, { status: 400 });
+    }
     const isFamily = body.registrationType === "family";
 
     // Validation: required fields
@@ -192,6 +197,11 @@ export async function POST(request: NextRequest) {
         case "full":
           return NextResponse.json(
             { error: "Posti esauriti per questo evento.", errorCode: "full" },
+            { status: 409 }
+          );
+        case "past":
+          return NextResponse.json(
+            { error: "Questo evento si è già svolto: le iscrizioni sono chiuse.", errorCode: "past" },
             { status: 409 }
           );
         case "validation":

@@ -115,6 +115,12 @@ describe("POST /api/auth/update-profile (utente normale)", () => {
     expect(updateUserEmail).not.toHaveBeenCalled();
   });
 
+  it("rejects names that are not text or longer than at registration", async () => {
+    expect((await POST(mockRequest({ nome: "x".repeat(101) }))).status).toBe(400);
+    expect((await POST(mockRequest({ cognome: { a: 1 } }))).status).toBe(400);
+    expect((await POST(mockRequest({ chiesa: "x".repeat(201) }))).status).toBe(400);
+  });
+
   it("refuses a new email already used by an admin, before writing anything", async () => {
     (isAdminEmailTaken as ReturnType<typeof vi.fn>).mockResolvedValueOnce(true);
 

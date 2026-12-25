@@ -7,6 +7,8 @@ import { requireAdminSession } from "@/lib/auth/session";
 import { withDbRetry, getErrorMessage, isConnectionError } from "@/lib/mongo/operation-retry";
 import type { IscrizioneEvento } from "@/types";
 import { createPdfTextSanitizer } from "@/lib/pdf/winansi";
+import { EMAIL } from "@/lib/email/palette";
+import { formattaDataOra } from "@/lib/events/date";
 
 /**
  * GET /api/admin/iscrizioni/export?eventoId=XXX&format=pdf
@@ -15,19 +17,18 @@ import { createPdfTextSanitizer } from "@/lib/pdf/winansi";
  *  - pdf: documento PDF server-side
  */
 
-function formatData(iso: string): string {
-  try {
-    return new Date(iso).toLocaleString("it-IT", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return iso || "";
-  }
+/** Gli stessi colori delle email: il PDF si stampa su carta bianca, dove ogni
+    testo resta sopra 4,6:1. */
+function daHex(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  return rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
 }
+const INCHIOSTRO = daHex(EMAIL.inchiostro);
+const SEPPIA = daHex(EMAIL.seppia);
+const INDACO = daHex(EMAIL.indaco);
+const MINIO = daHex(EMAIL.minio);
+const SU_COLORE = daHex(EMAIL.suMinio);
+const RIGATURA = daHex(EMAIL.rigatura);
 
 function sanitizeFilename(s: string): string {
   return (s || "evento")
@@ -75,7 +76,7 @@ const EXPORT_COLUMNS: ExportColumn[] = [
   { key: "telefono", label: "Telefono", width: 1.15, value: (row) => row.telefono || "" },
   { key: "email", label: "Email", width: 1.6, value: (row) => row.email || "" },
   { key: "note", label: "Note", width: 1.8, value: (row) => row.note || "" },
-  { key: "createdAt", label: "Data iscrizione", width: 1.2, value: (row) => formatData(row.createdAt || "") },
+  { key: "createdAt", label: "Data iscrizione", width: 1.2, value: (row) => formattaDataOra(row.createdAt || "") },
 ];
 
 function parseSelectedColumns(raw: string | null): ExportColumnKey[] {
@@ -138,15 +139,15 @@ async function buildPdfBuffer(
       y,
       size: titleFontSize,
       font: fontBold,
-      color: rgb(0.1, 0.1, 0.18),
+      color: INCHIOSTRO,
     });
     y -= 20;
-    page.drawText(safe(`${formatData(evento?.data || "")} - ${evento?.luogo || ""}`), {
+    page.drawText(safe(`${formattaDataOra(evento?.data || "")} - ${evento?.luogo || ""}`), {
       x: margin,
       y,
       size: metaFontSize,
       font,
-      color: rgb(0.35, 0.35, 0.35),
+      color: SEPPIA,
     });
     y -= 14;
     const postiInfo =
@@ -158,7 +159,7 @@ async function buildPdfBuffer(
       y,
       size: metaFontSize,
       font,
-      color: rgb(0.35, 0.35, 0.35),
+      color: SEPPIA,
     });
     y -= 22;
   };
@@ -171,14 +172,14 @@ async function buildPdfBuffer(
         y: y - rowHeight + 2,
         width: column.resolvedWidth,
         height: rowHeight,
-        color: rgb(0.83, 0.69, 0.22),
+        color: INDACO,
       });
       page.drawText(column.label, {
         x: x + 5,
         y: y - 12,
         size: headerFontSize,
         font: fontBold,
-        color: rgb(1, 1, 1),
+        color: SU_COLORE,
       });
       x += column.resolvedWidth;
     }
@@ -203,7 +204,7 @@ async function buildPdfBuffer(
       y: y - 12,
       size: 11,
       font,
-      color: rgb(0.55, 0.55, 0.55),
+      color: SEPPIA,
     });
   } else {
     iscrizioni.forEach((row, index) => {
@@ -216,7 +217,7 @@ async function buildPdfBuffer(
           y: y - rowHeight + 2,
           width: tableWidth,
           height: rowHeight,
-          color: rgb(0.98, 0.97, 0.94),
+          color: SU_COLORE,
         });
       }
 
@@ -228,14 +229,14 @@ async function buildPdfBuffer(
           width: column.resolvedWidth,
           height: rowHeight,
           borderWidth: 0.5,
-          borderColor: rgb(0.86, 0.86, 0.86),
+          borderColor: RIGATURA,
         });
         page.drawText(safe(text) || "-", {
           x: x + 4,
           y: y - 12,
           size: bodyFontSize,
           font,
-          color: rgb(0.16, 0.16, 0.16),
+          color: INCHIOSTRO,
         });
         x += column.resolvedWidth;
       });
@@ -247,16 +248,16 @@ async function buildPdfBuffer(
   if (pdfText.hadReplacements) {
     page.drawText(
       "Nota: alcuni caratteri non latini (es. arabo) non sono rappresentabili in questo PDF e sono indicati con \"?\". I valori completi sono visibili nel pannello admin.",
-      { x: margin, y: 28, size: 8, font, color: rgb(0.6, 0.2, 0.2) }
+      { x: margin, y: 28, size: 8, font, color: MINIO }
     );
   }
 
-  page.drawText(`Generato il ${formatData(new Date().toISOString())} - Chiesa San Marco`, {
+  page.drawText(`Generato il ${formattaDataOra(new Date().toISOString())} - Chiesa San Marco`, {
     x: margin,
     y: 16,
     size: 9,
     font,
-    color: rgb(0.55, 0.55, 0.55),
+    color: SEPPIA,
   });
 
   return pdfDoc.save();

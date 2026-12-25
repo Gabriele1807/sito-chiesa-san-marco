@@ -22,7 +22,7 @@ export default async function AdminSectionsPage() {
       {/* Header */}
       <div>
         <h1 className="adm-title">Gestione sezioni</h1>
-        <p className="text-foreground/70 mt-2">
+        <p className="text-muted mt-2">
           Attiva o disattiva le sezioni del sito. Le sezioni disattivate non saranno visibili ai visitatori.
         </p>
       </div>

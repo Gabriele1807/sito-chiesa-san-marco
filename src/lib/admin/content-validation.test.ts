@@ -38,6 +38,20 @@ describe("validateContent", () => {
     expect(validateContent("eventi", [], "create").ok).toBe(false);
   });
 
+  it("rifiuta un evento che finisce prima di cominciare", () => {
+    const evento = { titolo: "Ritiro", data: "2027-01-14T15:00" };
+    expect(
+      validateContent("eventi", { ...evento, dataFine: "2027-01-04T15:00" }, "create")
+    ).toEqual({ ok: false, error: "La data di fine è precedente alla data di inizio" });
+    expect(
+      validateContent("eventi", { ...evento, dataFine: "2027-01-04T15:00" }, "update").ok
+    ).toBe(false);
+    expect(
+      validateContent("eventi", { ...evento, dataFine: "2027-01-14T18:00" }, "create").ok
+    ).toBe(true);
+    expect(validateContent("eventi", { ...evento, dataFine: "" }, "create").ok).toBe(true);
+  });
+
   it("rejects over-long strings", () => {
     expect(validateContent("preghiere", { titolo: "a".repeat(301) }, "update").ok).toBe(false);
   });

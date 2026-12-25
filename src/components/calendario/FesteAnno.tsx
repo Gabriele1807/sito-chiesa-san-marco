@@ -41,7 +41,9 @@ const KIND_STYLE: Record<YearEntryKind, { date: string; badge: string }> = {
   periodo: { date: "text-muted", badge: "badge-neutral" },
 };
 
-const dayHref = (day: DayRef) => `/calendario?data=${isoKeyOfJdn(day.jdn)}`;
+/** `anno` resta nell'indirizzo solo se è stato scelto: riaprendo l'elenco si ritrova quello. */
+const dayHref = (day: DayRef, anno: number | null) =>
+  `/calendario?data=${isoKeyOfJdn(day.jdn)}${anno === null ? "" : `&anno=${anno}`}`;
 
 /** Clic normale (non in nuova scheda o finestra): serve a chiudere l'elenco. */
 const isPlainClick = (e: React.MouseEvent) =>
@@ -117,7 +119,7 @@ export default function FesteAnno({
       {/* Selettore dell'anno */}
       <section
         aria-labelledby={`${id}-anno`}
-        className="page-panel space-y-3 px-5 py-5"
+        className="space-y-3"
       >
         <div className="flex flex-wrap items-end gap-2">
           <div>
@@ -219,15 +221,15 @@ export default function FesteAnno({
                 return (
                   <li key={e.key}>
                     <Link
-                      href={dayHref(e.start)}
+                      href={dayHref(e.start, chosen)}
                       scroll={false}
                       onClick={(ev) => isPlainClick(ev) && section?.close()}
                       className={`flex items-start gap-4 px-2 py-3.5 transition-colors focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
-                        isNext ? "bg-surface hover:bg-surface-alt" : "hover:bg-surface-alt"
+                        isNext ? "bg-tono-velo" : "hover:bg-surface-alt"
                       }`}
                     >
                       <span className="w-14 shrink-0 text-center" aria-hidden>
-                        <span className={`font-display block text-[1.75rem] leading-none lining-nums ${status === "passata" ? "text-muted" : style.date}`}>
+                        <span className={`font-display block text-titolo leading-none lining-nums ${status === "passata" ? "text-muted" : style.date}`}>
                           {formatGregorianWith(e.start.gregorian, locale, { day: "numeric" })}
                         </span>
                         <span className="text-muted mt-1 block text-sm">
@@ -236,14 +238,14 @@ export default function FesteAnno({
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                          <span className="font-display text-foreground text-lg leading-snug">{entryName(e)}</span>
+                          <span className="font-display text-foreground text-voce">{entryName(e)}</span>
                           <span
                             className={style.badge}
                           >
                             {t(`festeAnno.tipi.${e.kind}`)}
                           </span>
                           {label && (
-                            <span className="rubric text-sm">
+                            <span className="text-tono inline-flex items-baseline gap-1.5 text-base font-bold">
                               <CopticCross className="h-3 w-3 self-center" />
                               {label}
                             </span>
@@ -297,7 +299,7 @@ export default function FesteAnno({
                     ) : (
                       p.day && (
                         <Link
-                          href={dayHref(p.day)}
+                          href={dayHref(p.day, chosen)}
                           scroll={false}
                           onClick={(ev) => isPlainClick(ev) && section?.close()}
                           className="block focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"

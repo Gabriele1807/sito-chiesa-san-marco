@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Gentium_Book_Plus, Noto_Naskh_Arabic, Noto_Sans_Coptic } from "next/font/google";
+import { Gentium_Book_Plus, Noto_Naskh_Arabic, Noto_Sans_Coptic, Scheherazade_New } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { headers } from "next/headers";
@@ -19,9 +19,10 @@ import "./globals.css";
 export const dynamic = "force-dynamic";
 
 // Tipografia del design system Saint Mark: una famiglia per scrittura.
-// Gentium Book Plus per italiano e greco, Noto Naskh Arabic per l'arabo; Noto
-// Sans Coptic come ripiego per i caratteri copti (scaricato solo se compaiono,
-// grazie a unicode-range). L'area admin ha il suo font in src/app/admin/layout.tsx.
+// Gentium Book Plus per italiano e greco, Scheherazade New per l'arabo. Noto
+// Naskh Arabic resta solo come riserva per i segni che a Scheherazade mancano e
+// Noto Sans Coptic per i caratteri copti: il browser li scarica solo se servono.
+// L'area admin ha il suo font in src/app/admin/layout.tsx.
 const latinFont = Gentium_Book_Plus({
   variable: "--font-latin",
   subsets: ["latin", "latin-ext", "greek"],
@@ -30,10 +31,18 @@ const latinFont = Gentium_Book_Plus({
   display: "swap",
 });
 
-const arabicFont = Noto_Naskh_Arabic({
-  variable: "--font-arabic",
+const arabicFont = Scheherazade_New({
+  variable: "--font-scheherazade",
   subsets: ["arabic"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "700"],
+  display: "swap",
+  preload: false,
+});
+
+const arabicFallbackFont = Noto_Naskh_Arabic({
+  variable: "--font-naskh",
+  subsets: ["arabic"],
+  weight: ["400", "700"],
   display: "swap",
   preload: false,
 });
@@ -114,7 +123,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-locale={locale} suppressHydrationWarning>
       <body
-        className={`${latinFont.variable} ${arabicFont.variable} ${copticFont.variable} force-motion antialiased`}
+        className={`${latinFont.variable} ${arabicFont.variable} ${arabicFallbackFont.variable} ${copticFont.variable} force-motion antialiased`}
         suppressHydrationWarning
       >
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: STORAGE_SHIM_SCRIPT }} />

@@ -55,9 +55,9 @@ function RuleCard({ rule, onChange }: { rule: RegolaView; onChange: () => void }
           {rule.attiva ? t("stato_attiva") : t("stato_disattiva")}
         </span>
       </div>
-      <p className="text-foreground/70 text-sm">{t(`descrizioni.${rule.id}`)}</p>
+      <p className="text-muted text-sm">{t(`descrizioni.${rule.id}`)}</p>
       {!rule.implemented ? (
-        <p className="text-foreground/60 text-sm italic">{t("nonImplementata")}</p>
+        <p className="text-muted text-sm italic">{t("nonImplementata")}</p>
       ) : (
         <>
           <div className="max-w-xl">
@@ -92,7 +92,7 @@ function RuleCard({ rule, onChange }: { rule: RegolaView; onChange: () => void }
             {t("attiva")}
           </label>
           {rule.updatedBy && rule.updatedAt && (
-            <p className="text-foreground/60 text-xs">
+            <p className="text-muted text-xs">
               {tg("ultimaModifica", {
                 autore: rule.updatedBy,
                 data: new Date(rule.updatedAt).toLocaleString("it-IT"),
@@ -128,7 +128,7 @@ export default function RegoleTab({
   const t = useTranslations("adminCalendario.regole");
   return (
     <div className="space-y-4">
-      <p className="text-foreground/70 text-sm">{t("spiega")}</p>
+      <p className="text-muted text-sm">{t("spiega")}</p>
       {regole.map((r) => (
         <RuleCard key={`${r.id}-${r.updatedAt ?? ""}`} rule={r} onChange={onChange} />
       ))}

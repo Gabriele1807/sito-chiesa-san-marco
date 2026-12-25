@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
-import { initInstallStore } from "./install-store";
+import { initInstallStore, useInstallState } from "./install-store";
 import InstallPrompt from "./InstallPrompt";
 import NotificationPrompt from "./NotificationPrompt";
 
@@ -90,6 +90,17 @@ export default function PwaManager() {
     };
   }, []);
 
+  // App installata: si tiene una copia della pagina aperta, una volta per sessione.
+  const { standalone } = useInstallState();
+  const savedPages = useRef(new Set<string>());
+  useEffect(() => {
+    if (!SW_ENABLED || !standalone || !pathname || savedPages.current.has(pathname)) return;
+    const worker = navigator.serviceWorker?.controller;
+    if (!worker) return;
+    savedPages.current.add(pathname);
+    worker.postMessage({ type: "SAVE_PAGE", url: window.location.href });
+  }, [pathname, standalone]);
+
   const isAdmin = pathname?.startsWith("/admin");
 
   return (
@@ -97,7 +108,7 @@ export default function PwaManager() {
       {waitingWorker && (
         <div
           role="status"
-          className="border-control bg-background fixed inset-x-3 top-[4.25rem] z-[80] mx-auto flex max-w-md items-center gap-3 rounded-command border px-4 py-3 text-sm"
+          className="border-control bg-background fixed inset-x-3 top-[4.25rem] z-[80] mx-auto flex max-w-md items-center gap-3 rounded-command border px-4 py-3 text-base"
         >
           <RefreshCw className="text-accent h-4 w-4 shrink-0" aria-hidden />
           <span className="text-foreground flex-1">{t("updateAvailable")}</span>
@@ -107,7 +118,7 @@ export default function PwaManager() {
               updateRequested.current = true;
               waitingWorker.postMessage({ type: "SKIP_WAITING" });
             }}
-            className="btn-primary min-h-10 px-4 "
+            className="btn-primary"
           >
             {t("updateNow")}
           </button>

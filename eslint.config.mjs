@@ -17,6 +17,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generati o di altri: build dei test, strumenti e skill, copia del design system.
+    ".next-test/**",
+    "ds-bundle/**",
+    "graphify-out/**",
+    "playwright-report/**",
+    "test-results/**",
+    ".claude/**",
+    ".agents/**",
   ]),
 ]);
 

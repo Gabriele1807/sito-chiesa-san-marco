@@ -1,3 +1,4 @@
+import Testo from "@/components/Testo";
 import Link from "next/link";
 import { AlertTriangle, BellRing, Info, ArrowUpRight } from "lucide-react";
 import type { AvvisoLevel } from "@/lib/mongo/announcements";
@@ -16,16 +17,16 @@ export interface AvvisoView {
 
 const LEVEL_STYLES: Record<AvvisoLevel, { box: string; badge: string; Icon: typeof Info }> = {
   urgente: {
-    box: "border-danger/50",
+    box: "border-danger bg-velo-danger",
     badge: "text-danger",
     Icon: AlertTriangle,
   },
   importante: {
-    box: "border-accent/50",
+    box: "border-accent bg-velo-minio",
     badge: "text-accent",
     Icon: BellRing,
   },
-  info: { box: "border-border", badge: "text-sage", Icon: Info },
+  info: { box: "border-control bg-surface", badge: "text-foreground", Icon: Info },
 };
 
 export function AvvisoLink({
@@ -57,32 +58,34 @@ export default function AvvisoItem({ avviso }: { avviso: AvvisoView }) {
   const { Icon } = style;
 
   return (
-    <article className={`rounded-command border p-4 sm:p-5 ${style.box}`}>
+    <article className={`rounded-page border-s-4 p-4 ${style.box}`}>
       <div className="flex items-start gap-3">
         <Icon
-          className={`mt-0.5 h-5 w-5 shrink-0 ${avviso.livello === "urgente" ? "text-danger" : avviso.livello === "importante" ? "text-accent" : "text-sage"}`}
+          className={`mt-0.5 h-5 w-5 shrink-0 ${style.badge}`}
           aria-hidden
         />
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex-1 space-y-1 [overflow-wrap:anywhere]">
+          <div className="flex flex-wrap items-baseline gap-x-2">
             <span
-              className={`text-base italic rtl:not-italic ${style.badge}`}
+              className={`text-base font-bold ${style.badge}`}
             >
               {avviso.levelLabel}
             </span>
             {avviso.meta && <span className="text-muted text-sm">{avviso.meta}</span>}
           </div>
-          <h3 className="font-display text-foreground text-xl leading-snug">{avviso.titolo}</h3>
-          <p className="text-foreground text-base leading-relaxed whitespace-pre-line">
-            {avviso.messaggio}
+          <h3 className="font-display text-foreground text-voce">
+            <Testo>{avviso.titolo}</Testo>
+          </h3>
+          <p className="text-foreground text-base whitespace-pre-line">
+            <Testo>{avviso.messaggio}</Testo>
           </p>
           {avviso.link && (
             <AvvisoLink
               href={avviso.link}
-              className="text-accent inline-flex items-center gap-1 pt-1 text-sm font-semibold hover:underline"
+              className="btn-link min-h-11"
             >
               {avviso.linkLabel}
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
             </AvvisoLink>
           )}
         </div>

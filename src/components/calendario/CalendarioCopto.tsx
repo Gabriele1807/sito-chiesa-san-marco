@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   ChevronLeft,
@@ -44,10 +44,13 @@ type Mode = "live" | "manual";
 export default function CalendarioCopto({
   initialConfig,
   initialDate = null,
+  children,
 }: {
   initialConfig: PublicCalendarConfig;
   /** "AAAA-MM-GG" già validata: se presente la pagina parte in Manuale su quel giorno (alle 12:00). */
   initialDate?: string | null;
+  /** Feste dell'anno: su telefono dopo le letture, da 1024px in cima alla seconda colonna. */
+  children?: ReactNode;
 }) {
   const t = useTranslations("calendario");
   const locale = useLocale();
@@ -171,17 +174,18 @@ export default function CalendarioCopto({
   function showCopticDay(date: YMD) {
     setManual({ date: toDateInput(date), time: "12:00" });
     setMode("manual");
-    document.getElementById(`${id}-day`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(`${id}-day`)?.scrollIntoView({ block: "start" });
   }
 
   return (
-    <div className="space-y-6">
-      {/* Interruttore Live / Manuale */}
+    <div className="mt-4 grid items-start gap-x-12 gap-y-8 sm:mt-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="min-w-0 space-y-4">
+      {/* Interruttore: adesso, oppure un giorno a scelta */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="group"
           aria-label={t("modalita")}
-          className="border-control inline-flex rounded-command border"
+          className="border-control bg-surface inline-flex max-w-full flex-wrap rounded-command border"
         >
           {(["live", "manual"] as const).map((m) => (
             <button
@@ -190,7 +194,7 @@ export default function CalendarioCopto({
               aria-pressed={mode === m}
               onClick={() => switchMode(m)}
               className={`inline-flex min-h-11 items-center gap-2 px-4 text-base font-medium transition-colors focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold [&:not(:first-child)]:border-s [&:not(:first-child)]:border-control ${
-                mode === m ? "bg-foreground text-background" : "text-muted hover:bg-surface-alt hover:text-foreground"
+                mode === m ? "bg-tono-velo text-tono underline decoration-2 underline-offset-4" : "text-foreground hover:bg-surface-alt"
               }`}
             >
               {m === "live" ? (
@@ -211,7 +215,7 @@ export default function CalendarioCopto({
       {mode === "manual" && (
         <section
           aria-label={t("manuale")}
-          className="page-panel space-y-4 px-5 py-5"
+          className="space-y-3 border-y border-border py-4"
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
@@ -289,21 +293,11 @@ export default function CalendarioCopto({
         )}
       </div>
 
-      <LocationPanel
-        state={state}
-        location={location}
-        source={source}
-        stored={prefs?.location}
-        manualSunset={manualSunset}
-        defaultLocation={initialConfig.location}
-        locale={locale}
-      />
-
       {/* Letture */}
-      <section aria-labelledby={`${id}-letture`} className="space-y-4 pt-4">
+      <section aria-labelledby={`${id}-letture`} className="space-y-3 pt-3">
         <h2
           id={`${id}-letture`}
-          className="section-title border-border border-b pb-2.5"
+          className="section-title border-b-2 border-tono pb-1.5"
         >
           {t("letture.titolo")}
         </h2>
@@ -317,9 +311,25 @@ export default function CalendarioCopto({
         <DayReadings bundle={bundle} loading={Boolean(keys) && loading} hideWhenEmpty />
       </section>
 
+      </div>
+
+      <div className="min-w-0 space-y-8">
+      {children}
+
+      <LocationPanel
+        state={state}
+        location={location}
+        source={source}
+        stored={prefs?.location}
+        manualSunset={manualSunset}
+        defaultLocation={initialConfig.location}
+        locale={locale}
+      />
+
       {info && (
         <CalendarConverter initialYear={info.coptic.year} locale={locale} onShow={showCopticDay} />
       )}
+      </div>
     </div>
   );
 }

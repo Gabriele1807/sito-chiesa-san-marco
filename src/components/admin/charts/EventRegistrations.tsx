@@ -32,7 +32,7 @@ export default function EventRegistrations({ events }: { events: EventRow[] }) {
   const max = Math.max(1, ...events.map((e) => e.iscrizioni));
   return (
     <div className="space-y-4">
-      <div className="text-foreground/70 flex flex-wrap gap-4 text-xs" aria-hidden>
+      <div className="text-muted flex flex-wrap gap-4 text-xs" aria-hidden>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: CHART_ACCENT }} /> Pagate
         </span>
@@ -45,16 +45,16 @@ export default function EventRegistrations({ events }: { events: EventRow[] }) {
           const width = (e.iscrizioni / max) * 100;
           const paidShare = e.iscrizioni ? (e.pagate / e.iscrizioni) * 100 : 0;
           return (
-            <li key={e.id} className={e.passato ? "opacity-60" : ""}>
+            <li key={e.id}>
               <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
                 <span className="text-foreground font-medium">
                   {e.titolo}
-                  <span className="text-foreground/60 ms-2 text-xs font-normal">
+                  <span className="text-muted ms-2 text-xs font-normal">
                     {formatDate(e.data)}
                     {e.passato ? " · concluso" : ""}
                   </span>
                 </span>
-                <span className="text-foreground/65 text-xs tabular-nums">
+                <span className="text-muted text-xs tabular-nums">
                   {e.persone} {e.persone === 1 ? "persona" : "persone"}
                   {e.postiDisponibili ? ` su ${e.postiDisponibili} posti` : ""} · {e.pagate}/
                   {e.iscrizioni} pagate
@@ -75,7 +75,7 @@ export default function EventRegistrations({ events }: { events: EventRow[] }) {
                   <span className="flex-1" style={{ backgroundColor: CHART_TRACK }} />
                 </div>
               ) : (
-                <p className="text-foreground/60 text-xs">Nessuna iscrizione</p>
+                <p className="text-muted text-xs">Nessuna iscrizione</p>
               )}
             </li>
           );

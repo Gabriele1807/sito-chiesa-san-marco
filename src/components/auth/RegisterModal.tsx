@@ -1,15 +1,15 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useScrollLock } from "@/lib/use-scroll-lock";
-import Image from "next/image";
-import { X, AlertTriangle, Eye, EyeOff, ChevronRight, ChevronLeft, AlertCircle, CheckCircle, XCircle } from "lucide-react";
+import { ChevronRight, ChevronLeft, CheckCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useAuth } from "./AuthContext";
 import type { UserRole, AgeGroup } from "@/types";
 import { CHIESE_LIST } from "@/lib/churches";
 import { validatePasswordRules } from "@/lib/auth/password-rules";
-import { GoogleIcon, FacebookIcon } from "./ProviderIcons";
+import Provider from "./Provider";
+import Finestra from "@/components/Finestra";
+import Campo, { Errore, ErroreModulo, Regole } from "@/components/moduli/Campo";
 
 type Step = "credentials" | "quiz" | "confirm";
 
@@ -25,31 +25,10 @@ type RegisterFieldName =
   | "chiesa"
   | "terms";
 
-function PasswordMatchIndicator({ password, confirm }: { password: string; confirm: string }) {
-  const t = useTranslations("auth");
-
-  if (!confirm) return null;
-
-  const matches = password === confirm;
-  const Icon = matches ? CheckCircle : XCircle;
-
-  return (
-    <div className="mt-2 flex items-center gap-2 text-sm">
-      <Icon className={`h-4 w-4 shrink-0 ${matches ? "text-success" : "text-danger"}`} />
-      <span className={matches ? "text-success" : "text-danger"}>
-        {matches ? t("registerPasswordMatchOk") : t("registerPasswordMatchMismatch")}
-      </span>
-    </div>
-  );
-}
-
 export default function RegisterModal() {
   const t = useTranslations("auth");
   const tLegal = useTranslations("legal");
-  const tc = useTranslations("common");
   const { showRegisterModal, setShowRegisterModal, setShowLoginModal, refresh } = useAuth();
-
-  useScrollLock(showRegisterModal);
 
   const [step, setStep] = useState<Step>("credentials");
 
@@ -60,7 +39,6 @@ export default function RegisterModal() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<RegisterFieldName, string>>>({});
   const passwordRules = validatePasswordRules(password);
@@ -72,17 +50,18 @@ export default function RegisterModal() {
     characters: trimmedUsername.length > 0 && /^[a-zA-Z0-9_-]+$/.test(trimmedUsername),
   };
   const passwordRequirementItems = [
-    { key: "length", label: t("registerPasswordRuleLength"), ok: passwordRules.length },
-    { key: "uppercase", label: t("registerPasswordRuleUppercase"), ok: passwordRules.uppercase },
-    { key: "number", label: t("registerPasswordRuleNumber"), ok: passwordRules.number },
-    { key: "special", label: t("registerPasswordRuleSpecial"), ok: passwordRules.special },
-  ] as const;
+    { testo: t("registerPasswordRuleLength"), ok: passwordRules.length },
+    { testo: t("registerPasswordRuleLowercase"), ok: passwordRules.lowercase },
+    { testo: t("registerPasswordRuleUppercase"), ok: passwordRules.uppercase },
+    { testo: t("registerPasswordRuleNumber"), ok: passwordRules.number },
+    { testo: t("registerPasswordRuleSpecial"), ok: passwordRules.special },
+  ];
   const usernameRequirementItems = [
-    { key: "noSpaces", label: t("registerUsernameRuleNoSpaces"), ok: usernameRules.noSpaces },
-    { key: "notEmail", label: t("registerUsernameRuleNotEmail"), ok: usernameRules.notEmail },
-    { key: "length", label: t("registerUsernameRuleLength"), ok: usernameRules.length },
-    { key: "characters", label: t("registerUsernameRuleCharacters"), ok: usernameRules.characters },
-  ] as const;
+    { testo: t("registerUsernameRuleNoSpaces"), ok: usernameRules.noSpaces },
+    { testo: t("registerUsernameRuleNotEmail"), ok: usernameRules.notEmail },
+    { testo: t("registerUsernameRuleLength"), ok: usernameRules.length },
+    { testo: t("registerUsernameRuleCharacters"), ok: usernameRules.characters },
+  ];
 
   // Step 2: quiz
   const [role, setRole] = useState<UserRole | "">("");
@@ -111,6 +90,7 @@ export default function RegisterModal() {
   // finestra resta aperta con le istruzioni, invece di chiudersi da sola.
   const [verifyEmail, setVerifyEmail] = useState<string | null>(null);
   const modalScrollRef = useRef<HTMLDivElement | null>(null);
+  const [daMostrare, setDaMostrare] = useState<Partial<Record<RegisterFieldName, string>> | null>(null);
 
   const roles: { value: UserRole; label: string; description: string }[] = [
     { value: "credente", label: t("registerRoleCredente"), description: t("registerRoleCredenteDesc") },
@@ -166,9 +146,17 @@ export default function RegisterModal() {
     const el = modalScrollRef.current?.querySelector(`[name="${firstErrorField}"]`) as HTMLElement | null;
     if (!el) return;
 
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.scrollIntoView({ block: "center" });
     el.focus({ preventScroll: true });
   }
+
+  // Dopo un errore del server che riporta al primo passaggio, i campi vanno
+  // prima disegnati e poi messi a fuoco.
+  useEffect(() => {
+    if (!daMostrare) return;
+    scrollToFirstError(daMostrare);
+    setDaMostrare(null);
+  }, [daMostrare]);
 
   // Reset form quando si apre
   useEffect(() => {
@@ -187,7 +175,6 @@ export default function RegisterModal() {
       setUsername("");
       setPassword("");
       setConfirmPassword("");
-      setShowPassword(false);
       setRole("");
       setAgeGroup("");
       setChiesa("");
@@ -237,36 +224,24 @@ export default function RegisterModal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Escape
-  useEffect(() => {
-    function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape" && showRegisterModal) {
-        setShowRegisterModal(false);
-      }
-    }
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
-  }, [showRegisterModal, setShowRegisterModal]);
-
   if (!showRegisterModal) return null;
 
-  function handleNextToQuiz() {
+  function handleNextToQuiz(e: React.FormEvent) {
+    e.preventDefault();
     setError("");
     const nextFieldErrors: Partial<Record<RegisterFieldName, string>> = {};
 
-    if (!nome.trim() || !cognome.trim() || !email.trim() || !username.trim() || !password) {
-      setError(t("registerErrorFillAll"));
-      nextFieldErrors.nome = t("registerErrorFillAll");
-      if (!cognome.trim()) nextFieldErrors.cognome = t("registerErrorFillAll");
-      if (!email.trim()) nextFieldErrors.email = t("registerErrorFillAll");
-      if (!username.trim()) nextFieldErrors.username = t("registerErrorFillAll");
-      if (!password) nextFieldErrors.password = t("registerErrorFillAll");
+    // Un errore per ogni campo vuoto, e solo per quelli.
+    const campi = { nome, cognome, email, username, password, confirmPassword };
+    for (const [campo, valore] of Object.entries(campi)) {
+      if (!valore.trim()) nextFieldErrors[campo as RegisterFieldName] = t("campoObbligatorio");
+    }
+    if (Object.keys(nextFieldErrors).length > 0) {
       setFieldErrors(nextFieldErrors);
       scrollToFirstError(nextFieldErrors);
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError(t("registerErrorEmailInvalid"));
       nextFieldErrors.email = t("registerErrorEmailInvalid");
       setFieldErrors(nextFieldErrors);
       scrollToFirstError(nextFieldErrors);
@@ -274,28 +249,24 @@ export default function RegisterModal() {
     }
     const trimmedUsername = username.trim();
     if (trimmedUsername.length < 3 || trimmedUsername.length > 20 || !/^[a-zA-Z0-9_-]+$/.test(trimmedUsername)) {
-      setError(t("registerErrorUsernameInvalid"));
       nextFieldErrors.username = t("registerErrorUsernameInvalid");
       setFieldErrors(nextFieldErrors);
       scrollToFirstError(nextFieldErrors);
       return;
     }
     if (password.length < 8) {
-      setError(t("registerErrorPasswordLength"));
       nextFieldErrors.password = t("registerErrorPasswordLength");
       setFieldErrors(nextFieldErrors);
       scrollToFirstError(nextFieldErrors);
       return;
     }
     if (Object.values(passwordRules).some((rule) => !rule)) {
-      setError(t("registerErrorPasswordRules"));
       nextFieldErrors.password = t("registerErrorPasswordRules");
       setFieldErrors(nextFieldErrors);
       scrollToFirstError(nextFieldErrors);
       return;
     }
     if (password !== confirmPassword) {
-      setError(t("registerErrorPasswordMismatch"));
       nextFieldErrors.confirmPassword = t("registerErrorPasswordMismatch");
       setFieldErrors(nextFieldErrors);
       scrollToFirstError(nextFieldErrors);
@@ -306,20 +277,20 @@ export default function RegisterModal() {
     setStep("quiz");
   }
 
-  async function handleSubmit() {
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (loading) return;
     setError("");
     const nextFieldErrors: Partial<Record<RegisterFieldName, string>> = {};
 
     if (!role || !ageGroup) {
-      setError(t("registerErrorRoleAge"));
-      if (!role) nextFieldErrors.role = t("registerErrorRoleAge");
-      if (!ageGroup) nextFieldErrors.ageGroup = t("registerErrorRoleAge");
+      if (!role) nextFieldErrors.role = t("registerErrorRole");
+      if (!ageGroup) nextFieldErrors.ageGroup = t("registerErrorAge");
       setFieldErrors(nextFieldErrors);
       scrollToFirstError(nextFieldErrors);
       return;
     }
     if (role === "ospite_chiesa" && !chiesa) {
-      setError(t("registerErrorChurch"));
       nextFieldErrors.chiesa = t("registerErrorChurch");
       setFieldErrors(nextFieldErrors);
       scrollToFirstError(nextFieldErrors);
@@ -334,8 +305,8 @@ export default function RegisterModal() {
 
     if (oauthPending) {
       if (!oauthPending.providerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(oauthManualEmail)) {
-        setError(t("registerErrorEmailInvalid"));
         setFieldErrors({ email: t("registerErrorEmailInvalid") });
+        scrollToFirstError({ email: t("registerErrorEmailInvalid") });
         return;
       }
       setLoading(true);
@@ -412,7 +383,6 @@ export default function RegisterModal() {
         setVerifyEmail(email.trim().toLowerCase());
       } else {
         const mapped = mapRegisterError(data.error);
-        setError(mapped || t("registerErrorGeneric"));
         if (data.error === "Email già registrata") {
           nextFieldErrors.email = t("registerErrorEmailTaken");
         } else if (data.error === "Username già in uso") {
@@ -423,7 +393,11 @@ export default function RegisterModal() {
         }
         if (Object.keys(nextFieldErrors).length > 0) {
           setFieldErrors(nextFieldErrors);
-          scrollToFirstError(nextFieldErrors);
+          // Email e nome utente stanno nel primo passaggio.
+          setStep("credentials");
+          setDaMostrare(nextFieldErrors);
+        } else {
+          setError(mapped || t("registerErrorGeneric"));
         }
       }
     } catch {
@@ -438,505 +412,346 @@ export default function RegisterModal() {
     setShowLoginModal(true);
   }
 
+  const testoTitolo = success
+    ? t("registerTitleSuccess")
+    : step === "credentials"
+      ? t("registerTitle")
+      : t("registerTitleComplete");
+  const scelta = (attiva: boolean) =>
+    `min-h-11 rounded-command border px-3 py-2 text-start text-base ${
+      attiva
+        ? "border-2 border-tono bg-tono-velo text-foreground"
+        : "border-control bg-surface text-foreground hover:border-foreground"
+    }`;
+  const casella = "mt-0.5 h-5 w-5 shrink-0 accent-accent";
+
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-foreground/55 animate-fade-in"
-        onClick={() => setShowRegisterModal(false)}
-      />
-
-      {/* Modal */}
-      <div ref={modalScrollRef} className="relative w-full max-w-md bg-background rounded-command overflow-hidden max-h-[90dvh] overflow-y-auto overscroll-contain animate-scale-in border border-control">
-        {/* Close */}
-        <button
-          onClick={() => setShowRegisterModal(false)}
-          className="absolute top-4 end-4 text-muted hover:text-muted transition-colors z-10"
-          aria-label={tc("close")}
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="p-6">
-          {/* Header */}
-          <div className="text-center mb-6">
-            <div className="w-24 h-24 mx-auto mb-3">
-              <Image
-                src="/logo-san-marco.png"
-                alt={tc("logoAlt")}
-                width={96}
-                height={96}
-                className="rounded-command"
-              />
-            </div>
-            <h2 className="font-display text-[1.75rem] font-medium leading-tight text-foreground">
-              {success ? t("registerTitleSuccess") : step === "credentials" ? t("registerTitle") : t("registerTitleComplete")}
-            </h2>
-            {!success && (
-              <p className="text-muted text-sm mt-1">
-                {step === "credentials" ? t("registerStep1") : t("registerStep2")}
+    <Finestra
+      titolo={testoTitolo}
+      sottotitolo={success || oauthPending ? undefined : step === "credentials" ? t("registerStep1") : t("registerStep2")}
+      onChiudi={() => setShowRegisterModal(false)}
+      contenitoreRef={modalScrollRef}
+    >
+      {success && (
+        <div role="status" className="space-y-3">
+          <p className="flex items-center gap-2 text-voce text-success">
+            <CheckCircle className="h-5 w-5 shrink-0" aria-hidden />
+            {t("registerSuccess")}
+          </p>
+          {verifyEmail && (
+            <>
+              <p className="font-bold text-foreground">{t("registerVerifyTitle")}</p>
+              <p className="text-base text-foreground [overflow-wrap:anywhere]">
+                {t("registerVerifyBody", { email: verifyEmail })}
               </p>
-            )}
-          </div>
-
-          <div className="mb-4 rounded-command border border-border bg-surface px-4 py-3">
-            <p className="text-sm text-muted leading-relaxed">
-              {t("registerReminder")}
-            </p>
-          </div>
-
-          {/* Success */}
-          {success && (
-            <div className="text-center py-4">
-              <div className="w-16 h-16 rounded-full bg-success/15 flex items-center justify-center mx-auto mb-3">
-                <span className="text-3xl">✓</span>
-              </div>
-              <p className="text-success text-sm">{t("registerSuccess")}</p>
-              {verifyEmail && (
-                <div className="mt-5 rounded-command border border-border bg-surface p-4 text-start">
-                  <p className="font-semibold text-foreground">{t("registerVerifyTitle")}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">
-                    {t("registerVerifyBody", { email: verifyEmail })}
-                  </p>
-                  <button type="button" onClick={() => setShowRegisterModal(false)} className="btn-primary mt-4 w-full">
-                    {t("registerVerifyContinue")}
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Error */}
-          {error && !success && (
-            <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-command px-4 py-3 mb-4">
-              <AlertTriangle className="w-4 h-4 text-danger shrink-0" />
-              <p className="text-danger text-sm">{error}</p>
-            </div>
-          )}
-
-          {/* Step 1: Credentials */}
-          {step === "credentials" && !success && (
-            <div className="space-y-3">
-              {!oauthPending && (
-                <div className="space-y-2 mb-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOauthLoading("google");
-                      window.location.href = "/api/auth/oauth/google/start?intent=register";
-                    }}
-                    disabled={oauthLoading !== null}
-                    className="btn-secondary w-full gap-2 disabled:opacity-60"
-                  >
-                    {oauthLoading === "google" ? (
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-control border-t-foreground" />
-                    ) : (
-                      <GoogleIcon className="h-4 w-4" />
-                    )}
-                    {t("oauthContinueWithGoogle")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOauthLoading("facebook");
-                      window.location.href = "/api/auth/oauth/facebook/start?intent=register";
-                    }}
-                    disabled={oauthLoading !== null}
-                    className="btn-secondary w-full gap-2 disabled:opacity-60"
-                  >
-                    {oauthLoading === "facebook" ? (
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-control border-t-foreground" />
-                    ) : (
-                      <FacebookIcon className="h-4 w-4" />
-                    )}
-                    {t("oauthContinueWithFacebook")}
-                  </button>
-                  <div className="flex items-center gap-3 py-1">
-                    <div className="h-px flex-1 bg-border" />
-                    <span className="text-xs text-muted">{t("oauthDivider")}</span>
-                    <div className="h-px flex-1 bg-border" />
-                  </div>
-                </div>
-              )}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-sm font-medium text-muted mb-1">{t("registerFieldNome")}</label>
-                  <input
-                    name="nome"
-                    type="text"
-                    value={nome}
-                    onChange={(e) => {
-                      setNome(e.target.value);
-                      clearFieldError("nome");
-                    }}
-                    required
-                    className="input-field"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-muted mb-1">{t("registerFieldCognome")}</label>
-                  <input
-                    name="cognome"
-                    type="text"
-                    value={cognome}
-                    onChange={(e) => {
-                      setCognome(e.target.value);
-                      clearFieldError("cognome");
-                    }}
-                    required
-                    className="input-field"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-muted mb-1">{t("registerFieldEmail")}</label>
-                <input
-                  name="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    clearFieldError("email");
-                  }}
-                  placeholder={t("registerPlaceholderEmail")}
-                  required
-                  autoComplete="email"
-                  className="input-field"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-muted mb-1">{t("registerFieldUsername")}</label>
-                <input
-                  name="username"
-                  type="text"
-                  value={username}
-                  onChange={(e) => {
-                    setUsername(e.target.value);
-                    clearFieldError("username");
-                  }}
-                  placeholder={t("registerPlaceholderUsername")}
-                  required
-                  autoComplete="username"
-                  className="input-field"
-                />
-                <div className="mt-2 rounded-command border border-warning/30 bg-warning/10 p-3 ">
-                  <div className="flex items-center gap-2 text-warning mb-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <p className="text-sm font-semibold">{t("registerUsernameHintTitle")}</p>
-                  </div>
-                  <p className="text-xs text-warning/90 mb-2">{t("registerUsernameHintText")}</p>
-                  <div className="grid gap-1.5 text-sm">
-                    {usernameRequirementItems.map((rule) => {
-                      const Icon = rule.ok ? CheckCircle : XCircle;
-                      return (
-                        <div key={rule.key} className="flex items-center gap-2" style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
-                          <Icon
-                            className={`w-4 h-4 shrink-0 transition-[color,opacity,scale] duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`}
-                          />
-                          <span className={`text-xs ${rule.ok ? "text-success" : "text-danger"}`} style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
-                            {rule.label}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-command border border-border bg-surface p-4 ">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <label className="block text-sm font-medium text-muted">
-                    {t("registerFieldPassword")}
-                  </label>
-                  <span className="text-xs text-muted">{t("registerPasswordRequirementsTitle")}</span>
-                </div>
-                <div className="relative">
-                  <input
-                    name="password"
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(e) => {
-                      setPassword(e.target.value);
-                      if (error) setError("");
-                      clearFieldError("password");
-                    }}
-                    placeholder={t("registerPlaceholderPassword")}
-                    required
-                    autoComplete="new-password"
-                    className="input-field pe-10"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors"
-                    tabIndex={-1}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-                <div className="mt-3 text-xs text-muted">
-                  {t("registerPasswordHintSpecial")}
-                </div>
-                <div className="mt-3 grid gap-2 text-sm text-muted">
-                  {passwordRequirementItems.map((rule) => {
-                    const Icon = rule.ok ? CheckCircle : XCircle;
-                    return (
-                      <div key={rule.key} className="flex items-center gap-2" style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
-                        <Icon
-                          className={`w-4 h-4 shrink-0 transition-[color,opacity,scale] duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`}
-                        />
-                        <span className={`text-xs ${rule.ok ? "text-success" : "text-danger"}`} style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
-                          {rule.label}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-muted mb-1">{t("registerFieldPasswordConfirm")}</label>
-                <input
-                  name="confirmPassword"
-                  type={showPassword ? "text" : "password"}
-                  value={confirmPassword}
-                  onChange={(e) => {
-                    setConfirmPassword(e.target.value);
-                    clearFieldError("confirmPassword");
-                  }}
-                  placeholder={t("registerPlaceholderPasswordConfirm")}
-                  required
-                  autoComplete="new-password"
-                  className="input-field"
-                />
-                <PasswordMatchIndicator password={password} confirm={confirmPassword} />
-              </div>
-
-              <div className="flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={handleNextToQuiz}
-                  className="btn-primary w-full justify-center gap-2 mt-2"
-                >
-                  {t("registerContinue")} <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Step 2: Quiz */}
-          {step === "quiz" && !success && (
-            <div className="space-y-4">
-              {oauthPending && (
-                <div className="rounded-command border border-border bg-surface px-4 py-3 mb-2">
-                  <p className="text-sm text-foreground">
-                    {t("registerOauthBanner", {
-                      nome: oauthPending.nome || "",
-                      provider: oauthPending.provider === "google" ? "Google" : "Facebook",
-                    })}
-                  </p>
-                </div>
-              )}
-              {oauthPending && !oauthPending.providerEmail && (
-                <div>
-                  <label className="block text-sm font-medium text-muted mb-1">
-                    {t("registerFieldEmail")}
-                  </label>
-                  <input
-                    type="email"
-                    value={oauthManualEmail}
-                    onChange={(e) => setOauthManualEmail(e.target.value)}
-                    placeholder={t("registerPlaceholderEmail")}
-                    required
-                    className="input-field"
-                  />
-                  <p className="text-xs text-muted mt-1">{t("registerOauthEmailMissing")}</p>
-                </div>
-              )}
-              {/* Ruolo */}
-              <div className="flex items-center justify-between gap-3">
-                <label className="block text-sm font-medium text-muted mb-2">{t("registerRoleTitle")}</label>
-                {!oauthPending && (
-                  <button
-                    type="button"
-                    onClick={() => setStep("credentials")}
-                    className="text-sm text-muted hover:text-foreground"
-                  >
-                    {t("registerBack")}
-                  </button>
-                )}
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                  {roles.map((r) => (
-                    <button
-                      key={r.value}
-                      type="button"
-                      onClick={() => {
-                        setRole(r.value);
-                        if (r.value !== "ospite_chiesa") setChiesa("");
-                        clearFieldError("role");
-                      }}
-                      className={`p-3 rounded-command border text-start transition-colors ${
-                        role === r.value
-                          ? "border-accent bg-surface text-foreground"
-                          : "border-border bg-background/50 text-muted hover:bg-background/80 hover:text-foreground"
-                      }`}
-                    >
-                      <p className="text-sm font-semibold">{r.label}</p>
-                      <p className="text-xs mt-0.5 opacity-70">{r.description}</p>
-                    </button>
-                  ))}
-                </div>
-              {/* Chiesa (solo per ospiti) */}
-              {role === "ospite_chiesa" && (
-                <div>
-                  <label className="block text-sm font-medium text-muted mb-1.5">{t("registerChurchLabel")}</label>
-                  <select
-                    name="chiesa"
-                    value={chiesa}
-                    onChange={(e) => {
-                      setChiesa(e.target.value);
-                      clearFieldError("chiesa");
-                    }}
-                    className="input-field"
-                  >
-                    <option value="" className="bg-surface">{t("registerChurchPlaceholder")}</option>
-                    {CHIESE_LIST.map((c) => (
-                      <option key={c} value={c} className="bg-surface">{c}</option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              {/* Fascia d'età */}
-              <div>
-                <label className="block text-sm font-medium text-muted mb-2">{t("registerAgeTitle")}</label>
-                <div className="grid grid-cols-3 gap-2">
-                  {ageGroups.map((ag) => (
-                    <button
-                      key={ag.value}
-                      type="button"
-                      onClick={() => {
-                        setAgeGroup(ag.value);
-                        clearFieldError("ageGroup");
-                      }}
-                      className={`py-2 px-3 rounded-command border text-sm font-medium transition-colors ${
-                        ageGroup === ag.value
-                          ? "border-accent bg-surface text-foreground"
-                          : "border-border bg-background/50 text-muted hover:bg-background/80 hover:text-foreground"
-                      }`}
-                    >
-                      {ag.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Richiesta admin */}
-              <div className="border border-border rounded-command p-3 bg-background/30">
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="reg-request-admin"
-                    checked={requestAdmin}
-                    onChange={(e) => setRequestAdmin(e.target.checked)}
-                    className="w-4 h-4 rounded border-border bg-background/50 text-accent focus:ring-accent focus:ring-offset-0"
-                  />
-                  <label htmlFor="reg-request-admin" className="text-sm text-muted select-none cursor-pointer">
-                    {t("registerRequestAdmin")}
-                  </label>
-                </div>
-                <p className="text-xs text-muted mt-1 ms-6">
-                  {t("registerRequestAdminHelp")}
-                </p>
-              </div>
-
-              {/* Consenso: obbligatorio per procedere */}
-              <div>
-                <div
-                  className={`flex items-start gap-3 rounded-command border p-3 transition-colors ${
-                    fieldErrors.terms ? "border-danger/60 bg-danger/5" : "border-border bg-background/30"
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    id="reg-accept-terms"
-                    name="terms"
-                    checked={acceptedTerms}
-                    onChange={(e) => {
-                      setAcceptedTerms(e.target.checked);
-                      if (e.target.checked) clearFieldError("terms");
-                    }}
-                    required
-                    aria-required="true"
-                    aria-invalid={fieldErrors.terms ? true : undefined}
-                    aria-describedby={fieldErrors.terms ? "reg-accept-terms-error" : undefined}
-                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-border bg-background/50 accent-accent focus:ring-accent focus:ring-offset-0"
-                  />
-                  <label htmlFor="reg-accept-terms" className="cursor-pointer text-sm leading-relaxed text-muted">
-                    {tLegal.rich("registerConsent", {
-                      terms: (chunks) => (
-                        <a href="/termini" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
-                          {chunks}
-                        </a>
-                      ),
-                      privacy: (chunks) => (
-                        <a href="/privacy" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
-                          {chunks}
-                        </a>
-                      ),
-                    })}
-                  </label>
-                </div>
-                {fieldErrors.terms && (
-                  <p id="reg-accept-terms-error" role="alert" className="mt-2 flex items-start gap-2 text-sm text-danger">
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{fieldErrors.terms}</span>
-                  </p>
-                )}
-              </div>
-
-              {/* Bottoni */}
-              <div className="flex gap-3">
-                {!oauthPending && (
-                  <button
-                    type="button"
-                    onClick={() => setStep("credentials")}
-                    className="btn-secondary flex-1 justify-center gap-2"
-                  >
-                    <ChevronLeft className="w-4 h-4" /> {t("registerBack")}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={handleSubmit}
-                  disabled={loading}
-                  className="btn-primary flex-1"
-                >
-                  {loading ? t("registerLoading") : t("registerButton")}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Link a login */}
-          {!success && (
-            <div className="mt-4 text-center">
-              <p className="text-sm text-muted">
-                {t("registerHaveAccount")}{" "}
-                <button
-                  onClick={handleSwitchToLogin}
-                  className="text-accent hover:text-accent font-semibold transition-colors"
-                >
-                  {t("registerLoginAction")}
-                </button>
-              </p>
-            </div>
+              <button type="button" onClick={() => setShowRegisterModal(false)} className="btn-primary w-full">
+                {t("registerVerifyContinue")}
+              </button>
+            </>
           )}
         </div>
-      </div>
-    </div>
+      )}
+
+      {/* Passaggio 1: chi sei e come entri */}
+      {step === "credentials" && !success && (
+        <>
+          <form onSubmit={handleNextToQuiz} className="space-y-4" noValidate>
+            {error && <ErroreModulo>{error}</ErroreModulo>}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Campo
+                etichetta={t("registerFieldNome")}
+                name="nome"
+                value={nome}
+                errore={fieldErrors.nome}
+                onChange={(e) => {
+                  setNome(e.target.value);
+                  clearFieldError("nome");
+                }}
+                required
+                maxLength={100}
+                autoComplete="given-name"
+              />
+              <Campo
+                etichetta={t("registerFieldCognome")}
+                name="cognome"
+                value={cognome}
+                errore={fieldErrors.cognome}
+                onChange={(e) => {
+                  setCognome(e.target.value);
+                  clearFieldError("cognome");
+                }}
+                required
+                maxLength={100}
+                autoComplete="family-name"
+              />
+            </div>
+            <Campo
+              etichetta={t("registerFieldEmail")}
+              name="email"
+              type="email"
+              value={email}
+              errore={fieldErrors.email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                clearFieldError("email");
+              }}
+              required
+              autoComplete="email"
+              dir="ltr"
+            />
+            <Campo
+              etichetta={t("registerFieldUsername")}
+              name="username"
+              value={username}
+              errore={fieldErrors.username}
+              onChange={(e) => {
+                setUsername(e.target.value);
+                clearFieldError("username");
+              }}
+              required
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              dir="ltr"
+              aiuto={
+                <>
+                  <p className="mb-1">{t("registerUsernameHintText")}</p>
+                  <Regole voci={usernameRequirementItems} />
+                </>
+              }
+            />
+            <Campo
+              etichetta={t("registerFieldPassword")}
+              name="password"
+              type="password"
+              value={password}
+              errore={fieldErrors.password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                clearFieldError("password");
+              }}
+              required
+              autoComplete="new-password"
+              dir="ltr"
+              aiuto={
+                <>
+                  <Regole voci={passwordRequirementItems} />
+                  <p className="mt-1">{t("registerPasswordHintSpecial")}</p>
+                </>
+              }
+            />
+            <Campo
+              etichetta={t("registerFieldPasswordConfirm")}
+              name="confirmPassword"
+              type="password"
+              value={confirmPassword}
+              errore={fieldErrors.confirmPassword}
+              onChange={(e) => {
+                setConfirmPassword(e.target.value);
+                clearFieldError("confirmPassword");
+              }}
+              required
+              autoComplete="new-password"
+              dir="ltr"
+            />
+            <button type="submit" className="btn-primary w-full">
+              {t("registerContinue")}
+              <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden />
+            </button>
+          </form>
+
+          {!oauthPending && (
+            <Provider
+              inCorso={oauthLoading}
+              onScegli={(provider) => {
+                setOauthLoading(provider);
+                window.location.href = `/api/auth/oauth/${provider}/start?intent=register`;
+              }}
+            />
+          )}
+        </>
+      )}
+
+      {/* Passaggio 2: ruolo, età, consenso */}
+      {step === "quiz" && !success && (
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          {error && <ErroreModulo>{error}</ErroreModulo>}
+          {oauthPending && (
+            <p className="text-base text-foreground">
+              {t("registerOauthBanner", {
+                nome: oauthPending.nome || "",
+                provider: oauthPending.provider === "google" ? "Google" : "Facebook",
+              })}
+            </p>
+          )}
+          {oauthPending && !oauthPending.providerEmail && (
+            <Campo
+              etichetta={t("registerFieldEmail")}
+              name="email"
+              type="email"
+              value={oauthManualEmail}
+              errore={fieldErrors.email}
+              aiuto={t("registerOauthEmailMissing")}
+              onChange={(e) => {
+                setOauthManualEmail(e.target.value);
+                clearFieldError("email");
+              }}
+              required
+              autoComplete="email"
+              dir="ltr"
+            />
+          )}
+
+          <fieldset>
+            <legend className="mb-1.5 text-voce text-foreground">{t("registerRoleTitle")}</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {roles.map((r) => (
+                <button
+                  key={r.value}
+                  type="button"
+                  name="role"
+                  aria-pressed={role === r.value}
+                  onClick={() => {
+                    setRole(r.value);
+                    if (r.value !== "ospite_chiesa") setChiesa("");
+                    clearFieldError("role");
+                  }}
+                  className={scelta(role === r.value)}
+                >
+                  <span className="block font-bold">{r.label}</span>
+                  <span className="block text-muted">{r.description}</span>
+                </button>
+              ))}
+            </div>
+            {fieldErrors.role && <Errore>{fieldErrors.role}</Errore>}
+          </fieldset>
+
+          {role === "ospite_chiesa" && (
+            <div>
+              <label htmlFor="reg-chiesa" className="mb-1 block text-base text-foreground">
+                {t("registerChurchLabel")}
+              </label>
+              <select
+                id="reg-chiesa"
+                name="chiesa"
+                value={chiesa}
+                aria-invalid={fieldErrors.chiesa ? true : undefined}
+                aria-describedby={fieldErrors.chiesa ? "reg-chiesa-errore" : undefined}
+                onChange={(e) => {
+                  setChiesa(e.target.value);
+                  clearFieldError("chiesa");
+                }}
+                className="input-field min-h-11"
+              >
+                <option value="">{t("registerChurchPlaceholder")}</option>
+                {CHIESE_LIST.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+              {fieldErrors.chiesa && <Errore id="reg-chiesa-errore">{fieldErrors.chiesa}</Errore>}
+            </div>
+          )}
+
+          <fieldset>
+            <legend className="mb-1.5 text-voce text-foreground">{t("registerAgeTitle")}</legend>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {ageGroups.map((ag) => (
+                <button
+                  key={ag.value}
+                  type="button"
+                  name="ageGroup"
+                  aria-pressed={ageGroup === ag.value}
+                  onClick={() => {
+                    setAgeGroup(ag.value);
+                    clearFieldError("ageGroup");
+                  }}
+                  className={scelta(ageGroup === ag.value)}
+                >
+                  {ag.label}
+                </button>
+              ))}
+            </div>
+            {fieldErrors.ageGroup && <Errore>{fieldErrors.ageGroup}</Errore>}
+          </fieldset>
+
+          <div className="space-y-3 border-t border-border pt-4">
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 text-base text-foreground">
+              <input
+                type="checkbox"
+                checked={requestAdmin}
+                onChange={(e) => setRequestAdmin(e.target.checked)}
+                aria-describedby="reg-request-admin-help"
+                className={casella}
+              />
+              <span>
+                {t("registerRequestAdmin")}
+                <span id="reg-request-admin-help" className="block text-sm text-muted">
+                  {t("registerRequestAdminHelp")}
+                </span>
+              </span>
+            </label>
+
+            {/* Consenso: obbligatorio per procedere */}
+            <div>
+              <div className="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="reg-accept-terms"
+                  name="terms"
+                  checked={acceptedTerms}
+                  onChange={(e) => {
+                    setAcceptedTerms(e.target.checked);
+                    if (e.target.checked) clearFieldError("terms");
+                  }}
+                  required
+                  aria-required="true"
+                  aria-invalid={fieldErrors.terms ? true : undefined}
+                  aria-describedby={fieldErrors.terms ? "reg-accept-terms-error" : undefined}
+                  className={`${casella} cursor-pointer`}
+                />
+                <label htmlFor="reg-accept-terms" className="cursor-pointer text-base text-foreground">
+                  {tLegal.rich("registerConsent", {
+                    terms: (chunks) => (
+                      <a href="/termini" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">
+                        {chunks}
+                      </a>
+                    ),
+                    privacy: (chunks) => (
+                      <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">
+                        {chunks}
+                      </a>
+                    ),
+                  })}
+                </label>
+              </div>
+              {fieldErrors.terms && <Errore id="reg-accept-terms-error">{fieldErrors.terms}</Errore>}
+            </div>
+          </div>
+
+          <div className="flex flex-col-reverse gap-2 sm:flex-row">
+            {!oauthPending && (
+              <button type="button" onClick={() => setStep("credentials")} className="btn-secondary sm:flex-1">
+                <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden />
+                {t("registerBack")}
+              </button>
+            )}
+            <button type="submit" disabled={loading} className="btn-primary sm:flex-1">
+              {loading ? t("registerLoading") : t("registerButton")}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {!success && (
+        <p className="mt-5 flex flex-wrap items-center gap-x-2 border-t border-border pt-3 text-base text-foreground">
+          {t("registerHaveAccount")}
+          <button type="button" onClick={handleSwitchToLogin} className="btn-link min-h-11">
+            {t("registerLoginAction")}
+          </button>
+        </p>
+      )}
+    </Finestra>
   );
 }

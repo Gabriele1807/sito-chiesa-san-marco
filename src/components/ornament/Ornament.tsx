@@ -7,7 +7,9 @@ import { EMBLEMI, type EmblemaId } from "./emblemi";
  * - CopticCross: la croce a punte, nel colore del testo. Segna la voce attiva
  *   e le voci di un elenco.
  * - Filetto: due righe con tre losanghe in ocra, separa le parti di un foglio.
- * - Testata: vite, uccelli e croce sopra il titolo. Una sola volta per pagina.
+ * - Testata: vite, colombe e croce sopra il titolo, nelle pagine di lettura.
+ * - TestataPiccola: la stessa vite senza colombe, nella fascia delle pagine di
+ *   consultazione. Una sola testata per pagina.
  * - Emblema: disegno a penna di una sezione (home).
  *
  * Tutti decorativi: nascosti ai lettori di schermo.
@@ -52,9 +54,24 @@ export function Testata({ className = "" }: SvgProps) {
   );
 }
 
+/** Testata senza colombe, per le pagine di consultazione: al massimo 300px. */
+export function TestataPiccola({ className = "" }: SvgProps) {
+  return (
+    <Image
+      src="/ornamenti/testata-piccola.webp"
+      alt=""
+      width={300}
+      height={71}
+      unoptimized
+      loading="eager"
+      className={`h-auto w-[18.75rem] ${className}`}
+    />
+  );
+}
+
 export function Emblema({ id, className = "h-9 w-9 sm:h-[46px] sm:w-[46px]" }: SvgProps & { id: EmblemaId }) {
   return (
-    <svg viewBox="0 0 100 100" className={`shrink-0 fill-accent ${className}`} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 100 100" className={`shrink-0 fill-tono ${className}`} aria-hidden="true" focusable="false">
       {EMBLEMI[id].map((d) => (
         <path key={d} d={d} />
       ))}

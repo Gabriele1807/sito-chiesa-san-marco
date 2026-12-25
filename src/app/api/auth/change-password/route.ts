@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { currentPassword, newPassword } = body;
 
-    if (!currentPassword || !newPassword) {
+    if (!currentPassword || typeof currentPassword !== "string" || !newPassword) {
       return NextResponse.json(
         { success: false, error: "Password attuale e nuova password richieste" },
         { status: 400 }
@@ -36,6 +36,13 @@ export async function POST(request: Request) {
     if (typeof newPassword !== "string" || newPassword.length < 8) {
       return NextResponse.json(
         { success: false, error: "La nuova password deve avere almeno 8 caratteri" },
+        { status: 400 }
+      );
+    }
+
+    if (newPassword.length > 128) {
+      return NextResponse.json(
+        { success: false, error: "La password deve essere tra 8 e 128 caratteri" },
         { status: 400 }
       );
     }

@@ -211,7 +211,7 @@ export default async function AdminDashboardPage() {
       </header>
 
       {/* Una sola griglia a tre colonne per tutta la pagina: i bordi coincidono. */}
-      <section className="grid gap-6 lg:grid-cols-3">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="adm-card flex flex-col lg:col-span-2">
           <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
             <h2 className="text-base font-medium text-foreground">Prossimi eventi</h2>
@@ -220,7 +220,7 @@ export default async function AdminDashboardPage() {
             </Link>
           </div>
           {eventiFuturi.length === 0 ? (
-            <p className="flex flex-1 items-center justify-center px-5 py-12 text-sm text-foreground/60">
+            <p className="flex flex-1 items-center justify-center px-5 py-12 text-sm text-muted">
               Nessun evento imminente
             </p>
           ) : (
@@ -238,7 +238,7 @@ export default async function AdminDashboardPage() {
                         className="flex w-10 shrink-0 flex-col items-center leading-tight"
                       >
                         <span className="text-lg font-medium text-foreground">{data.getDate()}</span>
-                        <span className="text-xs text-foreground/60">
+                        <span className="text-xs text-muted">
                           {data.toLocaleDateString("it-IT", { month: "short" })}
                         </span>
                       </time>
@@ -262,7 +262,7 @@ export default async function AdminDashboardPage() {
             </Link>
           </div>
           {celebrazioniOggi.length === 0 ? (
-            <p className="flex flex-1 items-center justify-center px-5 py-12 text-sm text-foreground/60">
+            <p className="flex flex-1 items-center justify-center px-5 py-12 text-sm text-muted">
               Nessuna celebrazione oggi
             </p>
           ) : (
@@ -285,10 +285,10 @@ export default async function AdminDashboardPage() {
         <h2 id="aree-di-lavoro" className="text-base font-medium text-foreground">
           Aree di lavoro
         </h2>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {groups.map((group) => (
             <div key={group.title} className="adm-card">
-              <h3 className="border-b border-border px-5 py-3 text-sm font-medium text-foreground/70">
+              <h3 className="border-b border-border px-5 py-3 text-sm font-medium text-muted">
                 {group.title}
               </h3>
               <ul className="divide-y divide-border">
@@ -301,7 +301,7 @@ export default async function AdminDashboardPage() {
                         className="flex items-start gap-3 px-5 py-3 transition-colors duration-150 hover:bg-surface-alt"
                       >
                         <Icon
-                          className="mt-0.5 size-4 shrink-0 text-foreground/60"
+                          className="mt-0.5 size-4 shrink-0 text-muted"
                           strokeWidth={1.5}
                           aria-hidden="true"
                         />

@@ -1,5 +1,6 @@
 "use client";
 
+import Testo from "@/components/Testo";
 import { useEffect, useState } from "react";
 import { AlertTriangle, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -56,23 +57,25 @@ export default function UrgentAvvisiBanner({ avvisi }: { avvisi: UrgentAvviso[] 
   }
 
   return (
-    <div className="mb-5 space-y-2" role="region" aria-label={t("titolo")}>
+    <div className="mt-3 space-y-2" role="region" aria-label={t("titolo")}>
       {visible.map((avviso) => (
         <div
           key={avviso.key}
           role="alert"
-          className="border-danger/30 bg-danger/[0.07] flex items-start gap-3 rounded-command border px-4 py-3 text-sm"
+          className="border-danger bg-velo-danger flex items-start gap-3 rounded-page border-s-4 px-3 py-2 text-base"
         >
-          <AlertTriangle className="text-danger mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <AlertTriangle className="text-danger mt-1 h-5 w-5 shrink-0" aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="font-display text-foreground text-lg leading-snug">{avviso.titolo}</p>
+            <p className="text-foreground font-bold">
+              <Testo>{avviso.titolo}</Testo>
+            </p>
             <p className="text-muted line-clamp-3 whitespace-pre-line">
-              {avviso.messaggio}
+              <Testo>{avviso.messaggio}</Testo>
             </p>
             {avviso.link && (
               <AvvisoLink
                 href={avviso.link}
-                className="text-danger mt-1 inline-block font-semibold hover:underline"
+                className="btn-link min-h-11"
               >
                 {t("apri")}
               </AvvisoLink>
@@ -81,10 +84,10 @@ export default function UrgentAvvisiBanner({ avvisi }: { avvisi: UrgentAvviso[] 
           <button
             type="button"
             onClick={() => dismiss(avviso.key)}
-            className="text-muted hover:bg-danger/10 hover:text-foreground -me-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors"
+            className="text-muted hover:bg-danger/10 hover:text-foreground -me-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-command transition-colors"
             aria-label={t("chiudi")}
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
       ))}

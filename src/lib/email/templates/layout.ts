@@ -4,6 +4,8 @@
  * affidabile di impaginare nei client di posta (Gmail, Outlook, Apple Mail).
  */
 
+import { EMAIL } from "../palette";
+
 export interface RenderedEmail {
   subject: string;
   html: string;
@@ -38,6 +40,8 @@ export interface EmailLayoutParams {
   paragraphs: string[];
   details?: EmailDetail[];
   button?: { label: string; url: string };
+  /** Lo stesso indirizzo scritto per esteso, per i client che non aprono il pulsante. */
+  link?: { label: string; url: string };
   /** Nota finale in piccolo (testo semplice). */
   footnote?: string;
   signature: string;
@@ -46,42 +50,48 @@ export interface EmailLayoutParams {
 export function renderEmailLayout(p: EmailLayoutParams): string {
   const dir = p.locale === "ar" ? "rtl" : "ltr";
   const align = dir === "rtl" ? "right" : "left";
+  // Corpi: nota 15px, testo 17px, titolo 24px; in arabo un passo in più.
+  const [nota, testo, titolo] = dir === "rtl" ? [18, 20, 28] : [15, 17, 24];
   const paragraphs = p.paragraphs
     .map(
       (text) =>
-        `<p style="font-size:15px;color:#333;line-height:1.55;margin:0 0 14px;">${escapeHtml(text)}</p>`
+        `<p style="font-size:${testo}px;color:${EMAIL.inchiostro};line-height:1.55;margin:0 0 14px;">${escapeHtml(text)}</p>`
     )
     .join("");
   const details = p.details?.length
-    ? `<table role="presentation" width="100%" style="margin:8px 0 18px;border-collapse:collapse;background:#fff9f2;border:1px solid #e7d1b8;border-radius:6px;">${p.details
+    ? `<table role="presentation" width="100%" style="margin:8px 0 18px;border-collapse:collapse;border-top:2px solid ${EMAIL.minio};">${p.details
         .map(
           (d) =>
-            `<tr><td style="padding:9px 14px;font-size:13px;color:#7a6556;width:34%;vertical-align:top;text-align:${align};">${escapeHtml(d.label)}</td><td style="padding:9px 14px;font-size:14px;color:#231913;text-align:${align};">${escapeHtml(d.value)}</td></tr>`
+            `<tr><td style="padding:9px 0;font-size:${nota}px;color:${EMAIL.seppia};width:34%;vertical-align:top;text-align:${align};border-bottom:1px solid ${EMAIL.rigatura};">${escapeHtml(d.label)}</td><td style="padding:9px 0;font-size:${testo}px;color:${EMAIL.inchiostro};text-align:${align};border-bottom:1px solid ${EMAIL.rigatura};">${escapeHtml(d.value)}</td></tr>`
         )
         .join("")}</table>`
     : "";
   const button = p.button
-    ? `<p style="text-align:center;margin:24px 0;"><a href="${escapeHtml(p.button.url)}" style="background:#b45309;color:#ffffff;padding:12px 24px;border-radius:6px;text-decoration:none;font-size:15px;display:inline-block;">${escapeHtml(p.button.label)}</a></p>`
+    ? `<p style="text-align:center;margin:24px 0;"><a href="${escapeHtml(p.button.url)}" style="background:${EMAIL.minio};color:${EMAIL.suMinio};padding:12px 24px;border-radius:4px;text-decoration:none;font-size:${testo}px;display:inline-block;">${escapeHtml(p.button.label)}</a></p>`
+    : "";
+  const link = p.link
+    ? `<p style="font-size:${nota}px;color:${EMAIL.seppia};line-height:1.5;margin:0 0 14px;">${escapeHtml(p.link.label)}<br><span dir="ltr" style="color:${EMAIL.indaco};word-break:break-all;">${escapeHtml(p.link.url)}</span></p>`
     : "";
   const footnote = p.footnote
-    ? `<p style="font-size:12px;color:#8a7a6e;line-height:1.5;margin:18px 0 0;">${escapeHtml(p.footnote)}</p>`
+    ? `<p style="font-size:${nota}px;color:${EMAIL.seppia};line-height:1.5;margin:18px 0 0;">${escapeHtml(p.footnote)}</p>`
     : "";
 
   return `<!doctype html>
 <html lang="${p.locale}" dir="${dir}">
-  <body style="margin:0;padding:0;background-color:#f7f5f0;font-family:Georgia,'Times New Roman',serif;">
+  <body style="margin:0;padding:0;background-color:${EMAIL.tavolo};font-family:'Gentium Book Plus',Georgia,'Times New Roman',serif;">
     <span style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(p.preheader)}</span>
-    <table role="presentation" width="100%" style="padding:32px 16px;">
+    <table role="presentation" width="100%" style="padding:24px 12px;">
       <tr>
         <td align="center">
-          <table role="presentation" width="100%" style="max-width:520px;background:#ffffff;border-radius:8px;padding:32px;text-align:${align};">
+          <table role="presentation" width="100%" style="max-width:560px;background:${EMAIL.foglio};border-radius:2px;padding:28px 24px;text-align:${align};">
             <tr><td>
-              <h1 style="font-size:21px;color:#1a1a1a;margin:0 0 18px;">${escapeHtml(p.title)}</h1>
+              <h1 style="font-size:${titolo}px;font-weight:normal;line-height:1.25;color:${EMAIL.minio};margin:0 0 18px;">${escapeHtml(p.title)}</h1>
               ${paragraphs}
               ${details}
               ${button}
+              ${link}
               ${footnote}
-              <p style="font-size:14px;color:#555;margin:24px 0 0;">${escapeHtml(p.signature)}</p>
+              <p style="font-size:${testo}px;color:${EMAIL.inchiostro};margin:24px 0 0;">${escapeHtml(p.signature)}</p>
             </td></tr>
           </table>
         </td>
@@ -131,5 +141,5 @@ export function formatEventDateTime(value: string, locale: "it" | "ar"): string 
     minute: "2-digit",
     timeZone: "UTC",
   }).format(date);
-  return `${day}, ${time}`;
+  return `${day}${locale === "ar" ? "،" : ","} ${time}`;
 }

@@ -107,7 +107,7 @@ export default function SuperAdminSectionVisibilityManager({
       <div className="flex items-center justify-center py-12">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-foreground mx-auto mb-2"></div>
-          <p className="text-foreground/70">Caricamento sezioni...</p>
+          <p className="text-muted">Caricamento sezioni...</p>
         </div>
       </div>
     );
@@ -137,12 +137,12 @@ export default function SuperAdminSectionVisibilityManager({
             <div className="flex items-start justify-between mb-6">
               <div>
                 <h3 className="text-lg font-medium text-foreground">{section.sectionLabel}</h3>
-                <p className="text-sm text-foreground/70 mt-1">ID: {section.sectionId}</p>
+                <p className="text-sm text-muted mt-1">ID: {section.sectionId}</p>
               </div>
               <div className={`rounded-md px-2 py-0.5 text-xs font-medium ${
                 section.isActive
                   ? "bg-success/10 text-success"
-                  : "bg-surface-2 text-foreground/70"
+                  : "bg-surface-2 text-muted"
               }`}>
                 {section.isActive ? "Attivo" : "Disattivo"}
               </div>
@@ -178,7 +178,7 @@ export default function SuperAdminSectionVisibilityManager({
                               className={`inline-flex items-center justify-center w-8 h-8 rounded transition-colors ${
                                 isSelected
                                   ? "bg-gold text-white"
-                                  : "bg-surface-2 text-foreground/70 hover:bg-border"
+                                  : "bg-surface-2 text-muted hover:bg-border"
                               } ${
                                 saving === section.sectionId ? "opacity-50 cursor-not-allowed" : ""
                               }`}
@@ -195,7 +195,7 @@ export default function SuperAdminSectionVisibilityManager({
               </table>
             </div>
 
-            <p className="text-xs text-foreground/60 mt-4">
+            <p className="text-xs text-muted mt-4">
               Ultimo aggiornamento: {new Date(section.updatedAt).toLocaleString("it-IT")}
             </p>
           </div>

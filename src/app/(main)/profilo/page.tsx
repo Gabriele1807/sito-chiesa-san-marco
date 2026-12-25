@@ -1,37 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useState, useEffect, type ReactNode } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import {
-  User,
-  Mail,
-  Shield,
-  CalendarDays,
-  Image as ImageIcon,
-  Library,
-  BookOpen,
-  Users,
-  Key,
-  Check,
-  AlertCircle,
-  CheckCircle,
-  XCircle,
-  ChevronDown,
-  Lock,
-  UserCheck,
-  Crown,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  Settings,
-  Pencil,
-  LogOut,
-  Link2,
-  X,
-  UserRound,
-  type LucideIcon,
-} from "lucide-react";
+import { AlertCircle, Check, ChevronDown, ChevronRight, LogOut, X } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/components/auth/AuthContext";
 import { CHIESE_LIST } from "@/lib/churches";
@@ -39,27 +11,71 @@ import { validatePasswordRules } from "@/lib/auth/password-rules";
 import LinkedAccountsSection from "@/components/profile/LinkedAccountsSection";
 import { OAUTH_ERROR_KEYS } from "@/lib/oauth/error-messages";
 import EmailVerificationStatus from "@/components/profile/EmailVerificationStatus";
+import ElencoIscrizioni, { useIscrizioni } from "@/components/eventi/Iscrizioni";
+import SectionHeading from "@/components/ornament/SectionHeading";
+import Campo, { Regole } from "@/components/moduli/Campo";
+import Testo from "@/components/Testo";
+import { cifre } from "@/lib/cifre";
+
+type Esito = { type: "success" | "error"; text: string } | null;
+
+/** Esito di un'operazione, annunciato: icona, colore e testo. */
+function Messaggio({ esito }: { esito: Esito }) {
+  if (!esito) return null;
+  const ok = esito.type === "success";
+  const Icona = ok ? Check : AlertCircle;
+  return (
+    <p
+      role={ok ? "status" : "alert"}
+      className={`flex items-start gap-2 rounded-page border-s-4 px-3 py-2 text-base ${
+        ok ? "border-success bg-velo-success text-success" : "border-danger bg-velo-danger text-danger"
+      }`}
+    >
+      <Icona className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+      <span className="min-w-0">{esito.text}</span>
+    </p>
+  );
+}
+
+/** Riga che si apre: il modulo resta chiuso finché non serve. */
+function Dischiudi({
+  id,
+  titolo,
+  aperto,
+  onCambia,
+  children,
+}: {
+  id: string;
+  titolo: string;
+  aperto: boolean;
+  onCambia: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="border-b border-border">
+      <button
+        type="button"
+        onClick={onCambia}
+        aria-expanded={aperto}
+        aria-controls={id}
+        className="flex min-h-12 w-full items-center justify-between gap-3 py-2 text-start text-base text-link underline underline-offset-4 hover:decoration-2"
+      >
+        {titolo}
+        <ChevronDown className={`h-5 w-5 shrink-0 ${aperto ? "rotate-180" : ""}`} aria-hidden />
+      </button>
+      <div id={id} hidden={!aperto} className="pt-1 pb-5">
+        {aperto && children}
+      </div>
+    </div>
+  );
+}
 
 export default function ProfiloPage() {
   const t = useTranslations("profilo");
-  const tCommon = useTranslations("common");
   const tAuth = useTranslations("auth");
-  const tIscrizioni = useTranslations("iscrizioni");
   const router = useRouter();
-  const { type, user, admin, setShowLoginModal, refresh, logout } = useAuth();
-
-  function getRegistrationTypeInfo(
-    type?: "self" | "other" | "family"
-  ): { label: string; icon: LucideIcon; classes: string } {
-    switch (type) {
-      case "other":
-        return { label: tIscrizioni("iscrizionePerAltro"), icon: UserRound, classes: "badge-tipo-altro" };
-      case "family":
-        return { label: tIscrizioni("iscrizionePerFamiglia"), icon: Users, classes: "badge-neutral" };
-      default:
-        return { label: tIscrizioni("iscrizionePerMe"), icon: User, classes: "badge-tipo-self" };
-    }
-  }
+  const locale = useLocale();
+  const { type, loading, user, admin, setShowLoginModal, refresh, logout } = useAuth();
 
   // Refresh on mount so the profile always reflects the latest DB state
   useEffect(() => {
@@ -68,7 +84,7 @@ export default function ProfiloPage() {
   }, []);
 
   /* ── OAuth linked-account success banner (?linked=<provider>) ── */
-  const [linkedMessage, setLinkedMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [linkedMessage, setLinkedMessage] = useState<Esito>(null);
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -125,7 +141,7 @@ export default function ProfiloPage() {
   }
 
   function scrollToLinkedAccounts() {
-    document.getElementById("accessi-collegati")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("accessi-collegati")?.scrollIntoView({ block: "start" });
   }
 
   const showOauthNudge = (type === "user" || type === "admin") && hasLinkedProvider === false && !oauthNudgeDismissed;
@@ -135,83 +151,67 @@ export default function ProfiloPage() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [passwordLoading, setPasswordLoading] = useState(false);
-  const [passwordMessage, setPasswordMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [passwordMessage, setPasswordMessage] = useState<Esito>(null);
+  const [passwordErrors, setPasswordErrors] = useState<{ attuale?: string; nuova?: string; conferma?: string }>({});
   const passwordRules = validatePasswordRules(newPassword);
   const passwordRequirementItems = [
-    { key: "length", label: tAuth("registerPasswordRuleLength"), ok: passwordRules.length },
-    { key: "lowercase", label: tAuth("registerPasswordRuleLowercase"), ok: passwordRules.lowercase },
-    { key: "uppercase", label: tAuth("registerPasswordRuleUppercase"), ok: passwordRules.uppercase },
-    { key: "number", label: tAuth("registerPasswordRuleNumber"), ok: passwordRules.number },
-    { key: "special", label: tAuth("registerPasswordRuleSpecial"), ok: passwordRules.special },
-  ] as const;
+    { testo: tAuth("registerPasswordRuleLength"), ok: passwordRules.length },
+    { testo: tAuth("registerPasswordRuleLowercase"), ok: passwordRules.lowercase },
+    { testo: tAuth("registerPasswordRuleUppercase"), ok: passwordRules.uppercase },
+    { testo: tAuth("registerPasswordRuleNumber"), ok: passwordRules.number },
+    { testo: tAuth("registerPasswordRuleSpecial"), ok: passwordRules.special },
+  ];
 
-  /* â”€â”€ Profile edit state (users only) â”€â”€ */
+  /* ── Profile edit state (users and admins) ── */
   const [showEditSection, setShowEditSection] = useState(false);
   const [editForm, setEditForm] = useState({ nome: "", cognome: "", email: "", username: "", role: "", ageGroup: "", chiesa: "" });
   const [editLoading, setEditLoading] = useState(false);
-  const [editMessage, setEditMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-
-  /* ── Admin profile edit state ── */
-  const [showAdminEditSection, setShowAdminEditSection] = useState(false);
-  const [adminEditForm, setAdminEditForm] = useState({ nome: "", cognome: "", email: "", username: "" });
-  const [adminEditLoading, setAdminEditLoading] = useState(false);
-  const [adminEditMessage, setAdminEditMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [editMessage, setEditMessage] = useState<Esito>(null);
+  const [editErrors, setEditErrors] = useState<{ email?: string; username?: string }>({});
 
   /* ── Admin request state ── */
   const [requestingAdmin, setRequestingAdmin] = useState(false);
-  const [adminReqMessage, setAdminReqMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [adminReqMessage, setAdminReqMessage] = useState<Esito>(null);
 
-  /* ── Iscrizioni state ── */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [iscrizioni, setIscrizioni] = useState<any[]>([]);
-  const [iscrizioniLoading, setIscrizioniLoading] = useState(true);
-  const [iscrizioniError, setIscrizioniError] = useState(false);
+  const iscrizioni = useIscrizioni(!loading && type !== "guest");
 
-  useEffect(() => {
-    if (type !== "guest") {
-      fetch("/api/auth/iscrizioni")
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.success) {
-            setIscrizioni(data.iscrizioni);
-          } else {
-            setIscrizioniError(true);
-          }
-        })
-        .catch(() => setIscrizioniError(true))
-        .finally(() => setIscrizioniLoading(false));
-    }
-  }, [type]);
-
-  /* â”€â”€ Guest â”€â”€ */
-  if (type === "guest") {
+  /* ── Sessione da verificare: niente invito ad accedere a chi è già dentro ── */
+  if (loading) {
     return (
-      <div className="min-h-[55vh] flex flex-col items-center justify-center text-center px-4">
-        <div className="flex items-center justify-center mb-4 text-accent">
-          <User className="w-10 h-10 text-muted" />
-        </div>
-        <h1 className="font-display text-2xl text-foreground mb-2">{t("titoloGuest")}</h1>
-        <p className="text-muted mb-8 max-w-sm">{t("messaggioGuest")}</p>
-        <button
-          onClick={() => setShowLoginModal(true)}
-          className="btn-primary"
-        >
-          <User className="w-4 h-4" />
-          {t("accedi")}
-        </button>
-      </div>
+      <>
+        <SectionHeading as="h1" testata={false} title={t("titolo")} />
+        <p role="status" className="py-10 text-base text-muted">
+          {t("caricamento")}
+        </p>
+      </>
     );
   }
 
-  /* â”€â”€ Derived display values â”€â”€ */
+  /* ── Guest ── */
+  if (type === "guest") {
+    return (
+      <>
+        <SectionHeading as="h1" testata={false} title={t("titolo")} />
+        <section aria-labelledby="profilo-accesso" className="velo mt-6 max-w-[44rem] rounded-page p-4 sm:p-6">
+          <h2 id="profilo-accesso" className="section-title">
+            {t("titoloGuest")}
+          </h2>
+          <p className="mt-2 text-base text-foreground">{t("messaggioGuest")}</p>
+          <button type="button" onClick={() => setShowLoginModal(true)} className="btn-primary mt-4 max-sm:w-full">
+            {t("accedi")}
+          </button>
+        </section>
+      </>
+    );
+  }
+
+  /* ── Derived display values ── */
   const isAdmin = type === "admin";
   const isSuperAdmin = isAdmin && admin?.ruolo === "superadmin";
   const nome = isAdmin ? (admin?.nome ?? "") : (user?.nome ?? "");
   const cognome = isAdmin ? (admin?.cognome ?? "") : (user?.cognome ?? "");
   const fullName = [nome, cognome].filter(Boolean).join(" ");
-  const initials = [nome[0], cognome[0]].filter(Boolean).join("").toUpperCase();
   const username = isAdmin ? admin?.username : user?.username;
   const email = isAdmin ? null : user?.email;
 
@@ -228,96 +228,64 @@ export default function ProfiloPage() {
     ? roleLabels[admin?.ruolo ?? "admin"] ?? t("ruoloAdmin")
     : roleLabels[user?.role ?? ""] ?? user?.role ?? "";
 
-  const adminRequestTone =
-    user?.adminRequest === "approved"
-      ? "border-success/20 bg-success/10 text-success"
-      : user?.adminRequest === "pending"
-        ? "border-control bg-surface text-link"
-        : user?.adminRequest === "rejected"
-          ? "border-danger/20 bg-danger/10 text-danger"
-          : "border-border bg-surface-2 text-muted";
-
-  const adminRequestSummary =
-    user?.adminRequest === "approved"
-      ? t("adminApprovato")
-      : user?.adminRequest === "pending"
-        ? t("adminGiaRichiesto")
-        : user?.adminRequest === "rejected"
-          ? t("adminRequest_rejected")
-          : t("nessunaRichiestaAdmin");
-
   const siteQuickActions = [
-    { href: "/eventi", label: t("azioneSitoEventi"), icon: CalendarDays },
-    { href: "/icone", label: t("azioneSitoIcone"), icon: ImageIcon },
-    { href: "/preghiere", label: t("azioneSitoPreghiere"), icon: BookOpen },
-    { href: "/libreria", label: t("azioneSitoLibreria"), icon: Library },
+    { href: "/eventi", label: t("azioneSitoEventi") },
+    { href: "/icone", label: t("azioneSitoIcone") },
+    { href: "/preghiere", label: t("azioneSitoPreghiere") },
+    { href: "/libreria", label: t("azioneSitoLibreria") },
   ];
 
   const adminQuickActions = isSuperAdmin
     ? [
-        { href: "/admin/gestione-admin", label: t("azioneSuperAdminGestioneAdmin"), icon: Shield, prominent: true },
-        { href: "/admin/utenti", label: t("azioneSuperAdminUtenti"), icon: Users, prominent: true },
-        { href: "/admin/eventi", label: t("azioneAdminEvento"), icon: CalendarDays, prominent: false },
-        { href: "/admin/icone", label: t("azioneAdminIcona"), icon: ImageIcon, prominent: false },
+        { href: "/admin/gestione-admin", label: t("azioneSuperAdminGestioneAdmin") },
+        { href: "/admin/utenti", label: t("azioneSuperAdminUtenti") },
+        { href: "/admin/eventi", label: t("azioneAdminEvento") },
+        { href: "/admin/icone", label: t("azioneAdminIcona") },
       ]
     : [
-        { href: "/admin/eventi", label: t("azioneAdminEvento"), icon: CalendarDays, prominent: false },
-        { href: "/admin/icone", label: t("azioneAdminIcona"), icon: ImageIcon, prominent: false },
-        { href: "/admin/preghiere", label: t("azioneAdminPreghiera"), icon: BookOpen, prominent: false },
-        { href: "/admin/libreria", label: t("azioneAdminLibreria"), icon: Library, prominent: false },
+        { href: "/admin/eventi", label: t("azioneAdminEvento") },
+        { href: "/admin/icone", label: t("azioneAdminIcona") },
+        { href: "/admin/preghiere", label: t("azioneAdminPreghiera") },
+        { href: "/admin/libreria", label: t("azioneAdminLibreria") },
       ];
 
-  const superAdminRequest = admin?.superAdminRequest ?? "none";
-  const superAdminRequestTone =
-    superAdminRequest === "approved"
-      ? "border-success/20 bg-success/10 text-success"
-      : superAdminRequest === "pending"
-        ? "border-control bg-surface text-link"
-        : superAdminRequest === "rejected"
-          ? "border-danger/20 bg-danger/10 text-danger"
-          : "border-border bg-surface-2 text-muted";
-
-  const superAdminRequestSummary =
-    superAdminRequest === "approved"
-      ? t("superAdminApprovato")
-      : superAdminRequest === "pending"
-        ? t("superAdminGiaRichiesto")
-        : superAdminRequest === "rejected"
-          ? t("superAdminRequest_rejected")
-          : t("nessunaRichiestaSuperAdmin");
-
-  /* â”€â”€ Open edit form (pre-fill) â”€â”€ */
+  /* ── Open edit form (pre-fill) ── */
   function openEdit() {
+    closePasswordSection();
     setEditForm({
-      nome: user?.nome ?? "",
-      cognome: user?.cognome ?? "",
+      nome,
+      cognome,
       email: user?.email ?? "",
-      username: user?.username ?? "",
+      username: username ?? "",
       role: user?.role ?? "",
       ageGroup: user?.ageGroup ?? "",
       chiesa: user?.chiesa ?? "",
     });
     setEditMessage(null);
+    setEditErrors({});
     setShowEditSection(true);
   }
 
   function closeEdit() {
     setShowEditSection(false);
     setEditMessage(null);
+    setEditErrors({});
   }
 
-  /** Errori di update-profile sullo username mostrati tradotti (IT/AR). */
-  function translateProfileError(error?: string): string {
-    if (error === "Username già in uso da un altro account") return t("usernameGiaUsato");
-    if (error?.startsWith("Username non valido")) return t("usernameHint");
-    return error || t("erroreGenerico");
+  /** Il server risponde in italiano: qui il messaggio passa nella lingua del sito. */
+  function translateServerError(error?: string): string {
+    if (error?.startsWith("Sessione") || error === "Non autenticato") return t("erroreSessione");
+    if (error === "Password attuale non corretta") return t("passwordAttualeErrata");
+    return t("erroreGenerico");
   }
 
-  /* â”€â”€ Submit profile update â”€â”€ */
+  /* ── Submit profile update ── */
   async function handleEditSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (editLoading) return;
     setEditLoading(true);
     setEditMessage(null);
+    setEditErrors({});
     try {
       const res = await fetch("/api/auth/update-profile", {
         method: "POST",
@@ -325,21 +293,36 @@ export default function ProfiloPage() {
         body: JSON.stringify({
           nome: editForm.nome,
           cognome: editForm.cognome,
-          email: editForm.email,
           username: editForm.username,
-          role: editForm.role,
-          ageGroup: editForm.ageGroup,
-          chiesa: editForm.role === "ospite_chiesa" ? editForm.chiesa : undefined,
+          ...(isAdmin
+            ? { email: editForm.email || undefined }
+            : {
+                email: editForm.email,
+                role: editForm.role,
+                ageGroup: editForm.ageGroup,
+                chiesa: editForm.role === "ospite_chiesa" ? editForm.chiesa : undefined,
+              }),
         }),
       });
       const data = await res.json();
       if (data.success) {
-        setEditMessage({ type: "success", text: t("profiloAggiornato") });
+        // Aggiorna localStorage con i nuovi dati admin
+        if (isAdmin && data.admin) {
+          const stored = localStorage.getItem("admin_info");
+          const prev = stored ? JSON.parse(stored) : {};
+          localStorage.setItem("admin_info", JSON.stringify({ ...prev, ...data.admin }));
+        }
         await refresh();
-        setTimeout(closeEdit, 1500);
-      } else {
-        setEditMessage({ type: "error", text: translateProfileError(data.error) });
+        setShowEditSection(false);
+        setEditMessage({ type: "success", text: t("profiloAggiornato") });
+        return;
       }
+      const errore: string = data.error ?? "";
+      if (errore === "Username già in uso da un altro account") setEditErrors({ username: t("usernameGiaUsato") });
+      else if (errore.startsWith("Username non valido")) setEditErrors({ username: t("usernameHint") });
+      else if (errore === "Email già in uso da un altro account") setEditErrors({ email: t("emailGiaUsata") });
+      else if (errore === "Email non valida") setEditErrors({ email: tAuth("registerErrorEmailInvalid") });
+      else setEditMessage({ type: "error", text: translateServerError(errore) });
     } catch {
       setEditMessage({ type: "error", text: t("erroreGenerico") });
     } finally {
@@ -347,7 +330,7 @@ export default function ProfiloPage() {
     }
   }
 
-  /* â”€â”€ Request admin â”€â”€ */
+  /* ── Request admin ── */
   async function handleRequestAdmin() {
     setRequestingAdmin(true);
     setAdminReqMessage(null);
@@ -362,7 +345,7 @@ export default function ProfiloPage() {
         setAdminReqMessage({ type: "success", text: t("richiestaAdminInviata") });
         await refresh();
       } else {
-        setAdminReqMessage({ type: "error", text: data.error || t("erroreGenerico") });
+        setAdminReqMessage({ type: "error", text: translateServerError(data.error) });
       }
     } catch {
       setAdminReqMessage({ type: "error", text: t("erroreGenerico") });
@@ -371,19 +354,19 @@ export default function ProfiloPage() {
     }
   }
 
-  /* â”€â”€ Password change â”€â”€ */
+  /* ── Password change ── */
   async function handlePasswordChange(e: React.FormEvent) {
     e.preventDefault();
-    if (newPassword !== confirmPassword) {
-      setPasswordMessage({ type: "error", text: t("passwordNonCoincidono") });
-      return;
-    }
-    if (Object.values(passwordRules).some((rule) => !rule)) {
-      setPasswordMessage({ type: "error", text: t("passwordErrorRules") });
-      return;
-    }
-    setPasswordLoading(true);
+    if (passwordLoading) return;
     setPasswordMessage(null);
+    const errori = {
+      attuale: currentPassword ? undefined : t("passwordAttualeMancante"),
+      nuova: Object.values(passwordRules).every(Boolean) ? undefined : t("passwordErrorRules"),
+      conferma: newPassword === confirmPassword ? undefined : t("passwordNonCoincidono"),
+    };
+    setPasswordErrors(errori);
+    if (errori.attuale || errori.nuova || errori.conferma) return;
+    setPasswordLoading(true);
     try {
       const res = await fetch("/api/auth/change-password", {
         method: "POST",
@@ -392,12 +375,12 @@ export default function ProfiloPage() {
       });
       const data = await res.json();
       if (data.success) {
+        closePasswordSection();
         setPasswordMessage({ type: "success", text: t("passwordCambiata") });
-        setCurrentPassword(""); setNewPassword(""); setConfirmPassword("");
-        setShowPassword(false);
-        setShowPasswordSection(false);
       } else {
-        setPasswordMessage({ type: "error", text: data.error || t("erroreGenerico") });
+        const testo = translateServerError(data.error);
+        if (data.error === "Password attuale non corretta") setPasswordErrors({ attuale: testo });
+        else setPasswordMessage({ type: "error", text: testo });
       }
     } catch {
       setPasswordMessage({ type: "error", text: t("erroreGenerico") });
@@ -409,8 +392,8 @@ export default function ProfiloPage() {
   function closePasswordSection() {
     setShowPasswordSection(false);
     setPasswordMessage(null);
+    setPasswordErrors({});
     setCurrentPassword(""); setNewPassword(""); setConfirmPassword("");
-    setShowPassword(false);
   }
 
   async function handleLogoutFromProfile() {
@@ -418,462 +401,199 @@ export default function ProfiloPage() {
     router.push("/");
   }
 
-  /* ── Admin edit handlers ── */
-  function openAdminEdit() {
-    setAdminEditForm({
-      nome: admin?.nome ?? "",
-      cognome: admin?.cognome ?? "",
-      email: "",
-      username: admin?.username ?? "",
-    });
-    setAdminEditMessage(null);
-    setShowAdminEditSection(true);
-  }
+  const etichettaSelect = "mb-1 block text-base text-foreground";
+  const richiestaAdmin = user?.adminRequest ?? "none";
 
-  function closeAdminEdit() {
-    setShowAdminEditSection(false);
-    setAdminEditMessage(null);
-  }
+  /** Collegamenti in elenco: righe alte quanto un dito, con la freccia in fondo. */
+  const collegamenti = (voci: { href: string; label: string }[]) => (
+    <ul className="divide-y divide-border border-b border-border">
+      {voci.map((voce) => (
+        <li key={voce.href}>
+          <Link
+            href={voce.href}
+            className="flex min-h-11 items-center justify-between gap-3 py-2 text-base text-foreground hover:underline"
+          >
+            {voce.label}
+            <ChevronRight className="h-4 w-4 shrink-0 text-tono rtl:rotate-180" aria-hidden />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 
-  async function handleAdminEditSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setAdminEditLoading(true);
-    setAdminEditMessage(null);
-    try {
-      const res = await fetch("/api/auth/update-profile", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: adminEditForm.nome,
-          cognome: adminEditForm.cognome,
-          email: adminEditForm.email || undefined,
-          username: adminEditForm.username,
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setAdminEditMessage({ type: "success", text: t("profiloAggiornato") });
-        // Aggiorna localStorage con i nuovi dati admin
-        if (data.admin) {
-          const stored = localStorage.getItem("admin_info");
-          const prev = stored ? JSON.parse(stored) : {};
-          localStorage.setItem("admin_info", JSON.stringify({ ...prev, ...data.admin }));
-        }
-        await refresh();
-        setTimeout(closeAdminEdit, 1500);
-      } else {
-        setAdminEditMessage({ type: "error", text: translateProfileError(data.error) });
-      }
-    } catch {
-      setAdminEditMessage({ type: "error", text: t("erroreGenerico") });
-    } finally {
-      setAdminEditLoading(false);
-    }
-  }
+  const dati: [string, ReactNode][] = [
+    [t("username"), username && <bdi dir="ltr">{username}</bdi>],
+    [
+      t("email"),
+      email && (
+        <>
+          <bdi dir="ltr">{email}</bdi>
+          {user && <EmailVerificationStatus verified={user.emailVerificata === true} />}
+        </>
+      ),
+    ],
+    [t("ruolo"), roleDisplay],
+    [t("fasciaEta"), !isAdmin && user?.ageGroup && <bdi>{cifre(user.ageGroup.replace("-", "–"), locale)}</bdi>],
+    [
+      t("chiesaProvenienza"),
+      !isAdmin && user?.role === "ospite_chiesa" && user.chiesa && <Testo>{user.chiesa}</Testo>,
+    ],
+  ];
 
   /* ── Render ── */
   return (
-    <div className="mx-auto max-w-7xl">
-      <div className="grid items-start gap-4 sm:gap-6 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)] 2xl:gap-8">
-        <div className="min-w-0 space-y-5">
+    <>
+      <SectionHeading
+        as="h1"
+        testata={false}
+        title={<Testo>{fullName || username || t("titolo")}</Testo>}
+        rubric={roleDisplay}
+      />
 
-      {/* â”€â”€ Hero card â”€â”€ */}
-      <div
-        className="border-y border-border py-5 sm:py-6"
-      >
-        <div className="relative flex items-center gap-4 sm:gap-5">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center text-lg sm:text-xl font-bold flex-shrink-0 rounded-command border border-control bg-surface text-accent">
-            {initials || <User className="w-8 h-8" />}
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-              {isAdmin && <Crown className="w-4 h-4 text-accent flex-shrink-0" />}
-              <h1 className="font-display text-[1.75rem] leading-tight rtl:leading-normal break-words min-w-0">{fullName || "Utente"}</h1>
+      <div className="mt-4 space-y-3 empty:hidden">
+        <Messaggio esito={linkedMessage} />
+        {showOauthNudge && (
+          <div className="velo flex items-start gap-3 rounded-page px-4 py-3 text-base">
+            <div className="min-w-0 flex-1">
+              <p className="text-foreground">{t("oauthNudgeText")}</p>
+              <button type="button" onClick={scrollToLinkedAccounts} className="btn-link min-h-11">
+                {t("oauthNudgeAction")}
+              </button>
             </div>
-            {username && <p className="text-muted text-base mb-2"><bdi dir="ltr">@{username}</bdi></p>}
-            <span className="badge-neutral">
-              {roleDisplay}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {linkedMessage && (
-        <div
-          className={`flex items-start gap-2.5 px-4 py-3 rounded-command text-sm ${
-            linkedMessage.type === "success"
-              ? "bg-success/10 text-success border border-success/20"
-              : "bg-danger/10 text-danger border border-danger/20"
-          }`}
-        >
-          {linkedMessage.type === "success" ? (
-            <Check className="w-4 h-4 flex-shrink-0 mt-0.5" />
-          ) : (
-            <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-          )}
-          {linkedMessage.text}
-        </div>
-      )}
-
-      {showOauthNudge && (
-        <div className="flex items-start gap-3 rounded-command border border-border bg-surface px-4 py-3">
-          <Link2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-          <div className="min-w-0 flex-1">
-            <p className="text-sm text-foreground leading-relaxed">{t("oauthNudgeText")}</p>
             <button
               type="button"
-              onClick={scrollToLinkedAccounts}
-              className="mt-1 inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline"
+              onClick={dismissOauthNudge}
+              aria-label={t("oauthNudgeDismiss")}
+              className="-me-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-command text-foreground hover:bg-surface-alt"
             >
-              {t("oauthNudgeAction")}
+              <X className="h-5 w-5" aria-hidden />
             </button>
           </div>
-          <button
-            type="button"
-            onClick={dismissOauthNudge}
-            aria-label={t("oauthNudgeDismiss")}
-            className="-me-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
-
-      {/* ── Info rows ── */}
-      <div className="bg-surface rounded-command border border-border overflow-hidden divide-y divide-border">
-        {email && (
-          <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4">
-            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-              <Mail className="w-5 h-5 text-accent" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm text-muted">{t("email")}</p>
-              <p className="text-base text-foreground truncate">{email}</p>
-              {user && <EmailVerificationStatus verified={user.emailVerificata === true} />}
-            </div>
-          </div>
-        )}
-        <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4">
-          <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-            <Shield className="w-5 h-5 text-accent" />
-          </div>
-          <div>
-            <p className="text-sm text-muted">{t("ruolo")}</p>
-            <p className="text-base text-foreground">{roleDisplay}</p>
-          </div>
-        </div>
-        {username && (
-          <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4">
-            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-              <User className="w-5 h-5 text-accent" />
-            </div>
-            <div>
-              <p className="text-sm text-muted">{t("username")}</p>
-              <p className="text-base text-foreground"><bdi dir="ltr">@{username}</bdi></p>
-            </div>
-          </div>
-        )}
-
-        {!isAdmin && user?.chiesa && user.role === "ospite_chiesa" && (
-          <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4">
-            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-              <Shield className="w-5 h-5 text-accent" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm text-muted">{t("chiesaProvenienza")}</p>
-              <p className="text-base text-foreground truncate">{user.chiesa}</p>
-            </div>
-          </div>
-        )}
-
-        {/* Admin request badge */}
-        {!isAdmin && user?.adminRequest && user.adminRequest !== "none" && (
-          <div className="px-5 py-4">
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-command text-xs font-medium ${
-                user.adminRequest === "approved"
-                  ? "bg-success/10 text-success border border-success/20"
-                  : user.adminRequest === "pending"
-                    ? "bg-surface text-link border border-control"
-                    : "bg-danger/10 text-danger border border-danger/20"
-              }`}
-            >
-              {user.adminRequest === "approved" && <Check className="w-3.5 h-3.5" />}
-              {user.adminRequest === "pending" && <UserCheck className="w-3.5 h-3.5" />}
-              {user.adminRequest === "rejected" && <AlertCircle className="w-3.5 h-3.5" />}
-              {t(`adminRequest_${user.adminRequest}` as "adminRequest_approved" | "adminRequest_pending" | "adminRequest_rejected")}
-            </div>
-          </div>
-        )}
-
-        {/* Admin panel link */}
-        {isAdmin && (
-          <Link
-            href="/admin"
-            className="flex items-center justify-between px-5 py-4 hover:bg-surface-2 transition-colors group"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-                <Settings className="w-5 h-5 text-accent" />
-              </div>
-              <div>
-                <p className="text-sm text-muted">{t("visitaAdmin")}</p>
-                <p className="text-base text-foreground">{t("pannelloAdmin")}</p>
-              </div>
-            </div>
-            <ArrowRight className="rtl:rotate-180 w-4 h-4 text-muted group-hover:text-foreground transition-colors" />
-          </Link>
         )}
       </div>
 
-      {/* ── Admin edit profile section ── */}
-      {isAdmin && (
-        <div className="bg-surface rounded-command border border-border overflow-hidden">
-          <button
-            onClick={() => {
-              if (showAdminEditSection) {
-                closeAdminEdit();
-              } else {
-                openAdminEdit();
-              }
-            }}
-            className="flex items-center justify-between w-full px-5 py-4 hover:bg-surface-2 transition-colors"
-            aria-expanded={showAdminEditSection}
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-                <Pencil className="w-5 h-5 text-accent" />
-              </div>
-              <div className="text-start">
-                <p className="text-sm text-muted">{t("account")}</p>
-                <p className="text-base text-foreground">{t("modificaProfilo")}</p>
-              </div>
-            </div>
-            <ChevronDown
-              className={`w-4 h-4 text-muted transition-transform duration-200 ${showAdminEditSection ? "rotate-180" : ""}`}
-            />
-          </button>
+      <div className="mt-6 grid items-start gap-x-10 gap-y-10 lg:grid-cols-2">
+        <div className="min-w-0 space-y-10">
+          {/* ── Dati e modulo di modifica ── */}
+          <section aria-labelledby="profilo-dati">
+            <SectionHeading id="profilo-dati" title={t("account")} />
+            <dl className="divide-y divide-border border-b border-border text-base">
+              {dati
+                .filter((voce) => voce[1])
+                .map(([nomeVoce, valore]) => (
+                  <div key={nomeVoce} className="grid gap-x-4 py-2 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                    <dt className="text-muted">{nomeVoce}</dt>
+                    <dd className="min-w-0 text-foreground [overflow-wrap:anywhere]">{valore}</dd>
+                  </div>
+                ))}
+            </dl>
 
-          {showAdminEditSection && (
-            <div className="border-t border-border px-5 py-5">
-              <form onSubmit={handleAdminEditSubmit} className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-muted mb-1.5">{t("nome")}</label>
-                    <input
-                      type="text"
-                      value={adminEditForm.nome}
-                      onChange={(e) => setAdminEditForm({ ...adminEditForm, nome: e.target.value })}
-                      required
-                      className="input-field"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-muted mb-1.5">{t("cognome")}</label>
-                    <input
-                      type="text"
-                      value={adminEditForm.cognome}
-                      onChange={(e) => setAdminEditForm({ ...adminEditForm, cognome: e.target.value })}
-                      required
-                      className="input-field"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-muted mb-1.5">{t("email")}</label>
-                  <input
-                    type="email"
-                    value={adminEditForm.email}
-                    onChange={(e) => setAdminEditForm({ ...adminEditForm, email: e.target.value })}
-                    autoComplete="email"
-                    placeholder={t("emailPlaceholderAdmin")}
-                    className="input-field"
+            <Dischiudi
+              id="modifica-profilo"
+              titolo={t("modificaProfilo")}
+              aperto={showEditSection}
+              onCambia={() => (showEditSection ? closeEdit() : openEdit())}
+            >
+              <form onSubmit={handleEditSubmit} className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Campo
+                    etichetta={t("nome")}
+                    value={editForm.nome}
+                    onChange={(e) => setEditForm({ ...editForm, nome: e.target.value })}
+                    required
+                    maxLength={100}
+                    autoComplete="given-name"
+                  />
+                  <Campo
+                    etichetta={t("cognome")}
+                    value={editForm.cognome}
+                    onChange={(e) => setEditForm({ ...editForm, cognome: e.target.value })}
+                    required
+                    maxLength={100}
+                    autoComplete="family-name"
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-muted mb-1.5">{t("username")}</label>
-                  <div className="relative">
-                    <span className="absolute start-4 top-1/2 -translate-y-1/2 text-muted text-sm">@</span>
-                    <input
-                      type="text"
-                      value={adminEditForm.username}
-                      onChange={(e) => setAdminEditForm({ ...adminEditForm, username: e.target.value })}
-                      required
-                      minLength={3}
-                      maxLength={30}
-                      pattern="[a-zA-Z0-9_.\-]+"
-                      aria-describedby="admin-username-hint"
-                      className="input-field ps-8"
-                    />
-                  </div>
-                  <p id="admin-username-hint" className="mt-1.5 text-xs text-muted">{t("usernameHint")}</p>
-                </div>
-
-                {adminEditMessage && (
-                  <div
-                    className={`flex items-start gap-2.5 px-4 py-3 rounded-command text-sm ${
-                      adminEditMessage.type === "success"
-                        ? "bg-success/10 text-success border border-success/20"
-                        : "bg-danger/10 text-danger border border-danger/20"
-                    }`}
-                  >
-                    {adminEditMessage.type === "success" ? (
-                      <Check className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    ) : (
-                      <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    )}
-                    {adminEditMessage.text}
+                <Campo
+                  etichetta={t("email")}
+                  type="email"
+                  dir="ltr"
+                  value={editForm.email}
+                  errore={editErrors.email}
+                  aiuto={isAdmin ? t("emailPlaceholderAdmin") : undefined}
+                  onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                  required={!isAdmin}
+                  autoComplete="email"
+                />
+                <Campo
+                  etichetta={t("username")}
+                  dir="ltr"
+                  value={editForm.username}
+                  errore={editErrors.username}
+                  aiuto={t("usernameHint")}
+                  onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
+                  required
+                  minLength={3}
+                  maxLength={30}
+                  pattern="[a-zA-Z0-9_.\-]+"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                />
+                {!isAdmin && (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="profilo-ruolo" className={etichettaSelect}>
+                        {t("ruoloComunita")}
+                      </label>
+                      <select
+                        id="profilo-ruolo"
+                        value={editForm.role}
+                        onChange={(e) =>
+                          setEditForm({
+                            ...editForm,
+                            role: e.target.value,
+                            chiesa: e.target.value === "ospite_chiesa" ? editForm.chiesa : "",
+                          })
+                        }
+                        className="input-field min-h-11"
+                      >
+                        <option value="credente">{t("ruoloCredente")}</option>
+                        <option value="madre">{t("ruoloMadre")}</option>
+                        <option value="padre">{t("ruoloPadre")}</option>
+                        <option value="ospite_chiesa">{t("ruoloOspite")}</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="profilo-eta" className={etichettaSelect}>
+                        {t("fasciaEta")}
+                      </label>
+                      <select
+                        id="profilo-eta"
+                        value={editForm.ageGroup}
+                        onChange={(e) => setEditForm({ ...editForm, ageGroup: e.target.value })}
+                        className="input-field min-h-11"
+                      >
+                        {["0-11", "12-18", "19-29", "30-45", "46-65", "65+"].map((eta) => (
+                          <option key={eta} value={eta}>
+                            {cifre(eta.replace("-", "–"), locale)}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
                 )}
-
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-                  <button
-                    type="submit"
-                    disabled={adminEditLoading}
-                    className="btn-secondary w-full sm:w-auto disabled:opacity-50"
-                  >
-                    {adminEditLoading ? t("salvataggioInCorso") : t("salvaModifiche")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={closeAdminEdit}
-                    className="w-full sm:w-auto px-4 py-2.5 text-sm text-muted hover:text-foreground transition-colors"
-                  >
-                    {t("annulla")}
-                  </button>
-                </div>
-              </form>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ── Edit profile section (regular users only) ── */}
-      {!isAdmin && (
-        <div className="bg-surface rounded-command border border-border overflow-hidden">
-          <button
-            onClick={() => {
-              if (showEditSection) {
-                closeEdit();
-              } else {
-                openEdit();
-              }
-            }}
-            className="flex items-center justify-between w-full px-5 py-4 hover:bg-surface-2 transition-colors"
-            aria-expanded={showEditSection}
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-                <Pencil className="w-5 h-5 text-accent" />
-              </div>
-              <div className="text-start">
-                <p className="text-sm text-muted">{t("account")}</p>
-                <p className="text-base text-foreground">{t("modificaProfilo")}</p>
-              </div>
-            </div>
-            <ChevronDown
-              className={`w-4 h-4 text-muted transition-transform duration-200 ${showEditSection ? "rotate-180" : ""}`}
-            />
-          </button>
-
-          {showEditSection && (
-            <div className="border-t border-border px-5 py-5">
-              <form onSubmit={handleEditSubmit} className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
+                {!isAdmin && editForm.role === "ospite_chiesa" && (
                   <div>
-                    <label className="block text-sm font-medium text-muted mb-1.5">{t("nome")}</label>
-                    <input
-                      type="text"
-                      value={editForm.nome}
-                      onChange={(e) => setEditForm({ ...editForm, nome: e.target.value })}
-                      required
-                      className="input-field"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-muted mb-1.5">{t("cognome")}</label>
-                    <input
-                      type="text"
-                      value={editForm.cognome}
-                      onChange={(e) => setEditForm({ ...editForm, cognome: e.target.value })}
-                      required
-                      className="input-field"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-muted mb-1.5">{t("email")}</label>
-                  <input
-                    type="email"
-                    value={editForm.email}
-                    onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                    required
-                    autoComplete="email"
-                    className="input-field"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-muted mb-1.5">{t("username")}</label>
-                  <div className="relative">
-                    <span className="absolute start-4 top-1/2 -translate-y-1/2 text-muted text-sm">@</span>
-                    <input
-                      type="text"
-                      value={editForm.username}
-                      onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
-                      required
-                      minLength={3}
-                      maxLength={30}
-                      pattern="[a-zA-Z0-9_.\-]+"
-                      aria-describedby="user-username-hint"
-                      className="input-field ps-8"
-                    />
-                  </div>
-                  <p id="user-username-hint" className="mt-1.5 text-xs text-muted">{t("usernameHint")}</p>
-                </div>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-muted mb-1.5">{t("ruoloComunita")}</label>
+                    <label htmlFor="profilo-chiesa" className={etichettaSelect}>
+                      {t("chiesaProvenienza")}
+                    </label>
                     <select
-                      value={editForm.role}
-                      onChange={(e) => setEditForm({
-                        ...editForm,
-                        role: e.target.value,
-                        chiesa: e.target.value === "ospite_chiesa" ? editForm.chiesa : "",
-                      })}
-                      className="input-field"
-                    >
-                      <option value="credente">{t("ruoloCredente")}</option>
-                      <option value="madre">{t("ruoloMadre")}</option>
-                      <option value="padre">{t("ruoloPadre")}</option>
-                      <option value="ospite_chiesa">{t("ruoloOspite")}</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-muted mb-1.5">{t("fasciaEta")}</label>
-                    <select
-                      value={editForm.ageGroup}
-                      onChange={(e) => setEditForm({ ...editForm, ageGroup: e.target.value })}
-                      className="input-field"
-                    >
-                      <option value="0-11">0–11</option>
-                      <option value="12-18">12–18</option>
-                      <option value="19-29">19–29</option>
-                      <option value="30-45">30–45</option>
-                      <option value="46-65">46–65</option>
-                      <option value="65+">65+</option>
-                    </select>
-                  </div>
-                </div>
-
-                {editForm.role === "ospite_chiesa" && (
-                  <div>
-                    <label className="block text-sm font-medium text-muted mb-1.5">{t("chiesaProvenienza")}</label>
-                    <select
+                      id="profilo-chiesa"
                       value={editForm.chiesa}
                       onChange={(e) => setEditForm({ ...editForm, chiesa: e.target.value })}
-                      className="input-field"
+                      className="input-field min-h-11"
                     >
-                      <option value="">Seleziona una chiesa...</option>
+                      <option value="">{tAuth("registerChurchPlaceholder")}</option>
                       {CHIESE_LIST.map((chiesa) => (
                         <option key={chiesa} value={chiesa}>
                           {chiesa}
@@ -883,451 +603,162 @@ export default function ProfiloPage() {
                   </div>
                 )}
 
-                {editMessage && (
-                  <div
-                    className={`flex items-start gap-2.5 px-4 py-3 rounded-command text-sm ${
-                      editMessage.type === "success"
-                        ? "bg-success/10 text-success border border-success/20"
-                        : "bg-danger/10 text-danger border border-danger/20"
-                    }`}
-                  >
-                    {editMessage.type === "success" ? (
-                      <Check className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    ) : (
-                      <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    )}
-                    {editMessage.text}
-                  </div>
-                )}
-
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-                  <button
-                    type="submit"
-                    disabled={editLoading}
-                    className="btn-primary w-full sm:w-auto disabled:opacity-50"
-                  >
+                <Messaggio esito={editMessage} />
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button type="submit" disabled={editLoading} className="btn-primary">
                     {editLoading ? t("salvataggioInCorso") : t("salvaModifiche")}
                   </button>
-                  <button
-                    type="button"
-                    onClick={closeEdit}
-                    className="w-full sm:w-auto px-4 py-2.5 text-sm text-muted hover:text-foreground transition-colors"
-                  >
+                  <button type="button" onClick={closeEdit} className="btn-secondary">
                     {t("annulla")}
                   </button>
                 </div>
               </form>
+            </Dischiudi>
 
-              {/* Request admin section (only if not pending/approved) */}
-              {(!user?.adminRequest || user.adminRequest === "none" || user.adminRequest === "rejected") && (
-                <div className="mt-5 pt-5 border-t border-border">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">{t("richiediAdmin")}</p>
-                      <p className="text-xs text-muted mt-0.5">{t("richiediAdminDesc")}</p>
-                    </div>
-                    <button
-                      onClick={handleRequestAdmin}
-                      disabled={requestingAdmin}
-                      className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-command border border-primary text-primary text-sm font-medium hover:bg-surface-2 transition-colors disabled:opacity-50"
-                    >
-                      <UserCheck className="w-4 h-4" />
-                      {requestingAdmin ? t("salvataggioInCorso") : t("richiedi")}
-                    </button>
-                  </div>
-                  {adminReqMessage && (
-                    <div
-                      className={`mt-3 flex items-start gap-2 px-4 py-3 rounded-command text-sm ${
-                        adminReqMessage.type === "success"
-                          ? "bg-success/10 text-success border border-success/20"
-                          : "bg-danger/10 text-danger border border-danger/20"
-                      }`}
-                    >
-                      {adminReqMessage.type === "success"
-                        ? <Check className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                        : <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />}
-                      {adminReqMessage.text}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Already has pending request */}
-              {user?.adminRequest === "pending" && (
-                <div className="mt-5 pt-5 border-t border-border">
-                  <div className="inline-flex items-center gap-2 px-3 py-2 rounded-command text-sm font-medium bg-surface text-link border border-control">
-                    <UserCheck className="w-4 h-4" />
-                    {t("adminGiaRichiesto")}
-                  </div>
-                </div>
-              )}
-
-              {/* Approved */}
-              {user?.adminRequest === "approved" && (
-                <div className="mt-5 pt-5 border-t border-border">
-                  <div className="inline-flex items-center gap-2 px-3 py-2 rounded-command text-sm font-medium bg-success/10 text-success border border-success/20">
-                    <Check className="w-4 h-4" />
-                    {t("adminApprovato")}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* â”€â”€ Security / Password section â”€â”€ */}
-      <div className="bg-surface rounded-command border border-border overflow-hidden">
-        <button
-          onClick={() => { setShowPasswordSection((prev) => !prev); if (showPasswordSection) closePasswordSection(); }}
-          className="flex items-center justify-between w-full px-5 py-4 hover:bg-surface-2 transition-colors"
-          aria-expanded={showPasswordSection}
-        >
-          <div className="flex items-center gap-4">
-            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-              <Lock className="w-5 h-5 text-accent" />
-            </div>
-            <div className="text-start">
-              <p className="text-sm text-muted">{t("sicurezza")}</p>
-              <p className="text-base text-foreground">{t("cambiaPassword")}</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:block text-sm text-muted tracking-[0.25em]">••••••••</span>
-            <Key className={`w-4 h-4 transition-colors ${showPasswordSection ? "text-primary" : "text-muted"}`} />
-            <ChevronDown
-              className={`w-4 h-4 text-muted transition-transform duration-200 ${showPasswordSection ? "rotate-180" : ""}`}
-            />
-          </div>
-        </button>
-
-        {showPasswordSection && (
-          <div className="border-t border-border px-5 py-5">
-            <form onSubmit={handlePasswordChange} className="space-y-4">
-              <div className="rounded-command border border-border bg-surface p-4 ">
-                <label className="block text-sm font-medium text-muted mb-1.5">
-                  {t("passwordAttuale")}
-                </label>
-                <div className="relative">
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    value={currentPassword}
-                    onChange={(e) => setCurrentPassword(e.target.value)}
-                    required
-                    autoComplete="current-password"
-                    className="input-field pe-10"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors"
-                    tabIndex={-1}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            <Dischiudi
+              id="cambia-password"
+              titolo={t("cambiaPassword")}
+              aperto={showPasswordSection}
+              onCambia={() => {
+                closePasswordSection();
+                if (showPasswordSection) return;
+                closeEdit();
+                setShowPasswordSection(true);
+              }}
+            >
+              <form onSubmit={handlePasswordChange} className="space-y-4" noValidate>
+                <Campo
+                  etichetta={t("passwordAttuale")}
+                  type="password"
+                  dir="ltr"
+                  value={currentPassword}
+                  errore={passwordErrors.attuale}
+                  onChange={(e) => {
+                    setCurrentPassword(e.target.value);
+                    setPasswordErrors({});
+                  }}
+                  required
+                  autoComplete="current-password"
+                />
+                <Campo
+                  etichetta={t("nuovaPassword")}
+                  type="password"
+                  dir="ltr"
+                  value={newPassword}
+                  errore={passwordErrors.nuova}
+                  aiuto={<Regole voci={passwordRequirementItems} />}
+                  onChange={(e) => {
+                    setNewPassword(e.target.value);
+                    setPasswordErrors({});
+                  }}
+                  required
+                  autoComplete="new-password"
+                />
+                <Campo
+                  etichetta={t("confermaPassword")}
+                  type="password"
+                  dir="ltr"
+                  value={confirmPassword}
+                  errore={passwordErrors.conferma}
+                  onChange={(e) => {
+                    setConfirmPassword(e.target.value);
+                    setPasswordErrors({});
+                  }}
+                  required
+                  autoComplete="new-password"
+                />
+                <Messaggio esito={passwordMessage} />
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button type="submit" disabled={passwordLoading} className="btn-primary">
+                    {passwordLoading ? t("salvataggioInCorso") : t("salvaPassword")}
+                  </button>
+                  <button type="button" onClick={closePasswordSection} className="btn-secondary">
+                    {t("annulla")}
                   </button>
                 </div>
+              </form>
+            </Dischiudi>
+
+            {/* Gli esiti restano visibili anche dopo la chiusura del modulo. */}
+            {(editMessage?.type === "success" || passwordMessage?.type === "success") && (
+              <div className="mt-3 space-y-2">
+                {editMessage?.type === "success" && <Messaggio esito={editMessage} />}
+                {passwordMessage?.type === "success" && <Messaggio esito={passwordMessage} />}
               </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="rounded-command border border-border bg-surface p-4 ">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <label className="block text-sm font-medium text-muted">
-                      {tAuth("registerFieldPassword")}
-                    </label>
-                    <span className="text-xs text-muted">{tAuth("registerPasswordRequirementsTitle")}</span>
-                  </div>
-                  <div className="relative">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      value={newPassword}
-                      onChange={(e) => {
-                        setNewPassword(e.target.value);
-                        if (passwordMessage?.type === "error") setPasswordMessage(null);
-                      }}
-                      required
-                      minLength={8}
-                      autoComplete="new-password"
-                      className="input-field pe-10"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute end-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors"
-                      tabIndex={-1}
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                  <div className="mt-3 text-xs text-muted">{tAuth("registerPasswordHintSpecial")}</div>
-                  <div className="mt-3 grid gap-2 text-sm text-muted">
-                    {passwordRequirementItems.map((rule) => {
-                      const Icon = rule.ok ? CheckCircle : XCircle;
-                      return (
-                        <div key={rule.key} className="flex items-center gap-2" style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
-                          <Icon className={`w-4 h-4 shrink-0 transition-[color,opacity,scale] duration-200 ${rule.ok ? "text-success scale-100 opacity-100" : "text-danger scale-95 opacity-80"}`} />
-                          <span className={`text-xs ${rule.ok ? "text-success" : "text-danger"}`} style={{ transition: "color 200ms ease, opacity 200ms ease" }}>
-                            {rule.label}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="rounded-command border border-border bg-surface p-4 ">
-                  <label className="block text-sm font-medium text-muted mb-1">
-                    {tAuth("registerFieldPasswordConfirm")}
-                  </label>
-                  <div className="relative">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      required
-                      minLength={8}
-                      autoComplete="new-password"
-                      className="input-field pe-10"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute end-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors"
-                      tabIndex={-1}
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                  {confirmPassword ? (
-                    <div className="mt-2 flex items-center gap-2 text-sm">
-                      {newPassword === confirmPassword ? (
-                        <>
-                          <CheckCircle className="h-4 w-4 shrink-0 text-success" />
-                          <span className="text-success">{tAuth("registerPasswordMatchOk")}</span>
-                        </>
-                      ) : (
-                        <>
-                          <XCircle className="h-4 w-4 shrink-0 text-danger" />
-                          <span className="text-danger">{tAuth("registerPasswordMatchMismatch")}</span>
-                        </>
-                      )}
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-
-              {passwordMessage && (
-                <div
-                  className={`flex items-start gap-2.5 px-4 py-3 rounded-command text-sm ${
-                    passwordMessage.type === "success"
-                      ? "bg-success/10 text-success border border-success/20"
-                      : "bg-danger/10 text-danger border border-danger/20"
-                  }`}
-                >
-                  {passwordMessage.type === "success" ? (
-                    <Check className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                  ) : (
-                    <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                  )}
-                  <span>{passwordMessage.text}</span>
-                </div>
-              )}
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-                <button
-                  type="submit"
-                  disabled={passwordLoading}
-                  className="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {passwordLoading ? t("salvataggioInCorso") : t("salvaPassword")}
-                </button>
-                <button
-                  type="button"
-                  onClick={closePasswordSection}
-                  className="w-full sm:w-auto px-4 py-2.5 text-sm text-muted hover:text-foreground transition-colors"
-                >
-                  {t("annulla")}
-                </button>
-              </div>
-            </form>
-          </div>
-        )}
-      </div>
-
-      {/* ── Linked accounts section (regular users and admins) ── */}
-      {(type === "user" || type === "admin") && (
-        <LinkedAccountsSection onStatusChange={setHasLinkedProvider} />
-      )}
-
-      {/* ── Iscrizioni section ── */}
-      <div className="bg-surface rounded-command border border-border overflow-hidden">
-        <div className="flex items-center gap-4 px-5 py-4 border-b border-border">
-          <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
-            <CalendarDays className="w-5 h-5 text-accent" />
-            </div>
-            <div className="text-start">
-              <p className="text-sm text-muted">{t("azioniSitoTitle")}</p>
-              <p className="text-base text-foreground">{t("leTueIscrizioni")}</p>
-            </div>
-          </div>
-          <div className="px-5 py-5">
-            {iscrizioniLoading ? (
-              <p className="text-sm text-muted">{t("loadingIscrizioni")}</p>
-            ) : iscrizioniError ? (
-              <p className="text-sm text-danger">{t("erroreIscrizioni")}</p>
-            ) : iscrizioni.length === 0 ? (
-              <p className="text-sm text-muted">{t("nessunaIscrizione")}</p>
-            ) : (
-              <ul className="space-y-3">
-                {iscrizioni.map((isc, idx) => {
-                  const registrationType = isc.registrationType ?? "self";
-                  const registrationTypeInfo = getRegistrationTypeInfo(registrationType);
-
-                  return (
-                    <li key={idx} className="p-3 border border-border rounded-command">
-                      <div className="flex items-start justify-between gap-2 mb-1 flex-wrap">
-                        <p className="text-sm font-semibold text-foreground">{isc.eventoTitolo}</p>
-                        <span className={`${registrationTypeInfo.classes} flex-shrink-0`}>
-                          <registrationTypeInfo.icon className="h-3.5 w-3.5" aria-hidden /> {registrationTypeInfo.label}
-                        </span>
-                      </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-4 text-xs text-muted">
-                        <span>{isc.eventoData ? new Date(isc.eventoData).toLocaleDateString() : ""}</span>
-                        <span className="w-1 h-1 rounded-full bg-border"></span>
-                        <span>{tIscrizioni("partecipante")}:{" "}{isc.nome} {isc.cognome}</span>
-                      </div>
-                      
-                      {registrationType === "family" && isc.familyMembers && isc.familyMembers.length > 0 && (
-                        <div className="mt-2 pt-2 border-t border-border space-y-1">
-                          <p className="text-xs font-semibold text-muted">{tIscrizioni("componentiFamiglia")}:</p>
-                          <div className="text-xs text-muted space-y-0.5">
-                            {isc.familyMembers.map((member: { role: string; fullName: string }, memberIdx: number) => (
-                              <div key={memberIdx} className="flex items-center gap-2">
-                                <span>{member.fullName} <span className="text-muted">({member.role})</span></span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
             )}
-          </div>
+          </section>
+
+          {/* ── Linked accounts section (regular users and admins) ── */}
+          <LinkedAccountsSection onStatusChange={setHasLinkedProvider} />
         </div>
 
-      <button type="button" onClick={handleLogoutFromProfile} className="btn-secondary w-full text-danger sm:w-auto">
-        <LogOut className="h-4 w-4 rtl:rotate-180" aria-hidden />
-        {tAuth("userMenuLogout")}
-      </button>
-        </div>
-
-        <aside className="space-y-4 xl:sticky xl:top-20">
-
-          <div className="rounded-command border border-border bg-surface p-5 ">
-            <p className="text-sm font-medium text-muted">{t("azioniRapide")}</p>
-
-            <div className="mt-3">
-              <p className="text-sm font-medium text-muted">{t("azioniSitoTitle")}</p>
-              <div className="mt-2 space-y-2">
-                {siteQuickActions.map((action) => {
-                  const Icon = action.icon;
-                  return (
-                    <Link
-                      key={action.href}
-                      href={action.href}
-                      className="group flex w-full items-center justify-between rounded-command border border-border px-3.5 py-3 text-start transition-colors hover:bg-surface-2"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className={`flex h-8 w-8 items-center justify-center text-accent`}>
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <span className="text-sm font-medium text-foreground">{action.label}</span>
-                      </div>
-                      <ArrowRight className="rtl:rotate-180 h-4 w-4 text-muted transition-colors group-hover:text-foreground" />
-                    </Link>
-                  );
-                })}
+        <div className="min-w-0 space-y-10">
+          {/* ── Iscrizioni section ── */}
+          <section aria-labelledby="profilo-iscrizioni">
+            <SectionHeading
+              id="profilo-iscrizioni"
+              title={t("leTueIscrizioni")}
+              action={
+                iscrizioni.stato === "pronto" && iscrizioni.iscrizioni.length > 0 ? (
+                  <Link href="/iscrizioni" className="btn-link min-h-11">
+                    {t("vediTutte")}
+                  </Link>
+                ) : undefined
+              }
+            />
+            {iscrizioni.stato === "attesa" ? (
+              <p role="status" className="py-4 text-base text-muted">
+                {t("loadingIscrizioni")}
+              </p>
+            ) : iscrizioni.stato === "errore" ? (
+              <div className="pt-3">
+                <Messaggio esito={{ type: "error", text: t("erroreIscrizioni") }} />
               </div>
+            ) : iscrizioni.iscrizioni.length === 0 ? (
+              <p className="py-4 text-base text-muted">{t("nessunaIscrizione")}</p>
+            ) : (
+              <ElencoIscrizioni iscrizioni={iscrizioni.iscrizioni} />
+            )}
+          </section>
 
-              {isAdmin && (
-                <div className="mt-4 border-t border-border pt-4">
-                  <p className="text-sm font-medium text-muted">
-                    {isSuperAdmin ? t("azioniSuperAdminTitle") : t("azioniAdminTitle")}
-                  </p>
-
-                  <div className="mt-2 space-y-2">
-                    <Link
-                      href="/admin"
-                      className="group flex w-full items-center justify-between rounded-command border border-control bg-surface px-3.5 py-3 text-start transition-colors hover:bg-surface"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-command bg-surface">
-                          <Crown className="h-4 w-4 text-link" />
-                        </div>
-                        <span className="text-sm font-medium text-foreground">{t("pannelloAdmin")}</span>
-                      </div>
-                      <ArrowRight className="rtl:rotate-180 h-4 w-4 text-link transition-colors group-hover:text-accent" />
-                    </Link>
-
-                    {adminQuickActions.map((action) => {
-                      const Icon = action.icon;
-                      const highlighted = action.prominent;
-                      return (
-                        <Link
-                          key={action.href}
-                          href={action.href}
-                          className={`group flex w-full items-center justify-between rounded-command border px-3.5 py-3 text-start transition-colors ${
-                            highlighted
-                              ? "border-border bg-surface-2 hover:bg-surface-2"
-                              : "border-control bg-surface hover:bg-surface"
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div
-                              className={`flex h-8 w-8 items-center justify-center rounded-command ${
-                                highlighted ? "bg-surface text-primary" : "bg-surface text-link"
-                              }`}
-                            >
-                              <Icon className="h-4 w-4" />
-                            </div>
-                            <span className={`text-sm font-medium ${highlighted ? "text-primary" : "text-foreground"}`}>
-                              {action.label}
-                            </span>
-                          </div>
-                          <ArrowRight
-                            className={`rtl:rotate-180 h-4 w-4 transition-colors ${
-                              highlighted ? "text-muted group-hover:text-accent" : "text-link group-hover:text-accent"
-                            }`}
-                          />
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {!isAdmin && (
-            <div className="rounded-command border border-border bg-surface p-5 ">
-              <div className="mb-3 flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center">
-                  <Shield className="h-5 w-5 text-accent" />
-                </div>
-                <p className="text-sm font-semibold text-foreground">{t("richiediAdmin")}</p>
-              </div>
-
-              <div className={`rounded-command border px-3 py-2.5 text-sm ${adminRequestTone}`}>
-                {adminRequestSummary}
-              </div>
-
-              <p className="mt-3 text-xs text-muted">{t("suggerimentoSicurezza")}</p>
-            </div>
+          {isAdmin && (
+            <section aria-labelledby="profilo-admin">
+              <SectionHeading id="profilo-admin" title={t("pannelloAdmin")} />
+              {collegamenti([{ href: "/admin", label: t("pannelloAdmin") }, ...adminQuickActions])}
+            </section>
           )}
 
-        </aside>
+          <section aria-labelledby="profilo-rapide">
+            <SectionHeading id="profilo-rapide" title={t("azioniRapide")} />
+            {collegamenti(siteQuickActions)}
+          </section>
+
+          {/* ── Richiesta di accesso admin ── */}
+          {!isAdmin && (
+            <section aria-labelledby="profilo-richiesta">
+              <SectionHeading id="profilo-richiesta" title={t("richiediAdmin")} />
+              <div className="space-y-3 pt-3">
+                <p className="text-base text-foreground">
+                  {richiestaAdmin === "none"
+                    ? t("richiediAdminDesc")
+                    : t(`adminRequest_${richiestaAdmin}` as "adminRequest_approved" | "adminRequest_pending" | "adminRequest_rejected")}
+                </p>
+                {(richiestaAdmin === "none" || richiestaAdmin === "rejected") && (
+                  <button type="button" onClick={handleRequestAdmin} disabled={requestingAdmin} className="btn-secondary">
+                    {requestingAdmin ? t("salvataggioInCorso") : t("richiedi")}
+                  </button>
+                )}
+                <Messaggio esito={adminReqMessage} />
+              </div>
+            </section>
+          )}
+        </div>
       </div>
-    </div>
+
+      <button type="button" onClick={handleLogoutFromProfile} className="btn-secondary mt-10 sm:self-start">
+        <LogOut className="h-5 w-5 rtl:rotate-180" aria-hidden />
+        {tAuth("userMenuLogout")}
+      </button>
+    </>
   );
 }

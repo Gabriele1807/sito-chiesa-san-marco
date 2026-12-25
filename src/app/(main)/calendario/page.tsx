@@ -36,23 +36,22 @@ export default async function CalendarioPage({
       title={t("titolo")}
       timeoutMs={CALENDARIO_TIMEOUT_MS}
     >
-      <div className="mx-auto max-w-3xl space-y-7">
-        <SectionHeading as="h1" title={t("titolo")} rubric={t("eyebrow")} description={t("sottotitolo")} />
+      <SectionHeading as="h1" emblema="calendario" title={t("titolo")} description={t("sottotitolo")} />
+      <CalendarioCopto
+        key={initialDate ?? "live"}
+        initialConfig={config}
+        initialDate={initialDate}
+      >
         {/* Sottosezione del calendario copto: si espande al clic e scorre fino a sé. */}
         <ExpandableSection
           id="feste"
           title={t("festeAnno.titolo")}
           description={t("festeAnno.ctaDescrizione")}
-          icon={<CalendarHeart className="text-accent h-6 w-6 shrink-0" aria-hidden />}
+          icon={<CalendarHeart className="text-tono h-6 w-6 shrink-0" aria-hidden />}
         >
           <FesteAnno initialConfig={config} initialYear={parseCopticYearParam(params.anno)} />
         </ExpandableSection>
-        <CalendarioCopto
-          key={initialDate ?? "live"}
-          initialConfig={config}
-          initialDate={initialDate}
-        />
-      </div>
+      </CalendarioCopto>
     </SectionVisibilityGate>
   );
 }

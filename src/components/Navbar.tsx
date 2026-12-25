@@ -76,7 +76,7 @@ export default function Navbar({ locale }: Props) {
           <div className="lg:hidden">
             <MobileMenuButton />
           </div>
-          <Link href="/" className="group flex items-center gap-2.5 shrink-0 rounded-command focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold">
+          <Link href="/" className="cede-al-testo group flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2.5 rounded-command focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold">
             <Image
               src="/logo-san-marco.png"
               alt={t("logoAlt")}
@@ -84,7 +84,7 @@ export default function Navbar({ locale }: Props) {
               height={40}
               className="h-9 w-9 sm:h-10 sm:w-10"
             />
-            <span className="hidden sm:inline font-display text-[1.1875rem] text-foreground">
+            <span className="hidden sm:inline font-display text-voce text-foreground">
               {t("sanMarco")}
             </span>
           </Link>

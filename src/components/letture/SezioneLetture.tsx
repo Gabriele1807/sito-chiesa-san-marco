@@ -9,19 +9,22 @@ export default function SezioneLetture({
   sezione,
   quando,
   livello = 2,
+  prima = false,
 }: {
   sezione: Sezione;
   /** Quando si celebra, se non è ovvio (i Vespri sono la sera prima). */
   quando?: string;
   livello?: 2 | 3;
+  /** La prima sezione apre il foglio: niente filetto sopra. */
+  prima?: boolean;
 }) {
   const t = useTranslations("letture");
   const nome = useNomeRiferimento();
   const sep = separatore(useLocale());
   const Titolo = livello === 2 ? "h2" : "h3";
   return (
-    <section id={sezione.id} aria-labelledby={`${sezione.id}-t`} className="scroll-mt-20 pt-10">
-      <Filetto />
+    <section id={sezione.id} aria-labelledby={`${sezione.id}-t`} className={`scroll-mt-20 ${prima ? "" : "pt-8"}`}>
+      {!prima && <Filetto />}
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-5">
         <Titolo
           id={`${sezione.id}-t`}

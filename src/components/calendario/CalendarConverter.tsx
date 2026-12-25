@@ -34,20 +34,20 @@ export default function CalendarConverter({ initialYear, locale, onShow }: Props
     from === "copto" ? t("inversa.convertiDaGregoriana") : t("inversa.convertiDaCopta");
 
   return (
-    <section aria-labelledby={`${id}-title`} className="page-panel px-5 py-5 sm:px-6">
-      <div className="flex items-start justify-between gap-3">
+    <section aria-labelledby={`${id}-title`}>
+      <div className="flex items-start justify-between gap-3 border-b-2 border-tono pb-1.5">
         <div className="min-w-0">
           <h2
             id={`${id}-title`}
             aria-live="polite"
-            className="font-display text-foreground text-[1.375rem] font-medium"
+            className="section-title"
           >
             {title}
           </h2>
           <p className="text-muted mt-1 text-sm">{t("inversa.suggerimento")}</p>
         </div>
         <TooltipIconButton label={actionLabel} onClick={toggle}>
-          <ArrowRightLeft className="text-accent h-5 w-5" aria-hidden />
+          <ArrowRightLeft className="text-tono h-5 w-5" aria-hidden />
         </TooltipIconButton>
       </div>
 

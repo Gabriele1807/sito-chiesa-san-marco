@@ -104,13 +104,13 @@ export default function InstallPrompt() {
           className="border-border h-12 w-12 shrink-0 rounded-command border"
         />
         <div className="min-w-0 flex-1 space-y-2">
-          <p id="pwa-install-title" className="font-display text-foreground text-lg leading-snug">
+          <p id="pwa-install-title" className="font-display text-foreground text-voce">
             {isIos ? t("iosTitle") : t("installTitle")}
           </p>
           {isIos ? (
             <IosInstallSteps notSafari={install.platform === "ios-other"} />
           ) : (
-            <p className="text-muted text-sm leading-relaxed">
+            <p className="text-foreground text-base">
               {t(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ? "installBodyNotify" : "installBody")}
             </p>
           )}
@@ -119,14 +119,14 @@ export default function InstallPrompt() {
               <button
                 type="button"
                 onClick={handleInstall}
-                className="btn-primary min-h-10 px-4 "
+                className="btn-primary"
               >
                 {t("installCta")}
               </button>
               <button
                 type="button"
                 onClick={dismiss}
-                className="text-muted hover:text-foreground min-h-10 px-3 py-2 text-sm underline underline-offset-4 hover:decoration-2"
+                className="btn-link min-h-11 px-3"
               >
                 {t("installLater")}
               </button>
@@ -136,10 +136,10 @@ export default function InstallPrompt() {
         <button
           type="button"
           onClick={dismiss}
-          className="text-muted hover:bg-foreground/5 hover:text-foreground -me-1 -mt-1 rounded-full p-1.5"
+          className="-me-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-command text-foreground hover:bg-surface-alt"
           aria-label={t("installClose")}
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5" aria-hidden />
         </button>
       </div>
     </aside>

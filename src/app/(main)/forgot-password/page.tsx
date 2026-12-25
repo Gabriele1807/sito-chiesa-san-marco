@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import SectionHeading from "@/components/ornament/SectionHeading";
+import Campo, { ErroreModulo } from "@/components/moduli/Campo";
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("auth");
@@ -11,10 +12,16 @@ export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [erroreEmail, setErroreEmail] = useState<string>();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
     setError(null);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErroreEmail(t("forgotPasswordInvalidEmail"));
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch("/api/auth/forgot-password", {
@@ -23,7 +30,7 @@ export default function ForgotPasswordPage() {
         body: JSON.stringify({ email }),
       });
       if (res.status === 400) {
-        setError(t("forgotPasswordInvalidEmail"));
+        setErroreEmail(t("forgotPasswordInvalidEmail"));
         return;
       }
       if (!res.ok) {
@@ -39,51 +46,39 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-16">
-      <SectionHeading as="h1" testata={false} title={t("loginForgotPassword")} rubric={t("passwordResetEyebrow")} className="mb-6" />
-
-      {submitted ? (
-        <div
-          role="status"
-          className="border-border bg-surface text-foreground rounded-command border p-4 text-sm"
-        >
-          {t("forgotPasswordSent")}
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <p className="text-muted text-base leading-relaxed">{t("forgotPasswordIntro")}</p>
-          <div>
-            <label htmlFor="email" className="text-muted mb-1.5 block text-sm font-medium">
-              {t("forgotPasswordEmailLabel")}
-            </label>
-            <input
-              id="email"
+    <>
+      <SectionHeading as="h1" testata={false} title={t("loginForgotPassword")} />
+      <div className="mt-6 max-w-lg">
+        {submitted ? (
+          <p role="status" className="velo rounded-page px-4 py-3 text-base text-foreground">
+            {t("forgotPasswordSent")}
+          </p>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <p className="text-base text-foreground">{t("forgotPasswordIntro")}</p>
+            <Campo
+              etichetta={t("forgotPasswordEmailLabel")}
               type="email"
               required
               autoComplete="email"
               dir="ltr"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input-field"
+              errore={erroreEmail}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setErroreEmail(undefined);
+              }}
             />
-          </div>
-          {error && (
-            <p role="alert" className="badge-danger">
-              {error}
-            </p>
-          )}
-          <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
-            {loading ? t("forgotPasswordSubmitting") : t("forgotPasswordSubmit")}
-          </button>
-        </form>
-      )}
-
-      <Link
-        href="/?login=1"
-        className="text-link mt-6 text-center text-base underline underline-offset-4 hover:decoration-2"
-      >
-        {t("passwordResetBackToLogin")}
-      </Link>
-    </div>
+            {error && <ErroreModulo>{error}</ErroreModulo>}
+            <button type="submit" disabled={loading} className="btn-primary max-sm:w-full">
+              {loading ? t("forgotPasswordSubmitting") : t("forgotPasswordSubmit")}
+            </button>
+          </form>
+        )}
+        <Link href="/?login=1" className="btn-link mt-4 min-h-11">
+          {t("passwordResetBackToLogin")}
+        </Link>
+      </div>
+    </>
   );
 }
