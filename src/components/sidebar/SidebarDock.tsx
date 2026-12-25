@@ -250,7 +250,7 @@ export default function SidebarDock() {
     // vengono solo tagliate dalla larghezza del dock e sfumano. Lo stato
     // compatto è nel CSS (variante dock-compact, solo da lg), non in React:
     // così il primo paint è già giusto.
-    const baseClass = `sidebar-link group flex min-h-11 w-full lg:min-h-10 items-center gap-2.5 overflow-hidden rounded-command py-2 ps-[19px] pe-3 text-start text-base transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-gold`;
+    const baseClass = `sidebar-link group flex min-h-11 w-full items-center gap-2.5 overflow-hidden rounded-command py-2 ps-[19px] pe-3 text-start text-base transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-gold`;
     const labelClass = "min-w-0 flex-1 transition-opacity duration-150 dock-compact:opacity-0";
     const badgeClass = "transition-opacity duration-150 dock-compact:opacity-0";
 

@@ -103,7 +103,7 @@ export default async function HomePage() {
           className="h-auto w-18 shrink-0 sm:w-32"
         />
         <div className="min-w-0">
-          <h1 id="home-title" className="font-display text-foreground text-[1.5rem] leading-[1.2] rtl:text-[1.75rem] rtl:leading-[1.35] sm:text-titolo">
+          <h1 id="home-title" className="font-display text-foreground text-sezione sm:text-titolo">
             {t("heroTitle")}
           </h1>
           <p className="text-muted mt-1.5 hidden max-w-[62ch] text-base sm:block">{t("heroSubtitle")}</p>
@@ -218,7 +218,7 @@ export default async function HomePage() {
                 <li key={ev.id ?? ev.slug ?? `evento-${index}`}>
                   <Link href="/eventi" className="group flex items-center gap-4 py-3">
                     <span className="flex w-16 shrink-0 flex-col items-center rounded-page bg-tono-velo py-1.5 text-tono">
-                      <span className="font-display text-[1.75rem] leading-none">
+                      <span className="font-display text-sezione leading-none">
                         {dataEvento(ev.data, { day: "numeric" })}
                       </span>
                       <span className="text-sm">{dataEvento(ev.data, { month: "short" })}</span>
