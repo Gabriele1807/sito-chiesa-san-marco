@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthContext";
-import { Hourglass, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
+import SectionHeading from "@/components/ornament/SectionHeading";
 
 interface ComingSoonPageProps {
   title: string;
@@ -23,32 +24,20 @@ export default function ComingSoonPage({ title, description, children }: ComingS
 
   // Altrimenti, mostra COMING SOON
   return (
-    <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="text-center space-y-6 px-4">
-        <div className="icon-box mx-auto h-16 w-16">
-          <Hourglass className="w-8 h-8 text-accent" aria-hidden />
-        </div>
-
-        <div className="space-y-2">
-          <h1 className="font-display text-3xl sm:text-4xl text-foreground">
-            {title}
-          </h1>
-          <p className="text-muted text-lg max-w-md mx-auto">
-            {description || t("comingSoonDescription")}
-          </p>
-        </div>
-
-        <div className="flex items-center justify-center gap-2 text-sm text-muted pt-4">
-          <Lock className="w-4 h-4" />
-          <span>{t("adminOnly")}</span>
-        </div>
-
-        <div className="pt-4">
-          <Link href="/" className="btn-primary">
-            {t("backHome")}
-          </Link>
-        </div>
-      </div>
-    </div>
+    <>
+      <SectionHeading
+        as="h1"
+        testata={false}
+        title={title}
+        description={description || t("comingSoonDescription")}
+      />
+      <p className="mt-6 flex items-center gap-2 text-base text-muted">
+        <Lock className="h-4 w-4 shrink-0" aria-hidden />
+        {t("adminOnly")}
+      </p>
+      <Link href="/" className="btn-primary mt-4 self-start">
+        {t("backHome")}
+      </Link>
+    </>
   );
 }

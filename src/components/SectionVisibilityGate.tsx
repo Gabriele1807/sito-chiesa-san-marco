@@ -10,7 +10,8 @@ import { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { getSectionAccess } from "@/lib/section-access";
 import ComingSoonPage from "@/components/ComingSoonPage";
-import { Lock } from "lucide-react";
+import SectionHeading from "@/components/ornament/SectionHeading";
+import Link from "next/link";
 
 interface SectionVisibilityGateProps {
   sectionId: string;
@@ -46,13 +47,12 @@ export default async function SectionVisibilityGate({
   // Se accesso negato completamente
   if (access === "hidden") {
     return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="text-center">
-          <Lock className="mx-auto mb-4 h-8 w-8 text-accent" aria-hidden />
-          <h1 className="font-display text-[1.75rem] font-medium text-foreground mb-2">{tCommon("accessDenied")}</h1>
-          <p className="text-muted">{tCommon("noPermission")}</p>
-        </div>
-      </div>
+      <>
+        <SectionHeading as="h1" testata={false} title={tCommon("accessDenied")} description={tCommon("noPermission")} />
+        <Link href="/" className="btn-primary mt-6 self-start">
+          {tCommon("backHome")}
+        </Link>
+      </>
     );
   }
 
