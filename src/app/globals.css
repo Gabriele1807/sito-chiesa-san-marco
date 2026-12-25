@@ -487,7 +487,9 @@ a {
     font-size: 1.25rem;
     line-height: 1.6;
   }
-  [data-locale="ar"] .font-text {
+  /* Secondo la lingua del testo, non della pagina: una preghiera in arabo si
+     legge a 32/48 anche dal sito in italiano. */
+  .font-text:lang(ar) {
     font-family: var(--font-arabic-display), var(--font-arabic), serif;
     font-size: 2rem;
     line-height: 1.5;

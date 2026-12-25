@@ -1,6 +1,5 @@
 import { useLocale } from "next-intl";
-
-const ARABO = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFC]/;
+import { contieneArabo } from "@/lib/lingua-testo";
 
 /**
  * Testo salvato nel database, che può essere nell'altra lingua del sito (il
@@ -10,9 +9,9 @@ const ARABO = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFC]/;
  */
 export default function Testo({ children }: { children: string }) {
   const arabo = useLocale() === "ar";
-  const contieneArabo = ARABO.test(children);
-  if (arabo === contieneArabo) return children;
-  return contieneArabo ? (
+  const inArabo = contieneArabo(children);
+  if (arabo === inArabo) return children;
+  return inArabo ? (
     <bdi lang="ar" className="arabo">
       {children}
     </bdi>

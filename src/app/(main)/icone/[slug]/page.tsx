@@ -11,6 +11,7 @@ import BackLink from "@/components/BackLink";
 import SectionVisibilityGate from "@/components/SectionVisibilityGate";
 import RelatedResourceCard from "@/components/RelatedResourceCard";
 import { toGDriveImageUrl } from "@/lib/gdrive";
+import { linguaTesto } from "@/lib/lingua-testo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -100,9 +101,11 @@ export default async function IconaDetailPage({ params }: Props) {
         {[icona.descrizione, icona.descrizioneEstesa].filter(Boolean).map((testo) => (
           <p
             key={testo}
+            lang={linguaTesto(testo)}
+            dir="auto"
             className="font-text mt-2 max-w-[66ch] whitespace-pre-line text-foreground [overflow-wrap:anywhere]"
           >
-            <Testo>{testo}</Testo>
+            {testo}
           </p>
         ))}
       </section>
