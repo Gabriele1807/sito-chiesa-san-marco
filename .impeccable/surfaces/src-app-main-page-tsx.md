@@ -5,6 +5,8 @@ primary_target: "src/app/(main)/page.tsx"
 related_targets: ["src/app/(main)/layout.tsx","src/app/globals.css"]
 ---
 
+> Contratto storico del primo redesign (rilegatura rossa e oro). Superato: valgono il brief del designer e `DESIGN.md`.
+
 ## Scope
 
 The whole public site (shell + every public route), redesign. Home is Persuade-leaning; orari, calendario, eventi and forms are Operate; chi-siamo, preghiere, legal and letture are Read. Admin inherits tokens only (no admin restyling).
