@@ -21,7 +21,7 @@
  * Cambiando la logica di questo file aumentare CACHE_VERSION.
  */
 
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v3";
 const STATIC_CACHE = `sm-static-${CACHE_VERSION}`;
 const IMAGE_CACHE = `sm-images-${CACHE_VERSION}`;
 const PAGE_CACHE = `sm-pages-${CACHE_VERSION}`;
@@ -45,7 +45,18 @@ const NAVIGATION_TIMEOUT_MS = 5000;
 
 // Pagine con contenuto pubblico, uguale per tutti: le uniche salvate per l'offline.
 const PUBLIC_PAGE =
-  /^\/(?:$|avvisi\/?$|eventi\/?$|orari\/?$|preghiere\/?$|video-corsi\/?$|chi-siamo\/?$|contatti\/?$|privacy\/?$|termini\/?$|icone(?:\/[^/]+)?\/?$|libreria(?:\/[^/]+)?\/?$)/;
+  /^\/(?:$|avvisi\/?$|calendario\/?$|letture\/?$|eventi\/?$|orari\/?$|preghiere\/?$|video-corsi\/?$|chi-siamo\/?$|contatti\/?$|privacy\/?$|cookie-policy\/?$|termini\/?$|icone(?:\/[^/]+)?\/?$|libreria(?:\/[^/]+)?\/?$)/;
+
+/**
+ * Chiave della copia salvata: l'indirizzo senza parametri (?source=pwa ecc.),
+ * tranne `data`, che in calendario e letture sceglie il giorno. Senza, le letture
+ * di un altro giorno prenderebbero il posto di quelle chieste.
+ */
+function pageKey(href) {
+  const url = new URL(href);
+  const day = url.searchParams.get("data");
+  return url.origin + url.pathname + (day ? `?data=${encodeURIComponent(day)}` : "");
+}
 
 // Mai intercettate: sessioni, dati personali, pannello admin, sviluppo.
 const BYPASS = /^\/(?:api\/|admin(?:\/|$)|_next\/webpack-hmr|__nextjs)/;
@@ -83,8 +94,27 @@ self.addEventListener("message", (event) => {
     self.skipWaiting();
   } else if (type === "CLEAR_PAGE_CACHE") {
     event.waitUntil(caches.delete(PAGE_CACHE));
+  } else if (type === "SAVE_PAGE") {
+    event.waitUntil(savePage(event.data.url).catch(() => undefined));
   }
 });
+
+async function storePage(href, response) {
+  const cache = await caches.open(PAGE_CACHE);
+  await cache.put(pageKey(href), response);
+  await trimCache(PAGE_CACHE, MAX_PAGES);
+}
+
+/**
+ * Le navigazioni interne di Next.js scaricano solo dati RSC, non la pagina:
+ * l'app installata chiede qui la copia della pagina che si sta guardando.
+ */
+async function savePage(href) {
+  const url = new URL(href);
+  if (url.origin !== self.location.origin || !PUBLIC_PAGE.test(url.pathname)) return;
+  const response = await fetch(url.href);
+  if (isCacheableResponse(response)) await storePage(url.href, response);
+}
 
 async function trimCache(cacheName, maxEntries) {
   const cache = await caches.open(cacheName);
@@ -116,7 +146,10 @@ async function cacheFirst(request) {
 
 async function staleWhileRevalidate(event, request) {
   const cache = await caches.open(IMAGE_CACHE);
-  const cached = await cache.match(request, { ignoreVary: true });
+  // Anche nel precache: l'icona e il logo servono alla pagina offline.
+  const cached =
+    (await cache.match(request, { ignoreVary: true })) ||
+    (await caches.match(request, { ignoreVary: true, cacheName: PRECACHE }));
   const network = fetch(request)
     .then(async (response) => {
       if (isCacheableResponse(response)) {
@@ -152,11 +185,7 @@ function withTimeout(promise, ms) {
 async function offlineFallback(request) {
   const url = new URL(request.url);
   const cachedPage =
-    (await caches.match(request, {
-      ignoreSearch: true,
-      ignoreVary: true,
-      cacheName: PAGE_CACHE,
-    })) ||
+    (await caches.match(pageKey(request.url), { ignoreVary: true, cacheName: PAGE_CACHE })) ||
     (url.pathname === "/"
       ? await caches.match("/", { ignoreVary: true, cacheName: PRECACHE })
       : undefined);
@@ -178,21 +207,11 @@ async function handleNavigation(event) {
     // senza copia si aspetta comunque la rete.
     const hasCopy =
       cacheable &&
-      (await caches.match(request, {
-        ignoreSearch: true,
-        ignoreVary: true,
-        cacheName: PAGE_CACHE,
-      }));
+      (await caches.match(pageKey(request.url), { ignoreVary: true, cacheName: PAGE_CACHE }));
     const response = hasCopy ? await withTimeout(network, NAVIGATION_TIMEOUT_MS) : await network;
     if (cacheable && isCacheableResponse(response)) {
       const copy = response.clone();
-      event.waitUntil(
-        caches.open(PAGE_CACHE).then(async (cache) => {
-          // Chiave senza query string (?source=pwa ecc.): una copia per pagina.
-          await cache.put(url.origin + url.pathname, copy);
-          await trimCache(PAGE_CACHE, MAX_PAGES);
-        })
-      );
+      event.waitUntil(storePage(request.url, copy));
     }
     return response;
   } catch {

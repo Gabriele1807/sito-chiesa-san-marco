@@ -231,6 +231,34 @@ describe("service worker", () => {
     expect(await (await navigate("/preghiere"))!.text()).toBe("OFFLINE PAGE");
   });
 
+  it("keeps the calendar and the readings for offline use, one copy per day", async () => {
+    await navigate("/calendario");
+    await navigate("/letture");
+    await navigate("/letture?data=2026-12-27");
+    network.online = false;
+    expect(await (await navigate("/calendario"))!.text()).toBe("NETWORK /calendario");
+    expect(await (await navigate("/letture?data=2026-12-27"))!.text()).toBe("NETWORK /letture");
+    // Un giorno mai aperto non mostra le letture di un altro giorno.
+    expect(await (await navigate("/letture?data=2026-12-28"))!.text()).toBe("OFFLINE PAGE");
+  });
+
+  it("saves the page the installed app is showing, never a personal one", async () => {
+    await dispatch("message", { data: { type: "SAVE_PAGE", url: `${ORIGIN}/preghiere` } });
+    await dispatch("message", { data: { type: "SAVE_PAGE", url: `${ORIGIN}/profilo` } });
+    await dispatch("message", { data: { type: "SAVE_PAGE", url: "https://evil.example/" } });
+    expect(network.hits).toEqual(["/preghiere"]);
+    network.online = false;
+    expect(await (await navigate("/preghiere"))!.text()).toBe("NETWORK /preghiere");
+  });
+
+  it("shows the church icon on the offline page from the install-time copy", async () => {
+    network.online = false;
+    const icon = await dispatch("fetch", {
+      request: request("/icons/icon-192.png", { destination: "image" }),
+    });
+    expect(await icon!.text()).toBe("NETWORK /icons/icon-192.png");
+  });
+
   it("forgets cached pages when asked at logout", async () => {
     await navigate("/avvisi");
     await dispatch("message", { data: { type: "CLEAR_PAGE_CACHE" } });
