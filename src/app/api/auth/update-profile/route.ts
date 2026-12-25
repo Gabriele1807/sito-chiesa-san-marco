@@ -27,6 +27,8 @@ import { EMAIL_REGEX, isAdminEmailTaken, normalizeEmail } from "@/lib/auth/email
 const VALID_ROLES: UserRole[] = ["credente", "madre", "padre", "ospite_chiesa"];
 const VALID_AGE_GROUPS: AgeGroup[] = ["0-11", "12-18", "19-29", "30-45", "46-65", "65+"];
 
+const MAX_NAME_LENGTH = 100;
+
 /**
  * POST /api/auth/update-profile
  * Aggiorna il profilo dell'utente autenticato.
@@ -49,6 +51,13 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
+
+    // Stessi limiti della registrazione. Un nome vuoto non è un errore: viene ignorato.
+    for (const valore of [body?.nome, body?.cognome]) {
+      if (valore !== undefined && (typeof valore !== "string" || valore.length > MAX_NAME_LENGTH)) {
+        return NextResponse.json({ success: false, error: "Nome o cognome non valido" }, { status: 400 });
+      }
+    }
 
     // ══════════════════════════════════════════════════
     // PERCORSO ADMIN
@@ -246,7 +255,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "Fascia d'età non valida" }, { status: 400 });
     }
 
-    if (chiesa !== undefined && typeof chiesa !== "string") {
+    if (chiesa !== undefined && (typeof chiesa !== "string" || chiesa.length > 200)) {
       return NextResponse.json({ success: false, error: "Nome chiesa non valido" }, { status: 400 });
     }
 

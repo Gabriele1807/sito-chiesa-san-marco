@@ -64,6 +64,13 @@ describe("POST /api/auth/change-password", () => {
     });
   });
 
+  it("answers 400 to passwords that are not text or too long", async () => {
+    const invia = (body: unknown) =>
+      POST(new Request("http://localhost/api/auth/change-password", { method: "POST", body: JSON.stringify(body) }));
+    expect((await invia({ currentPassword: { a: 1 }, newPassword: "Nuova123!" })).status).toBe(400);
+    expect((await invia({ currentPassword: "Vecchia1!", newPassword: `Aa1!${"x".repeat(125)}` })).status).toBe(400);
+  });
+
   it("invalidates all other sessions after a successful password change", async () => {
     (validateUserSession as ReturnType<typeof vi.fn>).mockResolvedValue({ userId: "u1" });
     (findUserByIdFull as ReturnType<typeof vi.fn>).mockResolvedValue({

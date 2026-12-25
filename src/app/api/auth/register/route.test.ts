@@ -26,7 +26,10 @@ vi.mock("@/lib/mongo/users", () => ({
   findUserByEmail: vi.fn(async () => null),
 }));
 vi.mock("@/lib/auth/username", () => ({ isUsernameTaken: vi.fn(async () => false) }));
-vi.mock("@/lib/auth/email-unique", () => ({ isAdminEmailTaken: vi.fn(async () => false) }));
+vi.mock("@/lib/auth/email-unique", () => ({
+  EMAIL_REGEX: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  isAdminEmailTaken: vi.fn(async () => false),
+}));
 
 import { POST } from "./route";
 import { createUser } from "@/lib/mongo/users";
@@ -68,6 +71,21 @@ describe("POST /api/auth/register — unicità username", () => {
     const res = await POST(mockRequest(validBody));
     expect(res.status).toBe(409);
     expect((await res.json()).error).toBe("Username già in uso");
+    expect(createUser).not.toHaveBeenCalled();
+  });
+});
+
+describe("POST /api/auth/register — dati non validi", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it.each([
+    ["email senza dominio", { email: "mario@" }],
+    ["nome di soli spazi", { nome: "   " }],
+    ["chiesa che non è un testo", { role: "ospite_chiesa", chiesa: { a: 1 } }],
+    ["chiesa troppo lunga", { role: "ospite_chiesa", chiesa: "x".repeat(201) }],
+  ])("answers 400 without creating the account: %s", async (_caso, dati) => {
+    const res = await POST(mockRequest({ ...validBody, ...dati }));
+    expect(res.status).toBe(400);
     expect(createUser).not.toHaveBeenCalled();
   });
 });
