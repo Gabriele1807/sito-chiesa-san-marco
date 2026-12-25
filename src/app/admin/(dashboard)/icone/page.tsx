@@ -137,48 +137,48 @@ export default function AdminIconePage() {
           <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica icona" : "Nuova icona"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">Nome Santo/a</label>
-              <input type="text" value={form.nomeSanto} onChange={(e) => setForm({ ...form, nomeSanto: e.target.value, nome: `Icona di ${e.target.value}` })} required placeholder="San Marco Evangelista" className="adm-input" />
+              <label htmlFor="adm-icone-nome-santo-a" className="adm-label">Nome Santo/a</label>
+              <input id="adm-icone-nome-santo-a" type="text" value={form.nomeSanto} onChange={(e) => setForm({ ...form, nomeSanto: e.target.value, nome: `Icona di ${e.target.value}` })} required placeholder="San Marco Evangelista" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Slug</label>
-              <input type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato" className="adm-input" />
+              <label htmlFor="adm-icone-slug" className="adm-label">Slug</label>
+              <input id="adm-icone-slug" type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Posizione in chiesa</label>
-              <input type="text" value={form.posizione} onChange={(e) => setForm({ ...form, posizione: e.target.value })} placeholder="Altare principale" className="adm-input" />
+              <label htmlFor="adm-icone-posizione-in-chiesa" className="adm-label">Posizione in chiesa</label>
+              <input id="adm-icone-posizione-in-chiesa" type="text" value={form.posizione} onChange={(e) => setForm({ ...form, posizione: e.target.value })} placeholder="Altare principale" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Categoria</label>
-              <select value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })} className="adm-input">
+              <label htmlFor="adm-icone-categoria" className="adm-label">Categoria</label>
+              <select id="adm-icone-categoria" value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })} className="adm-input">
                 {categorie.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div>
-              <label className="adm-label">Tecnica</label>
-              <input type="text" value={form.tecnica} onChange={(e) => setForm({ ...form, tecnica: e.target.value })} placeholder="Tempera su legno" className="adm-input" />
+              <label htmlFor="adm-icone-tecnica" className="adm-label">Tecnica</label>
+              <input id="adm-icone-tecnica" type="text" value={form.tecnica} onChange={(e) => setForm({ ...form, tecnica: e.target.value })} placeholder="Tempera su legno" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Autore</label>
-              <input type="text" value={form.autore} onChange={(e) => setForm({ ...form, autore: e.target.value })} placeholder="Iconografo copto" className="adm-input" />
+              <label htmlFor="adm-icone-autore" className="adm-label">Autore</label>
+              <input id="adm-icone-autore" type="text" value={form.autore} onChange={(e) => setForm({ ...form, autore: e.target.value })} placeholder="Iconografo copto" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Anno</label>
-              <input type="text" value={form.anno} onChange={(e) => setForm({ ...form, anno: e.target.value })} placeholder="2024" className="adm-input" />
+              <label htmlFor="adm-icone-anno" className="adm-label">Anno</label>
+              <input id="adm-icone-anno" type="text" value={form.anno} onChange={(e) => setForm({ ...form, anno: e.target.value })} placeholder="2024" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Immagini (URLs separati da virgola)</label>
-              <input type="text" value={immaginiStr} onChange={(e) => setImmaginiStr(e.target.value)} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <label htmlFor="adm-icone-immagini" className="adm-label">Immagini (URLs separati da virgola)</label>
+              <input id="adm-icone-immagini" type="text" value={immaginiStr} onChange={(e) => setImmaginiStr(e.target.value)} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
               <p className="adm-hint">Incolla il link di condivisione di Google Drive</p>
             </div>
           </div>
           <div>
-            <label className="adm-label">Descrizione breve</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={2} placeholder="Breve descrizione" className="adm-input" />
+            <label htmlFor="adm-icone-descrizione-breve" className="adm-label">Descrizione breve</label>
+            <textarea id="adm-icone-descrizione-breve" value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={2} placeholder="Breve descrizione" className="adm-input" />
           </div>
           <div>
-            <label className="adm-label">Storia completa</label>
-            <textarea value={form.descrizioneEstesa} onChange={(e) => setForm({ ...form, descrizioneEstesa: e.target.value })} rows={5} placeholder="Testo completo della storia dell'icona" className="adm-input" />
+            <label htmlFor="adm-icone-storia-completa" className="adm-label">Storia completa</label>
+            <textarea id="adm-icone-storia-completa" value={form.descrizioneEstesa} onChange={(e) => setForm({ ...form, descrizioneEstesa: e.target.value })} rows={5} placeholder="Testo completo della storia dell'icona" className="adm-input" />
           </div>
           <div className="flex gap-3">
             <button type="submit" disabled={saving} className="adm-btn adm-btn-primary">

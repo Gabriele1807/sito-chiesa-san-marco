@@ -649,10 +649,10 @@ export default function GestioneAdminPage() {
             <form onSubmit={handleSave} className="p-6 space-y-4">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="adm-label">
+                  <label htmlFor="adm-gestione-admin-nome" className="adm-label">
                     Nome *
                   </label>
-                  <input
+                  <input id="adm-gestione-admin-nome"
                     type="text"
                     value={form.nome}
                     onChange={(e) => setForm({ ...form, nome: e.target.value })}
@@ -661,10 +661,10 @@ export default function GestioneAdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="adm-label">
+                  <label htmlFor="adm-gestione-admin-cognome" className="adm-label">
                     Cognome *
                   </label>
-                  <input
+                  <input id="adm-gestione-admin-cognome"
                     type="text"
                     value={form.cognome}
                     onChange={(e) => setForm({ ...form, cognome: e.target.value })}
@@ -675,10 +675,10 @@ export default function GestioneAdminPage() {
               </div>
 
               <div>
-                <label className="adm-label">
+                <label htmlFor="adm-gestione-admin-username" className="adm-label">
                   Username *
                 </label>
-                <input
+                <input id="adm-gestione-admin-username"
                   type="text"
                   value={form.username}
                   onChange={(e) => setForm({ ...form, username: e.target.value })}
@@ -689,10 +689,10 @@ export default function GestioneAdminPage() {
               </div>
 
               <div>
-                <label className="adm-label">
+                <label htmlFor="adm-gestione-admin-email" className="adm-label">
                   Email
                 </label>
-                <input
+                <input id="adm-gestione-admin-email"
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -701,10 +701,10 @@ export default function GestioneAdminPage() {
               </div>
 
               <div>
-                <label className="adm-label">
+                <label htmlFor="adm-gestione-admin-password" className="adm-label">
                   Password {editingId ? "(lascia vuoto per non modificare)" : "*"}
                 </label>
-                <input
+                <input id="adm-gestione-admin-password"
                   type="password"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -717,10 +717,10 @@ export default function GestioneAdminPage() {
               </div>
 
               <div>
-                <label className="adm-label">
+                <label htmlFor="adm-gestione-admin-ruolo" className="adm-label">
                   Ruolo *
                 </label>
-                <select
+                <select id="adm-gestione-admin-ruolo"
                   value={form.ruolo}
                   onChange={(e) => setForm({ ...form, ruolo: e.target.value as "superadmin" | "admin" })}
                   className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gold-light/50 focus:border-gold-light"

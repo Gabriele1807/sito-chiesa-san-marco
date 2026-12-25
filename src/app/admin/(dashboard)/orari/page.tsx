@@ -135,8 +135,8 @@ export default function AdminOrariPage() {
       {showAddForm && (
         <form onSubmit={handleAddDay} className="bg-surface rounded-xl border border-border p-6 flex flex-col sm:flex-row sm:items-end gap-4">
           <div className="flex-1">
-            <label className="adm-label">Giorno</label>
-            <select value={newGiorno} onChange={(e) => setNewGiorno(e.target.value)} required className="w-full px-3 py-2 rounded-lg border border-border text-sm">
+            <label htmlFor="adm-orari-giorno" className="adm-label">Giorno</label>
+            <select id="adm-orari-giorno" value={newGiorno} onChange={(e) => setNewGiorno(e.target.value)} required className="w-full px-3 py-2 rounded-lg border border-border text-sm">
               <option value="">Seleziona...</option>
               {giorniDisponibili.map((g) => <option key={g} value={g}>{g}</option>)}
             </select>
@@ -161,9 +161,9 @@ export default function AdminOrariPage() {
               <div className="p-4 space-y-3">
                 {celebrazioni.map((cel, idx) => (
                   <div key={idx} className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-start">
-                    <input type="text" value={cel.tipo} onChange={(e) => updateCel(idx, "tipo", e.target.value)} placeholder="Tipo celebrazione" className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-border text-sm" />
-                    <input type="text" value={cel.orario} onChange={(e) => updateCel(idx, "orario", e.target.value)} placeholder="08:00 – 11:00" className="w-full sm:w-40 px-3 py-2 rounded-lg border border-border text-sm" />
-                    <input type="text" value={cel.note || ""} onChange={(e) => updateCel(idx, "note", e.target.value)} placeholder="Note" className="w-full sm:w-48 px-3 py-2 rounded-lg border border-border text-sm" />
+                    <input type="text" value={cel.tipo} onChange={(e) => updateCel(idx, "tipo", e.target.value)} placeholder="Tipo celebrazione" aria-label={`Tipo celebrazione, riga ${idx + 1}`} className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-border text-sm" />
+                    <input type="text" value={cel.orario} onChange={(e) => updateCel(idx, "orario", e.target.value)} placeholder="08:00 – 11:00" aria-label={`Orario, riga ${idx + 1}`} className="w-full sm:w-40 px-3 py-2 rounded-lg border border-border text-sm" />
+                    <input type="text" value={cel.note || ""} onChange={(e) => updateCel(idx, "note", e.target.value)} placeholder="Note" aria-label={`Note, riga ${idx + 1}`} className="w-full sm:w-48 px-3 py-2 rounded-lg border border-border text-sm" />
                     <button aria-label="Elimina" onClick={() => removeCelebrazione(idx)} className="adm-btn-icon is-danger"><Trash2 className="w-4 h-4" /></button>
                   </div>
                 ))}

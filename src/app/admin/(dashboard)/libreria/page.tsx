@@ -128,37 +128,37 @@ export default function AdminLibreriaPage() {
           <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica libro" : "Nuovo libro"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">Titolo</label>
-              <input type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo del libro" className="adm-input" />
+              <label htmlFor="adm-libreria-titolo" className="adm-label">Titolo</label>
+              <input id="adm-libreria-titolo" type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo del libro" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Autore</label>
-              <input type="text" value={form.autore} onChange={(e) => setForm({ ...form, autore: e.target.value })} required placeholder="Autore" className="adm-input" />
+              <label htmlFor="adm-libreria-autore" className="adm-label">Autore</label>
+              <input id="adm-libreria-autore" type="text" value={form.autore} onChange={(e) => setForm({ ...form, autore: e.target.value })} required placeholder="Autore" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Tipo</label>
-              <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
+              <label htmlFor="adm-libreria-tipo" className="adm-label">Tipo</label>
+              <select id="adm-libreria-tipo" value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
                 {tipi.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
             <div>
-              <label className="adm-label">Slug</label>
-              <input type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato dal titolo" className="adm-input" />
+              <label htmlFor="adm-libreria-slug" className="adm-label">Slug</label>
+              <input id="adm-libreria-slug" type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato dal titolo" className="adm-input" />
             </div>
           </div>
           <div>
-            <label className="adm-label">Descrizione</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione breve" className="adm-input" />
+            <label htmlFor="adm-libreria-descrizione" className="adm-label">Descrizione</label>
+            <textarea id="adm-libreria-descrizione" value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione breve" className="adm-input" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">URL PDF</label>
-              <input type="text" value={form.urlPDF} onChange={(e) => setForm({ ...form, urlPDF: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <label htmlFor="adm-libreria-url-pdf" className="adm-label">URL PDF</label>
+              <input id="adm-libreria-url-pdf" type="text" value={form.urlPDF} onChange={(e) => setForm({ ...form, urlPDF: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
               <p className="adm-hint">Link Google Drive del PDF</p>
             </div>
             <div>
-              <label className="adm-label">Immagine copertina</label>
-              <input type="text" value={form.copertina} onChange={(e) => setForm({ ...form, copertina: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <label htmlFor="adm-libreria-immagine-copertina" className="adm-label">Immagine copertina</label>
+              <input id="adm-libreria-immagine-copertina" type="text" value={form.copertina} onChange={(e) => setForm({ ...form, copertina: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
               <p className="adm-hint">Link Google Drive dell&apos;immagine</p>
             </div>
           </div>

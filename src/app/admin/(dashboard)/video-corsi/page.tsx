@@ -190,8 +190,8 @@ export default function AdminVideoCorsiPage() {
           <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica video" : "Nuovo video"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">Titolo</label>
-              <input
+              <label htmlFor="adm-video-corsi-titolo" className="adm-label">Titolo</label>
+              <input id="adm-video-corsi-titolo"
                 type="text"
                 value={form.titolo}
                 onChange={(e) => setForm({ ...form, titolo: e.target.value })}
@@ -201,8 +201,8 @@ export default function AdminVideoCorsiPage() {
               />
             </div>
             <div>
-              <label className="adm-label">Categoria</label>
-              <select
+              <label htmlFor="adm-video-corsi-categoria" className="adm-label">Categoria</label>
+              <select id="adm-video-corsi-categoria"
                 value={form.categoria}
                 onChange={(e) => setForm({ ...form, categoria: e.target.value })}
                 className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent bg-background text-foreground"
@@ -215,8 +215,8 @@ export default function AdminVideoCorsiPage() {
               </select>
             </div>
             <div>
-              <label className="adm-label">URL video</label>
-              <input
+              <label htmlFor="adm-video-corsi-url-video" className="adm-label">URL video</label>
+              <input id="adm-video-corsi-url-video"
                 type="text"
                 value={form.urlVideo}
                 onChange={(e) => setForm({ ...form, urlVideo: e.target.value })}
@@ -226,8 +226,8 @@ export default function AdminVideoCorsiPage() {
               />
             </div>
             <div>
-              <label className="adm-label">Thumbnail (opzionale)</label>
-              <input
+              <label htmlFor="adm-video-corsi-thumbnail" className="adm-label">Thumbnail (opzionale)</label>
+              <input id="adm-video-corsi-thumbnail"
                 type="text"
                 value={form.thumbnail}
                 onChange={(e) => setForm({ ...form, thumbnail: e.target.value })}
@@ -237,8 +237,8 @@ export default function AdminVideoCorsiPage() {
             </div>
           </div>
           <div>
-            <label className="adm-label">Descrizione</label>
-            <textarea
+            <label htmlFor="adm-video-corsi-descrizione" className="adm-label">Descrizione</label>
+            <textarea id="adm-video-corsi-descrizione"
               value={form.descrizione}
               onChange={(e) => setForm({ ...form, descrizione: e.target.value })}
               rows={3}

@@ -862,8 +862,8 @@ export default function AdminIscrizioniPage() {
               )}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="adm-label">Nome</label>
-                  <input
+                  <label htmlFor="adm-iscrizioni-nome" className="adm-label">Nome</label>
+                  <input id="adm-iscrizioni-nome"
                     type="text"
                     value={editForm.nome || ""}
                     onChange={(e) => setEditForm({ ...editForm, nome: e.target.value })}
@@ -872,8 +872,8 @@ export default function AdminIscrizioniPage() {
                   />
                 </div>
                 <div>
-                  <label className="adm-label">Cognome</label>
-                  <input
+                  <label htmlFor="adm-iscrizioni-cognome" className="adm-label">Cognome</label>
+                  <input id="adm-iscrizioni-cognome"
                     type="text"
                     value={editForm.cognome || ""}
                     onChange={(e) => setEditForm({ ...editForm, cognome: e.target.value })}
@@ -884,8 +884,8 @@ export default function AdminIscrizioniPage() {
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="adm-label">Nome Padre</label>
-                  <input
+                  <label htmlFor="adm-iscrizioni-nome-padre" className="adm-label">Nome Padre</label>
+                  <input id="adm-iscrizioni-nome-padre"
                     type="text"
                     value={editForm.padreNome || ""}
                     onChange={(e) => setEditForm({ ...editForm, padreNome: e.target.value })}
@@ -894,8 +894,8 @@ export default function AdminIscrizioniPage() {
                   />
                 </div>
                 <div>
-                  <label className="adm-label">Cognome Padre</label>
-                  <input
+                  <label htmlFor="adm-iscrizioni-cognome-padre" className="adm-label">Cognome Padre</label>
+                  <input id="adm-iscrizioni-cognome-padre"
                     type="text"
                     value={editForm.padreCognome || ""}
                     onChange={(e) => setEditForm({ ...editForm, padreCognome: e.target.value })}
@@ -905,8 +905,8 @@ export default function AdminIscrizioniPage() {
                 </div>
               </div>
               <div>
-                <label className="adm-label">Telefono</label>
-                <input
+                <label htmlFor="adm-iscrizioni-telefono" className="adm-label">Telefono</label>
+                <input id="adm-iscrizioni-telefono"
                   type="text"
                   value={editForm.telefono || ""}
                   onChange={(e) => setEditForm({ ...editForm, telefono: e.target.value })}
@@ -914,8 +914,8 @@ export default function AdminIscrizioniPage() {
                 />
               </div>
               <div>
-                <label className="adm-label">Email</label>
-                <input
+                <label htmlFor="adm-iscrizioni-email" className="adm-label">Email</label>
+                <input id="adm-iscrizioni-email"
                   type="email"
                   value={editForm.email || ""}
                   onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
@@ -923,8 +923,8 @@ export default function AdminIscrizioniPage() {
                 />
               </div>
               <div>
-                <label className="adm-label">Note</label>
-                <textarea
+                <label htmlFor="adm-iscrizioni-note" className="adm-label">Note</label>
+                <textarea id="adm-iscrizioni-note"
                   value={editForm.note || ""}
                   onChange={(e) => setEditForm({ ...editForm, note: e.target.value })}
                   rows={3}

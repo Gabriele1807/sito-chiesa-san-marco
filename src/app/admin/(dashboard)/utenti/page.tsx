@@ -662,8 +662,8 @@ export default function GestioneUtentiPage() {
             <div className="space-y-3">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="adm-label">Nome</label>
-                  <input
+                  <label htmlFor="adm-utenti-nome" className="adm-label">Nome</label>
+                  <input id="adm-utenti-nome"
                     type="text"
                     value={editForm.nome}
                     onChange={(e) => setEditForm({ ...editForm, nome: e.target.value })}
@@ -672,8 +672,8 @@ export default function GestioneUtentiPage() {
                   />
                 </div>
                 <div>
-                  <label className="adm-label">Cognome</label>
-                  <input
+                  <label htmlFor="adm-utenti-cognome" className="adm-label">Cognome</label>
+                  <input id="adm-utenti-cognome"
                     type="text"
                     value={editForm.cognome}
                     onChange={(e) => setEditForm({ ...editForm, cognome: e.target.value })}
@@ -683,8 +683,8 @@ export default function GestioneUtentiPage() {
                 </div>
               </div>
               <div>
-                <label className="adm-label">Ruolo nella comunità</label>
-                <select
+                <label htmlFor="adm-utenti-ruolo-nella-comunita" className="adm-label">Ruolo nella comunità</label>
+                <select id="adm-utenti-ruolo-nella-comunita"
                   value={editForm.role}
                     onChange={(e) => setEditForm({
                       ...editForm,
@@ -701,8 +701,8 @@ export default function GestioneUtentiPage() {
                 </select>
               </div>
               <div>
-                <label className="adm-label">Fascia d&apos;età</label>
-                <select
+                <label htmlFor="adm-utenti-fascia-d-eta" className="adm-label">Fascia d&apos;età</label>
+                <select id="adm-utenti-fascia-d-eta"
                   value={editForm.ageGroup}
                   onChange={(e) => setEditForm({ ...editForm, ageGroup: e.target.value })}
                   className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-warning/30 focus:border-warning"
@@ -728,8 +728,8 @@ export default function GestioneUtentiPage() {
 
                 {editForm.role === "ospite_chiesa" && (
                   <div>
-                    <label className="adm-label">Chiesa di provenienza</label>
-                    <select
+                    <label htmlFor="adm-utenti-chiesa-di-provenienza" className="adm-label">Chiesa di provenienza</label>
+                    <select id="adm-utenti-chiesa-di-provenienza"
                       value={editForm.chiesa}
                       onChange={(e) => setEditForm({ ...editForm, chiesa: e.target.value })}
                       className="w-full px-3 py-2 rounded-lg border border-border text-sm focus:ring-2 focus:ring-gold/20 focus:border-gold"
@@ -916,8 +916,8 @@ export default function GestioneUtentiPage() {
               ) : (
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-medium text-muted mb-1">Ruolo da assegnare</label>
-                    <select
+                    <label htmlFor="adm-utenti-ruolo-da-assegnare" className="block text-xs font-medium text-muted mb-1">Ruolo da assegnare</label>
+                    <select id="adm-utenti-ruolo-da-assegnare"
                       value={requestRole}
                       onChange={(e) => setRequestRole(e.target.value as "admin" | "superadmin")}
                       className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground/80"
@@ -947,8 +947,8 @@ export default function GestioneUtentiPage() {
                     </button>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-muted mb-1">Motivazione del rifiuto (opzionale)</label>
-                    <textarea
+                    <label htmlFor="adm-utenti-motivazione-del-rifiuto" className="block text-xs font-medium text-muted mb-1">Motivazione del rifiuto (opzionale)</label>
+                    <textarea id="adm-utenti-motivazione-del-rifiuto"
                       value={requestReason}
                       onChange={(e) => setRequestReason(e.target.value)}
                       rows={3}

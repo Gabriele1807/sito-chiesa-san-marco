@@ -122,32 +122,32 @@ export default function AdminPreghierePage() {
           <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica preghiera" : "Nuova preghiera"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">Titolo</label>
-              <input type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo preghiera" className="adm-input" />
+              <label htmlFor="adm-preghiere-titolo" className="adm-label">Titolo</label>
+              <input id="adm-preghiere-titolo" type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo preghiera" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Categoria</label>
-              <select value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })} className="adm-input">
+              <label htmlFor="adm-preghiere-categoria" className="adm-label">Categoria</label>
+              <select id="adm-preghiere-categoria" value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })} className="adm-input">
                 {categorie.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div>
-              <label className="adm-label">Slug</label>
-              <input type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato" className="adm-input" />
+              <label htmlFor="adm-preghiere-slug" className="adm-label">Slug</label>
+              <input id="adm-preghiere-slug" type="text" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Auto-generato" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">URL PDF (opzionale)</label>
-              <input type="text" value={form.urlPDF} onChange={(e) => setForm({ ...form, urlPDF: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <label htmlFor="adm-preghiere-url-pdf" className="adm-label">URL PDF (opzionale)</label>
+              <input id="adm-preghiere-url-pdf" type="text" value={form.urlPDF} onChange={(e) => setForm({ ...form, urlPDF: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
               <p className="adm-hint">Link Google Drive del PDF</p>
             </div>
           </div>
           <div>
-            <label className="adm-label">Descrizione</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={2} placeholder="Breve descrizione" className="adm-input" />
+            <label htmlFor="adm-preghiere-descrizione" className="adm-label">Descrizione</label>
+            <textarea id="adm-preghiere-descrizione" value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={2} placeholder="Breve descrizione" className="adm-input" />
           </div>
           <div>
-            <label className="adm-label">Testo preghiera (opzionale)</label>
-            <textarea value={form.testoInline} onChange={(e) => setForm({ ...form, testoInline: e.target.value })} rows={5} placeholder="Testo completo della preghiera" className="adm-input" />
+            <label htmlFor="adm-preghiere-testo-preghiera" className="adm-label">Testo preghiera (opzionale)</label>
+            <textarea id="adm-preghiere-testo-preghiera" value={form.testoInline} onChange={(e) => setForm({ ...form, testoInline: e.target.value })} rows={5} placeholder="Testo completo della preghiera" className="adm-input" />
           </div>
           <div className="flex gap-3">
             <button type="submit" disabled={saving} className="btn-primary text-sm">

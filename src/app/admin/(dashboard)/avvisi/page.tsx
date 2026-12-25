@@ -299,8 +299,8 @@ export default function AdminAvvisiPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_220px]">
             <div>
-              <label className={labelClass}>Titolo *</label>
-              <input
+              <label htmlFor="adm-avvisi-titolo" className={labelClass}>Titolo *</label>
+              <input id="adm-avvisi-titolo"
                 type="text"
                 value={form.titolo}
                 onChange={(e) => setForm({ ...form, titolo: e.target.value })}
@@ -311,8 +311,8 @@ export default function AdminAvvisiPage() {
               />
             </div>
             <div>
-              <label className={labelClass}>Livello</label>
-              <select
+              <label htmlFor="adm-avvisi-livello" className={labelClass}>Livello</label>
+              <select id="adm-avvisi-livello"
                 value={form.livello}
                 onChange={(e) => setForm({ ...form, livello: e.target.value as Livello })}
                 className={inputClass}
@@ -328,8 +328,8 @@ export default function AdminAvvisiPage() {
           {livelloHint && <p className="text-muted -mt-2 text-xs">{livelloHint}</p>}
 
           <div>
-            <label className={labelClass}>Messaggio *</label>
-            <textarea
+            <label htmlFor="adm-avvisi-messaggio" className={labelClass}>Messaggio *</label>
+            <textarea id="adm-avvisi-messaggio"
               value={form.messaggio}
               onChange={(e) => setForm({ ...form, messaggio: e.target.value })}
               required
@@ -375,8 +375,8 @@ export default function AdminAvvisiPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className={labelClass}>Link (opzionale)</label>
-              <input
+              <label htmlFor="adm-avvisi-link" className={labelClass}>Link (opzionale)</label>
+              <input id="adm-avvisi-link"
                 type="text"
                 value={form.link}
                 onChange={(e) => setForm({ ...form, link: e.target.value })}
@@ -385,8 +385,8 @@ export default function AdminAvvisiPage() {
               />
             </div>
             <div>
-              <label className={labelClass}>Visibile dal (opzionale)</label>
-              <input
+              <label htmlFor="adm-avvisi-visibile-dal" className={labelClass}>Visibile dal (opzionale)</label>
+              <input id="adm-avvisi-visibile-dal"
                 type="datetime-local"
                 value={form.inizio}
                 onChange={(e) => setForm({ ...form, inizio: e.target.value })}
@@ -394,8 +394,8 @@ export default function AdminAvvisiPage() {
               />
             </div>
             <div>
-              <label className={labelClass}>Scade il (opzionale)</label>
-              <input
+              <label htmlFor="adm-avvisi-scade-il" className={labelClass}>Scade il (opzionale)</label>
+              <input id="adm-avvisi-scade-il"
                 type="datetime-local"
                 value={form.scadenza}
                 onChange={(e) => setForm({ ...form, scadenza: e.target.value })}

@@ -91,23 +91,23 @@ export default function AdminLibreriaPrivataPage() {
           <h3 className="text-lg font-medium text-foreground">Nuovo file privato</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">Nome / Titolo</label>
-              <input type="text" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} required placeholder="Nome del file" className="adm-input" />
+              <label htmlFor="adm-libreria-privata-nome-titolo" className="adm-label">Nome / Titolo</label>
+              <input id="adm-libreria-privata-nome-titolo" type="text" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} required placeholder="Nome del file" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Tipo</label>
-              <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
+              <label htmlFor="adm-libreria-privata-tipo" className="adm-label">Tipo</label>
+              <select id="adm-libreria-privata-tipo" value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} className="adm-input">
                 {tipiFile.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
           </div>
           <div>
-            <label className="adm-label">Descrizione (opzionale)</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={2} placeholder="Breve descrizione" className="adm-input" />
+            <label htmlFor="adm-libreria-privata-descrizione" className="adm-label">Descrizione (opzionale)</label>
+            <textarea id="adm-libreria-privata-descrizione" value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={2} placeholder="Breve descrizione" className="adm-input" />
           </div>
           <div>
-            <label className="adm-label">URL / Link Google Drive</label>
-            <input type="text" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} required placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+            <label htmlFor="adm-libreria-privata-url-link-google-drive" className="adm-label">URL / Link Google Drive</label>
+            <input id="adm-libreria-privata-url-link-google-drive" type="text" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} required placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
             <p className="adm-hint">Incolla il link di condivisione di Google Drive</p>
             <p className="text-xs text-warning mt-1">
               Il sito protegge solo l&apos;elenco: il file resta su Google Drive. In Drive imposta
