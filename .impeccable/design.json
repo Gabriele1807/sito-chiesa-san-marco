@@ -378,6 +378,36 @@
           "#CFBCB9",
           "#EFE9E8"
         ]
+      },
+      "velo-danger": {
+        "role": "neutral",
+        "displayName": "Riquadro di errore",
+        "canonical": "#E6D1C0",
+        "tonalRamp": [
+          "#453F3A",
+          "#736860",
+          "#A19286",
+          "#CAB8A9",
+          "#E6D1C0",
+          "#F0E3D9",
+          "#F8F1EC",
+          "#FCFAF9"
+        ]
+      },
+      "velo-warning": {
+        "role": "neutral",
+        "displayName": "Riquadro di attenzione",
+        "canonical": "#E2D6BD",
+        "tonalRamp": [
+          "#444039",
+          "#716B5E",
+          "#9E9684",
+          "#C7BCA6",
+          "#E2D6BD",
+          "#EEE6D7",
+          "#F6F3EB",
+          "#FCFBF8"
+        ]
       }
     },
     "typographyMeta": {

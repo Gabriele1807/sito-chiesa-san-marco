@@ -28,7 +28,7 @@ function Messaggio({ esito }: { esito: Esito }) {
     <p
       role={ok ? "status" : "alert"}
       className={`flex items-start gap-2 rounded-page border-s-4 px-3 py-2 text-base ${
-        ok ? "border-success bg-success/10 text-success" : "border-danger bg-danger/10 text-danger"
+        ok ? "border-success bg-velo-success text-success" : "border-danger bg-velo-danger text-danger"
       }`}
     >
       <Icona className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />

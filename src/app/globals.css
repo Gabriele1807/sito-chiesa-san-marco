@@ -70,6 +70,10 @@
   --color-velo-indaco-tavolo: #CEC4AC;
   --color-velo-verderame-tavolo: #CFC4A8;
   --color-velo-minio-tavolo: #D5C2A6;
+  /* Riquadri di stato: 10% sul foglio, pieni anche quando stanno sul tavolo */
+  --color-velo-danger: #E6D1C0;
+  --color-velo-success: #DDD7C2;
+  --color-velo-warning: #E2D6BD;
   --color-filetto-indaco: #9FA8AD;    /* filetti dentro il blocco pieno */
   --color-filetto-verderame: #A0A998;
 

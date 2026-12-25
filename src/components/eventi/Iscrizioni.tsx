@@ -148,7 +148,7 @@ export default function ElencoIscrizioni({
                 </dl>
               )}
               {completo && isc.eventoReferente && (
-                <p className="mt-3 flex items-start gap-2 rounded-page bg-warning/10 px-3 py-2 text-foreground">
+                <p className="mt-3 flex items-start gap-2 rounded-page bg-velo-warning px-3 py-2 text-foreground">
                   <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-warning" aria-hidden />
                   <span>{t("referentePagamentoInfo", { referente: isc.eventoReferente })}</span>
                 </p>

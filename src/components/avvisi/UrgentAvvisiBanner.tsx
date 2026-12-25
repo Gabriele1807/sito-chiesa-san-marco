@@ -62,7 +62,7 @@ export default function UrgentAvvisiBanner({ avvisi }: { avvisi: UrgentAvviso[] 
         <div
           key={avviso.key}
           role="alert"
-          className="border-danger bg-danger/10 flex items-start gap-3 rounded-page border-s-4 px-3 py-2 text-base"
+          className="border-danger bg-velo-danger flex items-start gap-3 rounded-page border-s-4 px-3 py-2 text-base"
         >
           <AlertTriangle className="text-danger mt-1 h-5 w-5 shrink-0" aria-hidden />
           <div className="min-w-0 flex-1">

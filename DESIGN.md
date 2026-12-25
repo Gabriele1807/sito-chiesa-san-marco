@@ -22,6 +22,8 @@ colors:
   velo-indaco-tavolo: "#CEC4AC"
   velo-verderame-tavolo: "#CFC4A8"
   velo-minio-tavolo: "#D5C2A6"
+  velo-danger: "#E6D1C0"
+  velo-warning: "#E2D6BD"
   filetto-indaco: "#9FA8AD"
   filetto-verderame: "#A0A998"
   minio-premuto: "#5F2115"
@@ -211,6 +213,7 @@ Ogni sezione ha un solo colore, uguale in indice, titolo, filetto, emblema e dat
 La pagina riceve `data-tono` da `Pagina.tsx`; un blocco che parla di un'altra sezione (gli eventi in home) lo dichiara da sé. Dentro si usano `text-tono`, `bg-tono-velo`, `border-tono`: mai il nome di un colore.
 
 - **Velo** (`.velo`, `bg-tono-velo`): tinta tenue, 10% sul foglio e 8% sul tavolo. Sono colori pieni già calcolati, così non si sommano e lo script li controlla.
+- **Riquadri di stato** (`bg-velo-danger`, `bg-velo-success`, `bg-velo-warning`): 10% sul foglio, sempre pieni, così restano uguali anche quando poggiano sul tavolo.
 - **Blocco pieno** (`.blocco-pieno`): fondo indaco o verderame con testo `#F7F0E0`. Al massimo uno per schermata: la prossima celebrazione in alto, il piè di pagina in fondo. Dentro, `.btn-chiaro` e fuoco chiaro.
 
 ### Named Rules

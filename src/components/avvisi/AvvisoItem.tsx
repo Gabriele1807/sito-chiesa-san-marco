@@ -17,7 +17,7 @@ export interface AvvisoView {
 
 const LEVEL_STYLES: Record<AvvisoLevel, { box: string; badge: string; Icon: typeof Info }> = {
   urgente: {
-    box: "border-danger bg-danger/10",
+    box: "border-danger bg-velo-danger",
     badge: "text-danger",
     Icon: AlertTriangle,
   },

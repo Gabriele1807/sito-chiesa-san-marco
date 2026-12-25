@@ -71,7 +71,7 @@ export default function EmailVerifyBanner() {
 
   return (
     <div
-      className="border-warning mt-3 flex items-start gap-3 rounded-page border-s-4 bg-warning/10 px-4 py-3 text-base"
+      className="border-warning mt-3 flex items-start gap-3 rounded-page border-s-4 bg-velo-warning px-4 py-3 text-base"
       role="status"
     >
       <MailWarning className="text-warning mt-0.5 h-5 w-5 shrink-0" aria-hidden />

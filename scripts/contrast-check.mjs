@@ -68,10 +68,6 @@ function trama(file, bg) {
 }
 site["trama-foglio"] = trama("vite-foglio", "background");
 site["trama-tavolo"] = trama("vite-tavolo", "binding");
-// Riquadri di stato: `bg-danger/10` e simili, sul foglio.
-for (const name of ["danger", "success", "warning"]) {
-  site[`${name}/10`] = hexOf(over(rgb(site[name]), rgb(site.background), 0.1));
-}
 
 const admin = { ...site, ...readTokens(blockOf(/^\.admin-shell\s*\{([\s\S]*?)^\}/m, ".admin-shell")) };
 
@@ -128,7 +124,7 @@ each(site, ["on-accent"], ["accent", "accent-hover", "accent-active", "primary",
 
 group("Riquadri di stato (tinta 10% sul foglio)");
 for (const name of ["danger", "success", "warning"]) {
-  each(site, [name, "foreground", "muted"], [`${name}/10`], TESTO, "messaggi");
+  each(site, [name, "foreground", "muted", "link"], [`velo-${name}`], TESTO, "messaggi");
 }
 
 group("Segni non testuali");

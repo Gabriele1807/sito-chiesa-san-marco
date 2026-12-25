@@ -17,7 +17,7 @@ export function Errore({ id, children }: { id?: string; children: ReactNode }) {
 /** Riquadro d'errore per l'intero modulo (risposta del server, rete). */
 export function ErroreModulo({ children }: { children: ReactNode }) {
   return (
-    <div role="alert" className="flex items-start gap-2 rounded-page border-s-4 border-danger bg-danger/10 px-3 py-2 text-base text-danger">
+    <div role="alert" className="flex items-start gap-2 rounded-page border-s-4 border-danger bg-velo-danger px-3 py-2 text-base text-danger">
       <AlertCircle className="mt-1 h-4 w-4 shrink-0" aria-hidden />
       <p className="min-w-0">{children}</p>
     </div>
