@@ -40,7 +40,7 @@ export function eventDetails(
   ];
   if (data.luogo) details.push({ label: t("labelLuogo"), value: data.luogo });
   if (data.partecipanti.length)
-    details.push({ label: t("labelPartecipanti"), value: data.partecipanti.join(", ") });
+    details.push({ label: t("labelPartecipanti"), value: data.partecipanti.join(data.locale === "ar" ? "، " : ", ") });
   if (data.raccolta) details.push({ label: t("labelRaccolta"), value: data.raccolta });
   if (data.paymentDeadline) {
     details.push({

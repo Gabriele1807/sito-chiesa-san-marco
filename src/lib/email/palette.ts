@@ -1,5 +1,5 @@
 /**
- * Colori delle email: gli stessi del design system (vedi `@theme` in
+ * Colori delle email e del PDF degli iscritti: gli stessi del design system (vedi `@theme` in
  * globals.css e DESIGN.md). Qui sono scritti per esteso perché i client di
  * posta non leggono le variabili CSS. I contrasti li controlla
  * scripts/contrast-check.mjs, che legge questo file.

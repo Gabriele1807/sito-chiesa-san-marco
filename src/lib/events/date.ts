@@ -53,6 +53,20 @@ export function formattaDataEvento(
   }).format(istante);
 }
 
+/**
+ * Giorno e ora in cifre («14/01/2027, 15:00»), in ora di Milano anche quando il
+ * codice gira su un server in UTC. Senza un'ora indicata resta solo il giorno.
+ */
+export function formattaDataOra(data: string | undefined): string {
+  const giorno = { day: "2-digit", month: "2-digit", year: "numeric" } as const;
+  const senzaOra = SENZA_FUSO.test(data ?? "") && oraEvento(data) === null;
+  return formattaDataEvento(
+    data,
+    "it",
+    senzaOra ? giorno : { ...giorno, hour: "2-digit", minute: "2-digit" }
+  );
+}
+
 /** L'ora «09:30» di una data salvata; null se manca o è mezzanotte (non indicata). */
 export function oraEvento(data: string | undefined): string | null {
   if (!data || !SENZA_FUSO.test(data) || !data.includes("T")) return null;

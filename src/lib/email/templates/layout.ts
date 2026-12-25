@@ -141,5 +141,5 @@ export function formatEventDateTime(value: string, locale: "it" | "ar"): string 
     minute: "2-digit",
     timeZone: "UTC",
   }).format(date);
-  return `${day}, ${time}`;
+  return `${day}${locale === "ar" ? "،" : ","} ${time}`;
 }
