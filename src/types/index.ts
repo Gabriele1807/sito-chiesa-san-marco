@@ -127,7 +127,7 @@ export interface CreateIscrizioneResult {
   success: boolean;
   iscrizione?: IscrizioneEvento;
   /** Codice errore applicativo per messaggi specifici lato client */
-  errorCode?: "duplicate" | "full" | "validation" | "server";
+  errorCode?: "duplicate" | "full" | "past" | "validation" | "server";
   /** Se la stessa famiglia (stesso padre) ha già altre iscrizioni */
   sameFamily?: boolean;
 }

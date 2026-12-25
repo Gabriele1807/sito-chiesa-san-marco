@@ -15,6 +15,7 @@ import { getDb } from "./client";
 import type { IscrizioneEvento, CreateIscrizioneData, CreateIscrizioneResult } from "@/types";
 import { getEventoById } from "./content";
 import { MAX_FAMILY_MEMBERS } from "@/lib/events/limits";
+import { eventoPassato } from "@/lib/events/date";
 import { ObjectId, type WithId, type Document } from "mongodb";
 
 const COLLECTION = "event_registrations";
@@ -417,7 +418,9 @@ export async function createIscrizione(data: CreateIscrizioneData): Promise<Crea
   if (!evento) {
     return { success: false, errorCode: "validation" };
   }
-
+  if (eventoPassato(evento)) {
+    return { success: false, errorCode: "past" };
+  }
 
   // L'evento deve esistere
   const raccoglimentoPunto = normalizeRaccoglimentoPunto(data.raccoglimentoPunto);

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 // Iscrizioni "nel database" dell'evento e persone che occupano.
 let stored: { _id: string; people: number }[] = [];
@@ -59,9 +59,19 @@ const family = (n: number) => ({
 
 describe("createIscrizione — posti disponibili e limiti", () => {
   beforeEach(() => {
+    // L'evento di prova è il 4 ottobre 2026: le iscrizioni sono ancora aperte.
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-09-20T10:00:00Z") });
     stored = [];
     extraAfterInsert = 0;
     deleteOne.mockClear();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("refuses registrations from the day after the event", async () => {
+    vi.setSystemTime(new Date("2026-10-04T20:00:00Z"));
+    expect(await createIscrizione(single)).toMatchObject({ success: true });
+    vi.setSystemTime(new Date("2026-10-05T06:00:00Z"));
+    expect(await createIscrizione(single)).toMatchObject({ success: false, errorCode: "past" });
   });
 
   it("counts the people of the new registration: a family of 6 does not fit in 1 free seat", async () => {

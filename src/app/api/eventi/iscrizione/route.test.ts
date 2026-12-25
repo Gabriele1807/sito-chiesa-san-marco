@@ -127,6 +127,29 @@ describe("POST /api/eventi/iscrizione — proprietà dell'iscrizione", () => {
     );
   });
 
+  it("answers 400, not 500, when a text field has another type", async () => {
+    const res = await POST(req({ ...forgedBody, telefono: 333 }));
+    expect(res.status).toBe(400);
+    expect(createIscrizione).not.toHaveBeenCalled();
+  });
+
+  it("says that the event is over with its own code", async () => {
+    (cookies as ReturnType<typeof vi.fn>).mockResolvedValue({
+      get: (n: string) => (n === "user_session" ? { value: "tok" } : undefined),
+    });
+    (validateUserSession as ReturnType<typeof vi.fn>).mockResolvedValue({ userId: "u1" });
+    (findUserById as ReturnType<typeof vi.fn>).mockResolvedValue({
+      nome: "Mario",
+      cognome: "Rossi",
+      email: "mario@example.com",
+    });
+    (createIscrizione as ReturnType<typeof vi.fn>).mockResolvedValueOnce({ success: false, errorCode: "past" });
+
+    const res = await POST(req(forgedBody));
+    expect(res.status).toBe(409);
+    expect(await res.json()).toMatchObject({ errorCode: "past" });
+  });
+
   it("limits registrations per account", async () => {
     (cookies as ReturnType<typeof vi.fn>).mockResolvedValue({
       get: (n: string) => (n === "user_session" ? { value: "tok" } : undefined),

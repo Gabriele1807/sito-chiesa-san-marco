@@ -20,7 +20,8 @@ import Testo from "@/components/Testo";
 import { localized } from "@/components/calendario/format";
 import { getCalendarConfigSafe } from "@/lib/calendario-data";
 import { resolveLiturgicalDay } from "@/lib/calendario/resolver";
-import { localJdn, startOfDayInstant } from "@/lib/calendario/tz";
+import { localJdn } from "@/lib/calendario/tz";
+import { eventoPassato, formattaDataEvento } from "@/lib/events/date";
 import { separatore } from "@/lib/cifre";
 import { FUSO_CHIESA } from "@/lib/next-celebration";
 
@@ -62,17 +63,12 @@ export default async function HomePage() {
   // Il giorno è quello di Milano: il server lavora in UTC e dopo mezzanotte
   // sarebbe ancora fermo al giorno prima.
   const oggiJdn = localJdn(now.getTime(), FUSO_CHIESA);
-  const inizioOggi = startOfDayInstant(oggiJdn, FUSO_CHIESA);
   // "Prossimi eventi": solo quelli non ancora finiti, dal più vicino.
   const prossimiEventi = eventi
-    .filter((ev) => {
-      const end = new Date(ev.dataFine || ev.data).getTime();
-      return Number.isNaN(end) || end >= inizioOggi;
-    })
-    .sort((a, b) => new Date(a.data).getTime() - new Date(b.data).getTime());
-  const dateLocale = locale === "ar" ? "ar-EG" : "it-IT";
+    .filter((ev) => !eventoPassato(ev, now))
+    .sort((a, b) => a.data.localeCompare(b.data));
   const dataEvento = (data: string, opzioni: Intl.DateTimeFormatOptions) =>
-    new Date(data).toLocaleDateString(dateLocale, { timeZone: FUSO_CHIESA, ...opzioni });
+    formattaDataEvento(data, locale, opzioni);
 
   // Feste o tempo liturgico attorno a oggi: il browser mostra quello del
   // giorno copto in corso, che cambia al tramonto.
