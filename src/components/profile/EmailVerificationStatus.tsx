@@ -12,8 +12,8 @@ export default function EmailVerificationStatus({ verified }: { verified: boolea
 
   if (verified) {
     return (
-      <span className="badge-success mt-1.5">
-        <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
+      <span className="flex items-center gap-1.5 text-success">
+        <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden />
         {t("emailVerificata")}
       </span>
     );
@@ -40,25 +40,18 @@ export default function EmailVerificationStatus({ verified }: { verified: boolea
   }
 
   return (
-    <div className="mt-1.5 space-y-1.5">
-      <span className="border-warning/40 text-warning inline-flex items-center gap-1.5 rounded-command border px-2 py-0.5 text-xs">
-        <MailWarning className="h-3.5 w-3.5" aria-hidden />
+    <div>
+      <p className="flex items-center gap-1.5 text-warning">
+        <MailWarning className="h-4 w-4 shrink-0" aria-hidden />
         {t("emailNonVerificata")}
-      </span>
-      <p className="text-muted text-xs">
-        {t("emailNonVerificataTesto")}{" "}
-        <button
-          type="button"
-          onClick={resend}
-          disabled={sending}
-          className="text-link inline-flex items-center gap-1 underline underline-offset-2 disabled:opacity-50"
-        >
-          {sending && <Loader2 className="h-3 w-3 animate-spin" aria-hidden />}
-          {t("inviaVerifica")}
-        </button>
       </p>
+      <p className="text-muted">{t("emailNonVerificataTesto")}</p>
+      <button type="button" onClick={resend} disabled={sending} className="btn-link min-h-11">
+        {sending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+        {t("inviaVerifica")}
+      </button>
       {message && (
-        <p role="status" className={`text-xs ${message.ok ? "text-success" : "text-danger"}`}>
+        <p role="status" className={message.ok ? "text-success" : "text-danger"}>
           {message.text}
         </p>
       )}

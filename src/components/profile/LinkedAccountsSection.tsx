@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { useTranslations } from "next-intl";
-import { CheckCircle, XCircle, Link2, AlertTriangle } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import SectionHeading from "@/components/ornament/SectionHeading";
+import { Errore } from "@/components/moduli/Campo";
+import { formattaDataEvento } from "@/lib/events/date";
 import { GoogleIcon, FacebookIcon } from "@/components/auth/ProviderIcons";
 
 type Provider = "google" | "facebook";
@@ -26,6 +28,7 @@ export default function LinkedAccountsSection({
   onStatusChange?: (hasLinkedProvider: boolean) => void;
 }) {
   const t = useTranslations("profilo");
+  const locale = useLocale();
   const [status, setStatus] = useState<Status | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<Provider | null>(null);
@@ -71,7 +74,8 @@ export default function LinkedAccountsSection({
       if (data.success) {
         await load();
       } else {
-        setError(data.error || t("linkedAccountsError"));
+        // 400: è rimasto un solo modo di entrare, il server non lo toglie.
+        setError(t(res.status === 400 ? "linkedAccountsLastMethod" : "linkedAccountsError"));
       }
     } catch {
       setError(t("linkedAccountsError"));
@@ -81,118 +85,80 @@ export default function LinkedAccountsSection({
     }
   }
 
-  if (loading) {
-    return (
-      <div id="accessi-collegati" className="scroll-mt-[calc(var(--topbar-height)+16px)] overflow-hidden rounded-command border border-border bg-surface animate-pulse">
-        <div className="border-b border-border px-5 py-4">
-          <div className="h-4 w-40 rounded bg-surface-2" />
-          <div className="mt-2 h-3 w-72 max-w-full rounded bg-surface-2" />
-        </div>
-        <div className="px-5 py-5">
-          <div className="h-10 w-full rounded-command bg-surface-2" />
-        </div>
-      </div>
-    );
-  }
-
   const totalMethods = (status?.hasPassword ? 1 : 0) + (status?.identities.length ?? 0);
-  const needsOAuthNudge = status?.identities.length === 0;
 
   return (
-    <div
+    <section
       id="accessi-collegati"
-      className={`scroll-mt-[calc(var(--topbar-height)+16px)] overflow-hidden rounded-command border border-border bg-surface divide-y divide-border ${
-        needsOAuthNudge ? "ring-1 ring-inset ring-accent-light/60" : ""
-      }`}
+      aria-labelledby="accessi-collegati-titolo"
+      className="scroll-mt-[calc(var(--topbar-height)+16px)]"
     >
-      <div className="px-5 py-4">
-        <h3 className="font-display text-lg text-foreground">{t("linkedAccountsTitle")}</h3>
-        <p className="mt-0.5 text-sm text-muted">{t("linkedAccountsSubtitle")}</p>
-      </div>
+      <SectionHeading
+        id="accessi-collegati-titolo"
+        title={t("linkedAccountsTitle")}
+        description={t("linkedAccountsSubtitle")}
+      />
+      {error && <Errore>{error}</Errore>}
 
-      {error && (
-        <div className="flex items-center gap-2 bg-danger/10 px-5 py-3">
-          <AlertTriangle className="w-4 h-4 text-danger shrink-0" />
-          <p className="text-danger text-sm">{error}</p>
-        </div>
-      )}
-
-      {PROVIDERS.map(({ id, label, Icon }) => {
+      <ul className="divide-y divide-border border-b border-border">
+        {PROVIDERS.map(({ id, label, Icon }) => {
           const identity = status?.identities.find((i) => i.provider === id);
-          const isConnected = Boolean(identity);
-          const isLast = isConnected && totalMethods <= 1;
+          const isLast = Boolean(identity) && totalMethods <= 1;
+          const occupato = loading || actionLoading !== null;
 
           return (
-            <div
-              key={id}
-              className="flex items-center justify-between gap-3 px-5 py-4"
-            >
-              <div className="flex items-center gap-3 min-w-0">
+            <li key={id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <Icon className="h-6 w-6 shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-foreground">{label}</p>
-                  <p className="text-xs text-muted flex items-center gap-1">
-                    {isConnected ? (
-                      <>
-                        <CheckCircle className="w-3 h-3 text-success" />
-                        {t("linkedAccountsConnected")}
-                        {identity && ` · ${t("linkedAccountsLinkedOn", { date: new Date(identity.linkedAt).toLocaleDateString() })}`}
-                      </>
-                    ) : (
-                      <>
-                        <XCircle className="w-3 h-3 text-muted" />
-                        {t("linkedAccountsNotConnected")}
-                      </>
-                    )}
+                <div className="min-w-0 text-base">
+                  <p className="text-foreground">{label}</p>
+                  {/* Lo spazio dello stato è già occupato mentre si carica. */}
+                  <p className={identity ? "text-success" : "text-muted"}>
+                    {loading
+                      ? t("caricamento")
+                      : identity
+                        ? t("linkedAccountsLinkedOn", {
+                            date: formattaDataEvento(identity.linkedAt, locale, {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            }),
+                          })
+                        : t("linkedAccountsNotConnected")}
                   </p>
                 </div>
               </div>
 
-              {isConnected ? (
-                confirmingUnlink === id ? (
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleUnlink(id)}
-                      disabled={actionLoading === id}
-                      className="text-xs font-semibold text-danger hover:underline"
-                    >
-                      {t("linkedAccountsDisconnect")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmingUnlink(null)}
-                      className="text-xs text-muted hover:underline"
-                    >
-                      {t("annulla")}
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      isLast ? setError(t("linkedAccountsLastMethod")) : setConfirmingUnlink(id)
-                    }
-                    disabled={actionLoading !== null}
-                    className="shrink-0 text-xs font-semibold text-muted hover:text-danger transition-colors border border-border rounded-command px-3 py-1.5"
-                  >
+              {identity && confirmingUnlink === id ? (
+                <div className="flex w-full flex-wrap items-center gap-2">
+                  <p className="w-full text-base text-foreground">{t("linkedAccountsConfirmUnlink")}</p>
+                  <button type="button" onClick={() => handleUnlink(id)} disabled={occupato} className="btn-secondary text-danger">
                     {t("linkedAccountsDisconnect")}
                   </button>
-                )
-              ) : (
+                  <button type="button" onClick={() => setConfirmingUnlink(null)} className="btn-link min-h-11 px-2">
+                    {t("annulla")}
+                  </button>
+                </div>
+              ) : identity ? (
                 <button
                   type="button"
-                  onClick={() => handleConnect(id)}
-                  disabled={actionLoading !== null}
-                  className="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline border border-border rounded-command px-3 py-1.5 disabled:opacity-60"
+                  onClick={() => (isLast ? setError(t("linkedAccountsLastMethod")) : setConfirmingUnlink(id))}
+                  disabled={occupato}
+                  className="btn-secondary"
                 >
-                  <Link2 className="w-3.5 h-3.5" />
+                  {t("linkedAccountsDisconnect")}
+                  <span className="sr-only"> {label}</span>
+                </button>
+              ) : (
+                <button type="button" onClick={() => handleConnect(id)} disabled={occupato} className="btn-secondary">
                   {t("linkedAccountsConnect")}
+                  <span className="sr-only"> {label}</span>
                 </button>
               )}
-            </div>
+            </li>
           );
         })}
-    </div>
+      </ul>
+    </section>
   );
 }
