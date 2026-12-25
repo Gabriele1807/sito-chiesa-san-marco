@@ -37,6 +37,12 @@ const emptyForm: Omit<Evento, "id"> = {
   paymentDeadline: "",
 };
 
+/** Il motivo scritto dal server, così chi compila sa che cosa correggere. */
+async function motivoDelRifiuto(res: Response): Promise<string> {
+  const corpo = (await res.json().catch(() => null)) as { error?: unknown } | null;
+  return typeof corpo?.error === "string" ? corpo.error : "Evento non salvato: riprova tra poco.";
+}
+
 export default function AdminEventiPage() {
   const [eventi, setEventi] = useState<Evento[]>([]);
   const [loading, setLoading] = useState(true);
@@ -161,14 +167,14 @@ export default function AdminEventiPage() {
           method: "PUT", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id: editId, ...payload }),
         });
-        if (!res.ok) throw new Error("Errore server");
+        if (!res.ok) return setFormError(await motivoDelRifiuto(res));
         showToast("Evento modificato");
       } else {
         const res = await adminFetch("/api/admin/eventi", {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        if (!res.ok) throw new Error("Errore server");
+        if (!res.ok) return setFormError(await motivoDelRifiuto(res));
         showToast("Evento aggiunto");
       }
       setShowForm(false);
@@ -215,38 +221,38 @@ export default function AdminEventiPage() {
           <h3 className="text-lg font-medium text-foreground">{editId ? "Modifica evento" : "Nuovo evento"}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="adm-label">Titolo</label>
-              <input type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo evento" className="adm-input" />
+              <label htmlFor="adm-eventi-titolo" className="adm-label">Titolo</label>
+              <input id="adm-eventi-titolo" type="text" value={form.titolo} onChange={(e) => setForm({ ...form, titolo: e.target.value })} required placeholder="Titolo evento" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Luogo</label>
-              <input type="text" value={form.luogo} onChange={(e) => setForm({ ...form, luogo: e.target.value })} required placeholder="Chiesa di San Marco, Milano" className="adm-input" />
+              <label htmlFor="adm-eventi-luogo" className="adm-label">Luogo</label>
+              <input id="adm-eventi-luogo" type="text" value={form.luogo} onChange={(e) => setForm({ ...form, luogo: e.target.value })} required placeholder="Chiesa di San Marco, Milano" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Referente pagamenti</label>
-              <input type="text" value={form.referente ?? ""} onChange={(e) => setForm({ ...form, referente: e.target.value })} placeholder="Nome e cognome del referente" className="adm-input" />
+              <label htmlFor="adm-eventi-referente-pagamenti" className="adm-label">Referente pagamenti</label>
+              <input id="adm-eventi-referente-pagamenti" type="text" value={form.referente ?? ""} onChange={(e) => setForm({ ...form, referente: e.target.value })} placeholder="Nome e cognome del referente" className="adm-input" />
               <p className="adm-hint">Nome e cognome della persona a cui consegnare i pagamenti dell&apos;evento</p>
             </div>
             <div>
-              <label className="adm-label">Data inizio</label>
-              <input type="datetime-local" value={form.data} onChange={(e) => setForm({ ...form, data: e.target.value })} required className="adm-input" />
+              <label htmlFor="adm-eventi-data-inizio" className="adm-label">Data inizio</label>
+              <input id="adm-eventi-data-inizio" type="datetime-local" value={form.data} onChange={(e) => setForm({ ...form, data: e.target.value })} required className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Data fine (opzionale)</label>
-              <input type="datetime-local" value={form.dataFine} onChange={(e) => setForm({ ...form, dataFine: e.target.value })} className="adm-input" />
+              <label htmlFor="adm-eventi-data-fine" className="adm-label">Data fine (opzionale)</label>
+              <input id="adm-eventi-data-fine" type="datetime-local" value={form.dataFine} onChange={(e) => setForm({ ...form, dataFine: e.target.value })} className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Posti disponibili</label>
-              <input type="number" value={form.postiDisponibili ?? ""} onChange={(e) => setForm({ ...form, postiDisponibili: e.target.value ? Number(e.target.value) : undefined })} placeholder="Illimitati" className="adm-input" />
+              <label htmlFor="adm-eventi-posti-disponibili" className="adm-label">Posti disponibili</label>
+              <input id="adm-eventi-posti-disponibili" type="number" min={1} value={form.postiDisponibili || ""} onChange={(e) => setForm({ ...form, postiDisponibili: e.target.value ? Number(e.target.value) : undefined })} placeholder="Illimitati" className="adm-input" />
             </div>
             <div>
-              <label className="adm-label">Immagine (URL)</label>
-              <input type="text" value={form.immagine} onChange={(e) => setForm({ ...form, immagine: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
+              <label htmlFor="adm-eventi-immagine" className="adm-label">Immagine (URL)</label>
+              <input id="adm-eventi-immagine" type="text" value={form.immagine} onChange={(e) => setForm({ ...form, immagine: e.target.value })} placeholder="https://drive.google.com/file/d/.../view" className="adm-input" />
               <p className="adm-hint">Link Google Drive dell&apos;immagine</p>
             </div>
             <div>
-              <label className="adm-label">Scadenza pagamento</label>
-              <input type="datetime-local" value={form.paymentDeadline ?? ""} onChange={(e) => setForm({ ...form, paymentDeadline: e.target.value })} className="adm-input" />
+              <label htmlFor="adm-eventi-scadenza-pagamento" className="adm-label">Scadenza pagamento</label>
+              <input id="adm-eventi-scadenza-pagamento" type="datetime-local" value={form.paymentDeadline ?? ""} onChange={(e) => setForm({ ...form, paymentDeadline: e.target.value })} className="adm-input" />
               <p className="adm-hint">Mostra un banner pubblico con la scadenza del pagamento.</p>
             </div>
           </div>
@@ -291,8 +297,8 @@ export default function AdminEventiPage() {
                 <div key={index} className="rounded-lg border border-border p-3">
                   <div className="flex items-start gap-3">
                       <div className="flex-1 min-w-0">
-                      <label className="adm-label">Nome punto</label>
-                      <input
+                      <label htmlFor={`adm-eventi-nome-punto-${index}`} className="adm-label">Nome punto</label>
+                      <input id={`adm-eventi-nome-punto-${index}`}
                         type="text"
                         value={point.label}
                         onChange={(e) => updateRaccoglimentoPoint(index, "label", e.target.value)}
@@ -303,8 +309,8 @@ export default function AdminEventiPage() {
                       />
                     </div>
                     <div className="w-36 shrink-0">
-                      <label className="adm-label">Orario di raccolta</label>
-                      <input
+                      <label htmlFor={`adm-eventi-orario-di-raccolta-${index}`} className="adm-label">Orario di raccolta</label>
+                      <input id={`adm-eventi-orario-di-raccolta-${index}`}
                         type="time"
                         value={point.orario}
                         onChange={(e) => updateRaccoglimentoPoint(index, "orario", e.target.value)}
@@ -324,12 +330,12 @@ export default function AdminEventiPage() {
                 </div>
               ))}
             </div>
-            {formError && <p className="text-sm text-danger">{formError}</p>}
+            {formError && <p role="alert" className="text-sm text-danger">{formError}</p>}
           </div>
 
           <div>
-            <label className="adm-label">Descrizione</label>
-            <textarea value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione dell'evento" className="adm-input" />
+            <label htmlFor="adm-eventi-descrizione" className="adm-label">Descrizione</label>
+            <textarea id="adm-eventi-descrizione" value={form.descrizione} onChange={(e) => setForm({ ...form, descrizione: e.target.value })} rows={3} placeholder="Descrizione dell'evento" className="adm-input" />
           </div>
           <div className="flex gap-3">
             <button type="submit" disabled={saving} className="adm-btn adm-btn-primary">
