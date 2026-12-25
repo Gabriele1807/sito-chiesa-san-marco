@@ -226,7 +226,7 @@ export default function IscrizioniPage() {
 
                   {isc.eventoReferente && (
                     <div className="rounded-command border border-warning/30 bg-warning/10 px-3 py-3">
-                      <p className="text-sm font-medium text-warning/80">
+                      <p className="text-sm font-medium text-warning">
                         {t("referenteLabel")}
                       </p>
                       <p className="mt-1 text-sm font-semibold text-foreground">

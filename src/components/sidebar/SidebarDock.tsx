@@ -6,6 +6,7 @@ import { CopticCross } from "@/components/ornament/Ornament";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthContext";
+import { tonoDi } from "@/lib/sezioni";
 import type { SidebarItem } from "./nav-config";
 import type { SectionVisibility, RoleAccessType } from "@/types";
 import { infoSection, modeToggleItems, primarySection, utilitySection } from "./nav-config";
@@ -249,7 +250,7 @@ export default function SidebarDock() {
     // vengono solo tagliate dalla larghezza del dock e sfumano. Lo stato
     // compatto è nel CSS (variante dock-compact, solo da lg), non in React:
     // così il primo paint è già giusto.
-    const baseClass = `sidebar-link group flex min-h-11 w-full items-center gap-2.5 overflow-hidden rounded-command py-2 ps-[19px] pe-3 text-start text-base transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-gold`;
+    const baseClass = `sidebar-link group flex min-h-11 w-full lg:min-h-10 items-center gap-2.5 overflow-hidden rounded-command py-2 ps-[19px] pe-3 text-start text-base transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-gold`;
     const labelClass = "min-w-0 flex-1 transition-opacity duration-150 dock-compact:opacity-0";
     const badgeClass = "transition-opacity duration-150 dock-compact:opacity-0";
 
@@ -273,9 +274,10 @@ export default function SidebarDock() {
     }
 
     const activeClass = isActiveState
-      ? // Voce attiva: testo in minio e una piccola croce nel margine, che sta
-        // nei 19px prima dell'icona (la geometria della voce non cambia).
-        "relative text-accent [-webkit-text-stroke:0.45px]"
+      ? // Voce attiva: fondo rialzato, testo nel colore della sezione e una
+        // piccola croce nel margine, che sta nei 19px prima dell'icona (la
+        // geometria della voce non cambia).
+        "relative bg-surface text-tono [-webkit-text-stroke:0.45px]"
       : "text-foreground hover:bg-binding-hover";
     const mark = isActiveState && <CopticCross className="absolute start-px top-1/2 h-3 w-3 -translate-y-1/2" />;
     // Contorno discreto sulla voce "Profilo" finché l'utente non ha collegato
@@ -289,12 +291,13 @@ export default function SidebarDock() {
           key={item.id}
           href={item.href}
           onClick={closeMobile}
+          data-tono={tonoDi(item.id)}
           aria-current={active ? "page" : undefined}
           className={`${baseClass} ${activeClass} ${nudgeClass}`}
           title={title}
         >
           {mark}
-          <Icon className="h-4.5 w-4.5 shrink-0" />
+          <Icon className="text-tono h-4.5 w-4.5 shrink-0" aria-hidden />
           <div className={labelClass}>
             <span className="block truncate">{label}</span>
           </div>
@@ -354,7 +357,7 @@ export default function SidebarDock() {
           {sections.map((section) => {
             const sectionLabel = tSidebar(section.labelKey as Parameters<typeof tSidebar>[0]);
             return (
-              <nav key={section.id} aria-label={sectionLabel} className="mb-5">
+              <nav key={section.id} aria-label={sectionLabel} className="mb-3">
                 <p className="rubric mb-1.5 ps-[19px] pe-3 whitespace-nowrap transition-opacity duration-150 dock-compact:opacity-0">
                   {sectionLabel}
                 </p>

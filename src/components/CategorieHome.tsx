@@ -7,6 +7,7 @@ import type { EmblemaId } from "@/components/ornament/emblemi";
 import { primarySection } from "@/components/sidebar/nav-config";
 import { useSectionAccessResolver } from "@/components/useSectionAccess";
 import { useAuth } from "@/components/auth/AuthContext";
+import { tonoDi } from "@/lib/sezioni";
 
 const IDS: readonly EmblemaId[] = ["orari", "calendario", "letture", "preghiere", "libreria", "eventi"];
 
@@ -24,7 +25,6 @@ export default function CategorieHome({
   chiuseAgliOspiti: readonly string[];
 }) {
   const tNav = useTranslations("nav");
-  const tSidebar = useTranslations("sidebar");
   const accessOf = useSectionAccessResolver();
   const { type } = useAuth();
 
@@ -38,20 +38,16 @@ export default function CategorieHome({
 
   return (
     <nav aria-label={label}>
-      <ul className="grid grid-cols-1 gap-x-6 gap-y-2 min-[360px]:grid-cols-2 sm:gap-y-4 lg:grid-cols-3 lg:gap-x-10">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-6">
         {voci.map((voce) => (
-          <li key={voce.id}>
-            <HashLink href={voce.href} className="category">
-              <Emblema id={voce.id} />
-              <span className="min-w-0">
-                <span className="category-name block text-[1.0625rem] leading-snug rtl:leading-normal sm:text-[1.375rem]">
-                  {tNav(voce.labelKey as Parameters<typeof tNav>[0])}
-                </span>
-                {voce.subKey && (
-                  <span className="hidden text-sm text-muted sm:block">
-                    {tSidebar(voce.subKey as Parameters<typeof tSidebar>[0])}
-                  </span>
-                )}
+          <li key={voce.id} data-tono={tonoDi(voce.id)}>
+            <HashLink
+              href={voce.href}
+              className="category h-full rounded-command border border-control bg-surface px-3 py-2 leading-tight hover:border-tono"
+            >
+              <Emblema id={voce.id} className="h-9 w-9 sm:h-[46px] sm:w-[46px]" />
+              <span className="min-w-0 text-base leading-tight [overflow-wrap:anywhere]">
+                {tNav(voce.labelKey as Parameters<typeof tNav>[0])}
               </span>
             </HashLink>
           </li>

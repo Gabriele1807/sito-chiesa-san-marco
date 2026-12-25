@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import HashLink from "@/components/HashLink";
+import { tonoDi } from "@/lib/sezioni";
 import { CopticCross } from "@/components/ornament/Ornament";
 import { useTranslations } from "next-intl";
 import { useSectionAccessResolver } from "@/components/useSectionAccess";
@@ -77,8 +78,8 @@ export default function MobileDock() {
           const shortLabel = getShortLabel(item);
           const baseClass = `relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-command px-0 py-1.5 text-[12px] leading-tight transition min-[390px]:text-[13px] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
             active
-              ? "text-accent [-webkit-text-stroke:0.4px]"
-              : "text-foreground hover:text-accent"
+              ? "text-tono [-webkit-text-stroke:0.4px]"
+              : "text-foreground hover:text-tono"
           }`;
 
           if (item.actionId === "openMobileMenu") {
@@ -106,6 +107,7 @@ export default function MobileDock() {
             <HashLink
               key={item.id}
               href={item.href}
+              data-tono={tonoDi(item.id)}
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={baseClass}

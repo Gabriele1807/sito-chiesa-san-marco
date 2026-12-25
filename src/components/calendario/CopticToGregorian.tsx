@@ -38,7 +38,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
     <>
       <form
         onSubmit={convert}
-        className="mt-3 grid gap-2 sm:grid-cols-[1fr_1.4fr_0.8fr_auto] sm:items-end"
+        className="mt-3 grid grid-cols-[1fr_1.4fr_0.8fr] items-end gap-2"
         noValidate
       >
         <div>
@@ -101,7 +101,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
             }
           />
         </div>
-        <button type="submit" className="btn-secondary">
+        <button type="submit" className="btn-secondary col-span-3">
           {t("inversa.calcola")}
         </button>
       </form>
@@ -127,7 +127,7 @@ export default function CopticToGregorian({ initialYear, locale, onShow }: Props
             </p>
             <button
               type="button"
-              className="btn-link"
+              className="btn-link min-h-11"
               onClick={() => onShow(jdnToGregorian(result.jdn))}
             >
               {t("inversa.mostra")}

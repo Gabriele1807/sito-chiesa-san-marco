@@ -626,7 +626,7 @@ export default function RegisterModal() {
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <p className="text-sm font-semibold">{t("registerUsernameHintTitle")}</p>
                   </div>
-                  <p className="text-xs text-warning/90 mb-2">{t("registerUsernameHintText")}</p>
+                  <p className="text-xs text-warning mb-2">{t("registerUsernameHintText")}</p>
                   <div className="grid gap-1.5 text-sm">
                     {usernameRequirementItems.map((rule) => {
                       const Icon = rule.ok ? CheckCircle : XCircle;

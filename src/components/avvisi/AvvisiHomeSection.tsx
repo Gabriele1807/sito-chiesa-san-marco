@@ -21,24 +21,23 @@ export default async function AvvisiHomeSection() {
     <section
       id="avvisi"
       aria-labelledby="avvisi-title"
-      className="mt-12 sm:mt-16"
+      className="mt-8 sm:mt-10"
     >
       <SectionHeading
         id="avvisi-title"
         title={t("titolo")}
-        rubric={t("eyebrow")}
         action={
           <Link
             href="/avvisi"
-            className="text-link inline-flex min-h-10 items-center text-sm underline underline-offset-4 hover:decoration-2"
+            className="btn-link min-h-11"
           >
             {t("vediTutti")}
             {avvisi.length > HOME_LIMIT ? ` (${avvisi.length})` : ""}
           </Link>
         }
-        className="mb-5"
+        className="mb-3"
       />
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-3">
         {views.map((view) => (
           <AvvisoItem key={view.id} avviso={view} />
         ))}

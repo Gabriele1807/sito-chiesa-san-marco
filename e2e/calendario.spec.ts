@@ -71,8 +71,8 @@ test.describe("Scelta di una festa dall'elenco", () => {
     await expect(page).toHaveURL(/\/calendario\?data=\d{4}-\d{2}-\d{2}$/);
     // L'elenco è chiuso...
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    // ...e la scheda del giorno è in vista, in modalità Manuale.
-    await expect(page.getByRole("button", { name: "Manuale" })).toHaveAttribute("aria-pressed", "true");
+    // ...e la scheda del giorno è in vista, con «Scegli il giorno» attivo.
+    await expect(page.getByRole("button", { name: "Scegli il giorno" })).toHaveAttribute("aria-pressed", "true");
     const day = page.locator('[id$="-day"]').first();
     await expect
       .poll(async () => {

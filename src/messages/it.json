@@ -93,7 +93,7 @@
     "quickLibreriaDesc": "PDF e testi sacri",
     "quickEventi": "Eventi",
     "quickEventiDesc": "Feste e appuntamenti",
-    "quickProssima": "Prossima Celebrazione",
+    "quickProssima": "Prossima celebrazione",
     "quickAccessTitle": "Accesso rapido",
     "recommendedTitle": "Consigliato per te",
     "statsTitle": "Statistiche",
@@ -121,7 +121,13 @@
     "eventiOverviewCta": "Esplora gli eventi",
     "nessunEvento": "Nessun evento in programma",
     "controllaPiuTardi": "Controlla più tardi",
-    "nessunaPreghiera": "Nessuna preghiera disponibile al momento."
+    "nessunaPreghiera": "Nessuna preghiera disponibile al momento.",
+    "oggi": "Oggi",
+    "domani": "Domani",
+    "finoAlle": "fino alle {ora}",
+    "tuttiOrari": "Tutti gli orari",
+    "lettureOggi": "Letture del giorno",
+    "calendarioApri": "Calendario e feste"
   },
   "chiSiamo": {
     "titolo": "Chi siamo",
@@ -334,13 +340,13 @@
     "subLetture": "Katamares",
     "navigazione": "Navigazione",
     "informazioni": "Informazioni",
-    "utility": "Utility",
+    "utility": "Il tuo account",
     "subOrari": "Liturgie settimanali",
     "subPreghiere": "Agpeya e celebrazioni",
     "subVideoCorsi": "Video spirituali e corsi",
     "subIcone": "Con QR code",
     "subLibreria": "PDF e testi sacri",
-    "subEventi": "Calendario",
+    "subEventi": "Gite, ritiri e attività",
     "subContatti": "Email, telefono, posizione",
     "subProfilo": "Account e password",
     "iscrizioni": "Le mie iscrizioni",
@@ -350,7 +356,7 @@
     "seiInChiesa": "Sei in chiesa?",
     "scansionaQR": "Scansiona il QR",
     "menu": "Menu",
-    "dockCompatto": "Dock compatto",
+    "dockCompatto": "Riduci il menu",
     "subAvvisi": "Comunicazioni della chiesa",
     "subCalendario": "Giorno copto e letture",
     "subCalendarioFeste": "Feste e digiuni dell'anno copto"
@@ -372,7 +378,10 @@
     "privacy": "Privacy",
     "termini": "Termini",
     "calendario": "Calendario copto",
-    "calendarioFeste": "Feste dell'anno"
+    "calendarioFeste": "Feste dell'anno",
+    "accesso": "Accesso",
+    "cookie": "Cookie policy",
+    "nonTrovata": "Pagina non trovata"
   },
   "auth": {
     "loginTitle": "Accedi",
@@ -821,14 +830,14 @@
   },
   "calendario": {
     "titolo": "Calendario copto",
-    "sottotitolo": "Il giorno del calendario copto (Anno dei Martiri) con la data gregoriana corrispondente. Il giorno liturgico inizia al tramonto del giorno precedente.",
+    "sottotitolo": "Il giorno copto e la data gregoriana. Il giorno liturgico comincia al tramonto della vigilia.",
     "eyebrow": "Calendario liturgico",
     "caricamento": "Calcolo del giorno in corso…",
-    "modalita": "Modalità",
-    "live": "Live",
-    "manuale": "Manuale",
-    "liveDescrizione": "Sincronizzato con data, ora e fuso orario del dispositivo.",
-    "manualeDescrizione": "Scegli data e ora per vedere il giorno copto corrispondente.",
+    "modalita": "Giorno da mostrare",
+    "live": "Adesso",
+    "manuale": "Scegli il giorno",
+    "liveDescrizione": "Segue data e ora del tuo dispositivo.",
+    "manualeDescrizione": "Scegli data e ora per vedere il giorno copto.",
     "giornoLiturgico": "Giorno liturgico",
     "giornoLiturgicoSpiega": "Dal tramonto di {inizio} al tramonto di {fine}",
     "giornoCivile": "Giorno civile",
@@ -870,7 +879,7 @@
     "giornoPrecedente": "Giorno precedente",
     "giornoSuccessivo": "Giorno successivo",
     "vaiAOggi": "Vai a oggi",
-    "tornaLive": "Torna a Live",
+    "tornaLive": "Torna ad adesso",
     "localita": "Località per il tramonto",
     "localitaInUso": "{nome}: tramonto alle {ora}",
     "tramontoManuale": "Orario di tramonto impostato a mano: {ora}",
@@ -932,9 +941,9 @@
       "alessandria": "Alessandria d'Egitto"
     },
     "home": {
-      "titolo": "Calendario copto",
-      "oggi": "Oggi è il {data}",
-      "descrizione": "Giorno liturgico, feste e digiuni"
+      "titolo": "Oggi nel calendario copto",
+      "finoTramonto": "{data}, fino al tramonto delle {ora}",
+      "dalTramonto": "{data}, dal tramonto delle {ora}"
     },
     "festeAnno": {
       "titolo": "Feste dell'anno",

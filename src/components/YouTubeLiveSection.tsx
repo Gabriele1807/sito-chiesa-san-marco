@@ -120,11 +120,11 @@ export default function YouTubeLiveSection({
 
   return (
     <section aria-labelledby="youtube-title" className="@container">
-      <div className="max-w-full min-w-0 border-t border-border pt-8">
-        <div className="grid gap-7 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] @4xl:gap-12">
+      <div className="max-w-full min-w-0">
+        <div className="grid gap-5 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] @4xl:gap-12">
           {/* Video: anteprima, il lettore parte al tocco */}
           <div className="min-w-0 @4xl:order-2">
-            <figure className="border border-border p-2">
+            <figure>
               <div className={`relative aspect-video ${video && !allowed ? "grid" : "overflow-hidden bg-foreground"}`}>
                 {video && !allowed ? (
                   // Anteprime e lettore sono di YouTube/Google: nessuna richiesta prima del consenso.
@@ -156,7 +156,7 @@ export default function YouTubeLiveSection({
                       />
                     )}
                     <span className="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/15" />
-                    <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-black/45 transition-colors duration-300 group-hover:bg-accent group-hover:border-accent">
+                    <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-black/45 transition-colors duration-300 group-hover:bg-tono group-hover:border-tono">
                       <Play className="h-7 w-7 translate-x-0.5 fill-white text-white" aria-hidden />
                     </span>
                     {isLive && (
@@ -173,7 +173,7 @@ export default function YouTubeLiveSection({
                     rel="noopener noreferrer"
                     className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface-alt px-6 text-center transition-colors hover:bg-surface-2 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-gold"
                   >
-                    <Youtube className="h-9 w-9 text-accent" aria-hidden />
+                    <Youtube className="h-9 w-9 text-tono" aria-hidden />
                     <span className="text-base text-foreground underline underline-offset-4 hover:decoration-2">
                       {t("youtubeVaiAlCanale")}
                     </span>
@@ -182,11 +182,11 @@ export default function YouTubeLiveSection({
               </div>
 
               {video && (
-                <figcaption className="px-2 pt-3 pb-1.5">
-                  <p className="rubric text-sm">
+                <figcaption className="pt-3">
+                  <p className="text-sm text-muted">
                     {isLive ? t("youtubeLiveLabel") : t("youtubeRecenteLabel")}
                   </p>
-                  <p className="font-display mt-0.5 line-clamp-2 text-lg leading-snug text-foreground" dir="auto">
+                  <p className="font-display mt-0.5 line-clamp-2 text-voce text-foreground" dir="auto">
                     {video.title}
                   </p>
                   {published && <p className="mt-0.5 text-sm text-muted">{published}</p>}
@@ -202,7 +202,7 @@ export default function YouTubeLiveSection({
                 id="youtube-title"
                 className="section-title flex items-center gap-3"
               >
-                <Youtube className="h-7 w-7 shrink-0 text-accent" aria-hidden />
+                <Youtube className="h-6 w-6 shrink-0" aria-hidden />
                 {t("youtubeSezione")}
               </h2>
               <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-foreground">
@@ -222,7 +222,7 @@ export default function YouTubeLiveSection({
                   />
                 ) : (
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border">
-                    <Youtube className="h-5 w-5 text-accent" aria-hidden />
+                    <Youtube className="h-5 w-5 text-tono" aria-hidden />
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
